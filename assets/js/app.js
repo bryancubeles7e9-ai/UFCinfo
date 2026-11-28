@@ -472,7 +472,7 @@ function renderFollowingVideos({force = false} = {}) {
   box.innerHTML = `<ol class="profile-history profile-videos following-video-list">${shown.map(({event, bout, index}) =>
     `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${boutVideoBlock(event.id, bout, index)}</div></li>`).join("")}</ol>` +
     (items.length > 4 ? `<button type="button" class="text-link following-videos-more" aria-expanded="${followingVideosExpanded}">${followingVideosExpanded ? "Ver menos" : `Ver los ${items.length} vídeos`}</button>` : "") +
-    '<p class="data-note">Peleas completas publicadas por UFC en YouTube desde 2023, detectadas automáticamente.</p>';
+    '<p class="data-note">Peleas completas publicadas en YouTube por UFC y Eurosport España desde 2023, detectadas automáticamente.</p>';
 }
 document.addEventListener("click", event => {
   if (!event.target.closest(".following-videos-more")) return;

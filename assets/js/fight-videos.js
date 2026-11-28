@@ -25,22 +25,26 @@ export function loadFightVideos() {
 }
 export const fightVideosLoaded = () => videos !== null;
 
-const order = { es: ['es', 'en', 'pt', 'ru'], ca: ['es', 'en', 'pt', 'ru'], en: ['en', 'es', 'pt', 'ru'] };
-const languageNames = { en: 'English', es: 'Español', pt: 'Português', ru: 'Русский' };
+// Eurosport España (UFC broadcaster in Spain) goes first whatever the visitor's language; then the UFC channels.
+export const PRIORITY_CHANNEL = '@EurosportEspaña';
+const order = { es: ['eurosport', 'es', 'en', 'pt', 'ru'], ca: ['eurosport', 'es', 'en', 'pt', 'ru'], en: ['eurosport', 'en', 'es', 'pt', 'ru'] };
+const languageNames = { eurosport: 'Eurosport', en: 'English', es: 'Español', pt: 'Português', ru: 'Русский' };
+// One button per source: Eurosport, and each UFC channel by its commentary language.
+const sourceOf = video => (video.channel === PRIORITY_CHANNEL ? 'eurosport' : video.language);
 const validId = id => /^[A-Za-z0-9_-]{11}$/.test(id);
 
 // Videos of a bout, in the visitor's preferred commentary language first.
 export function videosFor(eventId, bout) {
   if (!videos || !bout) return [];
-  // One video per commentary language: the most recent upload (UFC re-uploads big fights before rematches).
-  const byLanguage = new Map();
+  // One video per source: the most recent upload (UFC re-uploads big fights before rematches).
+  const bySource = new Map();
   for (const video of (videos[boutVideoKey(eventId, bout.red, bout.blue)] || []).filter(v => validId(v.id))) {
-    const kept = byLanguage.get(video.language);
-    if (!kept || String(video.publishedAt) > String(kept.publishedAt)) byLanguage.set(video.language, video);
+    const kept = bySource.get(sourceOf(video));
+    if (!kept || String(video.publishedAt) > String(kept.publishedAt)) bySource.set(sourceOf(video), video);
   }
-  const list = [...byLanguage.values()];
+  const list = [...bySource.values()];
   const rank = order[getLanguage()] || order.es;
-  return list.sort((a, b) => rank.indexOf(a.language) - rank.indexOf(b.language));
+  return list.sort((a, b) => rank.indexOf(sourceOf(a)) - rank.indexOf(sourceOf(b)));
 }
 
 // Bouts of a card that have a full-fight video (0 until the list has loaded).
@@ -73,9 +77,9 @@ export function playerHTML(eventId, bout, videoId) {
   const list = videosFor(eventId, bout);
   const current = list.find(v => v.id === videoId) || list[0];
   if (!current) return '';
-  const languages = list.length > 1 ? `<div class="bout-video-languages" role="group" aria-label="Idioma del comentario">${list.map(v =>
-    `<button type="button" data-video-id="${esc(v.id)}" aria-pressed="${v.id === current.id}" translate="no">${esc(languageNames[v.language] || v.language)}</button>`).join('')}</div>` : '';
+  const languages = list.length > 1 ? `<div class="bout-video-languages" role="group" aria-label="Versión del vídeo">${list.map(v =>
+    `<button type="button" data-video-id="${esc(v.id)}" aria-pressed="${v.id === current.id}" translate="no">${esc(languageNames[sourceOf(v)] || v.language)}</button>`).join('')}</div>` : '';
   return `<div class="bout-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(current.id)}?rel=0&amp;autoplay=1" ` +
     `title="${esc(`Pelea completa: ${bout.red} vs ${bout.blue}`)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` +
-    `${languages}<p class="data-note">Vídeo oficial de UFC en YouTube.</p>`;
+    `${languages}<p class="data-note">${current.channel === PRIORITY_CHANNEL ? 'Vídeo de Eurosport España en YouTube.' : 'Vídeo oficial de UFC en YouTube.'}</p>`;
 }

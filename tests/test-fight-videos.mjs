@@ -38,4 +38,18 @@ for (const [language, text] of [['en', '3 fights on video'], ['ca', '3 combats e
   assert.equal(i18n.translate('3 combates en vídeo'), text);
 }
 assert.equal(i18n.translate('1 combate en vídeo'), '1 combat en vídeo');
+// Eurosport España goes first in every language and keeps its own button next to UFC Español.
+videos.useFightVideos({ schemaVersion: 1, videos: { [key]: [
+  { id: 'UFCESUFCESX', language: 'es', channel: '@UFCEspanol', publishedAt: '2025-02-01T00:00:00Z' },
+  { id: 'UFCENUFCENX', language: 'en', channel: '@ufc', publishedAt: '2025-03-01T00:00:00Z' },
+  { id: 'EUROSPORTXX', language: 'es', channel: '@EurosportEspaña', publishedAt: '2025-01-01T00:00:00Z' }] } });
+for (const language of ['es', 'en', 'ca']) {
+  i18n.setLanguage(language);
+  assert.equal(videos.videosFor('ufc-308', bout)[0].id, 'EUROSPORTXX', language);
+}
+i18n.setLanguage('es');
+assert.deepEqual(videos.videosFor('ufc-308', bout).map(v => v.id), ['EUROSPORTXX', 'UFCESUFCESX', 'UFCENUFCENX']);
+const eurosport = videos.playerHTML('ufc-308', bout, 'EUROSPORTXX');
+assert.match(eurosport, />Eurosport</); assert.match(eurosport, />Español</); assert.match(eurosport, /Vídeo de Eurosport España/);
+assert.match(videos.playerHTML('ufc-308', bout, 'UFCESUFCESX'), /Vídeo oficial de UFC/);
 console.log('PASS: vídeos de peleas enlazados con la misma clave que el detector y en el idioma del visitante');
