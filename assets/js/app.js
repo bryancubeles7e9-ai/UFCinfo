@@ -13,7 +13,7 @@ import {countProfileFigures} from './profile-figures.js';
 import {enterHomeHero, tickCountdown} from './showcase-motion.js';
 import { initializePickem } from './pickem.js';
 import { renderBoutTime, scheduleExplanation } from './bout-schedule.js';
-import { compactFighterRow, fighterProfile } from './fighter-presentation.js';
+import { compactFighterRow, fighterProfile, renderFighterHistory } from './fighter-presentation.js';
 import { isAwaitingResults, visibleOfficialEvents } from './event-visibility.js';
 import { isLegend, legendBadge, renderLegacyDetails } from "./fighter-legacy.js";
 import { createCatalogPagination } from "./catalog-pagination.js";
@@ -497,10 +497,24 @@ function showProfile(id, {animate = false} = {}) {
   const active = detail.dataset.fighterId === id ? detail.dataset.section || 'summary' : 'summary';
   detail.dataset.fighterId = id;
   detail.dataset.section = active;
-  detail.innerHTML = fighterProfile(fighter, {follow: followButton(fighter) + shareButton(fighterPath(fighter), fullName(fighter), 'Compartir ficha'), events: eventsFeed.events, active});
+  detail.innerHTML = fighterProfile(fighter, {follow: followButton(fighter) + shareButton(fighterPath(fighter), fullName(fighter), 'Compartir ficha'), events: historyEvents(), active});
+  if (active === 'history') completeProfileHistory();
   if (!$("#fighter-dialog").open) $("#fighter-dialog").showModal();
   syncSharePath(fighterPath(fighter), fullName(fighter));
   if (animate) countProfileFigures(detail); // Data refreshes re-render silently.
+}
+// Current season plus the archived ones (2023 onwards) once they have loaded.
+function historyEvents() {
+  return archiveLoaded() ? [...eventsFeed.events, ...archiveSeasons.flatMap(year => archivedEvents(year))] : eventsFeed.events;
+}
+// The archive loads the first time a profile's «Historial» is opened; then that list is redrawn with every season.
+function completeProfileHistory() {
+  if (archiveLoaded()) return;
+  loadEventArchive().then(ok => {
+    const detail = $("#fighter-detail"), panel = $("#fighter-panel-history"), fighter = directoryFighterById(detail.dataset.fighterId);
+    if (!ok || !panel || !fighter || !$("#fighter-dialog").open) return;
+    panel.innerHTML = `<h3 class="profile-section-title">Historial</h3>${renderFighterHistory(fighter, historyEvents())}`;
+  });
 }
 function updateCountdowns() {
   document.querySelectorAll("[data-official-countdown]").forEach(element => {
@@ -710,6 +724,7 @@ $("#fighter-detail").addEventListener('click', event => {
   document.querySelectorAll('[data-profile-section]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
   for (const name of ['summary', 'statistics', 'history']) $("#fighter-panel-" + name).hidden = name !== section;
   if (section === 'statistics') countProfileFigures($("#fighter-panel-statistics"));
+  if (section === 'history') completeProfileHistory();
 });
 $("#fighter-load-more").addEventListener("click", () => {
   const previousCount = $("#fighter-list").children.length;
