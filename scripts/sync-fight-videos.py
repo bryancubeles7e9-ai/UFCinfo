@@ -134,16 +134,19 @@ def fight_seconds(bout):
         return None
 
 
-def fits(bout, duration):
+def fits(bout, duration, intro=None):
     """A full-fight video lasts about as long as the fight: the rounds, the breaks and a few minutes of introductions."""
     fought = fight_seconds(bout)
     if not duration or not fought:
         return True
     seconds, rounds = fought
-    return seconds * 0.8 <= duration <= seconds + (rounds - 1) * 60 + INTRO_SECONDS
+    return seconds * 0.8 <= duration <= seconds + (rounds - 1) * 60 + (INTRO_SECONDS if intro is None else intro)
 
 
+# Official uploads last the fight plus 1–4 minutes (up to ~11 with Russian commentary). The tighter margin is for
+# rematches whose earlier meetings UFCinfo does not know, where the length is the only proof.
 INTRO_SECONDS = 12 * 60
+STRICT_INTRO_SECONDS = 6 * 60
 
 
 def pair(bout):
@@ -179,7 +182,7 @@ def match(title, published, bouts, duration=None):
                 return None
             return chosen if fits(chosen, duration) else None
         candidates = [b for b in candidates if b is meetings[-1] and fight_seconds(b)]
-        if not candidates or not duration or not fits(candidates[0], duration):
+        if not candidates or not duration or not fits(candidates[0], duration, STRICT_INTRO_SECONDS):
             return None
         return candidates[0]
     candidates = [b for b in candidates if fits(b, duration)]

@@ -54,7 +54,8 @@ class FightVideoTests(unittest.TestCase):
         # A number above the meetings UFCinfo knows: only the latest, and only if the video lasts like it.
         self.assertEqual(find('Max Holloway vs Dustin Poirier 3 | FULL FIGHT | UFC 326', 31), 'ufc-318')
         self.assertIsNone(find('Max Holloway vs Dustin Poirier 3 | FULL FIGHT | UFC 326'))
-        self.assertIsNone(find('Deiveson Figueiredo vs Brandon Moreno 3 | FULL FIGHT | UFC 332', 34))
+        self.assertIsNone(find('Deiveson Figueiredo vs Brandon Moreno 3 | FULL FIGHT | UFC 332', 27))   # The 25-minute third fight, not their 15-minute fourth.
+        self.assertEqual(find('Tom Aspinall vs Curtis Blaydes 2 | FULL FIGHT', 6), None)   # Not in these bouts.
         # Their first fight (2018) went four rounds: the 6-minute UFC 291 bout cannot be that video.
         self.assertIsNone(find('Dustin Poirier vs Justin Gaethje 1 | FULL FIGHT', 26))
         self.assertEqual(find('Dustin Poirier vs Justin Gaethje 2 | FULL FIGHT', 9), 'ufc-291')
