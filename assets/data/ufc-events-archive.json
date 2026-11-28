@@ -6489,7 +6489,7 @@
      "number": null,
      "eventKind": "fight-night",
      "title": "UFC Fight Night",
-     "subtitle": "Cub Swanson vs Billy Quarantillo",
+     "subtitle": "Colby Covington vs Joaquin Buckley",
      "status": "completed",
      "date": "2024-12-15T03:00:00+00:00",
      "location": "Amalie Arena, Tampa United States",
@@ -6497,6 +6497,17 @@
      "source": "https://www.ufc.com/event/ufc-fight-night-december-14-2024",
      "checkedAt": "2026-11-28",
      "bouts": [
+      {
+       "red": "Colby Covington",
+       "blue": "Joaquin Buckley",
+       "section": "main",
+       "division": "Welterweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
       {
        "red": "Cub Swanson",
        "blue": "Billy Quarantillo",
@@ -8291,6 +8302,17 @@
        "time": "3:02"
       },
       {
+       "red": "Edgar Chairez",
+       "blue": "Joshua Van",
+       "section": "prelims",
+       "division": "Flyweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
        "red": "Raul Rosas Jr.",
        "blue": "Aoriqileng",
        "section": "early-prelims",
@@ -8781,6 +8803,28 @@
        "time": "5:00"
       },
       {
+       "red": "Danny Barlow",
+       "blue": "Nikolay Veretennikov",
+       "section": "main",
+       "division": "Welterweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
+       "red": "Chris Gutierrez",
+       "blue": "Quang Le",
+       "section": "main",
+       "division": "Bantamweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
        "red": "Yana Santos",
        "blue": "Chelsea Chandler",
        "section": "main",
@@ -9264,6 +9308,17 @@
        "time": "1:05"
       },
       {
+       "red": "Brian Kelleher",
+       "blue": "Cody Gibson",
+       "section": "prelims",
+       "division": "Bantamweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
        "red": "Miranda Maverick",
        "blue": "Dione Barbosa",
        "section": "prelims",
@@ -9379,6 +9434,17 @@
        "method": "Submission",
        "round": "1",
        "time": "4:49"
+      },
+      {
+       "red": "Abdul Razak Alhassan",
+       "blue": "Cody Brundage",
+       "section": "main",
+       "division": "Middleweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "1",
+       "time": "0:37"
       },
       {
        "red": "Joshua Van",
@@ -11492,6 +11558,17 @@
        "time": "4:08"
       },
       {
+       "red": "Bryan Battle",
+       "blue": "Ange Loosa",
+       "section": "main",
+       "division": "Welterweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "2",
+       "time": "1:00"
+      },
+      {
        "red": "Ovince Saint Preux",
        "blue": "Kennedy Nzechukwu",
        "section": "main",
@@ -12383,6 +12460,17 @@
        "method": "KO/TKO",
        "round": "2",
        "time": "2:12"
+      },
+      {
+       "red": "Daniel Marcos",
+       "blue": "Aoriqileng",
+       "section": "prelims",
+       "division": "Bantamweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "2",
+       "time": "3:28"
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-february-10-2024.jpg",
@@ -12445,6 +12533,17 @@
        "method": "Decision - Unanimous",
        "round": "3",
        "time": "5:00"
+      },
+      {
+       "red": "Aliaskhab Khizriev",
+       "blue": "Makhmud Muradov",
+       "section": "main",
+       "division": "Middleweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "1",
+       "time": "0:11"
       },
       {
        "red": "Gilbert Urbina",
