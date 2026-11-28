@@ -374,7 +374,7 @@ def main():
         if guessed:
             guesses.append((video['id'], bout, guessed))
         if not bout and handle in SUMMARY_CHANNELS:
-            if '--dry-run' in sys.argv:
+            if '--dry-run' in sys.argv and re.search(r'ufc|mma', video['title'], re.I):   # Not tennis or cycling.
                 print(f"  · Resumen sin combate reconocido: {video['title']} ({(lengths[video['id']] or 0) // 60} min)")
             continue
         if not bout:
