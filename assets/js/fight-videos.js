@@ -31,17 +31,40 @@ const validId = id => /^[A-Za-z0-9_-]{11}$/.test(id);
 // Videos of a bout, in the visitor's preferred commentary language first.
 export function videosFor(eventId, bout) {
   if (!videos || !bout) return [];
-  const list = (videos[boutVideoKey(eventId, bout.red, bout.blue)] || []).filter(v => validId(v.id));
+  // One video per commentary language: the most recent upload (UFC re-uploads big fights before rematches).
+  const byLanguage = new Map();
+  for (const video of (videos[boutVideoKey(eventId, bout.red, bout.blue)] || []).filter(v => validId(v.id))) {
+    const kept = byLanguage.get(video.language);
+    if (!kept || String(video.publishedAt) > String(kept.publishedAt)) byLanguage.set(video.language, video);
+  }
+  const list = [...byLanguage.values()];
   const rank = order[getLanguage()] || order.es;
-  return [...list].sort((a, b) => rank.indexOf(a.language) - rank.indexOf(b.language));
+  return list.sort((a, b) => rank.indexOf(a.language) - rank.indexOf(b.language));
 }
 
+// Bouts of a card that have a full-fight video (0 until the list has loaded).
+export function eventVideoCount(event) {
+  if (!videos || !event?.bouts) return 0;
+  return event.bouts.filter(bout => videosFor(event.id, bout).length).length;
+}
+
+const playIcon = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+
+// A small mark on the cards of the list: «▶ 3 combates en vídeo».
+export function eventVideoFlag(event) {
+  const count = eventVideoCount(event);
+  if (!count) return '';
+  return `<p class="event-video-flag">${playIcon}<span>${count} ${count === 1 ? 'combate' : 'combates'} en vídeo</span></p>`;
+}
+
+// A quiet full-width bar under the result; it opens downwards with the player.
 export function boutVideoBlock(eventId, bout, index) {
   const list = videosFor(eventId, bout);
   if (!list.length) return '';
-  return `<div class="bout-video" data-bout-video="${index}"><button type="button" class="text-link bout-video-button" aria-expanded="false" data-video-id="${esc(list[0].id)}">` +
-    `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg><span>Ver pelea completa</span></button>` +
-    `<div class="bout-video-player" hidden></div></div>`;
+  return `<div class="bout-video" data-bout-video="${index}"><button type="button" class="bout-video-button" aria-expanded="false" aria-controls="bout-video-player-${index}" data-video-id="${esc(list[0].id)}">` +
+    `<span class="bout-video-icon">${playIcon}</span><span class="bout-video-label">Ver pelea completa</span>` +
+    `<svg class="bout-video-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>` +
+    `<div class="bout-video-player" id="bout-video-player-${index}" hidden></div></div>`;
 }
 
 export function playerHTML(eventId, bout, videoId) {

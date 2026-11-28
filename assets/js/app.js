@@ -28,7 +28,7 @@ import { getLocale, initializeLanguage, translate } from "./i18n.js";
 import { initializeUnits } from "./units.js";
 import { initializeHeaderFit } from "./header-fit.js";
 import { loadFightHistory, historyReady, recentForm, formChips } from "./recent-form.js";
-import { boutVideoBlock, loadFightVideos, fightVideosLoaded, playerHTML } from "./fight-videos.js";
+import { boutVideoBlock, eventVideoFlag, loadFightVideos, fightVideosLoaded, playerHTML } from "./fight-videos.js";
 import { spoilersEnabled, setSpoilersEnabled, revealResult, resultHidden, hiddenResult } from "./spoilers.js";
 import { initializeAccount } from "./account.js";
 import { eventCalendar } from "./calendar.js";
@@ -212,7 +212,7 @@ function officialResult(bout, key) {
 }
 function officialEventCard(event, featured = false) {
   const upcoming = isUpcomingEvent(event);
-  return `<article class="event-card official-event-card ${featured ? "featured" : ""}" data-event-card="${esc(event.id)}"><div class="event-info"><span class="badge orange event-type-badge">${eventKindLabel(event)} · ${eventStatus(event)}</span><p class="eyebrow">CARTELERA · ${event.bouts.length ? `${event.bouts.length} COMBATES${upcoming ? " ANUNCIADOS" : ""}` : "PENDIENTE DE ANUNCIO"}</p><h3 translate="no">${esc(event.title)}</h3><p>${esc(event.subtitle)}</p><div class="event-location" translate="no">${esc(formatLocation(event.location))}</div><div class="event-date">${formatDate(event.date)} · ${formatTime(event.date)} <small>hora local · inicio de la principal</small></div>${upcoming ? `<div class="countdown" data-official-countdown="${esc(event.date)}"></div>` : ""}<button class="button small" data-official-event="${esc(event.id)}">${upcoming ? "Ver combates anunciados" : "Ver cartelera y resultados"} ›</button><p class="event-official-link"><a class="text-link" href="${esc(event.source)}" target="_blank" rel="noopener noreferrer">Evento oficial UFC ›</a></p>${upcoming ? '<p class="data-note">Cartelera anunciada; los combates y horarios pueden cambiar.</p>' : ""}</div>${eventPoster(event, featured)}</article>`;
+  return `<article class="event-card official-event-card ${featured ? "featured" : ""}" data-event-card="${esc(event.id)}"><div class="event-info"><span class="badge orange event-type-badge">${eventKindLabel(event)} · ${eventStatus(event)}</span><p class="eyebrow">CARTELERA · ${event.bouts.length ? `${event.bouts.length} COMBATES${upcoming ? " ANUNCIADOS" : ""}` : "PENDIENTE DE ANUNCIO"}</p><h3 translate="no">${esc(event.title)}</h3><p>${esc(event.subtitle)}</p>${upcoming ? "" : eventVideoFlag(event)}<div class="event-location" translate="no">${esc(formatLocation(event.location))}</div><div class="event-date">${formatDate(event.date)} · ${formatTime(event.date)} <small>hora local · inicio de la principal</small></div>${upcoming ? `<div class="countdown" data-official-countdown="${esc(event.date)}"></div>` : ""}<button class="button small" data-official-event="${esc(event.id)}">${upcoming ? "Ver combates anunciados" : "Ver cartelera y resultados"} ›</button><p class="event-official-link"><a class="text-link" href="${esc(event.source)}" target="_blank" rel="noopener noreferrer">Evento oficial UFC ›</a></p>${upcoming ? '<p class="data-note">Cartelera anunciada; los combates y horarios pueden cambiar.</p>' : ""}</div>${eventPoster(event, featured)}</article>`;
 }
 // A card of the current season or, once loaded, of an archived one.
 function findOfficialEvent(id) {
@@ -409,7 +409,16 @@ function renderEvents({animate = false} = {}) {
       ? empty("Tu esquina está vacía. Añade un luchador para seguir sus próximos combates.", '<a class="outline-button small" href="#luchadores">Explorar luchadores</a>')
       : empty(onlyFollowingEvents ? "Ninguna velada coincide con tus luchadores seguidos y los filtros actuales." : "No hay carteleras con estos filtros. Prueba otra selección.");
     updateCountdowns();
+    if (!fightVideosLoaded() && list.some(e => !isUpcomingEvent(e))) loadFightVideos().then(decorateEventCards);
   }, animate);
+}
+// The video list arrives after the cards: mark the finished ones that have full fights.
+function decorateEventCards() {
+  document.querySelectorAll("[data-event-card]").forEach(card => {
+    const event = findOfficialEvent(card.dataset.eventCard);
+    if (!event || isUpcomingEvent(event) || card.querySelector(".event-video-flag")) return;
+    card.querySelector(".event-info h3 + p")?.insertAdjacentHTML("afterend", eventVideoFlag(event));
+  });
 }
 function renderSeasonButtons() {
   const seasons = [null, ...archiveSeasons.filter(year => year < eventsFeed.year)];

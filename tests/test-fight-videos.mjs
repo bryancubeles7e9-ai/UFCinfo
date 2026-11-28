@@ -25,4 +25,17 @@ assert.equal(videos.boutVideoBlock('ufc-308', { red: 'A', blue: 'B' }, 0), '');
 const player = videos.playerHTML('ufc-308', bout, 'BBBBBBBBBBB');
 assert.match(player, /youtube-nocookie\.com\/embed\/BBBBBBBBBBB/);
 assert.match(player, /aria-pressed="true"[^>]*>Español/);
+// Two uploads in the same language: only the most recent; the card counts bouts, not videos.
+videos.useFightVideos({ schemaVersion: 1, videos: { [key]: [
+  { id: 'OLDOLDOLDOL', language: 'en', publishedAt: '2025-01-01T00:00:00Z' }, { id: 'NEWNEWNEWNE', language: 'en', publishedAt: '2026-01-01T00:00:00Z' }] } });
+assert.deepEqual(videos.videosFor('ufc-308', bout).map(v => v.id), ['NEWNEWNEWNE']);
+assert.equal(videos.eventVideoCount({ id: 'ufc-308', bouts: [bout, { red: 'A', blue: 'B' }] }), 1);
+i18n.setLanguage('es');
+assert.match(videos.eventVideoFlag({ id: 'ufc-308', bouts: [bout] }), /1 combate en vídeo/);
+assert.equal(videos.eventVideoFlag({ id: 'ufc-308', bouts: [{ red: 'A', blue: 'B' }] }), '');
+for (const [language, text] of [['en', '3 fights on video'], ['ca', '3 combats en vídeo']]) {
+  i18n.setLanguage(language);
+  assert.equal(i18n.translate('3 combates en vídeo'), text);
+}
+assert.equal(i18n.translate('1 combate en vídeo'), '1 combat en vídeo');
 console.log('PASS: vídeos de peleas enlazados con la misma clave que el detector y en el idioma del visitante');
