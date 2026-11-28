@@ -28,7 +28,8 @@ TARGET = ROOT / 'assets/data/fight-videos.json'
 API = 'https://www.googleapis.com/youtube/v3/'
 SINCE = '2023-01-01'
 # Official UFC channels (handle → language of the commentary).
-CHANNELS = {'@ufc': 'en', '@UFCEspanol': 'es', '@ufcbr': 'pt', '@UFCEurasia': 'ru'}
+# Eurosport España holds UFC broadcast rights in Spain; the site shows its videos before any other (assets/js/fight-videos.js).
+CHANNELS = {'@EurosportEspaña': 'es', '@ufc': 'en', '@UFCEspanol': 'es', '@ufcbr': 'pt', '@UFCEurasia': 'ru'}
 
 FULL_FIGHT = re.compile(r'free fight|full fight|pelea completa|pelea gratis|luta completa|luta gr[aá]tis|luta gratuita|combate completo|lucha completa|полный бой|бой полностью|бесплатный бой', re.I)
 NOT_A_FIGHT = re.compile(r'highlight|preview|press|conference|interview|entrevista|weigh|pesaje|faceoff|face off|reacts|react|breakdown|embedded|countdown|every finish|best of|top \d|compilation|mejores|melhores|лучш|подборк|трейлер|trailer', re.I)
@@ -321,13 +322,13 @@ def main():
             if FULL_FIGHT.search(video['title']) and not NOT_A_FIGHT.search(video['title']) and sides(video['title']):
                 possible.append((video, language, handle))
                 full += 1
-            elif re.search(r'\b(?:vs\.?|x)\b', video['title'], re.I) and len(samples) < 12:
+            elif re.search(r'ufc|mma', video['title'], re.I) and len(samples) < 15:
                 samples.append(video['title'])
         print(f"  {scanned - start} vídeos desde {SINCE}; {full} posibles peleas completas en {handle}")
         if '--dry-run' in sys.argv and not full:
             suggest_channels(info['title'], key)
         if '--dry-run' in sys.argv and samples:
-            print('  Otros títulos con «vs» (no reconocidos como pelea completa):')
+            print('  Otros títulos de UFC/MMA (no reconocidos como pelea completa):')
             for title in samples:
                 print(f'    · {title}')
     if not channels:
