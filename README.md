@@ -13,15 +13,15 @@ La portada destaca la próxima estelar con imágenes, cuenta atrás y accesos a 
 | Sección | Qué encontrarás |
 | --- | --- |
 | **Inicio** | El próximo evento disponible y accesos a las principales secciones. |
-| **Carteleras** | Eventos numerados, Fight Night y especiales, con próximos combates, resultados disponibles, franjas estimadas por pelea y cuenta atrás. Incluye filtros combinables, «Mi esquina», accesos entre bloques y enlaces para compartir cada combate. |
-| **Luchadores** | Un catálogo con participantes de veladas recientes y próximas, con fotografías, récords, datos físicos, guardia, formación marcial y estadísticas documentadas. Puedes elegir entre lista compacta y tarjetas, buscar y filtrar por Todos, Siguiendo, Campeones o Leyendas. Los perfiles se organizan en **Resumen, Estadísticas e Historial**, con fuentes y fechas de consulta. El historial reúne los combates presentes en las carteleras disponibles; no representa necesariamente toda la carrera. En **Leyendas** está el Salón de leyendas: 47 luchadores retirados del Salón de la Fama de UFC y de la selección de UFCinfo, con fotos oficiales, ala y año de ingreso, cinturones históricos, una nota sobre su trayectoria en tres idiomas y filtros por ala (ver `docs/LEGENDS.md`). |
+| **Carteleras** | Eventos numerados, Fight Night y especiales, con próximos combates, resultados disponibles, franjas estimadas por pelea y cuenta atrás. Un selector de **temporada** abre también las carteleras completas de **2025, 2024 y 2023**. Incluye filtros combinables, «Mi esquina», accesos entre bloques, enlaces para compartir cada combate y, en las veladas pasadas, la **pelea completa en vídeo** cuando UFC la ha publicado. |
+| **Luchadores** | Un catálogo con participantes de veladas recientes y próximas, con fotografías, récords, datos físicos, guardia, formación marcial y estadísticas documentadas. Puedes elegir entre lista compacta y tarjetas, buscar y filtrar por Todos, Siguiendo, Campeones o Leyendas. Los perfiles se organizan en **Resumen, Estadísticas, Historial y Vídeos**, con fuentes y fechas de consulta. El resumen muestra la **forma reciente** (últimos combates y racha). El historial reúne los combates de las carteleras disponibles desde 2023; no representa necesariamente toda la carrera. La pestaña Vídeos lista sus peleas completas en los canales oficiales de UFC. En **Leyendas** está el Salón de leyendas: 47 luchadores retirados del Salón de la Fama de UFC y de la selección de UFCinfo, con fotos oficiales, ala y año de ingreso, cinturones históricos, una nota sobre su trayectoria en tres idiomas y filtros por ala (ver `docs/LEGENDS.md`). |
 | **Rankings** | El top 15 de las 11 divisiones y las dos listas libra por libra, con el campeón separado cuando corresponde y acceso a los perfiles. |
 | **Fight Lab** | Comparación de dos luchadores: perfil, trayectoria y estadísticas de golpeo, derribos y finalizaciones. |
 | **Pick’em** | Pronósticos para la próxima velada, con victoria general o método exacto, cuenta atrás, resultados personales y ranking por puntos con el nombre de tu cuenta. |
 | **Rumores** | Publicaciones de fuentes seleccionadas sobre posibles combates, agrupadas por pelea y con atribución a su origen. |
-| **Mi esquina** | Tus luchadores seguidos, sus próximos combates anunciados, posiciones en los rankings y resultados recientes disponibles. Puedes fijar un próximo combate y descargar su velada en formato calendario `.ics`. |
+| **Mi esquina** | Tus luchadores seguidos, sus próximos combates anunciados, posiciones en los rankings, resultados recientes disponibles y **Vídeos de tus luchadores** (sus peleas completas desde 2023). Puedes fijar un próximo combate y descargar su velada en formato calendario `.ics`. |
 
-La interfaz está disponible en **español, inglés y catalán**, tiene tema claro y oscuro y se adapta a móvil y ordenador. En el móvil, una barra inferior da acceso directo a Inicio, Carteleras, Pick’em y Luchadores, con «Más» para el resto del menú; los filtros de Carteleras se deslizan en una sola línea.
+La interfaz está disponible en **español, inglés y catalán** (al entrar por primera vez se elige según el idioma del navegador y el selector lo cambia), con **unidades métricas o estadounidenses** (cm/kg o pies, pulgadas y libras) como opción global junto al idioma. Tiene tema claro y oscuro y se adapta a móvil y ordenador. En el móvil, una barra inferior da acceso directo a Inicio, Carteleras, Pick’em y Luchadores, con «Más» para el resto del menú; los filtros de Carteleras se deslizan en una sola línea.
 
 ## Cómo empezar
 
@@ -33,7 +33,7 @@ La interfaz está disponible en **español, inglés y catalán**, tiene tema cla
 
 No necesitas una cuenta para explorar la web. Como invitado, tu seguimiento se guarda en ese navegador. Con una cuenta, la lista de luchadores seguidos se guarda en el servidor y puedes recuperarla desde otros dispositivos. También puedes exportar e importar una copia del seguimiento.
 
-El **modo sin spoilers** está activo al entrar y se reactiva al recargar. Oculta los resultados de combates en Carteleras, Mi esquina y el Historial del perfil; puedes revelarlos individualmente o desactivar el modo. Las fichas, los récords y los rankings mantienen sus datos publicados, por lo que pueden reflejar el desenlace de un evento.
+El **modo sin spoilers** está activo al entrar y se reactiva al recargar. Oculta los resultados de combates en Carteleras, Mi esquina y el Historial del perfil; puedes revelarlos individualmente o desactivar el modo. Las listas de vídeos no muestran resultados. Las fichas, los récords y los rankings mantienen sus datos publicados, por lo que pueden reflejar el desenlace de un evento.
 
 ## Carteleras para seguir y compartir
 
@@ -43,6 +43,17 @@ El **modo sin spoilers** está activo al entrar y se reactiva al recargar. Ocult
 - **Compartir combate:** copia un enlace que abre la velada y lleva hasta esa pelea, destacándola. Identifica a los participantes dentro del evento, por lo que admite cambios de orden, de bloque y de esquina. Si cambia un rival o desaparece la pelea, muestra un aviso y abre la cartelera disponible; si ya no está la velada, avisa de que no figura en los datos actuales. Si el navegador bloquea el portapapeles, muestra el enlace para copiarlo manualmente.
 
 Al abrir una cartelera, los combates entran de forma escalonada. Las tarjetas se desvanecen y se recolocan al cambiar los filtros, y una pelea abierta mediante un enlace compartido recibe **dos pulsos suaves**. Estos efectos están disponibles en **móvil y PC**, con desplazamientos y tiempos ligeramente mayores en escritorio para que se aprecien en pantallas grandes. Respetan la preferencia del dispositivo de **reducir movimiento** y no se repiten en las actualizaciones automáticas de datos. Las acciones también tienen respuesta visual: rebote al elegir un pick, un check tras confirmar el guardado en el servidor, cambio temporal del icono al copiar un enlace y resaltado del título al saltar entre bloques. Al entrar en Inicio, el cartel de la próxima estelar aparece con los luchadores deslizándose desde sus esquinas y el «VS» cayendo con un pequeño golpe. En la cuenta atrás, los días, horas o minutos que cambian giran como un marcador. En **Rankings**, al abrir la sección o cambiar de división, las filas entran en orden y el campeón recibe un destello dorado. En **Pick’em**, el resumen de resultados cuenta tus puntos desde cero, cada combate puntuado se revela en verde, rojo o gris al llegar a él con un «+100» o «+350» flotando en los aciertos, «Ver mi posición en la tabla» desplaza la página hasta tu fila y la ilumina, y en el último minuto antes del cierre la cuenta atrás late en rojo. En **Rumores**, las publicaciones que no estaban en tu última visita entran deslizándose con un borde naranja y una etiqueta «NUEVO» que brilla una vez; se recuerdan en ese navegador y la primera visita no marca nada. Al abrir el perfil de un luchador, su récord, altura y alcance cuentan desde cero hasta su valor, y lo mismo ocurre con las cifras al entrar en **Estadísticas**; las actualizaciones automáticas no repiten el conteo. Fight Lab anima sus barras de porcentaje al cambiar la comparación; los filtros muestran un indicador naranja deslizante y el catálogo suaviza el cambio entre lista y tarjetas. Al pulsar «Mostrar resultado», una cortina breve descubre solo el contenido solicitado; el ganador se ilumina y su rival queda atenuado (con el modo sin spoilers, nada se marca hasta revelarlo). En el combate estelar, cada luchador entra desde su esquina y el «VS» cae entre ambos, y las veladas en curso muestran un punto rojo que late junto a «EN CURSO».
+
+## Peleas completas en vídeo
+
+UFC publica en YouTube muchas peleas completas. UFCinfo las encuentra y las enlaza sola cada día en sus cuatro canales oficiales: **UFC** (inglés), **UFC Español**, **UFC Brasil** (portugués) y **UFC Eurasia** (ruso).
+
+- **Dónde aparecen:** un desplegable discreto «▶ Ver pelea completa» bajo cada combate con vídeo, una marca «▶ N combates en vídeo» en las carteleras que los tienen, la pestaña **Vídeos** de cada luchador y **Vídeos de tus luchadores** en Mi esquina.
+- **Idioma:** si hay varias versiones, primero la del idioma del visitante y botones para cambiar de comentario.
+- **Fiabilidad:** solo se enlaza un vídeo cuando los dos nombres del título son los luchadores del combate, la pelea ya se había celebrado y la duración del vídeo encaja con la de la pelea; en las revanchas decide el número del título («… 2»). Ante la duda no se enlaza. Los vídeos que UFC retira desaparecen solos.
+- **Privacidad:** el reproductor (`youtube-nocookie.com`) solo se carga al pulsar el botón; cerrar el desplegable detiene el vídeo.
+
+A 28 de noviembre de 2026 hay **439 vídeos de 287 combates**. Detalles técnicos y diagnóstico en [publicación](docs/PUBLICACION.md).
 
 ## Pick’em y ranking por puntos
 
@@ -64,6 +75,8 @@ La web combina un catálogo de perfiles con copias de datos que actualizan tarea
 
 | Información | Fuente y funcionamiento |
 | --- | --- |
+| **Temporadas anteriores** | Las carteleras completas de **2023, 2024 y 2025** (eventos numerados, Fight Night y especiales, con resultados y carteles) se importaron de UFC.com y quedan en un archivo que la web carga al elegir la temporada. Alimentan también el historial de cada luchador y su forma reciente. |
+| **Vídeos de peleas** | API de YouTube (clave gratuita) sobre los canales oficiales de UFC; véase [Peleas completas en vídeo](#peleas-completas-en-vídeo). |
 | **Eventos y resultados** | El calendario y las fichas públicas de UFC.com descubren las próximas veladas y actualizan sus cruces y carteles; el historial disponible se conserva. Una comprobación adicional en UFC.com verifica los resultados recientes. Incluye cartelera principal, preliminares y preliminares previas cuando están publicadas. No utiliza APIs de pago. |
 | **Horarios de las veladas** | Las páginas públicas de UFC proporcionan los inicios oficiales de los bloques de todas las próximas veladas del calendario oficial. Cada combate muestra una franja estimada, claramente identificada. |
 | **Rankings** | Se consultan las clasificaciones publicadas en UFC.com. |
@@ -74,7 +87,7 @@ La web combina un catálogo de perfiles con copias de datos que actualizan tarea
 
 Las fichas y los feeds incluyen fuentes y fechas de consulta cuando están disponibles. **La fecha de consulta indica cuándo se revisó la fuente, no cuándo esta modificó sus datos.**
 
-El panel **Estado de los datos** distingue el último intento conocido, la última sincronización sin incidencias y los elementos pendientes. Una consulta fallida conserva la fecha de la última sincronización correcta registrada. Las carteleras y la verificación de resultados oficiales se muestran por separado. Las automatizaciones disponen además de una [simulación de velada y pruebas sin consultar APIs](docs/DATA_VALIDATION.md).
+El panel **Estado de los datos** es una herramienta para el propietario: no se muestra a los visitantes y se activa en un navegador abriendo la web con `?estado` (`?estado=off` lo oculta). Distingue el último intento conocido, la última sincronización sin incidencias y los elementos pendientes. Una consulta fallida conserva la fecha de la última sincronización correcta registrada. Las carteleras y la verificación de resultados oficiales se muestran por separado. Las automatizaciones disponen además de una [simulación de velada y pruebas sin consultar APIs](docs/DATA_VALIDATION.md).
 
 ## Horarios oficiales y estimaciones por pelea
 
@@ -96,6 +109,7 @@ Los horarios se interpretan en **Europe/Madrid**, con el cambio de hora de veran
 | Reintento condicional tras una velada | **10:10 y 12:10**, para eventos de las últimas 48 horas con resultados o perfiles pendientes. Si todo está al día, no consulta fuentes. | cron-job.org, con respaldo de GitHub entre las 10:00 y las 14:00 |
 | Vigilancia de automatizaciones | **09:45 y 15:45**, además de cada tres horas en GitHub. | cron-job.org y GitHub |
 | Comprobación de la web y de la base de datos | Cada **15 minutos**, con aviso por email si falla. | cron-job.org |
+| Vídeos de peleas completas | Cada día a las **07:37** (08:37 en horario de verano); un retraso de GitHub solo aplaza los vídeos nuevos. | Programación de GitHub |
 | Búsqueda de rumores | **En pausa** (véase [Cómo se tratan los rumores](#cómo-se-tratan-los-rumores)). La retirada de rumores confirmados por UFC.com sigue activa. | — |
 | Lectura de las copias publicadas desde la web | Al abrir la página y aproximadamente cada **cinco minutos** para los principales feeds. | Navegador |
 
@@ -134,7 +148,7 @@ Las pruebas automáticas simulan fallos del proveedor, resultados incompletos y 
 
 ## Estado de validación
 
-Documentación revisada a **25 de noviembre de 2026**. El estado distingue funciones implementadas de verificaciones reales todavía pendientes:
+Documentación revisada a **28 de noviembre de 2026**. El estado distingue funciones implementadas de verificaciones reales todavía pendientes:
 
 | Automatización | Estado | Qué falta comprobar |
 | --- | --- | --- |
@@ -142,6 +156,7 @@ Documentación revisada a **25 de noviembre de 2026**. El estado distingue funci
 | **Actualización tras una velada** | Parcialmente validada; parche y reintento de las 10:00 implementados. | Comprobar en la próxima velada que resultados, récords y estadísticas se completan, y que la cartelera sigue visible si la fuente se retrasa. |
 | **Incorporación de nuevos eventos** | Validada el 18 de noviembre de 2026: el calendario oficial de UFC incorporó automáticamente tres veladas nuevas (5 de diciembre, 23 de enero y 13 de febrero) y verificó las 8 próximas. | — |
 | **Perfiles de luchadores nuevos** | Validada el 25 de noviembre de 2026 con pruebas reales: los participantes de próximas veladas y los clasificados sin ficha se añaden solos desde UFC.com, sin duplicados. | Ver el primer debutante real que llegue sin ficha. |
+| **Vídeos de peleas** | Validada el 28 de noviembre de 2026: los cuatro canales oficiales se leen a diario y se revisaron a mano los emparejados (revanchas, nombres transliterados y duraciones). | Ver cómo se añaden los vídeos de la próxima velada. |
 | **Horarios por bloque** | Consulta oficial y cálculo de estimaciones implementados para todas las próximas veladas del calendario de UFC. | Seguir verificando cambios de horario y de orden antes de cada evento. |
 
 Que una tarea termine sin errores no garantiza que el proveedor ya haya publicado toda la información. La fase de automatización se dará por cerrada cuando estos tres procesos estén comprobados con casos reales.
@@ -179,11 +194,11 @@ A lo largo de todas las fases se busca la sostenibilidad económica (publicidad 
 
 ## Enlaces para compartir
 
-Cada luchador, velada y ranking tiene su propia dirección (por ejemplo, `/luchadores/ilia-topuria`, `/carteleras/ufc-335` o `/rankings/peso-ligero`), con su título y su foto en la vista previa de WhatsApp o de las redes, y aparecen en el mapa del sitio para los buscadores. Las fichas y las carteleras incluyen un botón para compartirlas. Detalles en `docs/PUBLICACION.md`.
+Cada luchador, velada y ranking tiene su propia dirección (por ejemplo, `/luchadores/ilia-topuria`, `/carteleras/ufc-335` o `/rankings/peso-ligero`), con su título y su foto en la vista previa de WhatsApp o de las redes (en el idioma desde el que se comparte: español, inglés o catalán), y aparecen en el mapa del sitio para los buscadores. Las fichas y las carteleras incluyen un botón para compartirlas. Detalles en `docs/PUBLICACION.md`.
 
 ## Privacidad
 
-La política de privacidad y el aviso legal están en **/privacidad**. Cada usuario puede descargar sus datos o eliminar su cuenta desde «Mi cuenta». El responsable y el contacto se configuran en Render (`PRIVACY_OWNER`, `PRIVACY_CONTACT`). Detalles en `docs/PUBLICACION.md`.
+La política de privacidad y el aviso legal están en **/privacidad** (incluye cómo se carga el reproductor de YouTube). Cada usuario puede descargar sus datos o eliminar su cuenta desde «Mi cuenta». El responsable y el contacto se configuran en Render (`PRIVACY_OWNER`, `PRIVACY_CONTACT`). Detalles en `docs/PUBLICACION.md`.
 
 ## Ejecutar el proyecto en local
 
@@ -211,7 +226,7 @@ Las claves de los proveedores se configuran en el entorno de las automatizacione
 | --- | --- |
 | `index.html` | Estructura de la interfaz. |
 | `assets/css/` y `assets/js/` | Estilos, navegación, vistas e interacciones. |
-| `assets/data/` | Copias publicadas de eventos, rankings, rumores y datos de luchadores. |
+| `assets/data/` | Copias publicadas de eventos, rankings, rumores y datos de luchadores; `ufc-events-archive.json` (temporadas 2023–2025), `fight-history.json` (historial de combates) y `fight-videos.json` (vídeos enlazados). |
 | `assets/images/` | Recursos gráficos y fotografías. |
 | `server.py` | Servidor web y API de cuentas, seguimiento y Pick’em. |
 | `pickem.py` | Pronósticos, cierre, cálculo de puntos e historial del ranking. |
