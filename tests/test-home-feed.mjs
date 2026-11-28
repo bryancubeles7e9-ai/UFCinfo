@@ -25,6 +25,10 @@ assert.equal(focus.event.id, 'later');
 assert.equal(focus.bout.red, 'Ilia Topuria');
 assert.equal(focus.fighter.id, topuria.id);
 assert.equal(feed.followedFocus([], upcoming), null);
+// Its card goes under the big poster of the next event, with a countdown.
+const card = feed.followedFightCard(focus);
+assert.match(card, /TU LUCHADOR EN ACCIÓN[\s\S]*Sigues a[\s\S]*Ilia Topuria[\s\S]*Ilia Topuria <span class="muted">vs<\/span> Rival Name[\s\S]*data-official-countdown="2027-01-20T03:00:00Z"[\s\S]*data-official-event="later"/);
+assert.equal(feed.followedFightCard(null), '');
 
 // Pick'em: progress, all done and last event.
 assert.match(feed.pickemPanel({ event: upcoming[0], picks: 3, total: 12, closesAt: now + 2 * 86400000, closed: false }, now), /Llevas 3 de 12 pronósticos/);

@@ -530,6 +530,10 @@ body.light .recent-form-streak.is-win{color:#1d7a43}
 .home-daily-reason{margin:0 0 8px;color:var(--muted);font-size:13px}
 .home-daily-reason strong{color:var(--ink)}
 .home-daily-copy .home-bout-names{font-size:clamp(18px,2.2vw,24px)}
+.home-followed-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:20px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--accent) 14%,transparent),transparent 60%)}
+.home-followed-copy .home-bout-names{font-size:clamp(20px,2.6vw,28px)}
+.home-followed-copy .countdown{margin:12px 0}
+.home-followed-copy .button{margin-top:4px}
 .home-ready-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .home-ready-list li{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px}
 .home-ready-who{display:flex;align-items:center;gap:12px}
@@ -543,7 +547,7 @@ body.light .recent-form-streak.is-win{color:#1d7a43}
   .home-pick-fighter{flex:0 0 132px;scroll-snap-align:start}
   .home-pickem{grid-template-columns:1fr}
   .home-pickem .button{grid-row:auto;grid-column:1;justify-self:start}
-  .home-daily-card{grid-template-columns:1fr;padding:16px}
+  .home-daily-card,.home-followed-card{grid-template-columns:1fr;padding:16px}
   .home-daily-faces img{width:84px;height:104px}
   .home-ready-list li{grid-template-columns:1fr;gap:10px}
 }

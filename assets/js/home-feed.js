@@ -47,6 +47,20 @@ export function followedFocus(favorites, upcoming) {
   return null;
 }
 
+// Under the big poster of the next event: the bout of someone the visitor follows, with its own countdown.
+export function followedFightCard(focus) {
+  if (!focus) return '';
+  const {event, bout, fighter} = focus;
+  const fighters = [bout.red, bout.blue].map(directoryFighterByName);
+  const live = event.status === 'live';
+  return `<section class="home-block home-followed-fight"><article class="home-followed-card">` +
+    `<div class="home-daily-faces" aria-hidden="true">${fighters.map(f => `<img src="${portrait(f)}" alt="" width="120" height="146" loading="lazy" decoding="async">`).join('<span>VS</span>')}</div>` +
+    `<div class="home-followed-copy"><p class="eyebrow">${live ? '<span class="live-dot" aria-hidden="true"></span><span>EN CURSO</span>' : '<span>TU LUCHADOR EN ACCIÓN</span>'}</p>` +
+    `<p class="home-daily-reason"><span>Sigues a</span> <strong translate="no">${esc(fullName(fighter))}</strong></p>${boutLine(event, bout)}` +
+    `${live ? '' : `<div class="countdown" data-official-countdown="${esc(event.date)}"></div>`}` +
+    `<button type="button" class="button small" data-official-event="${esc(event.id)}">Ver cartelera <span aria-hidden="true">›</span></button></div></article></section>`;
+}
+
 // Finished bouts that have a video, newest first, with the catalogue ids of both fighters.
 function videoBouts(events) {
   const list = [];

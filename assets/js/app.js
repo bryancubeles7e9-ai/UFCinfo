@@ -4,7 +4,7 @@ import {enterEventBouts, pulseSharedBout, transitionEventList, revealBoutWinner}
 import {boutShareKey, boutShareUrl, parseBoutLink, resolveBoutLink} from './bout-links.js';
 import {parseSharePath, fighterIdFromSlug, fighterPath, eventPath, pathSlug, shareUrl, shareLink} from './share-paths.js';
 import {renderHomeHero} from './home-hero.js';
-import { previousVisit, recordVisit, followedFocus, makeItYours, sinceLastVisit, pickemPanel, fightOfTheDay, getReady } from "./home-feed.js";
+import { previousVisit, recordVisit, followedFocus, followedFightCard, makeItYours, sinceLastVisit, pickemPanel, fightOfTheDay, getReady } from "./home-feed.js";
 import {initializeClientErrors, initializeRestartNotice, registerUpdatingPage, initializeOfflineNotice } from './client-errors.js';
 initializeClientErrors();
 initializeRestartNotice();
@@ -324,6 +324,7 @@ function renderHomeFeed() {
   const media = fightVideosLoaded() && archiveLoaded();
   const daily = media ? fightOfTheDay({events, favorites, nextEvent: upcoming[0]}) : {html: "", item: null};
   box.innerHTML = [
+    followedFightCard(followedFocus(favorites, upcoming)),
     favorites.length ? "" : makeItYours({candidates: homeCandidates(upcoming), followButton: f => followButton(f, true)}),
     favorites.length || homeVisit ? sinceLastVisit({previous: homeVisit, events, upcoming, favorites}) : "",
     pickemPanel(pickem.summary()),
@@ -331,6 +332,7 @@ function renderHomeFeed() {
     media ? getReady({events, nextEvent: upcoming[0], skip: daily.item}) : "",
   ].join("");
   recordVisit(availableOfficialEvents().map(e => e.id));
+  updateCountdowns();
   if (!media && !homeMediaRequested) {
     homeMediaRequested = true;
     const load = () => Promise.all([fightVideosLoaded() || loadFightVideos(), archiveLoaded() || loadEventArchive()]).then(renderHomeFeed);
@@ -396,17 +398,15 @@ function renderFighters() {
 let homeHeroHtml = '';
 function renderHomeBanner() {
   const upcoming = upcomingHomeEvents();
-  // Someone the visitor follows fights soon: their bout leads the hero.
-  const focus = upcoming[0]?.status === "live" ? null : followedFocus(store.state.favorites, upcoming);
-  const event = focus?.event || upcoming[0];
+  const event = upcoming[0];
   const banner = $("#home-event-banner");
-  const html = renderHomeHero(event, {note:feedNote(), focus});
+  const html = renderHomeHero(event, {note:feedNote()});
   if (html === homeHeroHtml) return; // Identical re-renders would cut the entrance short.
   homeHeroHtml = html;
   const entering = banner.getAnimations?.({subtree:true}).length > 0;
   banner.innerHTML = html;
   // Play the entrance for a new main event (or resume one cut by this render), not on periodic refreshes.
-  const heroKey = event ? `${event.id}|${event.poster || ''}|${focus ? boutPinKey(event, focus.bout) : ''}` : '';
+  const heroKey = event ? `${event.id}|${event.poster || ''}` : '';
   if (entering || banner.dataset.heroKey !== heroKey) enterHomeHero(banner);
   banner.dataset.heroKey = heroKey;
 }
