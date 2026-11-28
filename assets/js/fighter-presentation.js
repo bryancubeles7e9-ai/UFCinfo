@@ -46,7 +46,7 @@ export function renderFighterHistory(fighter, events) {
 export function renderFighterVideos(fighter, events) {
   if (!fightVideosLoaded()) return '<p class="data-note">Cargando vídeos…</p>';
   const items = fighterHistory(fighter, events).filter(({event, bout}) => event.status === 'completed' && videosFor(event.id, bout).length);
-  const note = '<p class="data-note">Peleas completas publicadas en YouTube por UFC y Eurosport España desde 2023, detectadas automáticamente.</p>';
+  const note = '<p class="data-note">Peleas completas de UFC y resúmenes de Eurosport España publicados en YouTube desde 2023, detectados automáticamente.</p>';
   if (!items.length) return `${note}<p class="profile-empty">Todavía no hay peleas completas de este luchador en los canales oficiales de UFC.</p>`;
   return `${note}<ol class="profile-history profile-videos">${items.map(({event, bout}) =>
     `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${boutVideoBlock(event.id, bout, event.bouts.indexOf(bout))}</div></li>`).join('')}</ol>`;

@@ -28,8 +28,13 @@ TARGET = ROOT / 'assets/data/fight-videos.json'
 API = 'https://www.googleapis.com/youtube/v3/'
 SINCE = '2023-01-01'
 # Official UFC channels (handle → language of the commentary).
-# Eurosport España holds UFC broadcast rights in Spain; the site shows its videos before any other (assets/js/fight-videos.js).
+# Eurosport España holds UFC broadcast rights in Spain. It publishes summaries, not full fights: from that channel the
+# summary of each bout is linked (kind «summary»); the site shows it with its own «Ver resumen» button, after the full fight.
 CHANNELS = {'@EurosportEspaña': 'es', '@ufc': 'en', '@UFCEspanol': 'es', '@ufcbr': 'pt', '@UFCEurasia': 'ru'}
+SUMMARY_CHANNELS = {'@EurosportEspaña'}
+SUMMARY = re.compile(r'\bresumen\b', re.I)
+NOT_A_SUMMARY = re.compile(r'entrevista|previa|rueda de prensa|conferencia|pesaje|careo|cara a cara|mejores momentos de|todos los|top \d|análisis|analisis|reacci', re.I)
+SUMMARY_DAYS = 14   # Summaries come out in the days after the event: that also tells rematches apart.
 
 FULL_FIGHT = re.compile(r'free fight|full fight|pelea completa|pelea gratis|luta completa|luta gr[aá]tis|luta gratuita|combate completo|lucha completa|полный бой|бой полностью|бесплатный бой', re.I)
 NOT_A_FIGHT = re.compile(r'highlight|preview|press|conference|interview|entrevista|weigh|pesaje|faceoff|face off|reacts|react|breakdown|embedded|countdown|every finish|best of|top \d|compilation|mejores|melhores|лучш|подборк|трейлер|trailer', re.I)
@@ -205,6 +210,26 @@ def match_details(title, published, bouts, duration=None):
     return candidates[0], None
 
 
+def match_summary(title, published, bouts, duration=None):
+    """The bout a summary («X vs Y | RESUMEN EN ESPAÑOL Y HIGHLIGHTS») shows: both fighters, and the event in the
+    two weeks before the video. Summaries last a few minutes."""
+    if not SUMMARY.search(title) or FULL_FIGHT.search(title) or NOT_A_SUMMARY.search(title):
+        return None
+    if duration and not 45 <= duration <= 20 * 60:
+        return None
+    parsed = sides(title)
+    if not parsed:
+        return None
+    left, right, _ = parsed
+    try:
+        limit = datetime.fromisoformat(published.replace('Z', '+00:00')).timestamp() - SUMMARY_DAYS * 86400
+    except ValueError:
+        return None
+    candidates = [b for b in bouts if b['date'] < published and datetime.fromisoformat(b['date']).timestamp() >= limit
+                  and ((is_fighter(left, b['red']) and is_fighter(right, b['blue'])) or (is_fighter(left, b['blue']) and is_fighter(right, b['red'])))]
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def settle_rematches(guesses):
     """Rematch numbers above the meetings UFCinfo knows (earlier ones were before 2023) only point to the latest known
     meeting when no title of the same pair gives that meeting a higher number: if «Holloway vs Poirier 3» is UFC 318,
@@ -319,12 +344,14 @@ def main():
         start = scanned
         for video in uploads(info['uploads'], key):
             scanned += 1
-            if FULL_FIGHT.search(video['title']) and not NOT_A_FIGHT.search(video['title']) and sides(video['title']):
+            summaries = handle in SUMMARY_CHANNELS
+            if (summaries and SUMMARY.search(video['title']) and sides(video['title'])) or \
+                    (not summaries and FULL_FIGHT.search(video['title']) and not NOT_A_FIGHT.search(video['title']) and sides(video['title'])):
                 possible.append((video, language, handle))
                 full += 1
             elif re.search(r'ufc|mma', video['title'], re.I) and len(samples) < 15:
                 samples.append(video['title'])
-        print(f"  {scanned - start} vídeos desde {SINCE}; {full} posibles peleas completas en {handle}")
+        print(f"  {scanned - start} vídeos desde {SINCE}; {full} posibles {'resúmenes' if handle in SUMMARY_CHANNELS else 'peleas completas'} en {handle}")
         if '--dry-run' in sys.argv and not full:
             suggest_channels(info['title'], key)
         if '--dry-run' in sys.argv and samples:
@@ -340,9 +367,16 @@ def main():
     for video, language, handle in possible:
         if video['id'] not in lengths:
             continue
-        bout, guessed = match_details(video['title'], video['publishedAt'], bouts, lengths[video['id']])
+        if handle in SUMMARY_CHANNELS:
+            bout, guessed = match_summary(video['title'], video['publishedAt'], bouts, lengths[video['id']]), None
+        else:
+            bout, guessed = match_details(video['title'], video['publishedAt'], bouts, lengths[video['id']])
         if guessed:
             guesses.append((video['id'], bout, guessed))
+        if not bout and handle in SUMMARY_CHANNELS:
+            if '--dry-run' in sys.argv:
+                print(f"  · Resumen sin combate reconocido: {video['title']} ({(lengths[video['id']] or 0) // 60} min)")
+            continue
         if not bout:
             rough = match(video['title'], video['publishedAt'], bouts)
             if rough and fight_seconds(rough):
@@ -351,6 +385,8 @@ def main():
                       f"{rough['event']} duró {fought // 60}:{fought % 60:02d})")
             continue
         entry = {'id': video['id'], 'language': language, 'channel': handle, 'title': video['title'], 'publishedAt': video['publishedAt']}
+        if handle in SUMMARY_CHANNELS:
+            entry['kind'] = 'summary'
         videos = found.setdefault(bout_key(bout['event'], bout['red'], bout['blue']), [])
         if not any(v['id'] == entry['id'] for v in videos):
             videos.append(entry)

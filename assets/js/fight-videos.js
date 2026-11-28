@@ -25,15 +25,17 @@ export function loadFightVideos() {
 }
 export const fightVideosLoaded = () => videos !== null;
 
-// Eurosport España (UFC broadcaster in Spain) goes first whatever the visitor's language; then the UFC channels.
-export const PRIORITY_CHANNEL = '@EurosportEspaña';
-const order = { es: ['eurosport', 'es', 'en', 'pt', 'ru'], ca: ['eurosport', 'es', 'en', 'pt', 'ru'], en: ['eurosport', 'en', 'es', 'pt', 'ru'] };
+// Full fights of the UFC channels come first, in the visitor's language. Eurosport España (UFC broadcaster in Spain)
+// publishes summaries: they have their own «Ver resumen» button, after the full fight.
+export const SUMMARY_CHANNEL = '@EurosportEspaña';
+const order = { es: ['es', 'en', 'pt', 'ru', 'eurosport'], ca: ['es', 'en', 'pt', 'ru', 'eurosport'], en: ['en', 'es', 'pt', 'ru', 'eurosport'] };
 const languageNames = { eurosport: 'Eurosport', en: 'English', es: 'Español', pt: 'Português', ru: 'Русский' };
-// One button per source: Eurosport, and each UFC channel by its commentary language.
-const sourceOf = video => (video.channel === PRIORITY_CHANNEL ? 'eurosport' : video.language);
+const isSummary = video => video.kind === 'summary';
+// One version per source: Eurosport, and each UFC channel by its commentary language.
+const sourceOf = video => (video.channel === SUMMARY_CHANNEL ? 'eurosport' : video.language);
 const validId = id => /^[A-Za-z0-9_-]{11}$/.test(id);
 
-// Videos of a bout, in the visitor's preferred commentary language first.
+// Videos of a bout: full fights in the visitor's preferred commentary language first, then summaries.
 export function videosFor(eventId, bout) {
   if (!videos || !bout) return [];
   // One video per source: the most recent upload (UFC re-uploads big fights before rematches).
@@ -44,16 +46,17 @@ export function videosFor(eventId, bout) {
   }
   const list = [...bySource.values()];
   const rank = order[getLanguage()] || order.es;
-  return list.sort((a, b) => rank.indexOf(sourceOf(a)) - rank.indexOf(sourceOf(b)));
+  return list.sort((a, b) => (isSummary(a) - isSummary(b)) || rank.indexOf(sourceOf(a)) - rank.indexOf(sourceOf(b)));
 }
 
-// Bouts of a card that have a full-fight video (0 until the list has loaded).
+// Bouts of a card that have a video (0 until the list has loaded).
 export function eventVideoCount(event) {
   if (!videos || !event?.bouts) return 0;
   return event.bouts.filter(bout => videosFor(event.id, bout).length).length;
 }
 
 const playIcon = '<svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
+const chevron = '<svg class="bout-video-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>';
 
 // A small mark on the cards of the list: «▶ 3 combates en vídeo».
 export function eventVideoFlag(event) {
@@ -62,24 +65,27 @@ export function eventVideoFlag(event) {
   return `<p class="event-video-flag">${playIcon}<span>${count} ${count === 1 ? 'combate' : 'combates'} en vídeo</span></p>`;
 }
 
-// A quiet full-width bar under the result; it opens downwards with the player.
+// Quiet bars under the result, «Ver pelea completa» and/or «Ver resumen», that open the player downwards.
 export function boutVideoBlock(eventId, bout, index) {
   const list = videosFor(eventId, bout);
   if (!list.length) return '';
   const player = `bout-video-player-${esc(eventId)}-${index}`;
-  return `<div class="bout-video" data-video-event="${esc(eventId)}" data-bout-video="${index}"><button type="button" class="bout-video-button" aria-expanded="false" aria-controls="${player}" data-video-id="${esc(list[0].id)}">` +
-    `<span class="bout-video-icon">${playIcon}</span><span class="bout-video-label">Ver pelea completa</span>` +
-    `<svg class="bout-video-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>` +
+  const full = list.find(v => !isSummary(v)), summary = list.find(isSummary);
+  const button = (video, label, kind) => `<button type="button" class="bout-video-button" data-video-kind="${kind}" aria-expanded="false" aria-controls="${player}" data-video-id="${esc(video.id)}">` +
+    `<span class="bout-video-icon">${playIcon}</span><span class="bout-video-label">${label}</span>${chevron}</button>`;
+  return `<div class="bout-video" data-video-event="${esc(eventId)}" data-bout-video="${index}"><div class="bout-video-actions">` +
+    `${full ? button(full, 'Ver pelea completa', 'full') : ''}${summary ? button(summary, 'Ver resumen', 'summary') : ''}</div>` +
     `<div class="bout-video-player" id="${player}" hidden></div></div>`;
 }
 
 export function playerHTML(eventId, bout, videoId) {
-  const list = videosFor(eventId, bout);
-  const current = list.find(v => v.id === videoId) || list[0];
+  const all = videosFor(eventId, bout);
+  const current = all.find(v => v.id === videoId) || all[0];
   if (!current) return '';
-  const languages = list.length > 1 ? `<div class="bout-video-languages" role="group" aria-label="Versión del vídeo">${list.map(v =>
+  const list = all.filter(v => isSummary(v) === isSummary(current));   // Language versions of the same kind of video.
+  const languages = list.length > 1 ? `<div class="bout-video-languages" role="group" aria-label="Idioma del comentario">${list.map(v =>
     `<button type="button" data-video-id="${esc(v.id)}" aria-pressed="${v.id === current.id}" translate="no">${esc(languageNames[sourceOf(v)] || v.language)}</button>`).join('')}</div>` : '';
   return `<div class="bout-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(current.id)}?rel=0&amp;autoplay=1" ` +
-    `title="${esc(`Pelea completa: ${bout.red} vs ${bout.blue}`)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` +
-    `${languages}<p class="data-note">${current.channel === PRIORITY_CHANNEL ? 'Vídeo de Eurosport España en YouTube.' : 'Vídeo oficial de UFC en YouTube.'}</p>`;
+    `title="${esc(`${isSummary(current) ? 'Resumen' : 'Pelea completa'}: ${bout.red} vs ${bout.blue}`)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` +
+    `${languages}<p class="data-note">${isSummary(current) ? 'Resumen de Eurosport España en YouTube.' : 'Vídeo oficial de UFC en YouTube.'}</p>`;
 }

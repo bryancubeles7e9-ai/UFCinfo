@@ -474,14 +474,15 @@ body.light .pickem-choice.is-picked small,body.light .pickem-fighter.is-picked .
 body.light .recent-form-streak.is-win{color:#1d7a43}
 /* Full fight from the official UFC YouTube channels, loaded only on demand. */
 .bout-video{margin:10px 0 4px}
-.bout-video-button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
+.bout-video-actions{display:flex;flex-wrap:wrap;gap:8px}
+.bout-video-button{display:flex;flex:1 1 220px;align-items:center;gap:10px;min-height:40px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:600;text-align:left;cursor:pointer;transition:color .15s,border-color .15s,background-color .15s}
 .bout-video-button:hover,.bout-video-button:focus-visible{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
-.bout-video-button[aria-expanded="true"]{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));border-bottom-left-radius:0;border-bottom-right-radius:0}
+.bout-video-button[aria-expanded="true"]{color:var(--ink);border-color:color-mix(in srgb,var(--accent) 55%,var(--line))}
 .bout-video-icon{display:inline-grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
 .bout-video-icon svg{margin-left:1px}
 .bout-video-chevron{margin-left:auto;flex:none;transition:transform .2s}
 .bout-video-button[aria-expanded="true"] .bout-video-chevron{transform:rotate(180deg)}
-.bout-video-player{padding:10px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-top:0;border-radius:0 0 10px 10px;animation:bout-video-open .2s ease-out}
+.bout-video-player{margin-top:8px;padding:10px;border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:10px;animation:bout-video-open .2s ease-out}
 @keyframes bout-video-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.bout-video-player{animation:none}.bout-video-chevron{transition:none}}
 .event-video-flag{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:3px 10px 3px 8px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:999px;color:var(--muted);font-size:12px;font-weight:600;line-height:1.4}

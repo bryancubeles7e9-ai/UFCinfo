@@ -72,6 +72,21 @@ class FightVideoTests(unittest.TestCase):
         self.assertEqual(m.settle_rematches(guesses), {'v2'})       # Their second fight was in 2019.
         self.assertEqual(m.settle_rematches(guesses[1:]), set())    # Alone, nothing contradicts it.
 
+    def test_eurosport_summaries(self):
+        bouts = [
+            {'event': 'qatar', 'number': None, 'date': '2026-11-21T18:00:00+00:00', 'red': 'Jiří Procházka', 'blue': 'Navajo Stirling'},
+            {'event': 'ufc-303', 'number': 303, 'date': '2024-06-30T02:00:00+00:00', 'red': 'Alex Pereira', 'blue': 'Jiří Procházka'},
+            {'event': 'ufc-320', 'number': 320, 'date': '2025-10-05T02:00:00+00:00', 'red': 'Jiří Procházka', 'blue': 'Alex Pereira'},
+        ]
+        summary = lambda title, published='2026-11-23T10:00:00Z', minutes=6: (m.match_summary(title, published, bouts, minutes * 60) or {}).get('event')
+        self.assertEqual(summary('Jiri PROCHAZKA vs Navajo STIRLING | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate estelar de UFC'), 'qatar')
+        # A rematch is the meeting of the days before the summary.
+        self.assertEqual(summary('Alex PEREIRA vs Jiri PROCHAZKA | RESUMEN EN ESPAÑOL Y HIGHLIGHTS', '2025-10-07T10:00:00Z'), 'ufc-320')
+        self.assertIsNone(summary('Alex PEREIRA vs Jiri PROCHAZKA | RESUMEN EN ESPAÑOL Y HIGHLIGHTS', '2026-01-07T10:00:00Z'))   # Too late to tell.
+        self.assertIsNone(summary('ENTREVISTA: Prochazka vs Stirling, el resumen de la semana'))
+        self.assertIsNone(summary('Jiri PROCHAZKA vs Navajo STIRLING | RESUMEN EN ESPAÑOL Y HIGHLIGHTS', minutes=90))
+        self.assertIsNone(summary('Jiri PROCHAZKA vs Navajo STIRLING | Combate estelar de UFC'))   # Not a summary.
+
     def test_names_must_really_match(self):
         bouts = [
             {'event': 'nf-apr-2024', 'number': None, 'date': '2024-04-28T00:00:00+00:00', 'red': 'Ariane da Silva', 'blue': 'Karine Silva'},

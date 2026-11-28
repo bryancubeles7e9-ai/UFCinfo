@@ -472,7 +472,7 @@ function renderFollowingVideos({force = false} = {}) {
   box.innerHTML = `<ol class="profile-history profile-videos following-video-list">${shown.map(({event, bout, index}) =>
     `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${boutVideoBlock(event.id, bout, index)}</div></li>`).join("")}</ol>` +
     (items.length > 4 ? `<button type="button" class="text-link following-videos-more" aria-expanded="${followingVideosExpanded}">${followingVideosExpanded ? "Ver menos" : `Ver los ${items.length} vídeos`}</button>` : "") +
-    '<p class="data-note">Peleas completas publicadas en YouTube por UFC y Eurosport España desde 2023, detectadas automáticamente.</p>';
+    '<p class="data-note">Peleas completas de UFC y resúmenes de Eurosport España publicados en YouTube desde 2023, detectados automáticamente.</p>';
 }
 document.addEventListener("click", event => {
   if (!event.target.closest(".following-videos-more")) return;
@@ -612,11 +612,13 @@ document.addEventListener("click", (event) => {
     const card = findOfficialEvent(block.dataset.videoEvent);
     const bout = card?.bouts[Number(block.dataset.boutVideo)];
     const player = block.querySelector('.bout-video-player');
-    const toggle = block.querySelector('.bout-video-button');
+    const toggles = [...block.querySelectorAll('.bout-video-button')];
+    // A bar opens its video (or closes it if it was open); a language button inside the player switches version.
+    const toggle = videoButton.classList.contains('bout-video-button') ? videoButton : toggles.find(t => t.getAttribute('aria-expanded') === 'true');
     const opening = videoButton !== toggle || toggle.getAttribute('aria-expanded') !== 'true';
     player.innerHTML = opening && bout ? playerHTML(card.id, bout, videoButton.dataset.videoId) : '';   // Closing stops the video.
     player.hidden = !opening;
-    toggle.setAttribute('aria-expanded', String(opening));
+    for (const t of toggles) t.setAttribute('aria-expanded', String(opening && t === toggle));
     return;
   }
   const shareButton = event.target.closest('#event-dialog [data-share-bout]');
