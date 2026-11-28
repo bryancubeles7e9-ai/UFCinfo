@@ -35,6 +35,7 @@ posters = importlib.util.module_from_spec(poster_spec)
 poster_spec.loader.exec_module(posters)
 
 
+UNPUBLISHED = 'Resultado no publicado por UFC'
 NO_CONTEST = re.compile(r'could not continue|overturned|no contest', re.I)
 NOTES = []   # Why numbered cards were skipped, printed at the end (they should all exist).
 
@@ -108,6 +109,10 @@ def parse_event(page, slug, year):
                     marks = sorted({c for node in [fight, *fight.find('c-listing-fight__outcome')] for c in node.attrs.get('class', '').split() if 'outcome' in c or 'result' in c})
                     texts = [n.text() for n in fight.find('c-listing-fight__outcome')] + [html.first(fight, k) for k in ('method', 'round', 'time')]
                     NOTES.append(f'{slug}: sin resultado completo: {red} vs {blue} · marcas {marks} · textos {texts}')
+                    # The bout stays on the card (it may be the headliner), without a result: never guessed.
+                    if red and blue and red != blue:
+                        card_bouts.append({'red': red, 'blue': blue, 'section': section, 'division': html.first(fight, 'c-listing-fight__class-text'),
+                                           'winner': None, 'outcome': UNPUBLISHED, 'method': '', 'round': '', 'time': ''})
                     continue
                 result = 'red' if wins[0] else 'blue' if wins[1] else 'draw' if draw else 'nc'
                 method, round_, time = (html.first(fight, k) for k in ('method', 'round', 'time'))

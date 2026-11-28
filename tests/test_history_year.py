@@ -37,6 +37,7 @@ class HistoryYearTests(unittest.TestCase):
                               'ufc-fight-night-march-08-2025', 2025)
         self.assertEqual([b['result'] for b in event['bouts']], ['red', 'blue', 'draw', 'nc'])
         self.assertEqual(event['incomplete'], 1)
+        self.assertEqual(len(event['event']['bouts']), 5)   # Ines vs Juan kept on the card without a result.
         self.assertEqual(event['bouts'][0]['title'], 'UFC Fight Night')
         self.assertIsNone(m.parse_event(page((2024, 12, 14, 23), [fight('A', 'B')]), 'ufc-310', 2025))
         self.assertEqual(m.parse_event(page((2025, 1, 18, 23), [fight('A', 'B')]), 'ufc-311', 2025)['bouts'][0]['title'], 'UFC 311')
@@ -45,7 +46,8 @@ class HistoryYearTests(unittest.TestCase):
         self.assertEqual(archived['source'], 'https://www.ufc.com/event/ufc-fight-night-march-08-2025')
         self.assertEqual(archived['subtitle'], 'Ana Uno vs Bea Dos')
         self.assertEqual([(b['section'], b['winner'], b['outcome']) for b in archived['bouts']],
-                         [('main', 'Ana Uno', None), ('main', 'Dani Cuatro', None), ('prelims', None, 'Empate'), ('prelims', None, 'Sin resultado (No contest)')])
+                         [('main', 'Ana Uno', None), ('main', 'Dani Cuatro', None), ('prelims', None, 'Empate'), ('prelims', None, 'Sin resultado (No contest)'),
+                          ('prelims', None, 'Resultado no publicado por UFC')])
         self.assertEqual(m.parse_event(page((2025, 1, 18, 23), [fight('A', 'B')]), 'ufc-311', 2025)['event']['number'], 311)
 
     def test_whole_year_and_season_check(self):
@@ -62,7 +64,8 @@ class HistoryYearTests(unittest.TestCase):
                                                         no_contest_fight('Ana', 'Bea', 'Overturned'),
                                                         no_contest_fight('Cris', 'Dani', '')]), 'ufc-321', 2025)
         self.assertEqual([(b['red'], b['result']) for b in event['bouts']], [('Tom Aspinall', 'nc'), ('Ana', 'nc')])
-        self.assertEqual(event['incomplete'], 1)   # No method shown: still left out.
+        self.assertEqual(event['incomplete'], 1)   # No method shown: no result in the history…
+        self.assertEqual([b['outcome'] for b in event['event']['bouts']][-1], 'Resultado no publicado por UFC')   # …but the bout stays on the card.
         self.assertEqual(event['event']['subtitle'], 'Tom Aspinall vs Ciryl Gane')
         self.assertEqual(event['event']['bouts'][0]['outcome'], 'Sin resultado (No contest)')
 
