@@ -72,6 +72,7 @@
 .profile-history strong { font-size:15px; }
 .profile-history-result { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:var(--muted); }
 .profile-history-result small { display:block; flex-basis:100%; }
+.profile-videos .bout-video { margin-top:12px; }
 .profile-empty { padding:24px; background:var(--surface-2); border-radius:8px; color:var(--muted); line-height:1.7; }
 @media (max-width:850px) {
  .fighter-row { grid-template-columns:minmax(180px,1.4fr) minmax(120px,1fr) 80px 44px; gap:12px; padding:12px; }
@@ -103,7 +104,7 @@
  .profile-metrics > div { padding:0 10px; }
  .profile-metrics dt { font-size:11px; }
  .profile-metrics dd { font-size:25px; }
- .profile-section-switch { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+ .profile-section-switch { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; }
  .profile-section-switch button { padding:10px 4px; font-size:12px; }
  .profile-combat-grid { grid-template-columns:minmax(0,1fr); gap:0; }
  #fighter-dialog .fighter-profile .official-facts { padding:14px; }

@@ -61,10 +61,11 @@ export function eventVideoFlag(event) {
 export function boutVideoBlock(eventId, bout, index) {
   const list = videosFor(eventId, bout);
   if (!list.length) return '';
-  return `<div class="bout-video" data-bout-video="${index}"><button type="button" class="bout-video-button" aria-expanded="false" aria-controls="bout-video-player-${index}" data-video-id="${esc(list[0].id)}">` +
+  const player = `bout-video-player-${esc(eventId)}-${index}`;
+  return `<div class="bout-video" data-video-event="${esc(eventId)}" data-bout-video="${index}"><button type="button" class="bout-video-button" aria-expanded="false" aria-controls="${player}" data-video-id="${esc(list[0].id)}">` +
     `<span class="bout-video-icon">${playIcon}</span><span class="bout-video-label">Ver pelea completa</span>` +
     `<svg class="bout-video-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></button>` +
-    `<div class="bout-video-player" id="bout-video-player-${index}" hidden></div></div>`;
+    `<div class="bout-video-player" id="${player}" hidden></div></div>`;
 }
 
 export function playerHTML(eventId, bout, videoId) {

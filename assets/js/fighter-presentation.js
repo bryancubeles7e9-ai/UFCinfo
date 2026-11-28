@@ -12,6 +12,7 @@ import { renderExtendedFighterInfo, renderFighterConsultation } from './fighter-
 import { resultHidden, hiddenResult } from './spoilers.js';
 import { boutPinKey } from './following.js';
 import { legendProfile } from './legend-profile.js';
+import { boutVideoBlock, fightVideosLoaded, videosFor } from './fight-videos.js';
 
 export function fighterHistory(fighter, events) {
   const seen = new Set();
@@ -41,11 +42,20 @@ export function renderFighterHistory(fighter, events) {
     return `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong><div class="profile-history-result" data-result-key="${esc(key)}">${result}</div></div></li>`;
   }).join('')}</ol>` : '<p class="profile-empty">Todavía no hay combates de este luchador en las carteleras disponibles.</p>'}`;
 }
+// Full fights of this fighter on the official UFC channels, newest first (no results shown: no spoilers).
+export function renderFighterVideos(fighter, events) {
+  if (!fightVideosLoaded()) return '<p class="data-note">Cargando vídeos…</p>';
+  const items = fighterHistory(fighter, events).filter(({event, bout}) => event.status === 'completed' && videosFor(event.id, bout).length);
+  const note = '<p class="data-note">Peleas completas publicadas por UFC en YouTube desde 2023, detectadas automáticamente.</p>';
+  if (!items.length) return `${note}<p class="profile-empty">Todavía no hay peleas completas de este luchador en los canales oficiales de UFC.</p>`;
+  return `${note}<ol class="profile-history profile-videos">${items.map(({event, bout}) =>
+    `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${boutVideoBlock(event.id, bout, event.bouts.indexOf(bout))}</div></li>`).join('')}</ol>`;
+}
 export function fighterProfile(fighter, { follow, events, active = 'summary' }) {
   if (isLegend(fighter)) return legendProfile(fighter, { follow });
   const facts = [['País representado', countryLabel(fighter, getLocale()) || 'No indicado'], ['División', fighter.division], ['Apodo', fighter.nickname || 'No indicado'], ['Estilo indicado por UFC', fighter.officialStyle || 'No indicado'], ['Lugar de nacimiento', fighter.birthplace ? formatLocation(fighter.birthplace) : 'No indicado']];
   const metrics = [['Récord · V-D-E', fighter.record || '—'], ['Altura', formatHeight(fighter.heightCm)], ['Alcance', formatLength(fighter.reachCm)]];
-  const tabs = [['summary','Resumen'], ['statistics','Estadísticas'], ['history','Historial']];
+  const tabs = [['summary','Resumen'], ['statistics','Estadísticas'], ['history','Historial'], ['videos','Vídeos']];
   return `<div class="fighter-profile ${hasCurrentBelt(fighter) ? 'is-champion' : ''} ${isLegend(fighter) ? 'is-legend' : ''}">
     <header class="fighter-profile-hero"><div class="fighter-profile-photo${fighter.photoCredit === 'ESPN' ? ' is-headshot' : ''}"><img src="${esc(fighter.image || 'assets/images/fighter-placeholder.svg')}" alt="${esc(fullName(fighter))}" width="200" height="240"></div><div class="fighter-profile-intro"><p class="eyebrow">${esc(fighter.division)}</p><h2 translate="no">${esc(fullName(fighter))}</h2><div class="profile-status">${legendBadge(fighter)}${championshipBadge(fighter)}</div><div class="profile-actions">${follow}<a class="text-link" href="${esc(fighter.source)}" target="_blank" rel="noopener noreferrer">Perfil oficial UFC ›</a></div></div><dl class="profile-metrics">${metrics.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></header>
     ${renderFighterConsultation(fighter)}
@@ -53,5 +63,6 @@ export function fighterProfile(fighter, { follow, events, active = 'summary' }) 
     <section class="profile-section" id="fighter-panel-summary" ${active !== 'summary' ? 'hidden' : ''}><h3 class="profile-section-title">Resumen</h3>${renderLegacyDetails(fighter)}${recentFormSection(fighter)}<section class="official-facts"><dl>${facts.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value || 'No indicado')}</dd></div>`).join('')}</dl></section><div class="profile-combat-grid">${renderStanceDetails(fighter)}${renderMartialDetails(fighter)}</div>${renderChampionships(fighter)}<p class="data-note">Fotografía: ${esc(fighter.photoCredit || 'UFC')}. El lugar de nacimiento no implica nacionalidad deportiva.</p></section>
     <section class="profile-section" id="fighter-panel-statistics" ${active !== 'statistics' ? 'hidden' : ''}><h3 class="profile-section-title">Estadísticas</h3>${renderExtendedFighterInfo(fighter) || '<p class="profile-empty">No hay estadísticas verificadas disponibles para este perfil.</p>'}</section>
     <section class="profile-section" id="fighter-panel-history" ${active !== 'history' ? 'hidden' : ''}><h3 class="profile-section-title">Historial</h3>${renderFighterHistory(fighter, events)}</section>
+    <section class="profile-section" id="fighter-panel-videos" ${active !== 'videos' ? 'hidden' : ''}><h3 class="profile-section-title">Vídeos disponibles</h3><div class="profile-videos-body">${renderFighterVideos(fighter, events)}</div></section>
   </div>`;
 }

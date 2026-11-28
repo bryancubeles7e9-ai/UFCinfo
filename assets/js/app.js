@@ -13,7 +13,7 @@ import {countProfileFigures} from './profile-figures.js';
 import {enterHomeHero, tickCountdown} from './showcase-motion.js';
 import { initializePickem } from './pickem.js';
 import { renderBoutTime, scheduleExplanation } from './bout-schedule.js';
-import { compactFighterRow, fighterProfile, renderFighterHistory } from './fighter-presentation.js';
+import { compactFighterRow, fighterProfile, renderFighterHistory, renderFighterVideos } from './fighter-presentation.js';
 import { isAwaitingResults, visibleOfficialEvents } from './event-visibility.js';
 import { isLegend, legendBadge, renderLegacyDetails } from "./fighter-legacy.js";
 import { createCatalogPagination } from "./catalog-pagination.js";
@@ -498,7 +498,7 @@ function showProfile(id, {animate = false} = {}) {
   detail.dataset.fighterId = id;
   detail.dataset.section = active;
   detail.innerHTML = fighterProfile(fighter, {follow: followButton(fighter) + shareButton(fighterPath(fighter), fullName(fighter), 'Compartir ficha'), events: historyEvents(), active});
-  if (active === 'history') completeProfileHistory();
+  if (active === 'history' || active === 'videos') completeProfilePanels(active);
   if (!$("#fighter-dialog").open) $("#fighter-dialog").showModal();
   syncSharePath(fighterPath(fighter), fullName(fighter));
   if (animate) countProfileFigures(detail); // Data refreshes re-render silently.
@@ -507,13 +507,18 @@ function showProfile(id, {animate = false} = {}) {
 function historyEvents() {
   return archiveLoaded() ? [...eventsFeed.events, ...archiveSeasons.flatMap(year => archivedEvents(year))] : eventsFeed.events;
 }
-// The archive loads the first time a profile's «Historial» is opened; then that list is redrawn with every season.
-function completeProfileHistory() {
-  if (archiveLoaded()) return;
-  loadEventArchive().then(ok => {
-    const detail = $("#fighter-detail"), panel = $("#fighter-panel-history"), fighter = directoryFighterById(detail.dataset.fighterId);
-    if (!ok || !panel || !fighter || !$("#fighter-dialog").open) return;
-    panel.innerHTML = `<h3 class="profile-section-title">Historial</h3>${renderFighterHistory(fighter, historyEvents())}`;
+// The archive (and, for «Vídeos», the video list) loads the first time those tabs are opened; then they are redrawn.
+function completeProfilePanels(section) {
+  const pending = [];
+  if (!archiveLoaded()) pending.push(loadEventArchive());
+  if (section === 'videos' && !fightVideosLoaded()) pending.push(loadFightVideos());
+  if (!pending.length) return;
+  Promise.all(pending).then(() => {
+    const detail = $("#fighter-detail"), fighter = directoryFighterById(detail.dataset.fighterId);
+    if (!fighter || !$("#fighter-dialog").open) return;
+    const history = $("#fighter-panel-history"), videos = $("#fighter-panel-videos .profile-videos-body");
+    if (history) history.innerHTML = `<h3 class="profile-section-title">Historial</h3>${renderFighterHistory(fighter, historyEvents())}`;
+    if (videos && !videos.querySelector(".bout-video-player:not([hidden])")) videos.innerHTML = renderFighterVideos(fighter, historyEvents());
   });
 }
 function updateCountdowns() {
@@ -571,10 +576,10 @@ function exportCalendar(id) {
   toast("Calendario descargado");
 }
 document.addEventListener("click", (event) => {
-  const videoButton = event.target.closest('#event-dialog .bout-video-button, #event-dialog .bout-video-languages [data-video-id]');
+  const videoButton = event.target.closest('.bout-video-button, .bout-video-languages [data-video-id]');
   if (videoButton) {
     const block = videoButton.closest('.bout-video');
-    const card = findOfficialEvent($("#event-detail").dataset.officialEventId);
+    const card = findOfficialEvent(block.dataset.videoEvent);
     const bout = card?.bouts[Number(block.dataset.boutVideo)];
     const player = block.querySelector('.bout-video-player');
     const toggle = block.querySelector('.bout-video-button');
@@ -722,9 +727,9 @@ $("#fighter-detail").addEventListener('click', event => {
   const section = button.dataset.profileSection;
   $("#fighter-detail").dataset.section = section;
   document.querySelectorAll('[data-profile-section]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-  for (const name of ['summary', 'statistics', 'history']) $("#fighter-panel-" + name).hidden = name !== section;
+  for (const name of ['summary', 'statistics', 'history', 'videos']) { const panel = $("#fighter-panel-" + name); if (panel) panel.hidden = name !== section; }
   if (section === 'statistics') countProfileFigures($("#fighter-panel-statistics"));
-  if (section === 'history') completeProfileHistory();
+  if (section === 'history' || section === 'videos') completeProfilePanels(section);
 });
 $("#fighter-load-more").addEventListener("click", () => {
   const previousCount = $("#fighter-list").children.length;
