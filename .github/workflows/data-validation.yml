@@ -64,6 +64,7 @@ jobs:
           node tests/test-places.mjs
           node tests/test-recent-form.mjs
           node tests/test-event-archive.mjs
+          node tests/test-fight-videos.mjs
           node tests/test-units.mjs
           node tests/test-language-detect.mjs
           node tests/test-offline.mjs

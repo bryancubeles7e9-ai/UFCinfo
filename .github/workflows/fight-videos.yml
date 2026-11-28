@@ -1,0 +1,63 @@
+name: Vídeos de peleas de UFC
+# Each day: finds full fights published on the official UFC YouTube channels and links them to past bouts
+# (assets/data/fight-videos.json). Needs the YOUTUBE_API_KEY secret; without it nothing changes.
+on:
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publicar el resultado (si no, solo muestra lo que encontraría)'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+concurrency:
+  group: octagon-ufc-sync
+  cancel-in-progress: false
+jobs:
+  videos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Test detector
+        run: python3 -m unittest tests.test_fight_videos
+      - name: Buscar peleas completas en YouTube
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+        run: |
+          args=""
+          if [ "$PUBLISH" != "true" ]; then args="--dry-run"; fi
+          python3 scripts/sync-fight-videos.py $args
+          python3 -c "import json; json.load(open('assets/data/fight-videos.json'))"
+      - name: Publicar
+        id: publish
+        run: |
+          git add assets/data/fight-videos.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Actualizar vídeos de peleas de UFC'
+          for attempt in 1 2 3 4 5; do
+            if ! git pull --rebase origin main; then git rebase --abort || true; echo "::error::No se pudo integrar main"; exit 1; fi
+            if git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep $((attempt * 2))
+          done
+          echo "::error::No se pudo publicar tras cinco intentos"; exit 1
+      - name: Actualizar Render
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            curl --fail --silent --output /dev/null --request POST "$RENDER_DEPLOY_HOOK_URL"
+          fi

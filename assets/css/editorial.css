@@ -472,3 +472,14 @@ body.light .pickem-choice.is-picked small,body.light .pickem-fighter.is-picked .
 .bout-form > div:last-child .form-chips{justify-content:flex-end}
 .pickem-choice .form-chips{justify-content:center;margin-top:2px}
 body.light .recent-form-streak.is-win{color:#1d7a43}
+/* Full fight from the official UFC YouTube channels, loaded only on demand. */
+.bout-video{margin:6px 0 2px}
+.bout-video-button{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.bout-video-button[aria-expanded="true"] svg{transform:rotate(90deg)}
+.bout-video-player{margin-top:10px}
+.bout-video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}
+.bout-video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bout-video-languages{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.bout-video-languages button{min-height:32px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font-size:12px;cursor:pointer}
+.bout-video-languages button[aria-pressed="true"]{color:var(--ink);border-color:var(--accent)}
+.bout-video .data-note{margin:6px 0 0}
