@@ -284,10 +284,20 @@ def main():
             continue
         channels[handle] = {'id': info['id'], 'title': info['title'], 'language': language}
         print(f"Canal {handle}: {info['title']}")
+        full = 0
+        samples = []
         for video in uploads(info['uploads'], key):
             scanned += 1
             if FULL_FIGHT.search(video['title']) and not NOT_A_FIGHT.search(video['title']) and sides(video['title']):
                 possible.append((video, language, handle))
+                full += 1
+            elif re.search(r'\b(?:vs\.?|x)\b', video['title'], re.I) and len(samples) < 12:
+                samples.append(video['title'])
+        print(f"  {full} posibles peleas completas en {handle}")
+        if '--dry-run' in sys.argv and samples:
+            print('  Otros títulos con «vs» (no reconocidos como pelea completa):')
+            for title in samples:
+                print(f'    · {title}')
     if not channels:
         print('::error::No se pudo leer ningún canal; se conservan los vídeos guardados.')
         return 1
