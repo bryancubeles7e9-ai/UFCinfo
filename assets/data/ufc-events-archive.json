@@ -13245,6 +13245,17 @@
        "time": "1:04"
       },
       {
+       "red": "Jalin Turner",
+       "blue": "King Green",
+       "section": "main",
+       "division": "Lightweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
        "red": "Rob Font",
        "blue": "Deiveson Figueiredo",
        "section": "main",
@@ -13503,6 +13514,17 @@
        "method": "Decision - Unanimous",
        "round": "3",
        "time": "5:00"
+      },
+      {
+       "red": "Trey Ogden",
+       "blue": "Nikolas Motta",
+       "section": "prelims",
+       "division": "Lightweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Overturned",
+       "round": "3",
+       "time": "3:11"
       },
       {
        "red": "Charles Johnson",
@@ -13845,6 +13867,17 @@
        "time": "5:00"
       },
       {
+       "red": "Magomed Ankalaev",
+       "blue": "Johnny Walker",
+       "section": "main",
+       "division": "Light Heavyweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "1",
+       "time": "3:13"
+      },
+      {
        "red": "Ikram Aliskerov",
        "blue": "Warlley Alves",
        "section": "main",
@@ -13887,6 +13920,17 @@
        "method": "Decision - Unanimous",
        "round": "3",
        "time": "5:00"
+      },
+      {
+       "red": "Javid Basharat",
+       "blue": "Victor Henry",
+       "section": "prelims",
+       "division": "Bantamweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "2",
+       "time": "0:15"
       },
       {
        "red": "Abu Azaitar",
@@ -14443,6 +14487,17 @@
        "method": "KO/TKO",
        "round": "2",
        "time": "4:44"
+      },
+      {
+       "red": "Edgar Chairez",
+       "blue": "Daniel Lacerda",
+       "section": "prelims",
+       "division": "Flyweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Overturned",
+       "round": "1",
+       "time": "3:47"
       },
       {
        "red": "Tracy Cortez",
@@ -16223,6 +16278,17 @@
        "time": "3:42"
       },
       {
+       "red": "Austen Lane",
+       "blue": "Justin Tafa",
+       "section": "main",
+       "division": "Heavyweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "1",
+       "time": "0:29"
+      },
+      {
        "red": "David Onama",
        "blue": "Gabriel Santos",
        "section": "main",
@@ -16461,6 +16527,17 @@
        "time": "5:00"
       },
       {
+       "red": "Dan Argueta",
+       "blue": "Ronnie Lawrence",
+       "section": "prelims",
+       "division": "Bantamweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Overturned",
+       "round": "1",
+       "time": "2:20"
+      },
+      {
        "red": "Zac Pauga",
        "blue": "Modestas Bukauskas",
        "section": "prelims",
@@ -16543,6 +16620,17 @@
        "method": "Decision - Unanimous",
        "round": "3",
        "time": "5:00"
+      },
+      {
+       "red": "Nassourdine Imavov",
+       "blue": "Chris Curtis",
+       "section": "prelims",
+       "division": "Middleweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "2",
+       "time": "3:04"
       },
       {
        "red": "Miranda Maverick",
@@ -17317,6 +17405,17 @@
        "time": "2:11"
       },
       {
+       "red": "Journey Newson",
+       "blue": "Marcus McGhee",
+       "section": "prelims",
+       "division": "Bantamweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
        "red": "Hailey Cowan",
        "blue": "Jamey-Lyn Horth",
        "section": "prelims",
@@ -17366,6 +17465,17 @@
        "method": "KO/TKO",
        "round": "1",
        "time": "3:35"
+      },
+      {
+       "red": "King Green",
+       "blue": "Jared Gordon",
+       "section": "main",
+       "division": "Lightweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "1",
+       "time": "4:35"
       },
       {
        "red": "Iasmin Lucindo",
