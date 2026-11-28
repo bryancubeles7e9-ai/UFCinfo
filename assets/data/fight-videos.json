@@ -1,5 +1,10 @@
 {
  "channels": {
+  "@EurosportEspaña": {
+   "id": "UCcDVs7ZH1I3Z1vKqjQuSBBg",
+   "language": "es",
+   "title": "Eurosport España"
+  },
   "@UFCEspanol": {
    "id": "UCYXJFtx4SUkrb2p_8mhLPzQ",
    "language": "es",
@@ -23,7 +28,7 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-11-28T20:18:11.666190+00:00",
+ "synchronizedAt": "2026-11-28T20:47:57.849911+00:00",
  "videos": {
   "ufc-283|brandon moreno|deiveson figueiredo": [
    {
@@ -1133,6 +1138,14 @@
   ],
   "ufc-311|islam makhachev|renato moicano": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "ixggzJf6l2c",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-01-20T17:00:49Z",
+    "title": "MAKHACHEV VS MOICANO: EL Nº1 MANTIENE EL TÍTULO CON UNA SUMISIÓN | RESUMEN, HIGHLIGHTS, UFC 311"
+   },
+   {
     "channel": "@ufc",
     "id": "zai3e0M6DZ8",
     "language": "en",
@@ -1286,6 +1299,14 @@
   ],
   "ufc-314|michael chandler|paddy pimblett": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "MbvQksMDtp0",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-04-13T11:45:02Z",
+    "title": "Michael Chandler VS Paddy Pimblett | Pelea coestelar - RESULTADO y RESUMEN | UFC 314 MIAMI"
+   },
+   {
     "channel": "@ufc",
     "id": "PCJBnCVlLQ0",
     "language": "en",
@@ -1328,6 +1349,16 @@
     "language": "es",
     "publishedAt": "2025-10-16T20:24:33Z",
     "title": "#UFC321 Pelea Gratis: Jandiroba vs Xiaonan"
+   }
+  ],
+  "ufc-315|aiemann zahabi|jose aldo": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "gTIDjtO74-M",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-05-11T18:05:08Z",
+    "title": "EL ADIÓS DE UNA LEYENDA | JOSÉ ALDO VS AIEMANN ZAHABI - RESUMEN, HIGHLIGHTS | UFC 315"
    }
   ],
   "ufc-315|belal muhammad|jack della maddalena": [
@@ -1541,6 +1572,14 @@
   ],
   "ufc-320|alex pereira|magomed ankalaev": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "wsXuinMHJXw",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-10-05T14:58:48Z",
+    "title": "¡VENGANZA! | MAGOMED ANKALAEV VS ALEX PEREIRA | COMBATE ESTELAR - UFC 320 | RESUMEN Y HIGHLIGHTS"
+   },
+   {
     "channel": "@ufc",
     "id": "34KiUn8cRG8",
     "language": "en",
@@ -1549,6 +1588,14 @@
    }
   ],
   "ufc-320|cory sandhagen|merab dvalishvili": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "oGOqp9Me4Q0",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-10-05T16:44:16Z",
+    "title": "IMPARABLE | MERAB DVALISHVILI VS CORY SANDHAGEN | COMBATE COESTELAR - UFC 320 | RESUMEN Y HIGHLIGHTS"
+   },
    {
     "channel": "@UFCEurasia",
     "id": "gLURUwUq32U",
@@ -1662,6 +1709,14 @@
   ],
   "ufc-322|islam makhachev|jack della maddalena": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "vvxluy99FdY",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-11-16T18:31:14Z",
+    "title": "ESPERA TOPURIA | DELLA MADDALENA VS MAKHACHEV | #UFC322 - RESUMEN"
+   },
+   {
     "channel": "@UFCEurasia",
     "id": "BX_ZZV6Mq9w",
     "language": "ru",
@@ -1681,6 +1736,16 @@
     "language": "es",
     "publishedAt": "2026-08-09T16:03:06Z",
     "title": "#UFC330 Pelea Gratis: Makhachev vs Della Maddalena"
+   }
+  ],
+  "ufc-323|alexandre pantoja|joshua van": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "b4Kn5UHYk9c",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-12-07T11:13:12Z",
+    "title": "GOLPE DIRECTO AL CORAZÓN | ALEXANDRE PANTOJA VS JOSHUA VAN | UFC 323 | RESUMEN Y HIGHLIGHTS"
    }
   ],
   "ufc-323|brandon moreno|tatsuro taira": [
@@ -1744,6 +1809,14 @@
   ],
   "ufc-323|merab dvalishvili|petr yan": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "mN0Yvgedw7I",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-12-07T10:41:57Z",
+    "title": "VENDETTA Y SANGRÍA | MERAB DVALISHVILI VS PETR YAN 2 | UFC 323 | RESUMEN Y HIGHLIGHTS"
+   },
+   {
     "channel": "@UFCEurasia",
     "id": "HscShxH_JtI",
     "language": "ru",
@@ -1792,6 +1865,14 @@
   ],
   "ufc-324|justin gaethje|paddy pimblett": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "9WsQwrO2CgU",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-01-26T01:25:25Z",
+    "title": "UN AVISO A TOPURIA | JUSTIN GAETHJE VS PADDY PIMBLETT | UFC 324 | RESUMEN Y HIGHLIGHTS"
+   },
+   {
     "channel": "@ufc",
     "id": "zzkPye_OuYo",
     "language": "en",
@@ -1817,6 +1898,14 @@
   ],
   "ufc-324|sean omalley|song yadong": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "usjW5jeDf4c",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-01-26T03:00:56Z",
+    "title": "SEAN O'MALLEY VS SONG YADONG | COMBATE COESTELAR | UFC 324 - RESUMEN Y HIGHLIGHTS"
+   },
+   {
     "channel": "@ufc",
     "id": "oflDi1pCvyo",
     "language": "en",
@@ -1825,6 +1914,14 @@
    }
   ],
   "ufc-325|alexander volkanovski|diego lopes": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "4Uu3afQ_its",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-02-01T15:44:12Z",
+    "title": "ALEXANDER VOLKANOVSKI VS DIEGO LOPES | COMBATE ESTELAR | UFC 325 - RESUMEN Y HIGHLIGHTS"
+   },
    {
     "channel": "@ufc",
     "id": "Wn6Q1xnIW0w",
@@ -1841,6 +1938,14 @@
    }
   ],
   "ufc-325|benoit saint denis|dan hooker": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "oe1G3I4hZLg",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-02-01T18:00:54Z",
+    "title": "DAN HOOKER VS BENOIT SAINT DENIS | COMBATE COESTELAR | UFC 325 - RESUMEN Y HIGHLIGHTS"
+   },
    {
     "channel": "@ufc",
     "id": "yaaHIM5e6CI",
@@ -1872,6 +1977,46 @@
     "language": "en",
     "publishedAt": "2026-08-18T14:00:07Z",
     "title": "INSANE KNOCKOUT | Gregory Rodrigues vs Brunno Ferreira 2 | FULL FIGHT"
+   }
+  ],
+  "ufc-326|caio borralho|reinier de ridder": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "XPKqaC1CDI4",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-03-08T13:01:03Z",
+    "title": "CAIO BORRALHO VS REINIER DE RIDDER | COMBATE COESTELAR | UFC 326 - RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
+   }
+  ],
+  "ufc-326|charles oliveira|max holloway": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "9rKI23oZNbY",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-03-08T12:01:14Z",
+    "title": "MAX HOLLOWAY VS CHARLES OLIVEIRA | COMBATE ESTELAR (BMF) | UFC 326 - RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
+   }
+  ],
+  "ufc-327|azamat murzakanov|paulo costa": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "UFramGFBFCM",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-04-12T10:00:49Z",
+    "title": "AZAMAT MURZAKANOV VS PAULO COSTA | COMBATE COESTELAR - RESUMEN Y HIGHLIGHTS | UFC 327"
+   }
+  ],
+  "ufc-327|carlos ulberg|jiri prochazka": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "DZXrtUAl3UY",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-04-12T08:46:14Z",
+    "title": "JIRI PROCHAZKA VS CARLOS ULBERG | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS | UFC 327"
    }
   ],
   "ufc-327|curtis blaydes|josh hokit": [
@@ -1906,6 +2051,36 @@
     "title": "#UFCVegas120 Pelea Gratis: Gamrot vs. Ribovics"
    }
   ],
+  "ufc-328|joel alvarez|yaroslav amosov": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "Y7tdOpOE1fo",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-05-10T08:37:12Z",
+    "title": "JOEL ÁLVAREZ VS YAROSLAV AMOSOV | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 328"
+   }
+  ],
+  "ufc-328|joshua van|tatsuro taira": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "rkgKVuo_xco",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-05-10T09:10:45Z",
+    "title": "JOSHUA VAN VS TATSURO TAIRA | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 328 - COMBATE COESTELAR"
+   }
+  ],
+  "ufc-328|khamzat chimaev|sean strickland": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "wlSIskN4vW4",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-05-10T10:50:24Z",
+    "title": "KHAMZAT CHIMAEV VS SEAN STRICKLAND | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 328 - COMBATE ESTELAR"
+   }
+  ],
   "ufc-329|alessandro costa|cody durden": [
    {
     "channel": "@UFCEspanol",
@@ -1913,6 +2088,26 @@
     "language": "es",
     "publishedAt": "2026-11-17T03:05:21Z",
     "title": "Alessandro Costa vs Cody Durden: Pelea Gratis | UFC Qatar"
+   }
+  ],
+  "ufc-329|benoit saint denis|paddy pimblett": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "0WQkuqAmfyg",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-07-12T07:07:54Z",
+    "title": "PADDY PIMBLETT VS BENOIT SAINT DENIS | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 329 - COMBATE COESTELAR"
+   }
+  ],
+  "ufc-329|conor mcgregor|max holloway": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "wtw0DDftAz8",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-07-12T06:58:38Z",
+    "title": "CONOR MCGREGOR VS MAX HOLLOWAY | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 329 - COMBATE ESTELAR"
    }
   ],
   "ufc-329|king green|terrance mckinney": [
@@ -1947,6 +2142,66 @@
     "title": "#UFC332 Pelea Gratis: Cong vs Cortez"
    }
   ],
+  "ufc-330|chidi njokuani|joel alvarez": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "jWCkNJmLNZQ",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-08-16T14:08:12Z",
+    "title": "Chidi NJOKUANI vs Joel ÁLVAREZ | PESO WÉLTER | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 330"
+   }
+  ],
+  "ufc-330|gillian robertson|mackenzie dern": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "XzDuqFKSD6M",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-08-16T14:22:09Z",
+    "title": "Mackenzie DERN vs Gillian ROBERTSON | PESO PAJA FEMENINO | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 330"
+   }
+  ],
+  "ufc-330|ian machado garry|islam makhachev": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "hxGAjUwRYEY",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-08-16T14:35:54Z",
+    "title": "Islam MAKHACHEV vs Ian MACHADO GARRY | PESO WÉLTER | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 330"
+   }
+  ],
+  "ufc-331|alexandre pantoja|joshua van": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "_C7Kb9HEHao",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-09-20T10:33:06Z",
+    "title": "Joshua VAN VS Alexandre PANTOJA | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 331 - COMBATE ESTELAR"
+   }
+  ],
+  "ufc-331|arman tsarukyan|mauricio ruffy": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "HMQieMczdJU",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-09-20T08:15:21Z",
+    "title": "Arman TSARUKYAN VS Mauricio RUFFY | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 331 - COMBATE COESTELAR"
+   }
+  ],
+  "ufc-332|deiveson figueiredo|payton talbott": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "3cUC0xz_xSQ",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-10-04T07:09:15Z",
+    "title": "Deiveson FIGUEIREDO VS Payton TALBOTT | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 332 - COESTELAR"
+   }
+  ],
   "ufc-332|johnny walker|mick parkin": [
    {
     "channel": "@ufc",
@@ -1963,7 +2218,65 @@
     "title": "Johnny Walker vs Parkin - Pelea Completa | UFC Vegas 124"
    }
   ],
+  "ufc-332|natalia silva|wang cong": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "iOdHmfkiE4c",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-10-04T08:34:27Z",
+    "title": "Natalia SILVA VS Wang CONG| RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 332 - ESTELAR"
+   }
+  ],
+  "ufc-333|alexander volkanovski|movsar evloev": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "Jgt1YreoikE",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-10-25T11:54:05Z",
+    "title": "Alexander VOLKANOVSKI vs Movsar EVLOEV | RESUMEN ESPAÑOL HIGHLIGHTS | UFC 333 - Cinturón peso pluma"
+   }
+  ],
+  "ufc-333|merab dvalishvili|petr yan": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "J0tZ58Y9iIs",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-10-25T11:44:23Z",
+    "title": "Petr YAN VS Merab DVALISHVILI III | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | UFC 333 - Cinturón peso gallo"
+   }
+  ],
+  "ufc-334|amanda nunes|kayla harrison": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "oHp6uPmOQMk",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-11-15T11:04:45Z",
+    "title": "Kayla HARRISON VS Amanda NUNES | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Pelea título peso gallo - UFC 334"
+   }
+  ],
+  "ufc-334|ciryl gane|josh hokit": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "5VVZwLz8zXQ",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-11-15T10:12:49Z",
+    "title": "Cyril GANE VS Josh HOKIT | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate título peso pesado - UFC 334"
+   }
+  ],
   "ufc-fight-night-april-04-2026|chris duncan|renato moicano": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "mkTg2Cc21RM",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-04-05T10:04:26Z",
+    "title": "RESURGIR Y FRENAZO: RENATO MOICANO VS CHRIS DUNCAN | RESUMEN Y HIGHLIGHTS ESPAÑOL | UFC VEGAS 115"
+   },
    {
     "channel": "@ufc",
     "id": "-BmqMDT3ERE",
@@ -1988,7 +2301,25 @@
     "title": "#NocheUFC Pelea Gratis: McMillen vs Zecchini"
    }
   ],
+  "ufc-fight-night-april-04-2026|tabatha ricci|virna jandiroba": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "ecRnuvPSLT8",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-04-05T09:41:37Z",
+    "title": "EXHIBICIÓN DE SUELO: VIRNA JANDIROBA VS TABATHA RICCI | RESUMEN Y HIGHLIGHTS ESPAÑOL | UFC VEGAS 115"
+   }
+  ],
   "ufc-fight-night-april-05-2025|josh emmett|lerone murphy": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "nt2793zCZzQ",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-04-06T12:08:53Z",
+    "title": "JOSH EMMETT VS LERONE MURPHY | RESUMEN Y RESULTADO DEL COMBATE ESTELAR | UFC VEGAS 105"
+   },
    {
     "channel": "@UFCEspanol",
     "id": "RURlgnqs4As",
@@ -2015,7 +2346,25 @@
     "title": "#UFCVegas92 Pelea Gratis: Barboza vs. Quarantillo"
    }
   ],
+  "ufc-fight-night-april-18-2026|charles jourdain|kyler phillips": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "L50Otq8x0AM",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-04-19T09:45:05Z",
+    "title": "KYLER PHILLIPS VS CHARLES JOURDAIN | COMBATE COESTELAR - RESUMEN Y HIGHLIGHTS | UFC WINNIPEG"
+   }
+  ],
   "ufc-fight-night-april-18-2026|gilbert burns|mike malott": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "80AVtlDzcaE",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-04-19T08:17:17Z",
+    "title": "GILBERT BURNS VS MIKE MALOTT | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS | UFC WINNIPEG"
+   },
    {
     "channel": "@ufc",
     "id": "jqctRYEnPAk",
@@ -2031,6 +2380,16 @@
     "language": "es",
     "publishedAt": "2026-08-23T03:05:36Z",
     "title": "#NocheUFC Pelea Gratis: Garcia vs Hernandez"
+   }
+  ],
+  "ufc-fight-night-april-25-2026|aljamain sterling|youssef zalal": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "F6JQ8-2NSU8",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-04-26T10:05:37Z",
+    "title": "ALJAMAIN STERLING VS YOUSEFF ZALAL | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS | UFC VEGAS 116"
    }
   ],
   "ufc-fight-night-april-26-2025|anthony smith|zhang mingyang": [
@@ -2108,7 +2467,25 @@
     "title": "#UFC324 Pelea Gratis: Yadong vs Simon"
    }
   ],
+  "ufc-fight-night-august-01-2026|daniel rodriguez|uros medic": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "9u7N1x9k1ps",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-08-02T09:12:23Z",
+    "title": "UROS MEDIC VS DANIEL RODRIGUEZ | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC BELGRADO - COMBATE ESTELAR"
+   }
+  ],
   "ufc-fight-night-august-01-2026|jan bachowicz|navajo stirling": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "ztkWOjDkhuU",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-08-02T08:26:58Z",
+    "title": "JAN BLACHOWICZ VS NAVAJO STIRLING | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC BELGRADO - PELEA COESTELAR"
+   },
    {
     "channel": "@ufc",
     "id": "dxcCzgqvuxY",
@@ -2236,6 +2613,36 @@
     "language": "es",
     "publishedAt": "2025-02-05T17:12:45Z",
     "title": "Pelea Completa: Tatiana Suárez vs. Jéssica Andrade"
+   }
+  ],
+  "ufc-fight-night-august-08-2026|mateusz gamrot|quillan salkilld": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "Z2xW6jQCBaA",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-08-09T15:22:55Z",
+    "title": "MATEUSZ GAMROT VS QUILLAN SALKILLD | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC VEGAS 120 - ESTELAR"
+   }
+  ],
+  "ufc-fight-night-august-22-2026|anthony hernandez|gregory rodrigues": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "MxMcgfO3qY0",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-08-23T11:29:47Z",
+    "title": "Anthony HERNANDEZ VS Gregory RODRIGUES | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC SACRAMENTO - ESTELAR"
+   }
+  ],
+  "ufc-fight-night-august-22-2026|serghei spivac|vitor petrino": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "_Q34RcH2In4",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-08-23T14:03:29Z",
+    "title": "SPIVAC vs PETRINO | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC SACRAMENTO - COMBATE COESTELAR"
    }
   ],
   "ufc-fight-night-august-23-2025|aljamain sterling|brian ortega": [
@@ -2387,6 +2794,14 @@
   ],
   "ufc-fight-night-february-15-2025|gregory rodrigues|jared cannonier": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "pUCL1NBQbls",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-02-16T11:45:57Z",
+    "title": "JARED CANNONIER VS GREGORY RODRIGUES | UFC FIGHT NIGHT VEGAS 102 | RESUMEN Y RESULTADO | HIGHLIGHTS"
+   },
+   {
     "channel": "@UFCEspanol",
     "id": "V85VXRDdLgU",
     "language": "es",
@@ -2446,6 +2861,16 @@
     "title": "Alonzo Menifield vs Julius Walker | FULL FIGHT | UFC Macau"
    }
   ],
+  "ufc-fight-night-february-22-2025|henry cejudo|song yadong": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "eohxCtWiVHQ",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-02-23T15:47:31Z",
+    "title": "HENRY CEJUDO VS SONG YADONG | UFC FIGHT NIGHT SEATTLE | RESUMEN Y RESULTADO | HIGHLIGHTS"
+   }
+  ],
   "ufc-fight-night-february-24-2024|brandon moreno|brandon royval": [
    {
     "channel": "@UFCEspanol",
@@ -2500,6 +2925,14 @@
   ],
   "ufc-fight-night-february-28-2026|brandon moreno|loneer kavanagh": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "DlLQorBZL6g",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-03-01T11:14:49Z",
+    "title": "BRANDON MORENO VS LONE'ER KAVANAGH | COMBATE ESTELAR | UFC MÉXICO - RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
+   },
+   {
     "channel": "@UFCEspanol",
     "id": "rP_CS8MmfRQ",
     "language": "es",
@@ -2514,6 +2947,16 @@
     "language": "en",
     "publishedAt": "2026-09-24T11:45:12Z",
     "title": "King Green vs Daniel Zellhuber | Full Fight"
+   }
+  ],
+  "ufc-fight-night-february-28-2026|david martinez|marlon vera": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "IBsnyjj9x8k",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-03-01T18:39:19Z",
+    "title": "MARLON VERA VS DAVID MARTÍNEZ | COMBATE COESTELAR | UFC MÉXICO - RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
    }
   ],
   "ufc-fight-night-february-28-2026|douglas silva de andrade|javier reyes": [
@@ -2636,11 +3079,29 @@
   ],
   "ufc-fight-night-july-18-2026|christian leroy duncan|jared cannonier": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "BqjHOTkkeLU",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-07-19T14:00:10Z",
+    "title": "Jared CANNONIER vs Christian LEROY DUNCAN | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC OKLAHOMA COESTELAR"
+   },
+   {
     "channel": "@ufc",
     "id": "MDn9dxHqM48",
     "language": "en",
     "publishedAt": "2026-10-08T14:15:29Z",
     "title": "Christian Leroy Duncan vs Jared Cannonier | FULL FIGHT | UFC Vegas 122"
+   }
+  ],
+  "ufc-fight-night-july-18-2026|dricus du plessis|kamaru usman": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "NUbd8cJXb30",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-07-19T12:54:06Z",
+    "title": "Dricus DU PLESSIS VS Kamaru USMAN | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC OKLAHOMA - COMBATE ESTELAR"
    }
   ],
   "ufc-fight-night-july-22-2023|andre muniz|paul craig": [
@@ -2650,6 +3111,26 @@
     "language": "es",
     "publishedAt": "2023-11-16T19:40:35Z",
     "title": "#UFCVegas82 Pelea Gratis: Craig vs Muniz"
+   }
+  ],
+  "ufc-fight-night-july-25-2026|bogdan guskov|magomed ankalaev": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "RlQFd-ttsZg",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-07-26T10:23:08Z",
+    "title": "MAGOMED ANKALAEV VS BOGDAN GUSKOV | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC ABU DABI - COMBATE ESTELAR"
+   }
+  ],
+  "ufc-fight-night-july-25-2026|ramazan temirov|steve erceg": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "lBx6WYfmB5Y",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-07-26T10:20:26Z",
+    "title": "STEVE ERCEG VS RAMAZAN TEMIROV | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC ABU DABI - COMBATE COESTELAR"
    }
   ],
   "ufc-fight-night-july-26-2025|bogdan guskov|nikita krylov": [
@@ -2686,6 +3167,16 @@
     "language": "es",
     "publishedAt": "2026-11-17T03:54:58Z",
     "title": "Alessandro Costa vs Matt Schnell: Pelea Gratis | UFC Qatar"
+   }
+  ],
+  "ufc-fight-night-june-06-2026|belal muhammad|gabriel bonfim": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "crQ92Ffu_1U",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-06-07T10:03:02Z",
+    "title": "BELAL MUHAMMAD vs GABRIEL BONFIM | Combate estelar - Resumen y resultado | UFC VEGAS 118"
    }
   ],
   "ufc-fight-night-june-06-2026|brendan allen|edmen shahbazyan": [
@@ -2786,6 +3277,26 @@
     "language": "es",
     "publishedAt": "2025-02-11T05:22:06Z",
     "title": "#UFCVegas102 Pelea Completa Jared Cannonier VS. Marvin Vettori"
+   }
+  ],
+  "ufc-fight-night-june-20-2026|ion cutelaba|navajo stirling": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "YhAA-a_pN50",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-06-21T08:37:16Z",
+    "title": "ION CUTELABA vs NAVAJO STIRLING | Combate coestelar - Resumen y resultado | UFC VEGAS 119"
+   }
+  ],
+  "ufc-fight-night-june-20-2026|kyoji horiguchi|manel kape": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "ydTN1P9upkY",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-06-21T08:26:43Z",
+    "title": "MANEL KAPE vs KYOJI HORIGUCHI | Combate estelar - Resumen y resultado | UFC VEGAS 119"
    }
   ],
   "ufc-fight-night-june-21-2025|ignacio bahamondes|rafael fiziev": [
@@ -2942,6 +3453,14 @@
   ],
   "ufc-fight-night-march-14-2026|josh emmett|kevin vallejos": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "_BSZqRm4ktg",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-03-15T11:00:53Z",
+    "title": "JOSH EMMETT VS KEVIN VALLEJOS | COMBATE ESTELAR | UFC VEGAS 114 - RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
+   },
+   {
     "channel": "@UFCEspanol",
     "id": "Uln2_I9rvaE",
     "language": "es",
@@ -2985,6 +3504,14 @@
   ],
   "ufc-fight-night-march-21-2026|lerone murphy|movsar evloev": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "m4K2MDjARYI",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-03-22T09:08:48Z",
+    "title": "MOVSAR EVLOEV VS LERONE MURPHY | COMBATE ESTELAR | UFC LONDRES 2026, RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
+   },
+   {
     "channel": "@ufc",
     "id": "YtjBjqf7ZGk",
     "language": "en",
@@ -2999,7 +3526,35 @@
     "title": "#UFC333 Pelea Gratis: Evloev vs Murphy"
    }
   ],
+  "ufc-fight-night-march-21-2026|luke riley|michael aswell jr": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "Ya7clNgCxas",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-03-22T12:00:50Z",
+    "title": "LUKE RILEY VS MICHAEL ASWELL JR | COESTELAR | UFC LONDRES 2026, RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
+   }
+  ],
+  "ufc-fight-night-march-22-2025|leon edwards|sean brady": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "tzyTTYMAAw4",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-03-23T13:34:14Z",
+    "title": "LEON EDWARDS VS SEAN BRADY | UFC FIGHT NIGHT LONDRES 2025 - COMBATE ESTELAR | RESUMEN Y HIGHLIGHTS"
+   }
+  ],
   "ufc-fight-night-march-28-2026|alexa grasso|maycee barber": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "2_JLLtrYUj8",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-03-29T08:45:38Z",
+    "title": "UNO DE LOS KO DEL AÑO: ALEXA GRASSO VS MAYCEE BARBER | RESUMEN Y HIGHLIGHTS ESPAÑOL | UFC SEATTLE"
+   },
    {
     "channel": "@UFCEspanol",
     "id": "nyhnSyAVgrU",
@@ -3015,7 +3570,25 @@
     "title": "Alexa Grasso vs Maycee Barber | Full Fight"
    }
   ],
+  "ufc-fight-night-march-28-2026|israel adesanya|joe pyfer": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "CX5XEW71Dnk",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-03-29T08:40:49Z",
+    "title": "ISRAEL ADESANYA VS JOE PYFER | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS EN ESPAÑOL | UFC SEATTLE"
+   }
+  ],
   "ufc-fight-night-march-29-2025|brandon moreno|steve erceg": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "a246rL05lEQ",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-03-30T14:18:44Z",
+    "title": "BRANDON MORENO VS STEVE ERCEG | UFC FIGHT NIGHT MÉXICO 2025 - COMBATE ESTELAR | RESUMEN Y HIGHLIGHTS"
+   },
    {
     "channel": "@UFCEspanol",
     "id": "2snmQ63Mdlo",
@@ -3060,6 +3633,14 @@
   ],
   "ufc-fight-night-may-02-2026|beneil dariush|quillan salkilld": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "CETXwLWeFUs",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-05-02T18:00:10Z",
+    "title": "BENEIL DARIUSH VS QUILLAN SALKILLD | COMBATE COESTELAR - RESUMEN Y HIGHLIGHTS | UFC PERTH"
+   },
+   {
     "channel": "@UFCEspanol",
     "id": "d0l2DUvXyPM",
     "language": "es",
@@ -3072,6 +3653,16 @@
     "language": "en",
     "publishedAt": "2026-08-04T13:30:03Z",
     "title": "Quillan Salkilld vs Beneil Dariush | FULL FIGHT | UFC Vegas 120"
+   }
+  ],
+  "ufc-fight-night-may-02-2026|carlos prates|jack della maddalena": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "Vd2pXotzkYo",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-05-03T14:11:20Z",
+    "title": "JACK DELLA MADDALENA VS CARLOS PRATES | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS | UFC PERTH"
    }
   ],
   "ufc-fight-night-may-03-2025|bo nickal|reinier de ridder": [
@@ -3131,7 +3722,45 @@
     "title": "Daniel Rodriguez x Ian Machado Garry | LUTA COMPLETA"
    }
   ],
+  "ufc-fight-night-may-16-2026|arnold allen|melquizael costa": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "-v9qAa77pV8",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-05-17T10:55:20Z",
+    "title": "ARNOLD ALLEN VS MELQUIZAEL COSTA | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS | UFC VEGAS 117"
+   }
+  ],
+  "ufc-fight-night-may-17-2025|gilbert burns|michael morales": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "yAHSk9NAkD8",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-05-18T08:55:36Z",
+    "title": "EL SIGLO XXII ESTÁ AQUÍ | GILBERT BURNS VS MICHAEL MORALES - RESUMEN, HIGHLIGHTS | UFC FIGHT NIGHT"
+   }
+  ],
+  "ufc-fight-night-may-30-2026|alonzo menifield|zhang mingyang": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "hZz9Rutg4Pw",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-05-31T10:38:27Z",
+    "title": "ZHANG MINGYANG VS ALONZO MENIFIELD | COMBATE COESTELAR - RESUMEN Y HIGHLIGHTS | UFC MACAO"
+   }
+  ],
   "ufc-fight-night-may-30-2026|deiveson figueiredo|song yadong": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "raWccvVuyRs",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-05-31T11:40:57Z",
+    "title": "SONG YADONG VS DEIVESON FIGUEIREDO | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS | UFC MACAO"
+   },
    {
     "channel": "@ufc",
     "id": "39dMa3RhavM",
@@ -3151,6 +3780,14 @@
   ],
   "ufc-fight-night-november-01-2025|ante delija|waldo cortes acosta": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "1Ge_ygKPsDM",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-11-02T11:57:32Z",
+    "title": "INSÓLITO: ¡DE LA DERROTA AL KO MÁS CELEBRADO! | CORTÉS ACOSTA VS DELIJA | #UFCVegas110 - RESUMEN"
+   },
+   {
     "channel": "@UFCEspanol",
     "id": "KHIcHq0ZGPI",
     "language": "es",
@@ -3159,6 +3796,14 @@
    }
   ],
   "ufc-fight-night-november-01-2025|david onama|steve garcia": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "Ag8s3qqgARI",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-11-02T15:25:56Z",
+    "title": "HAY UNA MÁQUINA SUELTA EN EL OCTÁGONO | STEVE GARCIA VS DAVID ONAMA | #UFCVegas110 - RESUMEN"
+   },
    {
     "channel": "@UFCEspanol",
     "id": "jS_WDU48zaM",
@@ -3183,6 +3828,26 @@
     "title": "#UFCVegas107 Pelea Gratis Erin Blanchfield vs Rose Namajunas"
    }
   ],
+  "ufc-fight-night-november-07-2026|johnny walker|waldo cortes acosta": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "KI1yaOyYSzM",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-11-08T10:15:17Z",
+    "title": "ACOSTA vs WALKER | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate estelar - UFC Vegas 124"
+   }
+  ],
+  "ufc-fight-night-november-07-2026|tatiana suarez|virna jandiroba": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "msc2ZXnJNIM",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-11-08T09:50:18Z",
+    "title": "Tatiana SUÁREZ VS Virna JANDIROBA | RESUMEN ESPAÑOL Y HIGHLIGHTS | Pelea coestelar - UFC Vegas 124"
+   }
+  ],
   "ufc-fight-night-november-08-2025|christian leroy duncan|marco tulio": [
    {
     "channel": "@ufc",
@@ -3197,6 +3862,16 @@
     "language": "es",
     "publishedAt": "2026-10-09T18:54:31Z",
     "title": "#UFCVegas122 Pelea Gratis: Duncan vs Tulio"
+   }
+  ],
+  "ufc-fight-night-november-08-2025|gabriel bonfim|randy brown": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "X8SD-QG753s",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-11-09T16:08:29Z",
+    "title": "LOCURA CON POLÉMICA INCLUIDA EN EL APEX | GABRIEL BONFIM VS RANDY BROWN | #UFCVegas111 - RESUMEN"
    }
   ],
   "ufc-fight-night-november-09-2024|carlos prates|neil magny": [
@@ -3244,7 +3919,45 @@
     "title": "Мыктыбек Оролбай vs Урош Медич | Полный бой"
    }
   ],
+  "ufc-fight-night-november-21-2026|aleksandre topuria|santiago luna": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "k-1b_NfPlPI",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-11-21T18:48:45Z",
+    "title": "Aleksandre TOPURIA vs Santiago LUNA | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate peso gallo de UFC"
+   }
+  ],
+  "ufc-fight-night-november-21-2026|aljamain sterling|kevin vallejos": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "U5uyxFsgsvw",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-11-21T22:16:24Z",
+    "title": "Aljamain STERLING vs Kevin VALLEJOS | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate coestelar de UFC"
+   }
+  ],
+  "ufc-fight-night-november-21-2026|jiri prochazka|navajo stirling": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "aJZwM9DEFIc",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-11-21T22:26:34Z",
+    "title": "Jiri PROCHAZKA vs Navajo STIRLING | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate estelar de UFC"
+   }
+  ],
   "ufc-fight-night-november-22-2025|aleksandre topuria|bekzat almakhan": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "3XuV3ZqLucs",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-11-22T22:14:16Z",
+    "title": "SEGUNDA BATALLA DEL CONQUISTADOR | ALEKSANDRE TOPURIA VS ALMAKHAN | UFC QATAR | RESUMEN Y HIGHLIGHTS"
+   },
    {
     "channel": "@UFCEspanol",
     "id": "MGxrRwpI3no",
@@ -3342,7 +4055,35 @@
     "title": "#UFCKansas Pelea Gratis: Mingyang vs Diaz"
    }
   ],
+  "ufc-fight-night-october-10-2026|brendan allen|christian leroy duncan": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "GPz7GYnfaao",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-10-11T09:57:42Z",
+    "title": "Brendan ALLEN VS Christian DUNCAN | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC VEGAS 122 - ESTELAR"
+   }
+  ],
+  "ufc-fight-night-october-10-2026|jai herbert|matheus camilo": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "GsgoRRbna5U",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-10-11T10:36:25Z",
+    "title": "Matheus CAMILO VS Jai HERBERT | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC VEGAS 122 - COESTELAR"
+   }
+  ],
   "ufc-fight-night-october-11-2025|charles oliveira|mateusz gamrot": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "w2FBdASI-zw",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-10-12T12:28:22Z",
+    "title": "'DO BRONX' EMOCIONA DE NUEVO A SU PÚBLICO | OLIVEIRA VS GAMROT | UFC RÍO | RESUMEN Y HIGHLIGHTS"
+   },
    {
     "channel": "@ufc",
     "id": "L4tww4sNdm0",
@@ -3372,6 +4113,16 @@
     "title": "Чарльз Оливейра vs Матеуш Гамрот | Полный бой"
    }
   ],
+  "ufc-fight-night-october-11-2025|joel alvarez|vicente luque": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "KxIJBCiGLFM",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-10-12T02:53:11Z",
+    "title": "EL FENÓMENO ATERRIZA EN EL WÉLTER | JOEL ÁLVAREZ VS VICENTE LUQUE | UFC RÍO | RESUMEN Y HIGHLIGHTS"
+   }
+  ],
   "ufc-fight-night-october-12-2024|brandon royval|tatsuro taira": [
    {
     "channel": "@ufc",
@@ -3390,6 +4141,26 @@
     "title": "#UFCVegas83 Pelea Gratis: Gutierrez vs Alatengheili"
    }
   ],
+  "ufc-fight-night-october-17-2026|erin blanchfield|jasmine jasudavicius": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "NR-Mkw-IWDg",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-10-18T10:32:26Z",
+    "title": "Erin BLANCHFIELD VS Jasmine JASUDAVICIUS | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | UFC Edmonton"
+   }
+  ],
+  "ufc-fight-night-october-17-2026|joaquin buckley|mike malott": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "YKzf-4tdD2w",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-10-18T08:31:57Z",
+    "title": "Joaquin BUCKLEY VS Mike MALOTT | RESUMEN EN ESPAÑOL, HIGHLIGHTS Y KO | UFC Edmonton - Estelar"
+   }
+  ],
   "ufc-fight-night-october-18-2025|aiemann zahabi|marlon vera": [
    {
     "channel": "@ufc",
@@ -3400,6 +4171,14 @@
    }
   ],
   "ufc-fight-night-october-18-2025|brendan allen|reinier de ridder": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "JKZJpDq9xs8",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-10-19T11:28:22Z",
+    "title": "EL FINAL MENOS ESPERADO | REINIER DE RIDDER VS BRENDAN ALLEN | UFC VANCOUVER | RESUMEN Y HIGHLIGHTS"
+   },
    {
     "channel": "@ufc",
     "id": "GBr6_Al98tg",
@@ -3433,6 +4212,26 @@
     "title": "#UFCVegas103: Pelea Completa - Almabayev vs Nicolau"
    }
   ],
+  "ufc-fight-night-october-31-2026|jacobe smith|randy brown": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "Q__b2Nr5zWk",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-11-01T12:00:13Z",
+    "title": "Randy BROWN VS Jacobe SMITH | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate coestelar - UFC Vegas 123"
+   }
+  ],
+  "ufc-fight-night-october-31-2026|renato moicano|tom nolan": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "ByvIyE07OCI",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-11-01T11:39:05Z",
+    "title": "Renato MOICANO VS Tom NOLAN | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate estelar - UFC Vegas 123"
+   }
+  ],
   "ufc-fight-night-september-02-2023|ange loosa|rhys mckee": [
    {
     "channel": "@UFCEspanol",
@@ -3458,6 +4257,46 @@
     "language": "es",
     "publishedAt": "2024-03-26T18:30:12Z",
     "title": "#UFCAtlanticCity Pelea Gratis: Fiorot vs Namajunas"
+   }
+  ],
+  "ufc-fight-night-september-05-2026|axel sola|fares ziam": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "e8UJ1fa2IEI",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-09-06T12:30:09Z",
+    "title": "Farès ZIAM vs Axel SOLA | RESUMEN EN ESPAÑOL - HIGHLIGHTS - UFC PARIS - COMBATE COESTELAR"
+   }
+  ],
+  "ufc-fight-night-september-05-2026|dan hooker|salahdine parnasse": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "Vvarf0Yw2kA",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-09-06T13:30:13Z",
+    "title": "Dan HOOKER vs Salahdine PARNASSE | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC PARIS - COMBATE ESTELAR"
+   }
+  ],
+  "ufc-fight-night-september-05-2026|fabia sintes|michael aljarouj": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "eOPRLS3mEgc",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-09-06T11:40:51Z",
+    "title": "Michael ALJAROUJ vs Fabià SINTES | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC PARIS"
+   }
+  ],
+  "ufc-fight-night-september-12-2026|jean silva|jose miguel delgado": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "QmOB9IjGImU",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-09-13T10:14:22Z",
+    "title": "SILVA vs DELGADO | RESUMEN EN ESPAÑOL - HIGHLIGHTS | NOCHE UFC - COMBATE ESTELAR"
    }
   ],
   "ufc-fight-night-september-13-2025|david martinez|rob font": [
@@ -3565,7 +4404,35 @@
     "title": "#UFCVegas88 Pelea Gratis: Battle vs Fletcher"
    }
   ],
+  "ufc-fight-night-september-26-2026|ailin perez|norma dumont": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "vngEVncKYPA",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-09-27T11:50:46Z",
+    "title": "Norma DUMONT VS Ailín PÉREZ| RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC VEGAS 121 - COMBATE COESTELAR"
+   }
+  ],
+  "ufc-fight-night-september-26-2026|raoni barcelos|raul rosas jr": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "_mKvcvodqj8",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-09-27T12:01:49Z",
+    "title": "Raúl ROSAS JR. VS Raoni BARCELOS | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC VEGAS 121 - COMBATE ESTELAR"
+   }
+  ],
   "ufc-fight-night-september-27-2025|carlos ulberg|dominick reyes": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "mUqfBDSfKuU",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2025-09-28T08:26:30Z",
+    "title": "¡LO MOLIÓ! | CARLOS ULBERG VS DOMINICK REYES | COMBATE ESTELAR - UFC PERTH | RESUMEN Y HIGHLIGHTS"
+   },
    {
     "channel": "@UFCEspanol",
     "id": "9Oco_8WGc88",
@@ -3633,6 +4500,14 @@
   ],
   "ufc-freedom-250|alex pereira|ciryl gane": [
    {
+    "channel": "@EurosportEspaña",
+    "id": "Ku_FGxyTmvA",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-06-15T08:08:33Z",
+    "title": "ALEX PEREIRA VS CIRYL GANE | COMBATE COESTELAR - RESUMEN Y HIGHLIGHTS | UFC WHITE HOUSE"
+   },
+   {
     "channel": "@ufc",
     "id": "ILPWCCLb16E",
     "language": "en",
@@ -3661,6 +4536,16 @@
     "language": "es",
     "publishedAt": "2026-11-04T10:17:41Z",
     "title": "Josh Hokit vs Derrick Lewis - Pelea Completa | Polymarket UFC 334"
+   }
+  ],
+  "ufc-freedom-250|ilia topuria|justin gaethje": [
+   {
+    "channel": "@EurosportEspaña",
+    "id": "9r-aLgeA2N8",
+    "kind": "summary",
+    "language": "es",
+    "publishedAt": "2026-06-15T08:52:06Z",
+    "title": "ILIA TOPURIA VS JUSTIN GAETHJE | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS | UFC WHITE HOUSE"
    }
   ],
   "ufc-freedom-250|mauricio ruffy|michael chandler": [
