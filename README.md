@@ -46,14 +46,14 @@ Al abrir una cartelera, los combates entran de forma escalonada. Las tarjetas se
 
 ## Peleas completas en vídeo
 
-UFC publica en YouTube muchas peleas completas. UFCinfo las encuentra y las enlaza sola cada día en sus cuatro canales oficiales: **UFC** (inglés), **UFC Español**, **UFC Brasil** (portugués) y **UFC Eurasia** (ruso).
+UFC publica en YouTube muchas peleas completas. UFCinfo las encuentra y las enlaza sola cada día en sus cuatro canales oficiales: **UFC** (inglés), **UFC Español**, **UFC Brasil** (portugués) y **UFC Eurasia** (ruso). Además enlaza los **resúmenes de Eurosport España**, que emite UFC en España.
 
-- **Dónde aparecen:** un desplegable discreto «▶ Ver pelea completa» bajo cada combate con vídeo, una marca «▶ N combates en vídeo» en las carteleras que los tienen, la pestaña **Vídeos** de cada luchador y **Vídeos de tus luchadores** en Mi esquina.
+- **Dónde aparecen:** bajo cada combate con vídeo, un desplegable discreto «▶ Ver pelea completa» y, aparte, «▶ Ver resumen» cuando Eurosport tiene su resumen; una marca «▶ N combates en vídeo» en las carteleras que los tienen, la pestaña **Vídeos** de cada luchador y **Vídeos de tus luchadores** en Mi esquina.
 - **Idioma:** si hay varias versiones, primero la del idioma del visitante y botones para cambiar de comentario.
-- **Fiabilidad:** solo se enlaza un vídeo cuando los dos nombres del título son los luchadores del combate, la pelea ya se había celebrado y la duración del vídeo encaja con la de la pelea; en las revanchas decide el número del título («… 2»). Ante la duda no se enlaza. Los vídeos que UFC retira desaparecen solos.
+- **Fiabilidad:** solo se enlaza un vídeo cuando los dos nombres del título son los luchadores del combate, la pelea ya se había celebrado y la duración del vídeo encaja con la de la pelea; en las revanchas decide el número del título («… 2»). Un resumen se enlaza a la velada de las dos semanas anteriores a su publicación. Ante la duda no se enlaza. Los vídeos que UFC retira desaparecen solos.
 - **Privacidad:** el reproductor (`youtube-nocookie.com`) solo se carga al pulsar el botón; cerrar el desplegable detiene el vídeo.
 
-A 28 de noviembre de 2026 hay **439 vídeos de 287 combates**. Detalles técnicos y diagnóstico en [publicación](docs/PUBLICACION.md).
+A 28 de noviembre de 2026 hay **533 vídeos de 351 combates**: 439 peleas completas y 94 resúmenes. Detalles técnicos y diagnóstico en [publicación](docs/PUBLICACION.md).
 
 ## Pick’em y ranking por puntos
 
@@ -76,7 +76,7 @@ La web combina un catálogo de perfiles con copias de datos que actualizan tarea
 | Información | Fuente y funcionamiento |
 | --- | --- |
 | **Temporadas anteriores** | Las carteleras completas de **2023, 2024 y 2025** (eventos numerados, Fight Night y especiales, con resultados y carteles) se importaron de UFC.com y quedan en un archivo que la web carga al elegir la temporada. Alimentan también el historial de cada luchador y su forma reciente. |
-| **Vídeos de peleas** | API de YouTube (clave gratuita) sobre los canales oficiales de UFC; véase [Peleas completas en vídeo](#peleas-completas-en-vídeo). |
+| **Vídeos de peleas** | API de YouTube (clave gratuita) sobre los canales oficiales de UFC y el de Eurosport España; véase [Peleas completas en vídeo](#peleas-completas-en-vídeo). |
 | **Eventos y resultados** | El calendario y las fichas públicas de UFC.com descubren las próximas veladas y actualizan sus cruces y carteles; el historial disponible se conserva. Una comprobación adicional en UFC.com verifica los resultados recientes. Incluye cartelera principal, preliminares y preliminares previas cuando están publicadas. No utiliza APIs de pago. |
 | **Horarios de las veladas** | Las páginas públicas de UFC proporcionan los inicios oficiales de los bloques de todas las próximas veladas del calendario oficial. Cada combate muestra una franja estimada, claramente identificada. |
 | **Rankings** | Se consultan las clasificaciones publicadas en UFC.com. |
@@ -109,7 +109,7 @@ Los horarios se interpretan en **Europe/Madrid**, con el cambio de hora de veran
 | Reintento condicional tras una velada | **10:10 y 12:10**, para eventos de las últimas 48 horas con resultados o perfiles pendientes. Si todo está al día, no consulta fuentes. | cron-job.org, con respaldo de GitHub entre las 10:00 y las 14:00 |
 | Vigilancia de automatizaciones | **09:45 y 15:45**, además de cada tres horas en GitHub. | cron-job.org y GitHub |
 | Comprobación de la web y de la base de datos | Cada **15 minutos**, con aviso por email si falla. | cron-job.org |
-| Vídeos de peleas completas | Cada día a las **07:37** (08:37 en horario de verano); un retraso de GitHub solo aplaza los vídeos nuevos. | Programación de GitHub |
+| Vídeos de peleas completas y resúmenes | Cada día a las **07:37** (08:37 en horario de verano); un retraso de GitHub solo aplaza los vídeos nuevos. | Programación de GitHub |
 | Búsqueda de rumores | **En pausa** (véase [Cómo se tratan los rumores](#cómo-se-tratan-los-rumores)). La retirada de rumores confirmados por UFC.com sigue activa. | — |
 | Lectura de las copias publicadas desde la web | Al abrir la página y aproximadamente cada **cinco minutos** para los principales feeds. | Navegador |
 
@@ -156,7 +156,7 @@ Documentación revisada a **28 de noviembre de 2026**. El estado distingue funci
 | **Actualización tras una velada** | Parcialmente validada; parche y reintento de las 10:00 implementados. | Comprobar en la próxima velada que resultados, récords y estadísticas se completan, y que la cartelera sigue visible si la fuente se retrasa. |
 | **Incorporación de nuevos eventos** | Validada el 18 de noviembre de 2026: el calendario oficial de UFC incorporó automáticamente tres veladas nuevas (5 de diciembre, 23 de enero y 13 de febrero) y verificó las 8 próximas. | — |
 | **Perfiles de luchadores nuevos** | Validada el 25 de noviembre de 2026 con pruebas reales: los participantes de próximas veladas y los clasificados sin ficha se añaden solos desde UFC.com, sin duplicados. | Ver el primer debutante real que llegue sin ficha. |
-| **Vídeos de peleas** | Validada el 28 de noviembre de 2026: los cuatro canales oficiales se leen a diario y se revisaron a mano los emparejados (revanchas, nombres transliterados y duraciones). | Ver cómo se añaden los vídeos de la próxima velada. |
+| **Vídeos de peleas** | Validada el 28 de noviembre de 2026: los cuatro canales oficiales y Eurosport España se leen a diario y se revisaron a mano los emparejados (revanchas, nombres transliterados y duraciones). | Ver cómo se añaden los vídeos de la próxima velada. |
 | **Horarios por bloque** | Consulta oficial y cálculo de estimaciones implementados para todas las próximas veladas del calendario de UFC. | Seguir verificando cambios de horario y de orden antes de cada evento. |
 
 Que una tarea termine sin errores no garantiza que el proveedor ya haya publicado toda la información. La fase de automatización se dará por cerrada cuando estos tres procesos estén comprobados con casos reales.
