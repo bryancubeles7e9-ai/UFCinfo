@@ -62,6 +62,16 @@ class FightVideoTests(unittest.TestCase):
         self.assertEqual(find('Poirier vs Gaethje | FULL FIGHT', 9), 'ufc-291')
         self.assertIsNone(find('Poirier vs Gaethje | FULL FIGHT', 3))                   # Shorter than the fight.
 
+    def test_older_rematch_numbers_are_dropped(self):
+        bouts = [{'event': 'ufc-318', 'number': 318, 'date': '2025-07-20T03:00:00+00:00', 'red': 'Max Holloway', 'blue': 'Dustin Poirier', 'round': '5', 'time': '4:44'}]
+        guesses = []
+        for video, title in [('v3', 'Max Holloway vs Dustin Poirier 3 | FULL FIGHT | UFC 326'), ('v2', '#UFC329 Pelea Gratis: Holloway vs. Poirier 2')]:
+            bout, number = m.match_details(title, LATER, bouts, 28 * 60)
+            self.assertEqual(bout['event'], 'ufc-318')
+            guesses.append((video, bout, number))
+        self.assertEqual(m.settle_rematches(guesses), {'v2'})       # Their second fight was in 2019.
+        self.assertEqual(m.settle_rematches(guesses[1:]), set())    # Alone, nothing contradicts it.
+
     def test_names_must_really_match(self):
         bouts = [
             {'event': 'nf-apr-2024', 'number': None, 'date': '2024-04-28T00:00:00+00:00', 'red': 'Ariane da Silva', 'blue': 'Karine Silva'},

@@ -28,7 +28,7 @@ TARGET = ROOT / 'assets/data/fight-videos.json'
 API = 'https://www.googleapis.com/youtube/v3/'
 SINCE = '2023-01-01'
 # Official UFC channels (handle → language of the commentary).
-CHANNELS = {'@ufc': 'en', '@UFCEspanol': 'es', '@UFCBrasil': 'pt', '@UFCEurasia': 'ru'}
+CHANNELS = {'@ufc': 'en', '@UFCEspanol': 'es', '@ufcbr': 'pt', '@UFCEurasia': 'ru'}
 
 FULL_FIGHT = re.compile(r'free fight|full fight|pelea completa|pelea gratis|luta completa|luta gr[aá]tis|luta gratuita|combate completo|lucha completa|полный бой|бой полностью|бесплатный бой', re.I)
 NOT_A_FIGHT = re.compile(r'highlight|preview|press|conference|interview|entrevista|weigh|pesaje|faceoff|face off|reacts|react|breakdown|embedded|countdown|every finish|best of|top \d|compilation|mejores|melhores|лучш|подборк|трейлер|trailer', re.I)
@@ -154,23 +154,28 @@ def pair(bout):
 
 
 def match(title, published, bouts, duration=None):
+    """The bout a full-fight video shows, or None (see match_details)."""
+    return match_details(title, published, bouts, duration)[0]
+
+
+def match_details(title, published, bouts, duration=None):
     """The bout a full-fight video shows, or None when it is not a full fight or not unambiguous.
 
     duration (seconds) rules out a meeting whose length does not fit the video."""
     if not FULL_FIGHT.search(title) or NOT_A_FIGHT.search(title):
-        return None
+        return None, None
     parsed = sides(title)
     if not parsed:
-        return None
+        return None, None
     left, right, sequel = parsed
     ru = bool(re.search('[а-яё]', title.lower()))
     candidates = [b for b in bouts if b['date'] < published
                   and ((is_fighter(left, b['red'], ru) and is_fighter(right, b['blue'], ru))
                        or (is_fighter(left, b['blue'], ru) and is_fighter(right, b['red'], ru)))]
     if not candidates:
-        return None
+        return None, None
     if len({pair(b) for b in candidates}) > 1:
-        return None
+        return None, None
     if sequel:
         # «Pereira vs Ankalaev 2»: the second meeting, counting from the first UFCinfo knows (2023 onwards). When the
         # number is higher than the meetings known, earlier ones are missing: only the latest can be the one, and
@@ -179,15 +184,15 @@ def match(title, published, bouts, duration=None):
         if sequel <= len(meetings):
             chosen = meetings[sequel - 1]
             if chosen not in candidates:
-                return None
-            return chosen if fits(chosen, duration) else None
+                return None, None
+            return (chosen, None) if fits(chosen, duration) else (None, None)
         candidates = [b for b in candidates if b is meetings[-1] and fight_seconds(b)]
         if not candidates or not duration or not fits(candidates[0], duration, STRICT_INTRO_SECONDS):
-            return None
-        return candidates[0]
+            return None, None
+        return candidates[0], sequel    # A guess: checked against the other titles of the pair in settle_rematches.
     candidates = [b for b in candidates if fits(b, duration)]
     if not candidates:
-        return None
+        return None, None
     numbers = set(re.findall(r'ufc\s*(\d{3})', plain(title)))
     if numbers:
         numbered = [b for b in candidates if str(b['number']) in numbers]
@@ -195,8 +200,19 @@ def match(title, published, bouts, duration=None):
     # Rematch without a number: the most recent meeting before the video.
     candidates.sort(key=lambda b: b['date'], reverse=True)
     if len(candidates) > 1 and candidates[0]['date'][:10] == candidates[1]['date'][:10] and candidates[0]['event'] != candidates[1]['event']:
-        return None
-    return candidates[0]
+        return None, None
+    return candidates[0], None
+
+
+def settle_rematches(guesses):
+    """Rematch numbers above the meetings UFCinfo knows (earlier ones were before 2023) only point to the latest known
+    meeting when no title of the same pair gives that meeting a higher number: if «Holloway vs Poirier 3» is UFC 318,
+    «Holloway vs Poirier 2» is an older fight. guesses: [(video id, bout, number)]. Returns the ids to drop."""
+    highest = {}
+    for _, bout, number in guesses:
+        key = (bout['event'], pair(bout))
+        highest[key] = max(highest.get(key, 0), number)
+    return {video for video, bout, number in guesses if number < highest[(bout['event'], pair(bout))]}
 
 
 def api(path, key, **params):
@@ -289,7 +305,7 @@ def main():
         return 0
     state = read_state()
     bouts = load_bouts()
-    channels, found, scanned, possible = {}, {}, 0, []
+    channels, found, scanned, possible, guesses = {}, {}, 0, [], []
     for handle, language in CHANNELS.items():
         info = channel(handle, key)
         if not info:
@@ -323,7 +339,9 @@ def main():
     for video, language, handle in possible:
         if video['id'] not in lengths:
             continue
-        bout = match(video['title'], video['publishedAt'], bouts, lengths[video['id']])
+        bout, guessed = match_details(video['title'], video['publishedAt'], bouts, lengths[video['id']])
+        if guessed:
+            guesses.append((video['id'], bout, guessed))
         if not bout:
             rough = match(video['title'], video['publishedAt'], bouts)
             if rough and fight_seconds(rough):
@@ -335,6 +353,11 @@ def main():
         videos = found.setdefault(bout_key(bout['event'], bout['red'], bout['blue']), [])
         if not any(v['id'] == entry['id'] for v in videos):
             videos.append(entry)
+    dropped = settle_rematches(guesses)
+    for video_id in dropped:
+        print(f'  · Descartado: número de revancha anterior a 2023 ({video_id})')
+    found = {bout: [v for v in videos if v['id'] not in dropped] for bout, videos in found.items()}
+    found = {bout: videos for bout, videos in found.items() if videos}
     for video, bout in saved:
         if video['id'] in lengths and not any(v['id'] == video['id'] for v in found.get(bout, [])):
             found.setdefault(bout, []).append(video)
