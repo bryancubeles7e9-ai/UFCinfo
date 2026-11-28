@@ -18,6 +18,12 @@ def fight(red, blue, outcome='red'):
             f'<div class="method">KO/TKO</div><div class="round">2</div><div class="time">1:00</div></div>')
 
 
+def no_contest_fight(red, blue, method):
+    return (f'<div class="c-listing-fight"><div class="c-listing-fight__corner--red"></div><div class="c-listing-fight__corner--blue"></div>'
+            f'<div class="c-listing-fight__corner-name--red">{red}</div><div class="c-listing-fight__corner-name--blue">{blue}</div>'
+            f'<div class="method">{method}</div><div class="round">1</div><div class="time">3:13</div></div>')
+
+
 def page(when, main, prelims=()):
     stamp = int(datetime(*when, tzinfo=timezone.utc).timestamp())
     return (f'<div class="c-hero__headline-suffix" data-timestamp="{stamp}"></div>'
@@ -50,6 +56,15 @@ class HistoryYearTests(unittest.TestCase):
         self.assertEqual(missing, 365 - 35)
         self.assertEqual(m.check_season(events, 2025), [])
         self.assertTrue(m.check_season(events[:10], 2025))   # Too few cards: nothing is written.
+
+    def test_no_contest_told_by_the_method(self):
+        event = m.parse_event(page((2025, 10, 25, 20), [no_contest_fight('Tom Aspinall', 'Ciryl Gane', 'Could Not Continue'),
+                                                        no_contest_fight('Ana', 'Bea', 'Overturned'),
+                                                        no_contest_fight('Cris', 'Dani', '')]), 'ufc-321', 2025)
+        self.assertEqual([(b['red'], b['result']) for b in event['bouts']], [('Tom Aspinall', 'nc'), ('Ana', 'nc')])
+        self.assertEqual(event['incomplete'], 1)   # No method shown: still left out.
+        self.assertEqual(event['event']['subtitle'], 'Tom Aspinall vs Ciryl Gane')
+        self.assertEqual(event['event']['bouts'][0]['outcome'], 'Sin resultado (No contest)')
 
     def test_archive_keeps_other_seasons(self):
         import tempfile

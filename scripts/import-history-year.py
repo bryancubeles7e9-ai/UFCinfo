@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 import importlib.util
 import json
+import re
 from pathlib import Path
 import sys
 from urllib.error import HTTPError
@@ -34,6 +35,7 @@ posters = importlib.util.module_from_spec(poster_spec)
 poster_spec.loader.exec_module(posters)
 
 
+NO_CONTEST = re.compile(r'could not continue|overturned|no contest', re.I)
 NOTES = []   # Why numbered cards were skipped, printed at the end (they should all exist).
 
 
@@ -96,6 +98,10 @@ def parse_event(page, slug, year):
                 wins = [bool(c and c[0].find('c-listing-fight__outcome--win')) for c in corners]
                 draw = bool(fight.find('c-listing-fight__outcome--draw'))
                 no_contest = bool(fight.find('c-listing-fight__outcome--nc'))
+                # UFC.com marks no winner in no contests; the method says it («Could Not Continue» after an
+                # accidental foul, «Overturned» when a result was later changed to a no contest).
+                if not (any(wins) or draw or no_contest) and NO_CONTEST.search(html.first(fight, 'method') or ''):
+                    no_contest = True
                 if not red or not blue or red == blue or sum(wins) > 1 or not (any(wins) or draw or no_contest):
                     incomplete += 1
                     # What the page shows for this bout, to adapt the reader if UFC marks it another way.
