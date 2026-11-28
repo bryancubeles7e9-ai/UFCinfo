@@ -4,6 +4,7 @@ import {enterEventBouts, pulseSharedBout, transitionEventList, revealBoutWinner}
 import {boutShareKey, boutShareUrl, parseBoutLink, resolveBoutLink} from './bout-links.js';
 import {parseSharePath, fighterIdFromSlug, fighterPath, eventPath, pathSlug, shareUrl, shareLink} from './share-paths.js';
 import {renderHomeHero} from './home-hero.js';
+import { previousVisit, recordVisit, followedFocus, makeItYours, sinceLastVisit, pickemPanel, fightOfTheDay, getReady } from "./home-feed.js";
 import {initializeClientErrors, initializeRestartNotice, registerUpdatingPage, initializeOfflineNotice } from './client-errors.js';
 initializeClientErrors();
 initializeRestartNotice();
@@ -285,13 +286,7 @@ async function copyBoutLink(button) {
   }
 }
 function renderOverview() {
-  $("#fighter-count").textContent = String(directoryFighters.length).padStart(2, "0");
   $("#home-legends").innerHTML = dailyLegends(directoryFighters.filter(isLegend)).map(f => legendCard(f, followButton(f, true))).join("");
-  $("#event-count").textContent = String(availableOfficialEvents().length).padStart(
-    2,
-    "0",
-  );
-  $("#pick-count").textContent = String(store.state.favorites.length).padStart(2, "0");
   const official = availableOfficialEvents();
   const future = official.filter(e => isUpcomingEvent(e) && !isAwaitingResults(e)).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
   const later = future.slice(1,3);
@@ -307,7 +302,45 @@ function renderOverview() {
     .slice(0, 3)
     .map(fighterCard)
     .join("");
+  renderHomeFeed();
 }
+// «Para ti»: the home blocks that follow each visitor (see home-feed.js). The video list and the archived seasons load
+// once the page is idle; until then the blocks that need them wait.
+const homeVisit = previousVisit();
+let homeMediaRequested = false, homeFeedFrame = 0;
+function upcomingHomeEvents() {
+  return availableOfficialEvents().filter(e => isUpcomingEvent(e) && !isAwaitingResults(e))
+    .sort((a, b) => (a.status === "live" ? -1 : 0) - (b.status === "live" ? -1 : 0) || Date.parse(a.date) - Date.parse(b.date));
+}
+function homeCandidates(upcoming) {
+  const names = [...rankingCategories.filter(c => !c.id.startsWith("p4p")).map(c => c.champion).filter(Boolean),
+    ...(upcoming[0]?.bouts.slice(0, 3).flatMap(b => [b.red, b.blue]) || [])];
+  return [...new Map(names.map(directoryFighterByName).filter(f => f && !isLegend(f)).map(f => [f.id, f])).values()].slice(0, 12);
+}
+function renderHomeFeed() {
+  const box = $("#home-for-you");
+  if (!box || box.querySelector(".bout-video-player:not([hidden])")) return;   // Never interrupt a video that is playing.
+  const favorites = store.state.favorites, upcoming = upcomingHomeEvents(), events = historyEvents();
+  const media = fightVideosLoaded() && archiveLoaded();
+  const daily = media ? fightOfTheDay({events, favorites, nextEvent: upcoming[0]}) : {html: "", item: null};
+  box.innerHTML = [
+    favorites.length ? "" : makeItYours({candidates: homeCandidates(upcoming), followButton: f => followButton(f, true)}),
+    favorites.length || homeVisit ? sinceLastVisit({previous: homeVisit, events, upcoming, favorites}) : "",
+    pickemPanel(pickem.summary()),
+    daily.html,
+    media ? getReady({events, nextEvent: upcoming[0], skip: daily.item}) : "",
+  ].join("");
+  recordVisit(availableOfficialEvents().map(e => e.id));
+  if (!media && !homeMediaRequested) {
+    homeMediaRequested = true;
+    const load = () => Promise.all([fightVideosLoaded() || loadFightVideos(), archiveLoaded() || loadEventArchive()]).then(renderHomeFeed);
+    if (window.requestIdleCallback) requestIdleCallback(load, {timeout: 2500}); else setTimeout(load, 800);
+  }
+}
+document.addEventListener("ufcinfo:pickem-changed", () => {
+  cancelAnimationFrame(homeFeedFrame);
+  homeFeedFrame = requestAnimationFrame(renderHomeFeed);
+});
 const catalogPagination = createCatalogPagination(24);
 let legendWingFilter = 'all';
 function renderFighters() {
@@ -362,17 +395,18 @@ function renderFighters() {
 }
 let homeHeroHtml = '';
 function renderHomeBanner() {
-  const upcoming = availableOfficialEvents().filter(e => isUpcomingEvent(e) && !isAwaitingResults(e))
-    .sort((a, b) => (a.status === "live" ? -1 : 0) - (b.status === "live" ? -1 : 0) || Date.parse(a.date) - Date.parse(b.date));
-  const event = upcoming[0];
+  const upcoming = upcomingHomeEvents();
+  // Someone the visitor follows fights soon: their bout leads the hero.
+  const focus = upcoming[0]?.status === "live" ? null : followedFocus(store.state.favorites, upcoming);
+  const event = focus?.event || upcoming[0];
   const banner = $("#home-event-banner");
-  const html = renderHomeHero(event, {note:feedNote()});
+  const html = renderHomeHero(event, {note:feedNote(), focus});
   if (html === homeHeroHtml) return; // Identical re-renders would cut the entrance short.
   homeHeroHtml = html;
   const entering = banner.getAnimations?.({subtree:true}).length > 0;
   banner.innerHTML = html;
   // Play the entrance for a new main event (or resume one cut by this render), not on periodic refreshes.
-  const heroKey = event ? `${event.id}|${event.poster || ''}` : '';
+  const heroKey = event ? `${event.id}|${event.poster || ''}|${focus ? boutPinKey(event, focus.bout) : ''}` : '';
   if (entering || banner.dataset.heroKey !== heroKey) enterHomeHero(banner);
   banner.dataset.heroKey = heroKey;
 }

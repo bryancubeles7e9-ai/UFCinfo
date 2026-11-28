@@ -107,6 +107,7 @@ export function initializePickem({getFavoriteIds = () => []} = {}) {
   // Hidden Pick'em does not redraw (feeds and the clock would do it often); it draws when shown.
   let pendingRender = false;
   function render() {
+    document.dispatchEvent?.(new Event('ufcinfo:pickem-changed'));   // The home page shows a summary (see summary()).
     if (root.closest?.('[hidden]')) { pendingRender = true; return; }
     pendingRender = false;
     const event = eventData(), item = current();
@@ -221,5 +222,25 @@ export function initializePickem({getFavoriteIds = () => []} = {}) {
   window.addEventListener('storage',e=>{if(e.key==='ufcinfo-pickem-v1'||e.key===null){local=readPicks(storage);render();}});
   setInterval(tickCountdown,1000);
   document.addEventListener('visibilitychange',tickCountdown);
-  return {render, update(next){events=next;render();refresh();}, animate(){if(pendingRender)render();revealedResults='';revealResults();}};
+  // State of the next event's picks and the points of the last one played, for the home page.
+  function summary() {
+    const nextItem = state?.events.find(item => item.event.id === state.nextEventId) || null;
+    const event = nextItem?.event || nextPickEvent(events);
+    let last = null;
+    if (state?.authenticated) {
+      const played = state.events.filter(item => item.event.status === 'completed' && Object.keys(picksFor(item.event, item.picks)).length)
+        .sort((a, b) => Date.parse(b.event.date) - Date.parse(a.event.date))[0];
+      if (played) {
+        const picks = picksFor(played.event, played.picks), counts = pickSummary(played.event, picks);
+        last = {event: played.event, points: played.event.bouts.reduce((sum, bout) => sum + pickPoints(bout, picks), 0), correct: counts.correct, pending: counts.pending};
+      }
+    }
+    if (!event) return {event: null, last};
+    const saved = state?.authenticated ? (selected === event.id ? draft : nextItem?.picks) : local[event.id];
+    const closesAt = nextItem?.closesAt || closingTime(event);
+    return {event, last, picks: Object.keys(picksFor(event, saved)).length, total: event.bouts.filter(bout => !bout._void).length,
+      closesAt, closed: nextItem ? Boolean(nextItem.closed) || now() >= closesAt : isClosed(event, now()),
+      authenticated: Boolean(state?.authenticated), unsaved: dirty && selected === event.id};
+  }
+  return {render, summary, update(next){events=next;render();refresh();}, animate(){if(pendingRender)render();revealedResults='';revealResults();}};
 }

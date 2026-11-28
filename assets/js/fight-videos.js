@@ -89,3 +89,10 @@ export function playerHTML(eventId, bout, videoId) {
     `title="${esc(`${isSummary(current) ? 'Resumen' : 'Pelea completa'}: ${bout.red} vs ${bout.blue}`)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` +
     `${languages}<p class="data-note">${isSummary(current) ? 'Resumen de Eurosport España en YouTube.' : 'Vídeo oficial de UFC en YouTube.'}</p>`;
 }
+
+// Every linked video with its bout key (for «Desde tu última visita» on the home page).
+export function videoEntries() {
+  if (!videos) return [];
+  return Object.entries(videos).flatMap(([key, list]) => (Array.isArray(list) ? list : []).filter(v => validId(v.id)).map(video => ({key, video})));
+}
+export const isSummaryVideo = video => video?.kind === 'summary';
