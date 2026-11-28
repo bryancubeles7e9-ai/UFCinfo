@@ -82,6 +82,8 @@ class FightVideoTests(unittest.TestCase):
         self.assertEqual(find("Sean O'Malley vs Marlon 'Chito' Vera | FULL FIGHT | UFC 316"), 'ufc-299')
         self.assertEqual(find('Лоик Раджабов vs Абдул-Карим Аль-Сельвади | Полный бой'), 'nf-mar-2024')
         self.assertEqual(find('Маурисио Руффи vs Джеймс Ллонтоп | Полный бой'), 'ufc-309')
+        self.assertEqual(find('Mauricio Ruffy vs James Llontop: Pelea Gratis | UFC Qatar'), 'ufc-309')
+        self.assertEqual(find('Luta Grátis | Mauricio Ruffy x James Llontop'), 'ufc-309')
 
     def test_not_full_fights_or_not_ours(self):
         for title in ['Islam Makhachev vs Dustin Poirier Highlights', 'UFC 308: Topuria vs Holloway Press Conference',

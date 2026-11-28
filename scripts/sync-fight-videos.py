@@ -30,7 +30,7 @@ SINCE = '2023-01-01'
 # Official UFC channels (handle → language of the commentary).
 CHANNELS = {'@ufc': 'en', '@UFCEspanol': 'es', '@UFCBrasil': 'pt', '@UFCEurasia': 'ru'}
 
-FULL_FIGHT = re.compile(r'free fight|full fight|pelea completa|luta completa|combate completo|lucha completa|полный бой|бой полностью|бесплатный бой', re.I)
+FULL_FIGHT = re.compile(r'free fight|full fight|pelea completa|pelea gratis|luta completa|luta gr[aá]tis|luta gratuita|combate completo|lucha completa|полный бой|бой полностью|бесплатный бой', re.I)
 NOT_A_FIGHT = re.compile(r'highlight|preview|press|conference|interview|entrevista|weigh|pesaje|faceoff|face off|reacts|react|breakdown|embedded|countdown|every finish|best of|top \d|compilation|mejores|melhores|лучш|подборк|трейлер|trailer', re.I)
 CYRILLIC = dict(zip('абвгдеёжзийклмнопрстуфхцчшщъыьэюя', ['a','b','v','g','d','e','e','zh','z','i','i','k','l','m','n','o','p','r','s','t','u','f','kh','ts','ch','sh','shch','','y','','e','yu','ya']))
 
@@ -262,6 +262,19 @@ def iso_seconds(text):
     return ((d * 24 + h) * 60 + mi) * 60 + se
 
 
+def suggest_channels(name, key):
+    """Diagnosis for a channel without full fights: other channels with that name (one search, 100 units)."""
+    found = api('search', key, part='snippet', type='channel', q=name, maxResults=6).get('items', [])
+    ids = [item['snippet']['channelId'] for item in found]
+    if not ids:
+        return
+    data = api('channels', key, part='snippet,statistics', id=','.join(ids)).get('items', [])
+    print(f'  Canales parecidos a «{name}»:')
+    for item in data:
+        print(f"    · {item['snippet'].get('customUrl', '?')} — {item['snippet']['title']} — "
+              f"{item.get('statistics', {}).get('subscriberCount', '?')} suscriptores, {item.get('statistics', {}).get('videoCount', '?')} vídeos")
+
+
 def read_state():
     try:
         return json.loads(TARGET.read_text())
@@ -286,6 +299,7 @@ def main():
         print(f"Canal {handle}: {info['title']}")
         full = 0
         samples = []
+        start = scanned
         for video in uploads(info['uploads'], key):
             scanned += 1
             if FULL_FIGHT.search(video['title']) and not NOT_A_FIGHT.search(video['title']) and sides(video['title']):
@@ -293,7 +307,9 @@ def main():
                 full += 1
             elif re.search(r'\b(?:vs\.?|x)\b', video['title'], re.I) and len(samples) < 12:
                 samples.append(video['title'])
-        print(f"  {full} posibles peleas completas en {handle}")
+        print(f"  {scanned - start} vídeos desde {SINCE}; {full} posibles peleas completas en {handle}")
+        if '--dry-run' in sys.argv and not full:
+            suggest_channels(info['title'], key)
         if '--dry-run' in sys.argv and samples:
             print('  Otros títulos con «vs» (no reconocidos como pelea completa):')
             for title in samples:

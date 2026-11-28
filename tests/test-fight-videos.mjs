@@ -6,7 +6,7 @@ const videos = await import('../assets/js/fight-videos.js');
 const i18n = await import('../assets/js/i18n.js');
 
 // Same key as scripts/sync-fight-videos.py for awkward names.
-const names = [['ufc-306', "Sean O'Malley", 'Merab Dvalishvili'], ['e', 'José Souza', 'Jonny Parsons'], ['ufc-311', 'Islam Makhachev', 'Renato Moicano']];
+const names = [['ufc-306', "Sean O'Malley", 'Merab Dvalishvili'], ['e', 'José Souza', 'Jonny Parsons'], ['ufc-311', 'Islam Makhachev', 'Renato Moicano'], ['f', 'Jan Błachowicz', 'Navajo Stirling'], ['g', 'Uroš Medić', 'Jiří Procházka'], ['h', 'Mateusz Rębecki', 'Søren Ø']];
 const python = JSON.parse(execFileSync('python3', ['-c', `
 import importlib.util, json, sys
 s = importlib.util.spec_from_file_location('v', 'scripts/sync-fight-videos.py'); m = importlib.util.module_from_spec(s); s.loader.exec_module(m)

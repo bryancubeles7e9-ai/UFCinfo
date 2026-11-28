@@ -8,7 +8,8 @@ let videos = null;
 let loading = null;
 
 // Same key as the detector: event + both names without accents, apostrophes or punctuation, sorted.
-const plain = name => String(name).toLowerCase().replace(/['’`´]/g, '').normalize('NFKD').replace(/[̀-ͯ]/g, '')
+// Like Python's NFKD + ascii('ignore'): accents go, and letters without an ASCII form (ł, ø, đ) are dropped.
+const plain = name => String(name).toLowerCase().replace(/['’`´]/g, '').normalize('NFKD').replace(/[^\x00-\x7f]/g, '')
   .replace(/[^a-z0-9]+/g, ' ').trim();
 export const boutVideoKey = (eventId, red, blue) => `${eventId}|${[plain(red), plain(blue)].sort().join('|')}`;
 
