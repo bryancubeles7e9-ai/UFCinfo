@@ -276,6 +276,9 @@ def save_event_poster(event, page, image_dir, read_public=public_bytes):
         return
     url, alt = parser.poster
     if not poster_matches_card(url, event):
+        # Art for a fight that fell through: show no poster rather than the wrong one.
+        if event.get('posterSource') == url:
+            event.update(poster=None, posterSource=None, posterAlt=None)
         return
     target = image_dir / f"{event['id']}.jpg"
     if event.get('posterSource') != url or not target.is_file() or not target.stat().st_size:

@@ -389,9 +389,9 @@ export const officialEvents = [
         "section": "prelims"
       }
     ],
-    "poster": "assets/images/events/ufc-fight-night-november-07-2026.jpg",
-    "posterAlt": "UFC welterweights Gabriel Bonfim and Sean Brady side by side over a red and black background",
-    "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2026-08/110726-ufc-fight-night-bonfim-vs-brady-TEMP-HERO.jpg?h=d1cb525d&itok=vmUARwy5",
+    "poster": null,
+    "posterAlt": null,
+    "posterSource": null,
     "dataSource": "UFCalendar",
     "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-november-07-2026",
     "scheduleCheckedAt": "2026-10-20T11:44:05.063105+00:00"

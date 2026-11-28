@@ -2601,33 +2601,11 @@
           "method": "KO/TKO",
           "round": "1",
           "time": "4:16"
-        },
-        {
-          "section": "prelims",
-          "red": "Mantas Kondratavicius",
-          "blue": "Andre Petroski",
-          "division": "Middleweight",
-          "winner": "Andre Petroski",
-          "outcome": null,
-          "method": "KO/TKO",
-          "round": "2",
-          "time": "4:39"
-        },
-        {
-          "section": "prelims",
-          "red": "Jonny Parsons",
-          "blue": "Jose Souza",
-          "division": "Welterweight",
-          "winner": "Jose Souza",
-          "outcome": null,
-          "method": "KO/TKO",
-          "round": "1",
-          "time": "4:16"
         }
       ],
-      "poster": "assets/images/events/ufc-fight-night-november-07-2026.jpg",
-      "posterAlt": "UFC welterweights Gabriel Bonfim and Sean Brady side by side over a red and black background",
-      "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2026-08/110726-ufc-fight-night-bonfim-vs-brady-TEMP-HERO.jpg?h=d1cb525d&itok=vmUARwy5",
+      "poster": null,
+      "posterAlt": null,
+      "posterSource": null,
       "dataSource": "Cito",
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-november-07-2026",
       "scheduleCheckedAt": "2026-10-20T11:44:05.063105+00:00",
