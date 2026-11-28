@@ -15,7 +15,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-december-13-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Brandon Royval",
@@ -165,7 +165,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-323",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Merab Dvalishvili",
@@ -337,7 +337,7 @@
      "location": "ABHA Arena, Doha Qatar",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-22-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Arman Tsarukyan",
@@ -509,7 +509,7 @@
      "location": "Madison Square Garden, New York United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-322",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Jack Della Maddalena",
@@ -681,7 +681,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-08-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Gabriel Bonfim",
@@ -831,7 +831,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-01-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Steve Garcia",
@@ -986,14 +986,25 @@
      "number": 321,
      "eventKind": "numbered",
      "title": "UFC 321",
-     "subtitle": "Virna Jandiroba vs Mackenzie Dern",
+     "subtitle": "Tom Aspinall vs Ciryl Gane",
      "status": "completed",
      "date": "2025-10-25T18:00:00+00:00",
      "location": "Etihad Arena, Yas Island/Yas West United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-321",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
+      {
+       "red": "Tom Aspinall",
+       "blue": "Ciryl Gane",
+       "section": "main",
+       "division": "Heavyweight Title Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "1",
+       "time": "4:35"
+      },
       {
        "red": "Virna Jandiroba",
        "blue": "Mackenzie Dern",
@@ -1142,7 +1153,7 @@
      "location": "Rogers Arena, Vancouver Canada",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-18-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Reinier de Ridder",
@@ -1303,7 +1314,7 @@
      "location": "Farmasi Arena, Rio de Janeiro Brazil",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-11-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Charles Oliveira",
@@ -1453,7 +1464,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-320",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Magomed Ankalaev",
@@ -1625,7 +1636,7 @@
      "location": "RAC Arena, Perth Australia",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-27-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Carlos Ulberg",
@@ -1775,7 +1786,7 @@
      "location": "Frost Bank Center, San Antonio United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-13-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Diego Lopes",
@@ -1888,6 +1899,17 @@
        "time": "5:00"
       },
       {
+       "red": "Zachary Reese",
+       "blue": "Sedriques Dumas",
+       "section": "prelims",
+       "division": "Middleweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "1",
+       "time": "0:51"
+      },
+      {
        "red": "Alessandro Costa",
        "blue": "Alden Coria",
        "section": "prelims",
@@ -1936,7 +1958,7 @@
      "location": "Accor Arena, Paris France",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-06-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Nassourdine Imavov",
@@ -2097,7 +2119,7 @@
      "location": "Shanghai Indoor Stadium, Xuhui District China",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-23-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Johnny Walker",
@@ -2247,7 +2269,7 @@
      "location": "United Center, Chicago United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-319",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Dricus Du Plessis",
@@ -2397,7 +2419,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-09-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Roman Dolidze",
@@ -2547,7 +2569,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-02-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Tatsuro Taira",
@@ -2697,7 +2719,7 @@
      "location": "Etihad Arena, Yas Island/Yas West United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-26-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Robert Whittaker",
@@ -2847,7 +2869,7 @@
      "location": "Smoothie King Center, New Orleans United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-318",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Max Holloway",
@@ -3019,7 +3041,7 @@
      "location": "Bridgestone Arena, Nashville United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-12-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Derrick Lewis",
@@ -3169,7 +3191,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-317",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Ilia Topuria",
@@ -3308,7 +3330,7 @@
      "location": "Baku Crystal Hall, Baku Azerbaijan",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-21-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Jamahal Hill",
@@ -3397,6 +3419,50 @@
        "method": "Decision - Unanimous",
        "round": "3",
        "time": "5:00"
+      },
+      {
+       "red": "Daria Zhelezniakova",
+       "blue": "Melissa Mullins",
+       "section": "prelims",
+       "division": "Women's Bantamweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
+       "red": "Irina Alekseeva",
+       "blue": "Klaudia Syguła",
+       "section": "prelims",
+       "division": "Women's Bantamweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
+       "red": "Tagir Ulanbekov",
+       "blue": "Azat Maksum",
+       "section": "prelims",
+       "division": "Flyweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
+       "red": "Hamdy Abdelwahab",
+       "blue": "Mohammed Usman",
+       "section": "prelims",
+       "division": "Heavyweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-june-21-2025.jpg",
@@ -3414,7 +3480,7 @@
      "location": "State Farm Arena, Atlanta United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-14-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Kamaru Usman",
@@ -3481,6 +3547,17 @@
        "method": "Decision - Unanimous",
        "round": "3",
        "time": "5:00"
+      },
+      {
+       "red": "Paul Craig",
+       "blue": "Rodolfo Bellato",
+       "section": "prelims",
+       "division": "Light Heavyweight Bout",
+       "winner": null,
+       "outcome": "Sin resultado (No contest)",
+       "method": "Could Not Continue",
+       "round": "1",
+       "time": "4:59"
       },
       {
        "red": "Michael Chiesa",
@@ -3564,7 +3641,7 @@
      "location": "Prudential Center, Newark United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-316",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Merab Dvalishvili",
@@ -3725,7 +3802,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-31-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Mateusz Gamrot",
@@ -3842,7 +3919,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-17-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Gilbert Burns",
@@ -3981,7 +4058,7 @@
      "location": "Bell Centre, Montréal Canada",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-315",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Belal Muhammad",
@@ -4131,7 +4208,7 @@
      "location": "Wells Fargo Arena, Des Moines United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-03-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Cory Sandhagen",
@@ -4281,7 +4358,7 @@
      "location": "T-Mobile Center, Kansas City United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-26-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Ian Machado Garry",
@@ -4453,7 +4530,7 @@
      "location": "Kaseya Center, Miami United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-314",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Alexander Volkanovski",
@@ -4614,7 +4691,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-05-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Josh Emmett",
@@ -4764,7 +4841,7 @@
      "location": "Arena CDMX, México D.F. Mexico",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-29-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Brandon Moreno",
@@ -4914,7 +4991,7 @@
      "location": "The O2, London United Kingdom",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-22-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Leon Edwards",
@@ -5075,7 +5152,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-15-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Marvin Vettori",
@@ -5236,7 +5313,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-313",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Alex Pereira",
@@ -5364,7 +5441,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-01-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Manel Kape",
@@ -5492,7 +5569,7 @@
      "location": "Climate Pledge Arena, Seattle United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-22-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Henry Cejudo",
@@ -5642,7 +5719,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-15-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Jared Cannonier",
@@ -5792,7 +5869,7 @@
      "location": "Afterpay Arena, Sydney Olympic Park Australia",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-312",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Dricus Du Plessis",
@@ -5942,7 +6019,7 @@
      "location": "anb Arena, Riyadh Saudi Arabia",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-01-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Israel Adesanya",
@@ -6031,6 +6108,39 @@
        "method": "KO/TKO",
        "round": "1",
        "time": "2:01"
+      },
+      {
+       "red": "Jasmine Jasudavicius",
+       "blue": "Mayra Bueno Silva",
+       "section": "prelims",
+       "division": "Women's Flyweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
+       "red": "Bogdan Grad",
+       "blue": "Lucas Alexander",
+       "section": "prelims",
+       "division": "Featherweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
+      },
+      {
+       "red": "Hamdy Abdelwahab",
+       "blue": "Jamal Pogues",
+       "section": "prelims",
+       "division": "Heavyweight Bout",
+       "winner": null,
+       "outcome": "Resultado no publicado por UFC",
+       "method": "",
+       "round": "",
+       "time": ""
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-february-01-2025.jpg",
@@ -6048,7 +6158,7 @@
      "location": "Intuit Dome, Inglewood United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-311",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Islam Makhachev",
@@ -6209,7 +6319,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-january-11-2025",
-     "checkedAt": "2026-11-27",
+     "checkedAt": "2026-11-28",
      "bouts": [
       {
        "red": "Mackenzie Dern",
