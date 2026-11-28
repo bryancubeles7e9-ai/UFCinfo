@@ -73,6 +73,10 @@
 .profile-history-result { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:10px; font-size:12px; color:var(--muted); }
 .profile-history-result small { display:block; flex-basis:100%; }
 .profile-videos .bout-video { margin-top:12px; }
+.following-videos { margin-top:24px; }
+.following-video-list { margin:8px 0 12px; }
+.following-video-list li:first-child { padding-top:8px; }
+.following-videos-more { margin-bottom:8px; }
 .profile-empty { padding:24px; background:var(--surface-2); border-radius:8px; color:var(--muted); line-height:1.7; }
 @media (max-width:850px) {
  .fighter-row { grid-template-columns:minmax(180px,1.4fr) minmax(120px,1fr) 80px 44px; gap:12px; padding:12px; }

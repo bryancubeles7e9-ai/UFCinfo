@@ -28,7 +28,7 @@ import { getLocale, initializeLanguage, translate } from "./i18n.js";
 import { initializeUnits } from "./units.js";
 import { initializeHeaderFit } from "./header-fit.js";
 import { loadFightHistory, historyReady, recentForm, formChips } from "./recent-form.js";
-import { boutVideoBlock, eventVideoFlag, loadFightVideos, fightVideosLoaded, playerHTML } from "./fight-videos.js";
+import { boutVideoBlock, eventVideoFlag, loadFightVideos, fightVideosLoaded, playerHTML, videosFor } from "./fight-videos.js";
 import { spoilersEnabled, setSpoilersEnabled, revealResult, resultHidden, hiddenResult } from "./spoilers.js";
 import { initializeAccount } from "./account.js";
 import { eventCalendar } from "./calendar.js";
@@ -443,12 +443,42 @@ function renderSaved() {
   $("#saved-fighters").innerHTML = activity.fighters.length ? activity.fighters.map(f => followingFighterCard(f, activity, rankingCategories)).join("") : empty("Tu esquina está vacía. Añade un luchador para seguir sus próximos combates.");
   $("#following-upcoming").innerHTML = activity.upcoming.length ? activity.upcoming.map(item => followingBoutCard(item, false, pinnedKey)).join("") : empty(activity.fighters.length ? "Tus luchadores no tienen próximos combates anunciados en las carteleras disponibles." : "Sigue a tus luchadores favoritos para crear tu agenda de combates.");
   $("#following-recent").innerHTML = activity.recent.length ? activity.recent.slice(0, 6).map(item => followingBoutCard(item, true, pinnedKey)).join("") : empty(activity.fighters.length ? "No hay combates recientes de tus luchadores en el historial disponible." : "Aquí verás los resultados disponibles de los luchadores que sigues.");
+  renderFollowingVideos();
   const select = $("#follow-fighter"), selected = select.value;
   const options = directoryFighters.filter(f => !store.state.favorites.includes(f.id)).sort((a, b) => fullName(a).localeCompare(fullName(b), "es"));
   select.innerHTML = options.length ? options.map(f => `<option value="${esc(f.id)}">${esc(fullName(f))} · ${esc(f.division)}</option>`).join("") : '<option value="">Ya sigues a todos los luchadores</option>';
   if (options.some(f => f.id === selected)) select.value = selected;
   select.disabled = $("#follow-selected").disabled = !options.length;
 }
+// «Vídeos de tus luchadores»: full fights of the followed fighters, every season since 2023, newest first.
+// The archive and the video list load the first time «Mi esquina» is shown with someone followed.
+let followingVideosExpanded = false;
+function renderFollowingVideos({force = false} = {}) {
+  const panel = $("#following-videos-panel"), box = $("#following-videos");
+  if (!store.state.favorites.length) { panel.hidden = true; return; }
+  panel.hidden = false;
+  if (!fightVideosLoaded() || !archiveLoaded()) {
+    box.innerHTML = '<p class="data-note">Cargando vídeos…</p>';
+    Promise.all([fightVideosLoaded() || loadFightVideos(), archiveLoaded() || loadEventArchive()]).then(([videosOk, archiveOk]) => {
+      if (videosOk && archiveOk) renderFollowingVideos();
+      else box.innerHTML = '<p class="data-note">No se pudieron cargar los vídeos. Inténtalo más tarde.</p>';
+    });
+    return;
+  }
+  if (!force && box.querySelector(".bout-video-player:not([hidden])")) return;   // Data refreshes never interrupt a playing video.
+  const items = followingActivity(store.state.favorites, historyEvents()).recent.filter(({event, bout}) => videosFor(event.id, bout).length);
+  if (!items.length) { box.innerHTML = empty("Tus luchadores todavía no tienen peleas completas en los canales oficiales de UFC."); return; }
+  const shown = followingVideosExpanded ? items : items.slice(0, 4);
+  box.innerHTML = `<ol class="profile-history profile-videos following-video-list">${shown.map(({event, bout, index}) =>
+    `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${boutVideoBlock(event.id, bout, index)}</div></li>`).join("")}</ol>` +
+    (items.length > 4 ? `<button type="button" class="text-link following-videos-more" aria-expanded="${followingVideosExpanded}">${followingVideosExpanded ? "Ver menos" : `Ver los ${items.length} vídeos`}</button>` : "") +
+    '<p class="data-note">Peleas completas publicadas por UFC en YouTube desde 2023, detectadas automáticamente.</p>';
+}
+document.addEventListener("click", event => {
+  if (!event.target.closest(".following-videos-more")) return;
+  followingVideosExpanded = !followingVideosExpanded;
+  renderFollowingVideos({force: true});
+});
 function refreshSpoilerViews() {
   renderSaved();
   rumors.draw();

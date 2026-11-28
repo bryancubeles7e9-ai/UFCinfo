@@ -45,7 +45,8 @@ export function translate(text) {
   if (dictionary[source]) return String(text).replace(/\S[\s\S]*\S|\S/, dictionary[source]);
   const counted = String(text).replace(/(\d+) (combates?) en vídeo/g, (_, n, word) => language === 'ca'
     ? `${n} ${word === 'combate' ? 'combat' : 'combats'} en vídeo` : `${n} ${word === 'combate' ? 'fight' : 'fights'} on video`);
-  const translated = counted.replace(pattern, match => dictionary[match] ?? match);
+  const more = counted.replace(/Ver los (\d+) vídeos/g, (_, n) => language === 'ca' ? `Mostra els ${n} vídeos` : `Show all ${n} videos`);
+  const translated = more.replace(pattern, match => dictionary[match] ?? match);
   if (language === 'ca') return translated
     .replace(/(\d+) de (\d+) luchadores/g, '$1 de $2 lluitadors')
     .replace(/(\d+) publicaciones/g, '$1 publicacions')
