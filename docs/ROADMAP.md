@@ -54,6 +54,7 @@ Dar motivos para volver cada semana y para invitar a otros.
 - **Perfiles públicos** opcionales con historial de pronósticos y logros.
 - **Compartir** pronósticos y resultados como imagen o enlace.
 - Medidas contra abusos: límites, informes de usuarios y nombres moderados.
+- **Recuperar la contraseña** sin pedir correo: un código de recuperación que se muestra una vez al registrarse (y que las cuentas existentes pueden crear desde «Tu cuenta»); con usuario + código se elige una contraseña nueva y el código se renueva. Guardado cifrado y con límite de intentos. El correo opcional («te enviamos un enlace») quedaría para después, porque exige un servicio de envío y ampliar la política de privacidad. Hoy, quien olvida su contraseña pierde la cuenta.
 - Revisar si la base de datos actual (SQLite) aguanta el volumen o conviene migrar a PostgreSQL.
 
 **Indicadores:** ligas activas en cada velada y crecimiento de usuarios por invitación.
