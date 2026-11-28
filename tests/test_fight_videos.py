@@ -38,6 +38,50 @@ class FightVideoTests(unittest.TestCase):
         self.assertEqual(self.find('Free Fight: Pereira vs Ankalaev'), 'ufc-320')          # The latest meeting.
         self.assertEqual(self.find('Free Fight: Pereira vs Ankalaev', '2025-06-01T00:00:00Z'), 'ufc-313')   # Only the first had happened.
 
+    def test_rematch_numbers_and_lengths(self):
+        bouts = [
+            {'event': 'ufc-285', 'number': 285, 'date': '2023-03-05T03:00:00+00:00', 'red': 'Alexa Grasso', 'blue': 'Valentina Shevchenko', 'round': '4', 'time': '4:34'},
+            {'event': 'nf-sep-2023', 'number': None, 'date': '2023-09-17T02:00:00+00:00', 'red': 'Alexa Grasso', 'blue': 'Valentina Shevchenko', 'round': '5', 'time': '5:00'},
+            # Their fourth meeting; the first three were before 2023 and UFCinfo does not know them.
+            {'event': 'ufc-283', 'number': 283, 'date': '2023-01-22T03:00:00+00:00', 'red': 'Brandon Moreno', 'blue': 'Deiveson Figueiredo', 'round': '3', 'time': '5:00'},
+            {'event': 'ufc-318', 'number': 318, 'date': '2025-07-20T03:00:00+00:00', 'red': 'Max Holloway', 'blue': 'Dustin Poirier', 'round': '5', 'time': '5:00'},
+            {'event': 'ufc-291', 'number': 291, 'date': '2023-07-30T03:00:00+00:00', 'red': 'Dustin Poirier', 'blue': 'Justin Gaethje', 'round': '2', 'time': '1:00'},
+        ]
+        find = lambda title, minutes=None: (m.match(title, LATER, bouts, minutes and minutes * 60) or {}).get('event')
+        self.assertEqual(find('Pelea Completa: Alexa Grasso vs Valentina Shevchenko 1'), 'ufc-285')
+        self.assertEqual(find('Pelea Completa: Alexa Grasso vs Valentina Shevchenko 2'), 'nf-sep-2023')
+        self.assertEqual(find('Grasso vs Shevchenko | FULL FIGHT'), 'nf-sep-2023')
+        # A number above the meetings UFCinfo knows: only the latest, and only if the video lasts like it.
+        self.assertEqual(find('Max Holloway vs Dustin Poirier 3 | FULL FIGHT | UFC 326', 31), 'ufc-318')
+        self.assertIsNone(find('Max Holloway vs Dustin Poirier 3 | FULL FIGHT | UFC 326'))
+        self.assertIsNone(find('Deiveson Figueiredo vs Brandon Moreno 3 | FULL FIGHT | UFC 332', 34))
+        # Their first fight (2018) went four rounds: the 6-minute UFC 291 bout cannot be that video.
+        self.assertIsNone(find('Dustin Poirier vs Justin Gaethje 1 | FULL FIGHT', 26))
+        self.assertEqual(find('Dustin Poirier vs Justin Gaethje 2 | FULL FIGHT', 9), 'ufc-291')
+        self.assertEqual(find('Poirier vs Gaethje | FULL FIGHT', 9), 'ufc-291')
+        self.assertIsNone(find('Poirier vs Gaethje | FULL FIGHT', 3))                   # Shorter than the fight.
+
+    def test_names_must_really_match(self):
+        bouts = [
+            {'event': 'nf-apr-2024', 'number': None, 'date': '2024-04-28T00:00:00+00:00', 'red': 'Ariane da Silva', 'blue': 'Karine Silva'},
+            {'event': 'nf-apr-2025', 'number': None, 'date': '2025-04-27T00:00:00+00:00', 'red': 'Abus Magomedov', 'blue': 'Michel Pereira'},
+            {'event': 'ufc-286', 'number': 286, 'date': '2023-03-19T00:00:00+00:00', 'red': 'Marvin Vettori', 'blue': 'Roman Dolidze'},
+            {'event': 'nf-mar-2025', 'number': None, 'date': '2025-03-16T00:00:00+00:00', 'red': 'Roman Dolidze', 'blue': 'Marvin Vettori'},
+            {'event': 'ufc-300', 'number': 300, 'date': '2024-04-14T00:00:00+00:00', 'red': 'Justin Gaethje', 'blue': 'Max Holloway'},
+            {'event': 'ufc-299', 'number': 299, 'date': '2024-03-10T00:00:00+00:00', 'red': "Sean O'Malley", 'blue': 'Marlon Vera'},
+            {'event': 'nf-mar-2024', 'number': None, 'date': '2024-03-03T00:00:00+00:00', 'red': 'Abdul-Kareem Al-Selwady', 'blue': 'Loik Radzhabov'},
+            {'event': 'ufc-309', 'number': 309, 'date': '2024-11-17T00:00:00+00:00', 'red': 'Mauricio Ruffy', 'blue': 'James Llontop'},
+        ]
+        find = lambda title: (m.match(title, LATER, bouts) or {}).get('event')
+        self.assertIsNone(find('Кейн Веласкес vs Бигфут Силва 2 | Полный бой'))
+        self.assertIsNone(find('Anderson Silva vs Nick Diaz | FULL FIGHT | UFC Classics'))
+        self.assertIsNone(find('Magomed Ankalaev vs Alex Pereira 1 | FULL FIGHT | UFC 320'))
+        self.assertEqual(find('#UFCVegas104 Pelea Completa: Marvin Vettori VS Roman Dolidze #1'), 'ufc-286')
+        self.assertEqual(find('GOAT KNOCKOUT 🚨 Holloway vs Gaethje | FULL FIGHT'), 'ufc-300')
+        self.assertEqual(find("Sean O'Malley vs Marlon 'Chito' Vera | FULL FIGHT | UFC 316"), 'ufc-299')
+        self.assertEqual(find('Лоик Раджабов vs Абдул-Карим Аль-Сельвади | Полный бой'), 'nf-mar-2024')
+        self.assertEqual(find('Маурисио Руффи vs Джеймс Ллонтоп | Полный бой'), 'ufc-309')
+
     def test_not_full_fights_or_not_ours(self):
         for title in ['Islam Makhachev vs Dustin Poirier Highlights', 'UFC 308: Topuria vs Holloway Press Conference',
                       'Free Fight Top 5 finishes', 'Makhachev vs Poirier | Embedded', 'Free Fight: Jon Jones vs Daniel Cormier',
@@ -80,7 +124,8 @@ class FightVideoSyncTests(unittest.TestCase):
             if path == 'playlistItems':
                 return {'items': [{'snippet': {'title': t, 'publishedAt': d, 'resourceId': {'videoId': v}}} for v, t, d in uploads[params['playlistId']]]}
             if path == 'videos':
-                return {'items': [{'id': v, 'status': {'privacyStatus': 'private' if v in self.private else 'public', 'embeddable': True}} for v in params['id'].split(',')]}
+                return {'items': [{'id': v, 'status': {'privacyStatus': 'private' if v in self.private else 'public', 'embeddable': True},
+                                   'contentDetails': {'duration': 'PT21M5S'}} for v in params['id'].split(',')]}
             raise AssertionError(path)
         m.api = fake
 
@@ -109,6 +154,11 @@ class FightVideoSyncTests(unittest.TestCase):
         self.private.add('vid-en-0001')
         self.assertEqual(m.main(), 0)
         self.assertEqual([v['id'] for vs in self.saved().values() for v in vs], ['vid-es-0001'])
+
+    def test_lengths(self):
+        self.assertEqual(m.iso_seconds('PT1H2M3S'), 3723)
+        self.assertEqual(m.iso_seconds('PT21M'), 1260)
+        self.assertIsNone(m.iso_seconds(''))
 
     def test_without_key_nothing_changes(self):
         import os

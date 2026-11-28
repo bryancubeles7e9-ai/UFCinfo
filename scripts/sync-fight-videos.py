@@ -6,8 +6,9 @@ Usage: YOUTUBE_API_KEY=… python3 scripts/sync-fight-videos.py [--dry-run]
 - Reads each channel's uploads since 2023 (YouTube Data API v3, uploads playlist: 1 quota unit per
   50 videos, a few hundred units a day against a free limit of 10,000).
 - Keeps only full fights («Free Fight», «Full Fight», «Pelea completa», «Luta completa», «Полный бой»…)
-  and links a video to a bout only when both fighters are on that card and the event took place
-  before the video was published. Rematches are told apart by the event number in the title or the date.
+  and links a video to a bout only when the two names around «vs» are that bout's fighters (surname and, outside
+  Cyrillic titles, any first name), the event took place before the video was published and the video lasts about
+  as long as the fight. Rematches are told apart by the number after the names («… 2»), the event number or the date.
 - Checks the saved videos every run and drops those that are no longer public or embeddable.
 Writes assets/data/fight-videos.json. Without YOUTUBE_API_KEY it changes nothing.
 """
@@ -42,31 +43,6 @@ def plain(text):
     return re.sub(r'[^a-z0-9]+', ' ', text).strip()
 
 
-def name_parts(name):
-    """Words that identify a fighter in a title: the surname (and the last two words for compound names)."""
-    words = [w for w in plain(name).split() if w not in ('jr', 'junior', 'sr', 'ii', 'iii')]
-    return words[-1:] if words else []
-
-
-def similar(word, text_words):
-    """Exact word, or a close spelling (transliterations differ: Махачев → makhachev / mahachev)."""
-    if word in text_words:
-        return True
-    if len(word) < 5:
-        return False
-    def distance(a, b):
-        if abs(len(a) - len(b)) > 2:
-            return 3
-        previous = list(range(len(b) + 1))
-        for i, ca in enumerate(a, 1):
-            current = [i]
-            for j, cb in enumerate(b, 1):
-                current.append(min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + (ca != cb)))
-            previous = current
-        return previous[-1]
-    return any(distance(word, w) <= (1 if len(word) < 7 else 2) for w in text_words if len(w) >= 4)
-
-
 def bout_key(event_id, red, blue):
     return f"{event_id}|{'|'.join(sorted((plain(red), plain(blue))))}"
 
@@ -84,24 +60,136 @@ def load_bouts():
         if event.get('status') != 'completed':
             continue
         for bout in event.get('bouts', []):
-            bouts.append({'event': event['id'], 'number': event.get('number'), 'date': event['date'], 'red': bout['red'], 'blue': bout['blue']})
+            bouts.append({'event': event['id'], 'number': event.get('number'), 'date': event['date'], 'red': bout['red'], 'blue': bout['blue'],
+                          'round': bout.get('round'), 'time': bout.get('time')})
     return bouts
 
 
-def match(title, published, bouts):
-    """The bout a full-fight video shows, or None when it is not a full fight or not unambiguous."""
+SEPARATOR = re.compile(r'\s+(?:vs\.?|v\.?|x|против)\s+', re.I)
+CUT_LEFT = re.compile(r'.*(?:[^\w\s\'’`´.\-]|\s-\s)')
+CUT_RIGHT = re.compile(r'(?:[|:#(\[–—]|\s-\s).*')
+SEQUEL = {'1': 1, '2': 2, '3': 3, '4': 4, '5': 5, 'ii': 2, 'iii': 3, 'iv': 4}
+SUFFIXES = ('jr', 'junior', 'sr')
+
+
+def sides(title):
+    """The two names around «vs» (prefixes and suffixes removed) and the rematch number after the second, if any."""
+    title = re.sub(r'#\s*([1-5])\b', r' \1 ', title)                         # «Vettori vs Dolidze #1»
+    title = re.sub(r'#\w+', ' ', FULL_FIGHT.sub(' ', title))                # «#UFCVegas113 Pelea Completa Bautista»
+    title = re.sub(r'["“”«»][^"“”«»]*["“”«»]|(?<!\w)[\'‘][^\'’]*[\'’](?!\w)', ' ', title)   # Nicknames: Marlon 'Chito' Vera
+    parts = SEPARATOR.split(title, maxsplit=1)
+    if len(parts) != 2:
+        return None
+    left = [w for w in plain(CUT_LEFT.sub('', parts[0])).split() if w not in SUFFIXES][-4:]
+    right = [w for w in plain(CUT_RIGHT.sub('', parts[1])).split() if w not in SUFFIXES]
+    sequel = None
+    names = []
+    for word in right:
+        if word in SEQUEL:
+            sequel = SEQUEL[word]
+            break
+        if word.isdigit():
+            break
+        names.append(word)
+    names = names[:4]
+    if not left or not names:
+        return None
+    return left, names, sequel
+
+
+def distance(a, b):
+    previous = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        current = [i]
+        for j, cb in enumerate(b, 1):
+            current.append(min(previous[j] + 1, current[j - 1] + 1, previous[j - 1] + (ca != cb)))
+        previous = current
+    return previous[-1]
+
+
+def is_fighter(side, name, cyrillic=False):
+    """The side of the title names this fighter: same surname (last word), and any other word is part of the name.
+
+    Transliterations differ (Махачев → makhachev, Эммет → emmet), so close spellings count; a different first name
+    or a nickname (Бигфут Силва ≠ Karine Silva, Magomed Ankalaev ≠ Abus Magomedov) does not."""
+    words = [w for w in plain(name).split() if w not in SUFFIXES]
+    if not words:
+        return False
+    surname = words[-1]
+    if not any(surname == last or (len(surname) >= 5 and distance(surname, last) <= (1 if len(surname) < 7 else 2))
+               for last in {side[-1], side[-1].replace('dzh', 'j')}):
+        return False
+    if cyrillic:
+        # First names transliterate too freely (Джеймс → dzheims, Майкл → maikl): the two surnames decide.
+        return True
+    return all(any(w == x or (len(w) >= 3 and distance(w, x) <= 3) for x in words[:-1] or words) for w in side[:-1])
+
+
+def fight_seconds(bout):
+    """Time the fight lasted (rounds of 5 minutes), or None when UFC did not publish it."""
+    try:
+        minutes, seconds = str(bout.get('time') or '').split(':')
+        return (int(bout['round']) - 1) * 300 + int(minutes) * 60 + int(seconds), int(bout['round'])
+    except (KeyError, ValueError, TypeError):
+        return None
+
+
+def fits(bout, duration):
+    """A full-fight video lasts about as long as the fight: the rounds, the breaks and a few minutes of introductions."""
+    fought = fight_seconds(bout)
+    if not duration or not fought:
+        return True
+    seconds, rounds = fought
+    return seconds * 0.8 <= duration <= seconds + (rounds - 1) * 60 + INTRO_SECONDS
+
+
+INTRO_SECONDS = 12 * 60
+
+
+def pair(bout):
+    return tuple(sorted((plain(bout['red']), plain(bout['blue']))))
+
+
+def match(title, published, bouts, duration=None):
+    """The bout a full-fight video shows, or None when it is not a full fight or not unambiguous.
+
+    duration (seconds) rules out a meeting whose length does not fit the video."""
     if not FULL_FIGHT.search(title) or NOT_A_FIGHT.search(title):
         return None
-    words = set(plain(title).split())
-    numbers = set(re.findall(r'ufc\s*(\d{3})', plain(title)))
+    parsed = sides(title)
+    if not parsed:
+        return None
+    left, right, sequel = parsed
+    ru = bool(re.search('[а-яё]', title.lower()))
     candidates = [b for b in bouts if b['date'] < published
-                  and all(any(similar(part, words) for part in name_parts(name)) for name in (b['red'], b['blue']))]
+                  and ((is_fighter(left, b['red'], ru) and is_fighter(right, b['blue'], ru))
+                       or (is_fighter(left, b['blue'], ru) and is_fighter(right, b['red'], ru)))]
     if not candidates:
         return None
+    if len({pair(b) for b in candidates}) > 1:
+        return None
+    if sequel:
+        # «Pereira vs Ankalaev 2»: the second meeting, counting from the first UFCinfo knows (2023 onwards). When the
+        # number is higher than the meetings known, earlier ones are missing: only the latest can be the one, and
+        # only when its length fits the video.
+        meetings = sorted((b for b in bouts if pair(b) == pair(candidates[0])), key=lambda b: b['date'])
+        if sequel <= len(meetings):
+            chosen = meetings[sequel - 1]
+            if chosen not in candidates:
+                return None
+            return chosen if fits(chosen, duration) else None
+        candidates = [b for b in candidates if b is meetings[-1] and fight_seconds(b)]
+        if not candidates or not duration or not fits(candidates[0], duration):
+            return None
+        return candidates[0]
+    candidates = [b for b in candidates if fits(b, duration)]
+    if not candidates:
+        return None
+    numbers = set(re.findall(r'ufc\s*(\d{3})', plain(title)))
     if numbers:
         numbered = [b for b in candidates if str(b['number']) in numbers]
         candidates = numbered or candidates
-    # Rematch without event number: the most recent meeting before the video.
+    # Rematch without a number: the most recent meeting before the video.
     candidates.sort(key=lambda b: b['date'], reverse=True)
     if len(candidates) > 1 and candidates[0]['date'][:10] == candidates[1]['date'][:10] and candidates[0]['event'] != candidates[1]['event']:
         return None
@@ -149,17 +237,26 @@ def uploads(playlist, key):
             return
 
 
-def still_available(ids, key):
-    """Saved videos that are still public and embeddable."""
-    alive = set()
+def details(ids, key):
+    """Length in seconds of the videos that are public and embeddable (the others are left out)."""
+    found = {}
     ids = sorted(ids)
     for start in range(0, len(ids), 50):
-        data = api('videos', key, part='status', id=','.join(ids[start:start + 50]), maxResults=50)
+        data = api('videos', key, part='status,contentDetails', id=','.join(ids[start:start + 50]), maxResults=50)
         for item in data.get('items', []):
             status = item.get('status', {})
             if status.get('privacyStatus') == 'public' and status.get('embeddable', True):
-                alive.add(item['id'])
-    return alive
+                found[item['id']] = iso_seconds(item.get('contentDetails', {}).get('duration', ''))
+    return found
+
+
+def iso_seconds(text):
+    """PT1H2M3S → 3723 (None when YouTube gives no length)."""
+    parts = re.fullmatch(r'P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?', text or '')
+    if not parts or not any(parts.groups()):
+        return None
+    d, h, mi, se = (int(x or 0) for x in parts.groups())
+    return ((d * 24 + h) * 60 + mi) * 60 + se
 
 
 def read_state():
@@ -176,7 +273,7 @@ def main():
         return 0
     state = read_state()
     bouts = load_bouts()
-    channels, found, scanned = {}, {}, 0
+    channels, found, scanned, possible = {}, {}, 0, []
     for handle, language in CHANNELS.items():
         info = channel(handle, key)
         if not info:
@@ -186,31 +283,41 @@ def main():
         print(f"Canal {handle}: {info['title']}")
         for video in uploads(info['uploads'], key):
             scanned += 1
-            bout = match(video['title'], video['publishedAt'], bouts)
-            if not bout:
-                continue
-            entry = {'id': video['id'], 'language': language, 'channel': handle, 'title': video['title'], 'publishedAt': video['publishedAt']}
-            videos = found.setdefault(bout_key(bout['event'], bout['red'], bout['blue']), [])
-            if not any(v['id'] == entry['id'] for v in videos):
-                videos.append(entry)
+            if FULL_FIGHT.search(video['title']) and not NOT_A_FIGHT.search(video['title']) and sides(video['title']):
+                possible.append((video, language, handle))
     if not channels:
         print('::error::No se pudo leer ningún canal; se conservan los vídeos guardados.')
         return 1
-    # Videos found before on a channel that could not be read today are kept.
-    for bout, videos in state.get('videos', {}).items():
-        for video in videos:
-            if video['channel'] not in channels and not any(v['id'] == video['id'] for v in found.get(bout, [])):
-                found.setdefault(bout, []).append(video)
-    alive = still_available({v['id'] for videos in found.values() for v in videos}, key) if found else set()
-    found = {bout: sorted([v for v in videos if v['id'] in alive], key=lambda v: v['publishedAt']) for bout, videos in found.items()}
-    found = {bout: videos for bout, videos in found.items() if videos}
+    # Videos found before on a channel that could not be read today are kept (and checked again below).
+    saved = [(video, bout) for bout, videos in state.get('videos', {}).items() for video in videos if video['channel'] not in channels]
+    lengths = details({video['id'] for video, _, _ in possible} | {video['id'] for video, _ in saved}, key)
+    for video, language, handle in possible:
+        if video['id'] not in lengths:
+            continue
+        bout = match(video['title'], video['publishedAt'], bouts, lengths[video['id']])
+        if not bout:
+            rough = match(video['title'], video['publishedAt'], bouts)
+            if rough and fight_seconds(rough):
+                fought = fight_seconds(rough)[0]
+                print(f"  · Descartado por duración: {video['title']} ({(lengths[video['id']] or 0) // 60} min; "
+                      f"{rough['event']} duró {fought // 60}:{fought % 60:02d})")
+            continue
+        entry = {'id': video['id'], 'language': language, 'channel': handle, 'title': video['title'], 'publishedAt': video['publishedAt']}
+        videos = found.setdefault(bout_key(bout['event'], bout['red'], bout['blue']), [])
+        if not any(v['id'] == entry['id'] for v in videos):
+            videos.append(entry)
+    for video, bout in saved:
+        if video['id'] in lengths and not any(v['id'] == video['id'] for v in found.get(bout, [])):
+            found.setdefault(bout, []).append(video)
+    found = {bout: sorted(videos, key=lambda v: v['publishedAt']) for bout, videos in found.items()}
     before = {v['id'] for videos in state.get('videos', {}).values() for v in videos}
     after = {v['id'] for videos in found.values() for v in videos}
     print(f'{scanned} vídeos revisados; {len(found)} combates con vídeo ({len(after - before)} vídeos nuevos, {len(before - after)} retirados)')
     for bout, videos in sorted(found.items()):
         for video in videos:
             if video['id'] not in before:
-                print(f"  + {bout} ← [{video['language']}] {video['title']}")
+                minutes = (lengths.get(video['id']) or 0) // 60
+                print(f"  + {bout} ← [{video['language']}] {video['title']} ({minutes} min)")
     if found == state.get('videos') and channels == state.get('channels'):
         print('Sin cambios.')
         return 0
