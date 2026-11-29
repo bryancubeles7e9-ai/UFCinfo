@@ -120,6 +120,20 @@ class AccountAPITests(unittest.TestCase):
             favorites = db.execute("SELECT favorites FROM users WHERE id=?", (user["user"]["id"],)).fetchone()[0]
             self.assertEqual(json.loads(favorites), ["oliveira"])
 
+    def test_owner_renames_keep_the_account(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "accounts.sqlite3"
+            database = Database(path)
+            with database.connect() as db:
+                for user_id, name in (("u1", "toniomasmas"), ("u2", "otro"), ("u3", "tercero")):
+                    db.execute("INSERT INTO users(id, username, salt, password, updated_at) VALUES (?,?,?,?,0)", (user_id, name, b"s", b"p"))
+            with unittest.mock.patch.dict("os.environ", {"ACCOUNT_RENAMES": "toniomasmas:Paco, tercero:otro, nadie:x1x, otro:no válido"}):
+                database = Database(path)
+                Database(path)   # Running again changes nothing.
+            with database.connect() as db:
+                names = dict(db.execute("SELECT id, username FROM users"))
+            self.assertEqual(names, {"u1": "paco", "u2": "otro", "u3": "tercero"})   # Taken and invalid names are refused.
+
     def test_unique_usernames_and_validation(self):
         user, _ = self.register("Unique_User")
         self.assertEqual(user["user"]["username"], "unique_user")

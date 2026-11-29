@@ -140,7 +140,29 @@ class Database:
             if "email" in columns and "username" not in columns:
                 db.execute("ALTER TABLE users RENAME COLUMN email TO username")
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS unique_username ON users(username COLLATE NOCASE)")
+            self.apply_renames(db, os.environ.get("ACCOUNT_RENAMES", ""))
         os.chmod(self.path, 0o600)
+
+    @staticmethod
+    def apply_renames(db, setting):
+        """Owner-requested username changes, set in Render as ACCOUNT_RENAMES="old:new,old2:new2".
+
+        The account keeps its id, password, sessions, followed fighters and Pick'em entries; only the name used to sign in
+        and shown in the leaderboard changes. Safe to leave in place: once renamed, the old name no longer exists."""
+        for pair in filter(None, (item.strip() for item in setting.split(","))):
+            old, _, new = (part.strip().lower() for part in pair.partition(":"))
+            if not re.fullmatch(r"[a-z0-9_\-]{3,24}", new or ""):
+                print(f"Cambio de nombre ignorado: «{new}» no es un nombre de usuario válido.", flush=True)
+                continue
+            row = db.execute("SELECT id FROM users WHERE username = ? COLLATE NOCASE", (old,)).fetchone()
+            if not row:
+                continue   # Already renamed, or no such account.
+            taken = db.execute("SELECT id FROM users WHERE username = ? COLLATE NOCASE AND id != ?", (new, row[0])).fetchone()
+            if taken:
+                print(f"Cambio de nombre ignorado: «{new}» ya pertenece a otra cuenta.", flush=True)
+                continue
+            db.execute("UPDATE users SET username = ? WHERE id = ?", (new, row[0]))
+            print(f"Cuenta renombrada: {old} → {new}", flush=True)
 
     def health(self):
         checks = {}
