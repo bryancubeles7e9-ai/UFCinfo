@@ -24,6 +24,10 @@ STAT_KEYS = ("strikesLanded", "strikesAbsorbed", "takedownAverage", "submissionA
              "strikingDefense", "takedownDefense", "knockdownAverage", "strikingAccuracy",
              "takedownAccuracy", "koWins", "submissionWins", "firstRoundFinishes")
 CORE_STATS = ("strikesLanded", "strikesAbsorbed", "takedownAverage", "submissionAverage")
+# UFC.com sometimes publishes a record with an empty statistics block for months (Jack Della Maddalena, Oct 2026).
+# After this grace period the profile counts as up to date, «statistics not published by UFC», instead of pending
+# forever; it is still consulted with every new fight, and the statistics are picked up as soon as UFC adds them.
+STATS_GRACE = timedelta(days=3)
 PERCENT_STATS = ("strikingDefense", "takedownDefense", "strikingAccuracy", "takedownAccuracy")
 spec = importlib.util.spec_from_file_location("official_fighter_info", ROOT / "scripts/import-fighter-info.py")
 info_parser = importlib.util.module_from_spec(spec)
@@ -360,11 +364,18 @@ def sync(events, state, fighters, fetch=fetch_profile, now=None, full=False):
                     print(f"::warning::Profile preserved for {fighter['id']}: {error}", file=sys.stderr)
                     continue
             state.get('profileReview', {}).pop(fighter['id'], None)
+            unpublished = state.setdefault("statisticsUnpublished", {})
             if profile["info"] is None:
-                failures.append(fighter["id"])
+                since = unpublished.setdefault(fighter["id"], now.isoformat())
                 record_only.append(fighter["id"])
-                print(f"::warning::Record updated; statistics still pending for {fighter['id']}", file=sys.stderr)
+                if now - datetime.fromisoformat(since) >= STATS_GRACE:
+                    successes.add(fighter["id"])
+                    print(f"::notice::UFC still publishes no statistics for {fighter['id']} (since {since[:10]}); record kept up to date.", file=sys.stderr)
+                else:
+                    failures.append(fighter["id"])
+                    print(f"::warning::Record updated; statistics still pending for {fighter['id']}", file=sys.stderr)
             else:
+                unpublished.pop(fighter["id"], None)
                 successes.add(fighter["id"])
     for event_id, required in eligible.items():
         done = (set(state["completedFighters"].get(event_id, [])) - set(failures)) | (required & successes)

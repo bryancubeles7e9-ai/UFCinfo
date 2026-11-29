@@ -193,6 +193,23 @@ class OfficialRecordsTest(unittest.TestCase):
         self.assertEqual(state['pendingProfileIds'], ['a'])
         self.assertEqual(state['lastSync']['recordOnlyIds'], ['a'])
 
+    def test_statistics_never_published_stop_being_pending_after_grace(self):
+        # UFC.com can show the record with an empty statistics block for months (Jack Della Maddalena).
+        fighter = {"id": "a", "name": "A", "source": "https://www.ufc.com/athlete/a"}
+        start = datetime(2026, 10, 21, tzinfo=timezone.utc)
+        state = {"records": {}, "processedEventIds": [], "completedFighters": {}, "pendingProfileIds": ["a"]}
+        record_only = lambda f: {"record": "18-4-0", "info": None}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(module, "STATE", Path(tmp)/"feed.json"):
+            module.sync([], state, [fighter], fetch=record_only, now=start)
+            self.assertEqual(state['pendingProfileIds'], ['a'])                       # Still waiting.
+            module.sync([], state, [fighter], fetch=record_only, now=start + timedelta(days=4))
+            self.assertEqual(state['pendingProfileIds'], [])                          # Up to date without statistics.
+            self.assertEqual(state['statisticsUnpublished'], {'a': start.isoformat()})
+            self.assertEqual(state['records']['a']['record'], '18-4-0')
+            stats = {"strikesLanded": 5.0, "strikesAbsorbed": 4.0, "takedownAverage": 0.5, "submissionAverage": 0.1}
+            module.sync([], state, [fighter], fetch=lambda f: {"record": "18-4-0", "info": stats}, now=start + timedelta(days=9), full=True)
+            self.assertEqual(state['statisticsUnpublished'], {})                      # Picked up when UFC adds them.
+
     def test_pending_statistics_get_reserved_slots_within_budget(self):
         fighters = [{"id": str(i), "name": str(i), "source": "https://www.ufc.com/athlete/"+str(i)} for i in range(44)]
         pending = [str(i) for i in range(40,44)]
