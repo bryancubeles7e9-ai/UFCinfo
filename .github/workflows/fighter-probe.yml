@@ -1,0 +1,27 @@
+name: Revisar perfiles de UFC
+# Manual diagnosis for profiles that need human review (for example statistics that stay pending):
+# prints what UFC.com and UFC Stats publish for the given athletes. Changes nothing.
+on:
+  workflow_dispatch:
+    inputs:
+      slugs:
+        description: 'Direcciones de UFC.com separadas por espacios (p. ej. jack-della-maddalena)'
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Consultar perfiles
+        env:
+          SLUGS: ${{ inputs.slugs }}
+        run: python3 scripts/probe-ufc-profiles.py $SLUGS
