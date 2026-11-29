@@ -28,7 +28,8 @@ def statistics(page):
     labels = [re.sub(r"<[^>]+>|\s+", " ", label).strip() for label in re.findall(r'c-stat-compare__label">(.*?)</div>', page, re.S)]
     parsed = info.parse_profile(page)
     core = ("strikesLanded", "strikesAbsorbed", "takedownAverage", "submissionAverage")
-    return {"labels": labels, "values": {k: parsed.get(k) for k in core + ("strikingDefense", "takedownDefense", "strikingAccuracy", "takedownAccuracy")},
+    raw = [re.sub(r"\s+", " ", value).strip()[:160] for value in re.findall(r'class="c-stat-compare__number">(.*?)<div class="c-stat-compare__label">', page, re.S)]
+    return {"labels": labels, "raw": raw, "values": {k: parsed.get(k) for k in core + ("strikingDefense", "takedownDefense", "strikingAccuracy", "takedownAccuracy")},
             "missing": [k for k in core if parsed.get(k) is None]}
 
 
