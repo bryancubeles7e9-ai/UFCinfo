@@ -28,7 +28,7 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-11-28T20:47:57.849911+00:00",
+ "synchronizedAt": "2026-11-29T15:53:01.784826+00:00",
  "videos": {
   "ufc-283|brandon moreno|deiveson figueiredo": [
    {
@@ -297,6 +297,15 @@
     "language": "es",
     "publishedAt": "2025-01-30T12:00:53Z",
     "title": "Dricus Du Plessis vs Robert Whittaker - Pelea Completa"
+   }
+  ],
+  "ufc-291|alex pereira|jan bachowicz": [
+   {
+    "channel": "@ufcbr",
+    "id": "60VsRFZwRhk",
+    "language": "pt",
+    "publishedAt": "2026-11-29T15:00:11Z",
+    "title": "Jan Blachowicz x Alex \"Poatan\" Pereira | LUTA COMPLETA"
    }
   ],
   "ufc-291|derrick lewis|marcos rogerio de lima": [
@@ -1997,6 +2006,13 @@
     "language": "es",
     "publishedAt": "2026-03-08T12:01:14Z",
     "title": "MAX HOLLOWAY VS CHARLES OLIVEIRA | COMBATE ESTELAR (BMF) | UFC 326 - RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
+   },
+   {
+    "channel": "@ufc",
+    "id": "1uNSMeZ0sCQ",
+    "language": "en",
+    "publishedAt": "2026-11-29T12:45:16Z",
+    "title": "Charles Oliveira vs Max Holloway 2 | FULL FIGHT | UFC 335"
    }
   ],
   "ufc-327|azamat murzakanov|paulo costa": [
@@ -4336,6 +4352,13 @@
     "language": "en",
     "publishedAt": "2026-05-28T11:29:02Z",
     "title": "Diego Lopes vs Jean Silva | FULL FIGHT | UFC Freedom 250"
+   },
+   {
+    "channel": "@ufcbr",
+    "id": "x8z6RlfqIsc",
+    "language": "pt",
+    "publishedAt": "2026-11-28T21:00:27Z",
+    "title": "Diego Lopes x Jean Silva | LUTA COMPLETA"
    }
   ],
   "ufc-fight-night-september-13-2025|dustin stoltzfus|kelvin gastelum": [
@@ -4536,6 +4559,15 @@
     "language": "es",
     "publishedAt": "2026-11-04T10:17:41Z",
     "title": "Josh Hokit vs Derrick Lewis - Pelea Completa | Polymarket UFC 334"
+   }
+  ],
+  "ufc-freedom-250|diego lopes|steve garcia": [
+   {
+    "channel": "@ufcbr",
+    "id": "FZhjjF4iRGA",
+    "language": "pt",
+    "publishedAt": "2026-11-28T23:00:22Z",
+    "title": "Diego Lopes x Steve Garcia | LUTA COMPLETA"
    }
   ],
   "ufc-freedom-250|ilia topuria|justin gaethje": [
