@@ -139,8 +139,18 @@ jobs:
               echo "::error::No se pudieron publicar los datos tras cinco intentos."
               exit 1
             fi
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
           fi
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Actualizar Render con los datos publicados
+        # Commits pushed by this workflow do not always start a Render deploy on their own.
+        if: steps.revision.outputs.pushed == 'true'
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            curl --fail --silent --show-error --output /dev/null --request POST "$RENDER_DEPLOY_HOOK_URL" || echo "::warning::No se pudo avisar a Render; el siguiente despliegue incluirá los datos."
+          fi
       - name: Señalar fallos de sincronización tras publicar los datos disponibles
         if: steps.revision.outcome == 'success'
         env:
