@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "source": "https://www.ufc.com/rankings",
-  "synchronizedAt": "2026-11-29T16:50:55.319532+00:00",
+  "synchronizedAt": "2026-11-30T07:01:20.224257+00:00",
   "published": "Tuesday, Nov. 24",
   "categories": [
     {
@@ -46,8 +46,8 @@
       "id": "flyweight",
       "champion": "Joshua Van",
       "names": [
-        "Manel Kape",
         "Alexandre Pantoja",
+        "Manel Kape",
         "Brandon Royval",
         "Tatsuro Taira",
         "Kyoji Horiguchi",
@@ -95,8 +95,8 @@
         "Aiemann Zahabi",
         "Raul Rosas Jr.",
         "Marlon Vera",
-        "Marcus McGhee",
         "Deiveson Figueiredo",
+        "Marcus McGhee",
         "Raoni Barcelos",
         "Bryce Mitchell"
       ],
@@ -122,8 +122,8 @@
       "id": "featherweight",
       "champion": "Alexander Volkanovski",
       "names": [
-        "Movsar Evloev",
         "Diego Lopes",
+        "Movsar Evloev",
         "Lerone Murphy",
         "Jean Silva",
         "Kevin Vallejos",
