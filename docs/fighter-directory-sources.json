@@ -9555,5 +9555,17 @@
     "country": "United States",
     "countrySource": "https://www.ufc.com/event/ufc-264",
     "countryConsulted": "2026-11-26"
+  },
+  {
+    "id": "ufc-anvarbek-daniyalbekov",
+    "name": "Anvarbek Daniyalbekov",
+    "aliases": [
+      "Anvarbek Daniyalbekov"
+    ],
+    "source": "https://www.ufc.com/athlete/anvarbek-daniyalbekov",
+    "code": "RU",
+    "country": "Russia",
+    "countrySource": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
+    "countryConsulted": "2026-11-30"
   }
 ]

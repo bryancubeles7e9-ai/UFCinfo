@@ -10079,6 +10079,20 @@
     "title": "Carlos Condit «The Natural Born Killer» — UFCinfo",
     "description": "Carlos Condit: Pes wèlter · rècord 32-14-0. Llegenda retirada. Fitxa, estadístiques, historial i propers combats a UFCinfo."
    }
+  },
+  "anvarbek-daniyalbekov": {
+   "id": "ufc-anvarbek-daniyalbekov",
+   "title": "Anvarbek Daniyalbekov «The Destroyer» — UFCinfo",
+   "description": "Anvarbek Daniyalbekov: Peso medio · récord 14-1-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "image": "assets/images/fighters/ufc-anvarbek-daniyalbekov.webp",
+   "en": {
+    "title": "Anvarbek Daniyalbekov «The Destroyer» — UFCinfo",
+    "description": "Anvarbek Daniyalbekov: Middleweight · record 14-1-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+   },
+   "ca": {
+    "title": "Anvarbek Daniyalbekov «The Destroyer» — UFCinfo",
+    "description": "Anvarbek Daniyalbekov: Pes mitjà · rècord 14-1-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+   }
   }
  },
  "events": {
@@ -12579,15 +12593,15 @@
   "peso-mosca": {
    "id": "flyweight",
    "title": "Ranking UFC · Peso mosca · Masculino — UFCinfo",
-   "description": "Top 15 oficial de UFC: peso mosca, masculino. Campeón: Joshua Van. 1. Alexandre Pantoja, 1. Manel Kape, 3. Brandon Royval. Consulta el ranking completo en UFCinfo.",
+   "description": "Top 15 oficial de UFC: peso mosca, masculino. Campeón: Joshua Van. 1. Manel Kape, 1. Alexandre Pantoja, 3. Brandon Royval. Consulta el ranking completo en UFCinfo.",
    "image": "assets/images/fighters/ufc-joshua-van.png",
    "en": {
     "title": "UFC rankings · Flyweight · Men — UFCinfo",
-    "description": "Official UFC top 15: flyweight, men. Champion: Joshua Van. 1. Alexandre Pantoja, 1. Manel Kape, 3. Brandon Royval. See the full ranking on UFCinfo."
+    "description": "Official UFC top 15: flyweight, men. Champion: Joshua Van. 1. Manel Kape, 1. Alexandre Pantoja, 3. Brandon Royval. See the full ranking on UFCinfo."
    },
    "ca": {
     "title": "Rànquing UFC · Pes mosca · Masculí — UFCinfo",
-    "description": "Top 15 oficial d’UFC: pes mosca, masculí. Campió: Joshua Van. 1. Alexandre Pantoja, 1. Manel Kape, 3. Brandon Royval. Consulta el rànquing complet a UFCinfo."
+    "description": "Top 15 oficial d’UFC: pes mosca, masculí. Campió: Joshua Van. 1. Manel Kape, 1. Alexandre Pantoja, 3. Brandon Royval. Consulta el rànquing complet a UFCinfo."
    }
   },
   "peso-gallo": {
@@ -12607,15 +12621,15 @@
   "peso-pluma": {
    "id": "featherweight",
    "title": "Ranking UFC · Peso pluma · Masculino — UFCinfo",
-   "description": "Top 15 oficial de UFC: peso pluma, masculino. Campeón: Alexander Volkanovski. 1. Diego Lopes, 1. Movsar Evloev, 3. Lerone Murphy. Consulta el ranking completo en UFCinfo.",
+   "description": "Top 15 oficial de UFC: peso pluma, masculino. Campeón: Alexander Volkanovski. 1. Movsar Evloev, 1. Diego Lopes, 3. Lerone Murphy. Consulta el ranking completo en UFCinfo.",
    "image": "assets/images/fighters/alexander-volkanovski.png",
    "en": {
     "title": "UFC rankings · Featherweight · Men — UFCinfo",
-    "description": "Official UFC top 15: featherweight, men. Champion: Alexander Volkanovski. 1. Diego Lopes, 1. Movsar Evloev, 3. Lerone Murphy. See the full ranking on UFCinfo."
+    "description": "Official UFC top 15: featherweight, men. Champion: Alexander Volkanovski. 1. Movsar Evloev, 1. Diego Lopes, 3. Lerone Murphy. See the full ranking on UFCinfo."
    },
    "ca": {
     "title": "Rànquing UFC · Pes ploma · Masculí — UFCinfo",
-    "description": "Top 15 oficial d’UFC: pes ploma, masculí. Campió: Alexander Volkanovski. 1. Diego Lopes, 1. Movsar Evloev, 3. Lerone Murphy. Consulta el rànquing complet a UFCinfo."
+    "description": "Top 15 oficial d’UFC: pes ploma, masculí. Campió: Alexander Volkanovski. 1. Movsar Evloev, 1. Diego Lopes, 3. Lerone Murphy. Consulta el rànquing complet a UFCinfo."
    }
   },
   "peso-ligero": {
