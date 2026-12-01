@@ -30,12 +30,18 @@ API = 'https://www.googleapis.com/youtube/v3/'
 
 
 def oldest_season(default='2023'):
-    """January 1st of the oldest season in the archive (scripts/import-history-year.py adds them)."""
+    """January 1st of the oldest year UFCinfo has fights of: archived seasons (scripts/import-history-year.py) and the
+    older fights kept only for their videos (scripts/import-video-bouts.py)."""
+    years = [default]
     try:
-        seasons = json.loads((ROOT / 'assets/data/ufc-events-archive.json').read_text()).get('seasons', {})
-        return f"{min([*seasons, default])}-01-01"
+        years += list(json.loads((ROOT / 'assets/data/ufc-events-archive.json').read_text()).get('seasons', {}))
     except (OSError, ValueError):
-        return f'{default}-01-01'
+        pass
+    try:
+        years += [str(y) for y in json.loads((ROOT / 'assets/data/video-bouts.json').read_text()).get('years', [])]
+    except (OSError, ValueError):
+        pass
+    return f'{min(years)}-01-01'
 
 
 SINCE = oldest_season()
@@ -72,6 +78,13 @@ def load_bouts():
         archive = json.loads((ROOT / 'assets/data/ufc-events-archive.json').read_text())
         events += [e for season in archive.get('seasons', {}).values() for e in season.get('events', [])]
     except OSError:
+        pass
+    try:
+        # Older fights (2018–2020) of the fighters on UFCinfo, kept only for their videos (scripts/import-video-bouts.py).
+        older = json.loads((ROOT / 'assets/data/video-bouts.json').read_text())
+        events += [{**e, 'status': 'completed', 'bouts': [{**b, 'round': b.get('round'), 'time': b.get('time')} for b in e['bouts']]}
+                   for e in older.get('events', [])]
+    except (OSError, ValueError):
         pass
     bouts = []
     for event in events:

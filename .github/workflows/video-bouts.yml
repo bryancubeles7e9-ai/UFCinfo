@@ -1,0 +1,69 @@
+name: Peleas antiguas para los vídeos
+# Run by hand: saves the 2018–2020 fights of the fighters on UFCinfo (assets/data/video-bouts.json) so the video
+# search can find their full fights. Adds nothing to Carteleras or to the fight history.
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Publicar el resultado (si no, solo muestra lo que encontraría)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: octagon-ufc-sync
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Test importador
+        run: python3 -m unittest tests.test_video_bouts
+      - name: Leer las veladas de 2018-2020 en UFC.com
+        env:
+          PUBLISH: ${{ inputs.publish }}
+        run: |
+          if [ "$PUBLISH" = "true" ]; then python3 scripts/import-video-bouts.py; else python3 scripts/import-video-bouts.py --dry-run; fi
+      - name: Comprobar el archivo
+        if: ${{ inputs.publish }}
+        run: node tests/test-video-bouts.mjs
+      - name: Publicar
+        id: publish
+        if: ${{ inputs.publish }}
+        run: |
+          git add assets/data/video-bouts.json
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Peleas de 2018-2020 de los luchadores de UFCinfo, para sus vídeos [skip render]"
+          for attempt in 1 2 3 4 5; do
+            if ! git pull --rebase origin main; then git rebase --abort || true; echo "::error::No se pudo integrar main"; exit 1; fi
+            if git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            sleep $((attempt * 2))
+          done
+          echo "::error::No se pudo publicar tras cinco intentos"; exit 1
+      - name: Actualizar Render
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            # The commit carries [skip render], so this is its only deploy: retry before giving up.
+            for attempt in 1 2 3 4; do
+              curl --fail --silent --show-error --output /dev/null --request POST "$RENDER_DEPLOY_HOOK_URL" && exit 0
+              sleep $((attempt * 15))
+            done
+            echo "::warning::No se pudo avisar a Render; el siguiente despliegue incluirá los datos."
+          fi

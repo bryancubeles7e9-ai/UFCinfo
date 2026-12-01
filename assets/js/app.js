@@ -14,7 +14,8 @@ import {countProfileFigures} from './profile-figures.js';
 import {enterHomeHero, tickCountdown} from './showcase-motion.js';
 import { initializePickem } from './pickem.js';
 import { renderBoutTime, scheduleExplanation } from './bout-schedule.js';
-import { compactFighterRow, fighterProfile, renderFighterHistory, renderFighterVideos } from './fighter-presentation.js';
+import { compactFighterRow, fighterProfile, renderFighterHistory, renderFighterVideos, videoEventLink } from './fighter-presentation.js';
+import { loadVideoBouts, videoBoutsLoaded, videoOnlyEvents, videoOnlyEvent } from './video-bouts.js';
 import { isAwaitingResults, visibleOfficialEvents } from './event-visibility.js';
 import { isLegend, legendBadge, renderLegacyDetails } from "./fighter-legacy.js";
 import { createCatalogPagination } from "./catalog-pagination.js";
@@ -535,20 +536,20 @@ function renderFollowingVideos({force = false} = {}) {
   const panel = $("#following-videos-panel"), box = $("#following-videos");
   if (!store.state.favorites.length) { panel.hidden = true; return; }
   panel.hidden = false;
-  if (!fightVideosLoaded() || !archiveLoaded()) {
+  if (!fightVideosLoaded() || !archiveLoaded() || !videoBoutsLoaded()) {
     box.innerHTML = '<p class="data-note">Cargando vídeos…</p>';
-    Promise.all([fightVideosLoaded() || loadFightVideos(), archiveLoaded() || loadEventArchive()]).then(([videosOk, archiveOk]) => {
+    Promise.all([fightVideosLoaded() || loadFightVideos(), archiveLoaded() || loadEventArchive(), videoBoutsLoaded() || loadVideoBouts()]).then(([videosOk, archiveOk]) => {
       if (videosOk && archiveOk) renderFollowingVideos();
       else box.innerHTML = '<p class="data-note">No se pudieron cargar los vídeos. Inténtalo más tarde.</p>';
     });
     return;
   }
   if (!force && box.querySelector(".bout-video-player:not([hidden])")) return;   // Data refreshes never interrupt a playing video.
-  const items = followingActivity(store.state.favorites, historyEvents()).recent.filter(({event, bout}) => videosFor(event.id, bout).length);
+  const items = followingActivity(store.state.favorites, videoEvents()).recent.filter(({event, bout}) => videosFor(event.id, bout).length);
   if (!items.length) { box.innerHTML = empty("Tus luchadores todavía no tienen peleas completas en los canales oficiales de UFC."); return; }
   const shown = followingVideosExpanded ? items : items.slice(0, 4);
   box.innerHTML = `<ol class="profile-history profile-videos following-video-list">${shown.map(({event, bout, index}) =>
-    `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${boutVideoBlock(event.id, bout, index)}</div></li>`).join("")}</ol>` +
+    `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time>${videoEventLink(event)}</div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${boutVideoBlock(event.id, bout, index)}</div></li>`).join("")}</ol>` +
     (items.length > 4 ? `<button type="button" class="text-link following-videos-more" aria-expanded="${followingVideosExpanded}">${followingVideosExpanded ? "Ver menos" : `Ver los ${items.length} vídeos`}</button>` : "") +
     '<p class="data-note">Peleas completas de UFC y resúmenes de Eurosport España publicados en YouTube, detectados automáticamente.</p>';
 }
@@ -613,13 +614,17 @@ function showProfile(id, {animate = false} = {}) {
   const active = detail.dataset.fighterId === id ? detail.dataset.section || 'summary' : 'summary';
   detail.dataset.fighterId = id;
   detail.dataset.section = active;
-  detail.innerHTML = fighterProfile(fighter, {follow: followButton(fighter) + shareButton(fighterPath(fighter), fullName(fighter), 'Compartir ficha'), events: historyEvents(), active});
+  detail.innerHTML = fighterProfile(fighter, {follow: followButton(fighter) + shareButton(fighterPath(fighter), fullName(fighter), 'Compartir ficha'), events: historyEvents(), videoEvents: videoEvents(), active});
   if (active === 'history' || active === 'videos') completeProfilePanels(active);
   if (!$("#fighter-dialog").open) $("#fighter-dialog").showModal();
   syncSharePath(fighterPath(fighter), fullName(fighter));
   if (animate) countProfileFigures(detail); // Data refreshes re-render silently.
 }
 // Current season plus the archived ones once they have loaded.
+// For the videos: the cards UFCinfo has plus the older fights kept only for their videos (video-bouts.js).
+function videoEvents() {
+  return [...historyEvents(), ...videoOnlyEvents()];
+}
 function historyEvents() {
   return archiveLoaded() ? [...eventsFeed.events, ...archiveSeasons.flatMap(year => archivedEvents(year))] : eventsFeed.events;
 }
@@ -628,13 +633,14 @@ function completeProfilePanels(section) {
   const pending = [];
   if (!archiveLoaded()) pending.push(loadEventArchive());
   if (section === 'videos' && !fightVideosLoaded()) pending.push(loadFightVideos());
+  if (section === 'videos' && !videoBoutsLoaded()) pending.push(loadVideoBouts());
   if (!pending.length) return;
   Promise.all(pending).then(() => {
     const detail = $("#fighter-detail"), fighter = directoryFighterById(detail.dataset.fighterId);
     if (!fighter || !$("#fighter-dialog").open) return;
     const history = $("#fighter-panel-history"), videos = $("#fighter-panel-videos .profile-videos-body");
     if (history) history.innerHTML = `<h3 class="profile-section-title">Historial</h3>${renderFighterHistory(fighter, historyEvents())}`;
-    if (videos && !videos.querySelector(".bout-video-player:not([hidden])")) videos.innerHTML = renderFighterVideos(fighter, historyEvents());
+    if (videos && !videos.querySelector(".bout-video-player:not([hidden])")) videos.innerHTML = renderFighterVideos(fighter, videoEvents());
   });
 }
 function updateCountdowns() {
@@ -695,7 +701,7 @@ document.addEventListener("click", (event) => {
   const videoButton = event.target.closest('.bout-video-button, .bout-video-languages [data-video-id]');
   if (videoButton) {
     const block = videoButton.closest('.bout-video');
-    const card = findOfficialEvent(block.dataset.videoEvent);
+    const card = findOfficialEvent(block.dataset.videoEvent) || videoOnlyEvent(block.dataset.videoEvent);
     const bout = card?.bouts[Number(block.dataset.boutVideo)];
     const player = block.querySelector('.bout-video-player');
     const toggles = [...block.querySelectorAll('.bout-video-button')];

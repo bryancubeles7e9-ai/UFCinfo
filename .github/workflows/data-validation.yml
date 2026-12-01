@@ -41,6 +41,7 @@ jobs:
           node tests/test-rumor-filter.mjs
           node tests/test-rumor-calendar.mjs
           node tests/test-photo-thumb.mjs
+          node tests/test-video-bouts.mjs
           node tests/test-rumor-search-time.mjs
           node tests/test-rumor-candidate-groups.mjs
       - name: Probar datos publicados y estado visible
