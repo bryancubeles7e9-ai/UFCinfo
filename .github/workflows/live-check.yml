@@ -15,6 +15,7 @@ jobs:
           site=https://ufcinfo.onrender.com
           echo "Salud: $(curl -s --max-time 30 $site/api/health/full)"
           echo "Google configurado: $(curl -s --max-time 30 $site/api/auth/session | python3 -c 'import json,sys; print(json.load(sys.stdin).get("googleEnabled"))')"
+          echo "Emails configurados: $(curl -s --max-time 30 $site/api/auth/session | python3 -c 'import json,sys; print(json.load(sys.stdin).get("mailEnabled"))')"
           location=$(curl -s --max-time 30 -o /dev/null -w '%{redirect_url}' $site/api/auth/google/start)
           python3 - "$location" <<'EOF'
           import sys
