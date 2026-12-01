@@ -61,6 +61,8 @@ Mientras Render reinicia el servidor tras un despliegue, su proxy responde 502�
 - **`assets/updating.html`**: explica en español, inglés o catalán (según el idioma elegido en la web o el del navegador) que la web se está actualizando y que los datos están a salvo; comprueba `/api/health` con intervalos crecientes y recarga sola cuando el servidor vuelve.
 - **Aviso dentro de la web:** si el reinicio ocurre mientras alguien la usa, aparece un mensaje discreto mientras las peticiones se reintentan y desaparece al volver el servidor.
 
+**Un solo despliegue por actualización de datos.** Los commits de datos de los flujos automáticos (veladas, vídeos, temporadas, rumores confirmados) llevan `[skip render]` en el mensaje y se publican con el hook `RENDER_DEPLOY_HOOK_URL` justo después de subirlos (con reintentos). Así no se despliegan dos veces: el despliegue automático de Render para estos commits llegaba con horas de retraso y repetía el reinicio. Los cambios de código siguen desplegándose solos al llegar a `main`.
+
 Límite: un visitante que entra por primera vez justo durante el reinicio aún no tiene el service worker instalado y ve la página de Render; desde su primera visita ya ve la pantalla propia.
 
 ## Aplicación instalable e imagen al compartir

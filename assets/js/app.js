@@ -539,7 +539,10 @@ document.addEventListener("click", event => {
 function refreshSpoilerViews() {
   renderSaved();
   rumors.draw();
-  if ($("#fighter-dialog").open) showProfile($("#fighter-detail").dataset.fighterId);
+  // In a profile only the history shows results: redraw just that panel (the photo and the rest stay put).
+  const fighter = $("#fighter-dialog").open && directoryFighterById($("#fighter-detail").dataset.fighterId);
+  const history = $("#fighter-panel-history");
+  if (fighter && history) history.innerHTML = `<h3 class="profile-section-title">Historial</h3>${renderFighterHistory(fighter, historyEvents())}`;
   const id = $("#event-detail").dataset.officialEventId;
   if ($("#event-dialog").open && id) showOfficialEvent(id);
 }
@@ -565,9 +568,12 @@ function whenIdle(view, work) {
   if (window.requestIdleCallback) requestIdleCallback(run, {timeout: 2000}); else setTimeout(run, 300);
 }
 // Sections the visitor is not looking at are redrawn when the browser is idle, or as soon as they are opened.
-function renderAll({deferHidden = true, keepCatalog = false} = {}) {
+function applyTheme() {
   document.body.classList.toggle("light", store.state.theme === "light");
   try { localStorage.setItem("ufcinfo-theme", store.state.theme); } catch { /* Other pages fall back to the system theme. */ }
+}
+function renderAll({deferHidden = true, keepCatalog = false} = {}) {
+  applyTheme();
   renderOverview();
   renderEvents();
   for (const [view, work] of [["luchadores", renderFighters], ["guardados", renderSaved], ["pickem", () => pickem.render()]]) {
@@ -871,7 +877,7 @@ $("#event-following-only").addEventListener("click", () => {
 $("#theme-button").addEventListener("click", () => {
   store.state.theme = store.state.theme === "dark" ? "light" : "dark";
   persist();
-  renderAll();
+  applyTheme();   // Only the colours change: nothing is redrawn and the page keeps its place.
 });
 $("#export-data").addEventListener("click", () => {
   download(

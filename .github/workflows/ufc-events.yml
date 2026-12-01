@@ -120,7 +120,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Publicar datos actualizados de UFCinfo'
+            git commit -m 'Publicar datos actualizados de UFCinfo [skip render]'
             # Retry only publication; never rerun the source requests.
             published=false
             for attempt in 1 2 3 4 5; do
@@ -149,7 +149,12 @@ jobs:
           RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
         run: |
           if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
-            curl --fail --silent --show-error --output /dev/null --request POST "$RENDER_DEPLOY_HOOK_URL" || echo "::warning::No se pudo avisar a Render; el siguiente despliegue incluirá los datos."
+            # The commit carries [skip render], so this is its only deploy: retry before giving up.
+            for attempt in 1 2 3 4; do
+              curl --fail --silent --show-error --output /dev/null --request POST "$RENDER_DEPLOY_HOOK_URL" && exit 0
+              sleep $((attempt * 15))
+            done
+            echo "::warning::No se pudo avisar a Render; el siguiente despliegue incluirá los datos."
           fi
       - name: Señalar fallos de sincronización tras publicar los datos disponibles
         if: steps.revision.outcome == 'success'
