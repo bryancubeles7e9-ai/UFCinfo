@@ -606,3 +606,8 @@ body.light .recent-form-streak.is-win{color:#1d7a43}
  .booting #featured-fighters:empty{min-height:2100px}
 }
 @media(prefers-reduced-motion:reduce){.sk,.booting #home-for-you:empty,.booting #featured-event:empty,.booting #featured-fighters:empty,.booting #home-legends:empty,.booting #event-list:empty,.booting #fighter-list:empty{animation:none}}
+/* Carteleras: the current season and the archived ones share the row evenly on phones, without being cut off. */
+@media(max-width:700px){
+ .event-filters .event-season-buttons{display:flex;flex-wrap:nowrap;width:100%}
+ .event-filters .event-season-buttons button{flex:1 1 0;min-width:0;padding-inline:2px}
+}

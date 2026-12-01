@@ -528,7 +528,7 @@ function renderSaved() {
   if (options.some(f => f.id === selected)) select.value = selected;
   select.disabled = $("#follow-selected").disabled = !options.length;
 }
-// «Vídeos de tus luchadores»: full fights of the followed fighters, every season since 2023, newest first.
+// «Vídeos de tus luchadores»: full fights of the followed fighters, every season UFCinfo has, newest first.
 // The archive and the video list load the first time «Mi esquina» is shown with someone followed.
 let followingVideosExpanded = false;
 function renderFollowingVideos({force = false} = {}) {
@@ -550,7 +550,7 @@ function renderFollowingVideos({force = false} = {}) {
   box.innerHTML = `<ol class="profile-history profile-videos following-video-list">${shown.map(({event, bout, index}) =>
     `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${boutVideoBlock(event.id, bout, index)}</div></li>`).join("")}</ol>` +
     (items.length > 4 ? `<button type="button" class="text-link following-videos-more" aria-expanded="${followingVideosExpanded}">${followingVideosExpanded ? "Ver menos" : `Ver los ${items.length} vídeos`}</button>` : "") +
-    '<p class="data-note">Peleas completas de UFC y resúmenes de Eurosport España publicados en YouTube desde 2023, detectados automáticamente.</p>';
+    '<p class="data-note">Peleas completas de UFC y resúmenes de Eurosport España publicados en YouTube, detectados automáticamente.</p>';
 }
 document.addEventListener("click", event => {
   if (!event.target.closest(".following-videos-more")) return;
@@ -619,7 +619,7 @@ function showProfile(id, {animate = false} = {}) {
   syncSharePath(fighterPath(fighter), fullName(fighter));
   if (animate) countProfileFigures(detail); // Data refreshes re-render silently.
 }
-// Current season plus the archived ones (2023 onwards) once they have loaded.
+// Current season plus the archived ones once they have loaded.
 function historyEvents() {
   return archiveLoaded() ? [...eventsFeed.events, ...archiveSeasons.flatMap(year => archivedEvents(year))] : eventsFeed.events;
 }

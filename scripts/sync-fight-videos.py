@@ -3,8 +3,9 @@
 
 Usage: YOUTUBE_API_KEY=… python3 scripts/sync-fight-videos.py [--dry-run]
 
-- Reads each channel's uploads since 2023 (YouTube Data API v3, uploads playlist: 1 quota unit per
-  50 videos, a few hundred units a day against a free limit of 10,000).
+- Reads each channel's uploads back to the oldest season UFCinfo has (YouTube Data API v3, uploads playlist:
+  1 quota unit per 50 videos, a few hundred units a day against a free limit of 10,000). A video can only be of a
+  fight that happened before it was published, so older uploads could not match any known bout.
 - Keeps only full fights («Free Fight», «Full Fight», «Pelea completa», «Luta completa», «Полный бой»…)
   and links a video to a bout only when the two names around «vs» are that bout's fighters (surname and, outside
   Cyrillic titles, any first name), the event took place before the video was published and the video lasts about
@@ -26,7 +27,18 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / 'assets/data/fight-videos.json'
 API = 'https://www.googleapis.com/youtube/v3/'
-SINCE = '2023-01-01'
+
+
+def oldest_season(default='2023'):
+    """January 1st of the oldest season in the archive (scripts/import-history-year.py adds them)."""
+    try:
+        seasons = json.loads((ROOT / 'assets/data/ufc-events-archive.json').read_text()).get('seasons', {})
+        return f"{min([*seasons, default])}-01-01"
+    except (OSError, ValueError):
+        return f'{default}-01-01'
+
+
+SINCE = oldest_season()
 # Official UFC channels (handle → language of the commentary).
 # Eurosport España holds UFC broadcast rights in Spain. It publishes summaries, not full fights: from that channel the
 # summary of each bout is linked (kind «summary»); the site shows it with its own «Ver resumen» button, after the full fight.
@@ -183,7 +195,7 @@ def match_details(title, published, bouts, duration=None):
     if len({pair(b) for b in candidates}) > 1:
         return None, None
     if sequel:
-        # «Pereira vs Ankalaev 2»: the second meeting, counting from the first UFCinfo knows (2023 onwards). When the
+        # «Pereira vs Ankalaev 2»: the second meeting, counting from the first UFCinfo knows (its oldest season onwards). When the
         # number is higher than the meetings known, earlier ones are missing: only the latest can be the one, and
         # only when its length fits the video.
         meetings = sorted((b for b in bouts if pair(b) == pair(candidates[0])), key=lambda b: b['date'])
@@ -231,7 +243,7 @@ def match_summary(title, published, bouts, duration=None):
 
 
 def settle_rematches(guesses):
-    """Rematch numbers above the meetings UFCinfo knows (earlier ones were before 2023) only point to the latest known
+    """Rematch numbers above the meetings UFCinfo knows (earlier ones were before its oldest season) only point to the latest known
     meeting when no title of the same pair gives that meeting a higher number: if «Holloway vs Poirier 3» is UFC 318,
     «Holloway vs Poirier 2» is an older fight. guesses: [(video id, bout, number)]. Returns the ids to drop."""
     highest = {}
@@ -392,7 +404,7 @@ def main():
             videos.append(entry)
     dropped = settle_rematches(guesses)
     for video_id in dropped:
-        print(f'  · Descartado: número de revancha anterior a 2023 ({video_id})')
+        print(f'  · Descartado: número de revancha anterior a {SINCE[:4]} ({video_id})')
     found = {bout: [v for v in videos if v['id'] not in dropped] for bout, videos in found.items()}
     found = {bout: videos for bout, videos in found.items() if videos}
     for video, bout in saved:
