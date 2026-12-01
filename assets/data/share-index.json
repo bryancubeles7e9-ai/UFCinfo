@@ -10782,6 +10782,594 @@
     "description": "UFC 324 · 25 de gen. del 2026 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Justin Gaethje vs Paddy Pimblett (títol interí del pes lleuger). Cartellera, resultats i horaris a UFCinfo."
    }
   },
+  "ufc-fight-night-december-17-2022": {
+   "id": "ufc-fight-night-december-17-2022",
+   "title": "UFC Fight Night: Jared Cannonier vs Sean Strickland — UFCinfo",
+   "description": "UFC Fight Night · 18 dic 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Jared Cannonier vs Sean Strickland (peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Jared Cannonier vs Sean Strickland — UFCinfo",
+    "description": "UFC Fight Night · Dec 18, 2022 · Meta APEX, Las Vegas, United States. Main event: Jared Cannonier vs Sean Strickland (middleweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Jared Cannonier vs Sean Strickland — UFCinfo",
+    "description": "UFC Fight Night · 18 de des. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Jared Cannonier vs Sean Strickland (pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-282": {
+   "id": "ufc-282",
+   "title": "UFC 282: Jan Błachowicz vs Magomed Ankalaev — UFCinfo",
+   "description": "UFC 282 · 11 dic 2022 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Jan Błachowicz vs Magomed Ankalaev (título del peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": "assets/images/events/ufc-282.jpg",
+   "en": {
+    "title": "UFC 282: Jan Błachowicz vs Magomed Ankalaev — UFCinfo",
+    "description": "UFC 282 · Dec 11, 2022 · T-Mobile Arena, Las Vegas, United States. Main event: Jan Błachowicz vs Magomed Ankalaev (light heavyweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 282: Jan Błachowicz vs Magomed Ankalaev — UFCinfo",
+    "description": "UFC 282 · 11 de des. del 2022 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Jan Błachowicz vs Magomed Ankalaev (títol del pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-december-03-2022": {
+   "id": "ufc-fight-night-december-03-2022",
+   "title": "UFC Fight Night: Stephen Thompson vs Kevin Holland — UFCinfo",
+   "description": "UFC Fight Night · 4 dic 2022 · Kia Center, Orlando, Estados Unidos. Combate estelar: Stephen Thompson vs Kevin Holland (peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Stephen Thompson vs Kevin Holland — UFCinfo",
+    "description": "UFC Fight Night · Dec 4, 2022 · Kia Center, Orlando, United States. Main event: Stephen Thompson vs Kevin Holland (welterweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Stephen Thompson vs Kevin Holland — UFCinfo",
+    "description": "UFC Fight Night · 4 de des. del 2022 · Kia Center, Orlando, Estats Units. Combat estel·lar: Stephen Thompson vs Kevin Holland (pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-november-19-2022": {
+   "id": "ufc-fight-night-november-19-2022",
+   "title": "UFC Fight Night: Kennedy Nzechukwu vs Ion Cutelaba — UFCinfo",
+   "description": "UFC Fight Night · 19 nov 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Kennedy Nzechukwu vs Ion Cutelaba (peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Kennedy Nzechukwu vs Ion Cutelaba — UFCinfo",
+    "description": "UFC Fight Night · Nov 19, 2022 · Meta APEX, Las Vegas, United States. Main event: Kennedy Nzechukwu vs Ion Cutelaba (light heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Kennedy Nzechukwu vs Ion Cutelaba — UFCinfo",
+    "description": "UFC Fight Night · 19 de nov. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Kennedy Nzechukwu vs Ion Cutelaba (pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-281": {
+   "id": "ufc-281",
+   "title": "UFC 281: Israel Adesanya vs Alex Pereira — UFCinfo",
+   "description": "UFC 281 · 13 nov 2022 · Madison Square Garden, New York, Estados Unidos. Combate estelar: Israel Adesanya vs Alex Pereira (título del peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 281: Israel Adesanya vs Alex Pereira — UFCinfo",
+    "description": "UFC 281 · Nov 13, 2022 · Madison Square Garden, New York, United States. Main event: Israel Adesanya vs Alex Pereira (middleweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 281: Israel Adesanya vs Alex Pereira — UFCinfo",
+    "description": "UFC 281 · 13 de nov. del 2022 · Madison Square Garden, New York, Estats Units. Combat estel·lar: Israel Adesanya vs Alex Pereira (títol del pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-november-05-2022": {
+   "id": "ufc-fight-night-november-05-2022",
+   "title": "UFC Fight Night: Marina Rodriguez vs Amanda Lemos — UFCinfo",
+   "description": "UFC Fight Night · 5 nov 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Marina Rodriguez vs Amanda Lemos (peso paja femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Marina Rodriguez vs Amanda Lemos — UFCinfo",
+    "description": "UFC Fight Night · Nov 5, 2022 · Meta APEX, Las Vegas, United States. Main event: Marina Rodriguez vs Amanda Lemos (women's strawweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Marina Rodriguez vs Amanda Lemos — UFCinfo",
+    "description": "UFC Fight Night · 5 de nov. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Marina Rodriguez vs Amanda Lemos (pes palla femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-october-29-2022": {
+   "id": "ufc-fight-night-october-29-2022",
+   "title": "UFC Fight Night: Calvin Kattar vs Arnold Allen — UFCinfo",
+   "description": "UFC Fight Night · 29 oct 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Calvin Kattar vs Arnold Allen (peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Calvin Kattar vs Arnold Allen — UFCinfo",
+    "description": "UFC Fight Night · Oct 29, 2022 · Meta APEX, Las Vegas, United States. Main event: Calvin Kattar vs Arnold Allen (featherweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Calvin Kattar vs Arnold Allen — UFCinfo",
+    "description": "UFC Fight Night · 29 d’oct. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Calvin Kattar vs Arnold Allen (pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-280": {
+   "id": "ufc-280",
+   "title": "UFC 280: Charles Oliveira vs Islam Makhachev — UFCinfo",
+   "description": "UFC 280 · 22 oct 2022 · Etihad Arena, Yas Island/Yas West, Emiratos Árabes Unidos. Combate estelar: Charles Oliveira vs Islam Makhachev (título del peso ligero). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 280: Charles Oliveira vs Islam Makhachev — UFCinfo",
+    "description": "UFC 280 · Oct 22, 2022 · Etihad Arena, Yas Island/Yas West, United Arab Emirates. Main event: Charles Oliveira vs Islam Makhachev (lightweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 280: Charles Oliveira vs Islam Makhachev — UFCinfo",
+    "description": "UFC 280 · 22 d’oct. del 2022 · Etihad Arena, Yas Island/Yas West, Emirats Àrabs Units. Combat estel·lar: Charles Oliveira vs Islam Makhachev (títol del pes lleuger). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-october-15-2022": {
+   "id": "ufc-fight-night-october-15-2022",
+   "title": "UFC Fight Night: Alexa Grasso vs Viviane Araújo — UFCinfo",
+   "description": "UFC Fight Night · 15 oct 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Alexa Grasso vs Viviane Araújo (peso mosca femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Alexa Grasso vs Viviane Araújo — UFCinfo",
+    "description": "UFC Fight Night · Oct 15, 2022 · Meta APEX, Las Vegas, United States. Main event: Alexa Grasso vs Viviane Araújo (women's flyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Alexa Grasso vs Viviane Araújo — UFCinfo",
+    "description": "UFC Fight Night · 15 d’oct. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Alexa Grasso vs Viviane Araújo (pes mosca femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-october-01-2022": {
+   "id": "ufc-fight-night-october-01-2022",
+   "title": "UFC Fight Night: Mackenzie Dern vs Yan Xiaonan — UFCinfo",
+   "description": "UFC Fight Night · 1 oct 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Mackenzie Dern vs Yan Xiaonan (peso paja femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Mackenzie Dern vs Yan Xiaonan — UFCinfo",
+    "description": "UFC Fight Night · Oct 1, 2022 · Meta APEX, Las Vegas, United States. Main event: Mackenzie Dern vs Yan Xiaonan (women's strawweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Mackenzie Dern vs Yan Xiaonan — UFCinfo",
+    "description": "UFC Fight Night · 1 d’oct. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Mackenzie Dern vs Yan Xiaonan (pes palla femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-september-17-2022": {
+   "id": "ufc-fight-night-september-17-2022",
+   "title": "UFC Fight Night: Cory Sandhagen vs Song Yadong — UFCinfo",
+   "description": "UFC Fight Night · 17 sept 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Cory Sandhagen vs Song Yadong (peso gallo). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Cory Sandhagen vs Song Yadong — UFCinfo",
+    "description": "UFC Fight Night · Sep 17, 2022 · Meta APEX, Las Vegas, United States. Main event: Cory Sandhagen vs Song Yadong (bantamweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Cory Sandhagen vs Song Yadong — UFCinfo",
+    "description": "UFC Fight Night · 17 de set. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Cory Sandhagen vs Song Yadong (pes gall). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-279": {
+   "id": "ufc-279",
+   "title": "UFC 279: Nate Diaz vs Tony Ferguson — UFCinfo",
+   "description": "UFC 279 · 11 sept 2022 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Nate Diaz vs Tony Ferguson (peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 279: Nate Diaz vs Tony Ferguson — UFCinfo",
+    "description": "UFC 279 · Sep 11, 2022 · T-Mobile Arena, Las Vegas, United States. Main event: Nate Diaz vs Tony Ferguson (welterweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 279: Nate Diaz vs Tony Ferguson — UFCinfo",
+    "description": "UFC 279 · 11 de set. del 2022 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Nate Diaz vs Tony Ferguson (pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-september-03-2022": {
+   "id": "ufc-fight-night-september-03-2022",
+   "title": "UFC Fight Night: Ciryl Gane vs Tai Tuivasa — UFCinfo",
+   "description": "UFC Fight Night · 3 sept 2022 · Accor Arena, Paris, Francia. Combate estelar: Ciryl Gane vs Tai Tuivasa (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Ciryl Gane vs Tai Tuivasa — UFCinfo",
+    "description": "UFC Fight Night · Sep 3, 2022 · Accor Arena, Paris, France. Main event: Ciryl Gane vs Tai Tuivasa (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Ciryl Gane vs Tai Tuivasa — UFCinfo",
+    "description": "UFC Fight Night · 3 de set. del 2022 · Accor Arena, Paris, França. Combat estel·lar: Ciryl Gane vs Tai Tuivasa (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-278": {
+   "id": "ufc-278",
+   "title": "UFC 278: Kamaru Usman vs Leon Edwards — UFCinfo",
+   "description": "UFC 278 · 21 ago 2022 · Delta Center, Salt Lake City, Estados Unidos. Combate estelar: Kamaru Usman vs Leon Edwards (título del peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 278: Kamaru Usman vs Leon Edwards — UFCinfo",
+    "description": "UFC 278 · Aug 21, 2022 · Delta Center, Salt Lake City, United States. Main event: Kamaru Usman vs Leon Edwards (welterweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 278: Kamaru Usman vs Leon Edwards — UFCinfo",
+    "description": "UFC 278 · 21 d’ag. del 2022 · Delta Center, Salt Lake City, Estats Units. Combat estel·lar: Kamaru Usman vs Leon Edwards (títol del pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-august-13-2022": {
+   "id": "ufc-fight-night-august-13-2022",
+   "title": "UFC Fight Night: Marlon Vera vs Dominick Cruz — UFCinfo",
+   "description": "UFC Fight Night · 13 ago 2022 · Pechanga Arena, San Diego, Estados Unidos. Combate estelar: Marlon Vera vs Dominick Cruz (peso gallo). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Marlon Vera vs Dominick Cruz — UFCinfo",
+    "description": "UFC Fight Night · Aug 13, 2022 · Pechanga Arena, San Diego, United States. Main event: Marlon Vera vs Dominick Cruz (bantamweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Marlon Vera vs Dominick Cruz — UFCinfo",
+    "description": "UFC Fight Night · 13 d’ag. del 2022 · Pechanga Arena, San Diego, Estats Units. Combat estel·lar: Marlon Vera vs Dominick Cruz (pes gall). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-august-06-2022": {
+   "id": "ufc-fight-night-august-06-2022",
+   "title": "UFC Fight Night: Thiago Santos vs Jamahal Hill — UFCinfo",
+   "description": "UFC Fight Night · 7 ago 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Thiago Santos vs Jamahal Hill (peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Thiago Santos vs Jamahal Hill — UFCinfo",
+    "description": "UFC Fight Night · Aug 7, 2022 · Meta APEX, Las Vegas, United States. Main event: Thiago Santos vs Jamahal Hill (light heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Thiago Santos vs Jamahal Hill — UFCinfo",
+    "description": "UFC Fight Night · 7 d’ag. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Thiago Santos vs Jamahal Hill (pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-277": {
+   "id": "ufc-277",
+   "title": "UFC 277: Julianna Peña vs Amanda Nunes — UFCinfo",
+   "description": "UFC 277 · 31 jul 2022 · American Airlines Center, Dallas, Estados Unidos. Combate estelar: Julianna Peña vs Amanda Nunes (título del peso gallo femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 277: Julianna Peña vs Amanda Nunes — UFCinfo",
+    "description": "UFC 277 · Jul 31, 2022 · American Airlines Center, Dallas, United States. Main event: Julianna Peña vs Amanda Nunes (women's bantamweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 277: Julianna Peña vs Amanda Nunes — UFCinfo",
+    "description": "UFC 277 · 31 de jul. del 2022 · American Airlines Center, Dallas, Estats Units. Combat estel·lar: Julianna Peña vs Amanda Nunes (títol del pes gall femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-july-23-2022": {
+   "id": "ufc-fight-night-july-23-2022",
+   "title": "UFC Fight Night: Curtis Blaydes vs Tom Aspinall — UFCinfo",
+   "description": "UFC Fight Night · 23 jul 2022 · The O2, London, Reino Unido. Combate estelar: Curtis Blaydes vs Tom Aspinall (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Curtis Blaydes vs Tom Aspinall — UFCinfo",
+    "description": "UFC Fight Night · Jul 23, 2022 · The O2, London, United Kingdom. Main event: Curtis Blaydes vs Tom Aspinall (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Curtis Blaydes vs Tom Aspinall — UFCinfo",
+    "description": "UFC Fight Night · 23 de jul. del 2022 · The O2, London, Regne Unit. Combat estel·lar: Curtis Blaydes vs Tom Aspinall (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-july-16-2022": {
+   "id": "ufc-fight-night-july-16-2022",
+   "title": "UFC Fight Night: Brian Ortega vs Yair Rodriguez — UFCinfo",
+   "description": "UFC Fight Night · 16 jul 2022 · UBS Arena, Elmont, Estados Unidos. Combate estelar: Brian Ortega vs Yair Rodriguez (peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Brian Ortega vs Yair Rodriguez — UFCinfo",
+    "description": "UFC Fight Night · Jul 16, 2022 · UBS Arena, Elmont, United States. Main event: Brian Ortega vs Yair Rodriguez (featherweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Brian Ortega vs Yair Rodriguez — UFCinfo",
+    "description": "UFC Fight Night · 16 de jul. del 2022 · UBS Arena, Elmont, Estats Units. Combat estel·lar: Brian Ortega vs Yair Rodriguez (pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-july-09-2022": {
+   "id": "ufc-fight-night-july-09-2022",
+   "title": "UFC Fight Night: Rafael Dos Anjos vs Rafael Fiziev — UFCinfo",
+   "description": "UFC Fight Night · 10 jul 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Rafael Dos Anjos vs Rafael Fiziev (peso ligero). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Rafael Dos Anjos vs Rafael Fiziev — UFCinfo",
+    "description": "UFC Fight Night · Jul 10, 2022 · Meta APEX, Las Vegas, United States. Main event: Rafael Dos Anjos vs Rafael Fiziev (lightweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Rafael Dos Anjos vs Rafael Fiziev — UFCinfo",
+    "description": "UFC Fight Night · 10 de jul. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Rafael Dos Anjos vs Rafael Fiziev (pes lleuger). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-276": {
+   "id": "ufc-276",
+   "title": "UFC 276: Israel Adesanya vs Jared Cannonier — UFCinfo",
+   "description": "UFC 276 · 3 jul 2022 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Israel Adesanya vs Jared Cannonier (título del peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 276: Israel Adesanya vs Jared Cannonier — UFCinfo",
+    "description": "UFC 276 · Jul 3, 2022 · T-Mobile Arena, Las Vegas, United States. Main event: Israel Adesanya vs Jared Cannonier (middleweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 276: Israel Adesanya vs Jared Cannonier — UFCinfo",
+    "description": "UFC 276 · 3 de jul. del 2022 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Israel Adesanya vs Jared Cannonier (títol del pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-june-25-2022": {
+   "id": "ufc-fight-night-june-25-2022",
+   "title": "UFC Fight Night: Arman Tsarukyan vs Mateusz Gamrot — UFCinfo",
+   "description": "UFC Fight Night · 26 jun 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Arman Tsarukyan vs Mateusz Gamrot (peso ligero). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Arman Tsarukyan vs Mateusz Gamrot — UFCinfo",
+    "description": "UFC Fight Night · Jun 26, 2022 · Meta APEX, Las Vegas, United States. Main event: Arman Tsarukyan vs Mateusz Gamrot (lightweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Arman Tsarukyan vs Mateusz Gamrot — UFCinfo",
+    "description": "UFC Fight Night · 26 de juny del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Arman Tsarukyan vs Mateusz Gamrot (pes lleuger). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-june-18-2022": {
+   "id": "ufc-fight-night-june-18-2022",
+   "title": "UFC Fight Night: Calvin Kattar vs Josh Emmett — UFCinfo",
+   "description": "UFC Fight Night · 18 jun 2022 · Moody Center, Austin, Estados Unidos. Combate estelar: Calvin Kattar vs Josh Emmett (peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Calvin Kattar vs Josh Emmett — UFCinfo",
+    "description": "UFC Fight Night · Jun 18, 2022 · Moody Center, Austin, United States. Main event: Calvin Kattar vs Josh Emmett (featherweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Calvin Kattar vs Josh Emmett — UFCinfo",
+    "description": "UFC Fight Night · 18 de juny del 2022 · Moody Center, Austin, Estats Units. Combat estel·lar: Calvin Kattar vs Josh Emmett (pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-275": {
+   "id": "ufc-275",
+   "title": "UFC 275: Glover Teixeira vs Jiří Procházka — UFCinfo",
+   "description": "UFC 275 · 12 jun 2022 · Singapore Indoor Stadium, Singapore, Singapur. Combate estelar: Glover Teixeira vs Jiří Procházka (título del peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 275: Glover Teixeira vs Jiří Procházka — UFCinfo",
+    "description": "UFC 275 · Jun 12, 2022 · Singapore Indoor Stadium, Singapore, Singapore. Main event: Glover Teixeira vs Jiří Procházka (light heavyweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 275: Glover Teixeira vs Jiří Procházka — UFCinfo",
+    "description": "UFC 275 · 12 de juny del 2022 · Singapore Indoor Stadium, Singapore, Singapur. Combat estel·lar: Glover Teixeira vs Jiří Procházka (títol del pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-june-04-2022": {
+   "id": "ufc-fight-night-june-04-2022",
+   "title": "UFC Fight Night: Alexander Volkov vs Jairzinho Rozenstruik — UFCinfo",
+   "description": "UFC Fight Night · 4 jun 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Alexander Volkov vs Jairzinho Rozenstruik (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Alexander Volkov vs Jairzinho Rozenstruik — UFCinfo",
+    "description": "UFC Fight Night · Jun 4, 2022 · Meta APEX, Las Vegas, United States. Main event: Alexander Volkov vs Jairzinho Rozenstruik (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Alexander Volkov vs Jairzinho Rozenstruik — UFCinfo",
+    "description": "UFC Fight Night · 4 de juny del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Alexander Volkov vs Jairzinho Rozenstruik (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-may-21-2022": {
+   "id": "ufc-fight-night-may-21-2022",
+   "title": "UFC Fight Night: Holly Holm vs Ketlen Vieira — UFCinfo",
+   "description": "UFC Fight Night · 21 may 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Holly Holm vs Ketlen Vieira (peso gallo femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Holly Holm vs Ketlen Vieira — UFCinfo",
+    "description": "UFC Fight Night · May 21, 2022 · Meta APEX, Las Vegas, United States. Main event: Holly Holm vs Ketlen Vieira (women's bantamweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Holly Holm vs Ketlen Vieira — UFCinfo",
+    "description": "UFC Fight Night · 21 de maig del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Holly Holm vs Ketlen Vieira (pes gall femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-may-14-2022": {
+   "id": "ufc-fight-night-may-14-2022",
+   "title": "UFC Fight Night: Jan Błachowicz vs Aleksandar Rakić — UFCinfo",
+   "description": "UFC Fight Night · 15 may 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Jan Błachowicz vs Aleksandar Rakić (peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Jan Błachowicz vs Aleksandar Rakić — UFCinfo",
+    "description": "UFC Fight Night · May 15, 2022 · Meta APEX, Las Vegas, United States. Main event: Jan Błachowicz vs Aleksandar Rakić (light heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Jan Błachowicz vs Aleksandar Rakić — UFCinfo",
+    "description": "UFC Fight Night · 15 de maig del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Jan Błachowicz vs Aleksandar Rakić (pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-274": {
+   "id": "ufc-274",
+   "title": "UFC 274: Charles Oliveira vs Justin Gaethje — UFCinfo",
+   "description": "UFC 274 · 8 may 2022 · Footprint Center, Phoenix, Estados Unidos. Combate estelar: Charles Oliveira vs Justin Gaethje (título del peso ligero). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 274: Charles Oliveira vs Justin Gaethje — UFCinfo",
+    "description": "UFC 274 · May 8, 2022 · Footprint Center, Phoenix, United States. Main event: Charles Oliveira vs Justin Gaethje (lightweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 274: Charles Oliveira vs Justin Gaethje — UFCinfo",
+    "description": "UFC 274 · 8 de maig del 2022 · Footprint Center, Phoenix, Estats Units. Combat estel·lar: Charles Oliveira vs Justin Gaethje (títol del pes lleuger). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-april-30-2022": {
+   "id": "ufc-fight-night-april-30-2022",
+   "title": "UFC Fight Night: Rob Font vs Marlon Vera — UFCinfo",
+   "description": "UFC Fight Night · 30 abr 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Rob Font vs Marlon Vera (peso gallo). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Rob Font vs Marlon Vera — UFCinfo",
+    "description": "UFC Fight Night · Apr 30, 2022 · Meta APEX, Las Vegas, United States. Main event: Rob Font vs Marlon Vera (bantamweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Rob Font vs Marlon Vera — UFCinfo",
+    "description": "UFC Fight Night · 30 d’abr. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Rob Font vs Marlon Vera (pes gall). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-april-23-2022": {
+   "id": "ufc-fight-night-april-23-2022",
+   "title": "UFC Fight Night: Amanda Lemos vs Jéssica Andrade — UFCinfo",
+   "description": "UFC Fight Night · 24 abr 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Amanda Lemos vs Jéssica Andrade (peso paja femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Amanda Lemos vs Jéssica Andrade — UFCinfo",
+    "description": "UFC Fight Night · Apr 24, 2022 · Meta APEX, Las Vegas, United States. Main event: Amanda Lemos vs Jéssica Andrade (women's strawweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Amanda Lemos vs Jéssica Andrade — UFCinfo",
+    "description": "UFC Fight Night · 24 d’abr. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Amanda Lemos vs Jéssica Andrade (pes palla femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-april-16-2022": {
+   "id": "ufc-fight-night-april-16-2022",
+   "title": "UFC Fight Night: Vicente Luque vs Belal Muhammad — UFCinfo",
+   "description": "UFC Fight Night · 17 abr 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Vicente Luque vs Belal Muhammad (peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Vicente Luque vs Belal Muhammad — UFCinfo",
+    "description": "UFC Fight Night · Apr 17, 2022 · Meta APEX, Las Vegas, United States. Main event: Vicente Luque vs Belal Muhammad (welterweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Vicente Luque vs Belal Muhammad — UFCinfo",
+    "description": "UFC Fight Night · 17 d’abr. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Vicente Luque vs Belal Muhammad (pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-273": {
+   "id": "ufc-273",
+   "title": "UFC 273: Alexander Volkanovski vs Chan Sung Jung — UFCinfo",
+   "description": "UFC 273 · 10 abr 2022 · VyStar Veterans Memorial Arena, Jacksonville, Estados Unidos. Combate estelar: Alexander Volkanovski vs Chan Sung Jung (título del peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 273: Alexander Volkanovski vs Chan Sung Jung — UFCinfo",
+    "description": "UFC 273 · Apr 10, 2022 · VyStar Veterans Memorial Arena, Jacksonville, United States. Main event: Alexander Volkanovski vs Chan Sung Jung (featherweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 273: Alexander Volkanovski vs Chan Sung Jung — UFCinfo",
+    "description": "UFC 273 · 10 d’abr. del 2022 · VyStar Veterans Memorial Arena, Jacksonville, Estats Units. Combat estel·lar: Alexander Volkanovski vs Chan Sung Jung (títol del pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-march-26-2022": {
+   "id": "ufc-fight-night-march-26-2022",
+   "title": "UFC Fight Night: Curtis Blaydes vs Chris Daukaus — UFCinfo",
+   "description": "UFC Fight Night · 26 mar 2022 · Nationwide Arena, Columbus, Estados Unidos. Combate estelar: Curtis Blaydes vs Chris Daukaus (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Curtis Blaydes vs Chris Daukaus — UFCinfo",
+    "description": "UFC Fight Night · Mar 26, 2022 · Nationwide Arena, Columbus, United States. Main event: Curtis Blaydes vs Chris Daukaus (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Curtis Blaydes vs Chris Daukaus — UFCinfo",
+    "description": "UFC Fight Night · 26 de març del 2022 · Nationwide Arena, Columbus, Estats Units. Combat estel·lar: Curtis Blaydes vs Chris Daukaus (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-march-19-2022": {
+   "id": "ufc-fight-night-march-19-2022",
+   "title": "UFC Fight Night: Alexander Volkov vs Tom Aspinall — UFCinfo",
+   "description": "UFC Fight Night · 19 mar 2022 · The O2, London, Reino Unido. Combate estelar: Alexander Volkov vs Tom Aspinall (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Alexander Volkov vs Tom Aspinall — UFCinfo",
+    "description": "UFC Fight Night · Mar 19, 2022 · The O2, London, United Kingdom. Main event: Alexander Volkov vs Tom Aspinall (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Alexander Volkov vs Tom Aspinall — UFCinfo",
+    "description": "UFC Fight Night · 19 de març del 2022 · The O2, London, Regne Unit. Combat estel·lar: Alexander Volkov vs Tom Aspinall (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-march-12-2022": {
+   "id": "ufc-fight-night-march-12-2022",
+   "title": "UFC Fight Night: Thiago Santos vs Magomed Ankalaev — UFCinfo",
+   "description": "UFC Fight Night · 13 mar 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Thiago Santos vs Magomed Ankalaev (peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Thiago Santos vs Magomed Ankalaev — UFCinfo",
+    "description": "UFC Fight Night · Mar 13, 2022 · Meta APEX, Las Vegas, United States. Main event: Thiago Santos vs Magomed Ankalaev (light heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Thiago Santos vs Magomed Ankalaev — UFCinfo",
+    "description": "UFC Fight Night · 13 de març del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Thiago Santos vs Magomed Ankalaev (pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-272": {
+   "id": "ufc-272",
+   "title": "UFC 272: Colby Covington vs Jorge Masvidal — UFCinfo",
+   "description": "UFC 272 · 6 mar 2022 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Colby Covington vs Jorge Masvidal (peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 272: Colby Covington vs Jorge Masvidal — UFCinfo",
+    "description": "UFC 272 · Mar 6, 2022 · T-Mobile Arena, Las Vegas, United States. Main event: Colby Covington vs Jorge Masvidal (welterweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 272: Colby Covington vs Jorge Masvidal — UFCinfo",
+    "description": "UFC 272 · 6 de març del 2022 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Colby Covington vs Jorge Masvidal (pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-february-26-2022": {
+   "id": "ufc-fight-night-february-26-2022",
+   "title": "UFC Fight Night: Islam Makhachev vs King Green — UFCinfo",
+   "description": "UFC Fight Night · 27 feb 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Islam Makhachev vs King Green (peso pactado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Islam Makhachev vs King Green — UFCinfo",
+    "description": "UFC Fight Night · Feb 27, 2022 · Meta APEX, Las Vegas, United States. Main event: Islam Makhachev vs King Green (catchweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Islam Makhachev vs King Green — UFCinfo",
+    "description": "UFC Fight Night · 27 de febr. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Islam Makhachev vs King Green (pes pactat). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-february-19-2022": {
+   "id": "ufc-fight-night-february-19-2022",
+   "title": "UFC Fight Night: Johnny Walker vs Jamahal Hill — UFCinfo",
+   "description": "UFC Fight Night · 20 feb 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Johnny Walker vs Jamahal Hill (peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Johnny Walker vs Jamahal Hill — UFCinfo",
+    "description": "UFC Fight Night · Feb 20, 2022 · Meta APEX, Las Vegas, United States. Main event: Johnny Walker vs Jamahal Hill (light heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Johnny Walker vs Jamahal Hill — UFCinfo",
+    "description": "UFC Fight Night · 20 de febr. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Johnny Walker vs Jamahal Hill (pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-271": {
+   "id": "ufc-271",
+   "title": "UFC 271: Israel Adesanya vs Robert Whittaker — UFCinfo",
+   "description": "UFC 271 · 13 feb 2022 · Toyota Center, Houston, Estados Unidos. Combate estelar: Israel Adesanya vs Robert Whittaker (título del peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 271: Israel Adesanya vs Robert Whittaker — UFCinfo",
+    "description": "UFC 271 · Feb 13, 2022 · Toyota Center, Houston, United States. Main event: Israel Adesanya vs Robert Whittaker (middleweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 271: Israel Adesanya vs Robert Whittaker — UFCinfo",
+    "description": "UFC 271 · 13 de febr. del 2022 · Toyota Center, Houston, Estats Units. Combat estel·lar: Israel Adesanya vs Robert Whittaker (títol del pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-february-05-2022": {
+   "id": "ufc-fight-night-february-05-2022",
+   "title": "UFC Fight Night: Jack Hermansson vs Sean Strickland — UFCinfo",
+   "description": "UFC Fight Night · 6 feb 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Jack Hermansson vs Sean Strickland (peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Jack Hermansson vs Sean Strickland — UFCinfo",
+    "description": "UFC Fight Night · Feb 6, 2022 · Meta APEX, Las Vegas, United States. Main event: Jack Hermansson vs Sean Strickland (middleweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Jack Hermansson vs Sean Strickland — UFCinfo",
+    "description": "UFC Fight Night · 6 de febr. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Jack Hermansson vs Sean Strickland (pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-270": {
+   "id": "ufc-270",
+   "title": "UFC 270: Francis Ngannou vs Ciryl Gane — UFCinfo",
+   "description": "UFC 270 · 23 ene 2022 · Honda Center, Anaheim, Estados Unidos. Combate estelar: Francis Ngannou vs Ciryl Gane (título del peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 270: Francis Ngannou vs Ciryl Gane — UFCinfo",
+    "description": "UFC 270 · Jan 23, 2022 · Honda Center, Anaheim, United States. Main event: Francis Ngannou vs Ciryl Gane (heavyweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 270: Francis Ngannou vs Ciryl Gane — UFCinfo",
+    "description": "UFC 270 · 23 de gen. del 2022 · Honda Center, Anaheim, Estats Units. Combat estel·lar: Francis Ngannou vs Ciryl Gane (títol del pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-january-15-2022": {
+   "id": "ufc-fight-night-january-15-2022",
+   "title": "UFC Fight Night: Calvin Kattar vs Giga Chikadze — UFCinfo",
+   "description": "UFC Fight Night · 16 ene 2022 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Calvin Kattar vs Giga Chikadze (peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Calvin Kattar vs Giga Chikadze — UFCinfo",
+    "description": "UFC Fight Night · Jan 16, 2022 · Meta APEX, Las Vegas, United States. Main event: Calvin Kattar vs Giga Chikadze (featherweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Calvin Kattar vs Giga Chikadze — UFCinfo",
+    "description": "UFC Fight Night · 16 de gen. del 2022 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Calvin Kattar vs Giga Chikadze (pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
   "ufc-296": {
    "id": "ufc-296",
    "title": "UFC 296: Leon Edwards vs Colby Covington — UFCinfo",
