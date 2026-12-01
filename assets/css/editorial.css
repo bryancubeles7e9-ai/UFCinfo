@@ -572,3 +572,37 @@ body.light .recent-form-streak.is-win{color:#1d7a43}
 .auth-email-section{margin:14px 0;padding:12px 0;border-top:1px solid var(--line)}
 .auth-email-row{display:flex;gap:8px;flex-wrap:wrap}
 .auth-email-row input{flex:1 1 200px;min-width:0}
+
+/* Start-up placeholders («booting», see index.html): the shape of the content with a soft shine, until the first paint
+   with the published data. Each one takes about the room of what replaces it, so nothing jumps when it arrives. */
+.boot-skeleton{display:none}
+.booting #home-event-banner>.hero-copy{display:none}
+.booting #home-event-banner>.boot-skeleton{display:contents}
+.sk,.booting #home-for-you:empty,.booting #featured-event:empty,.booting #featured-fighters:empty,.booting #home-legends:empty,.booting #event-list:empty,.booting #fighter-list:empty{
+  display:block;border-radius:8px;background:linear-gradient(100deg,var(--surface-2) 40%,color-mix(in srgb,var(--surface-2) 88%,var(--ink)) 50%,var(--surface-2) 60%) 0 0/300% 100%;animation:sk-shine 1.5s ease-in-out infinite}
+@keyframes sk-shine{from{background-position:100% 0}to{background-position:0 0}}
+.sk-copy{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,3.4vw,48px);min-height:621px;justify-content:center}
+.sk-tag{width:180px;height:22px}
+.sk-title{width:78%;height:56px}
+.sk-title.sk-short{width:58%}
+.sk-line{width:62%;height:14px}
+.sk-line.sk-short{width:44%}
+.sk-buttons{width:290px;max-width:100%;height:44px;margin-top:12px;border-radius:999px}
+.sk-art{border-radius:0;min-height:621px}
+.sk-bottom{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:175px;padding:0 clamp(24px,3.4vw,48px)}
+.sk-count{width:220px;height:48px}
+.booting #home-for-you:empty{min-height:600px;border-radius:14px}
+.home-block-placeholder{min-height:380px;border-radius:14px;border:0}
+.booting #featured-event:empty{min-height:874px;border-radius:14px}
+.booting #featured-fighters:empty,.booting #home-legends:empty{min-height:560px;border-radius:14px}
+.booting #event-list:empty,.booting #fighter-list:empty{min-height:900px;border-radius:14px}
+@media(max-width:700px){
+ .sk-copy{min-height:512px;padding:24px 20px;justify-content:flex-start;padding-top:32px}
+ .sk-title{height:44px}
+ .sk-art{min-height:0;aspect-ratio:3/2}
+ .sk-bottom{min-height:324px;flex-direction:column;justify-content:center;padding:24px 20px}
+ .sk-count{width:100%}
+ .booting #featured-event:empty{min-height:1500px}
+ .booting #featured-fighters:empty{min-height:2100px}
+}
+@media(prefers-reduced-motion:reduce){.sk,.booting #home-for-you:empty,.booting #featured-event:empty,.booting #featured-fighters:empty,.booting #home-legends:empty,.booting #event-list:empty,.booting #fighter-list:empty{animation:none}}

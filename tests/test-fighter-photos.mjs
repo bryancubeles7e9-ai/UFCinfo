@@ -6,7 +6,7 @@ import { refreshFighterPhotos, applyFighterPhotos } from '../assets/js/fighter-p
 const rankings = JSON.parse(await readFile(new URL('../assets/data/ufc-rankings.json', import.meta.url)));
 const photos = JSON.parse(await readFile(new URL('../assets/data/fighter-photos.json', import.meta.url)));
 synchronizeChampionships(rankings.categories, rankings);
-globalThis.fetch = async () => ({ok:true,json:async()=>photos});
+globalThis.fetch = async () => ({ok:true,text:async()=>JSON.stringify(photos)});
 assert.equal(await refreshFighterPhotos(), true);
 const natalia = directoryFighterByName('Natalia Silva'), valentina = directoryFighterByName('Valentina Shevchenko');
 assert.equal(natalia.image, photos.photos.silva.champion.image || photos.photos.silva.champion.url);
@@ -22,7 +22,7 @@ applyFighterPhotos();
 const before = natalia.image;
 for (const url of ['https://evil.test/photo.png','javascript:alert(1)']) {
  const invalid=structuredClone(photos); invalid.photos.silva.champion.url=url;
- globalThis.fetch = async () => ({ok:true,json:async()=>invalid});
+ globalThis.fetch = async () => ({ok:true,text:async()=>JSON.stringify(invalid)});
  assert.equal(await refreshFighterPhotos(),false);
  assert.equal(natalia.image,before);
 }
@@ -36,7 +36,7 @@ const max = directoryFighterByName('Max Holloway');
 const bmfFeed = structuredClone(photos);
 bmfFeed.photos[max.id] = {bmf: {url:'https://www.ufc.com/images/HOLLOWAY_BMF.png',source:'UFC',sourceUrl:max.source,consultedAt:'2026-10-12T00:00:00Z'}, regular:{url:'https://www.ufc.com/images/HOLLOWAY.png',source:'UFC',sourceUrl:max.source,consultedAt:'2026-10-12T00:00:00Z'}};
 max.championships = [{name:'BMF',type:'special',status:'current'}];
-globalThis.fetch = async () => ({ok:true,json:async()=>bmfFeed});
+globalThis.fetch = async () => ({ok:true,text:async()=>JSON.stringify(bmfFeed)});
 assert.equal(await refreshFighterPhotos(),true);
 assert.match(max.image,/HOLLOWAY_BMF/);
 max.championships[0].status='former';
@@ -44,6 +44,6 @@ applyFighterPhotos();
 assert.match(max.image,/HOLLOWAY.png/);
 const invalidPath=structuredClone(photos);
 invalidPath.photos.silva.champion.image='assets/images/../../private.png';
-globalThis.fetch = async () => ({ok:true,json:async()=>invalidPath});
+globalThis.fetch = async () => ({ok:true,text:async()=>JSON.stringify(invalidPath)});
 assert.equal(await refreshFighterPhotos(),false);
 console.log('PASS: BMF independent selection, neutral fallback, local path validation');

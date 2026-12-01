@@ -3,7 +3,9 @@
   <head>
     <meta charset="utf-8" />
     <!-- Lets the mobile menu start folded, so the page does not jump when the scripts load. -->
-    <script>document.documentElement.classList.add("js");
+    <script>document.documentElement.classList.add("js", "booting");
+      // «booting»: placeholders until the first paint with the published data (removed by the app; 6 s at most).
+      setTimeout(function () { document.documentElement.classList.remove("booting"); }, 6000);
       // English or Catalan (chosen earlier or from the browser): hide the page until its translations load (2 s at most).
       function ufcLang(){try{var s=localStorage.getItem("ufcinfo-language");if(s==="es"||s==="en"||s==="ca")return s;}catch(e){}if(/bot|crawl|spider|slurp|headlesschrome|lighthouse/i.test(navigator.userAgent))return "es";var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var i=0;i<l.length;i++){var c=String(l[i]||"").toLowerCase().slice(0,2);if(c==="ca")return "ca";if(c==="es"||c==="gl"||c==="eu")return "es";if(c==="en")return "en";}return l.length&&l[0]?"en":"es";}
       try { var lang = ufcLang(); if (lang === "en" || lang === "ca") { document.documentElement.lang = lang;
@@ -89,6 +91,11 @@
             <h1>La próxima<br />noche de combate.</h1>
             <p>Consulta fechas, horarios y combates anunciados.</p>
             <a class="button" href="#eventos">Ver todas las carteleras ›</a>
+          </div>
+          <div class="boot-skeleton" aria-hidden="true">
+            <div class="sk-copy"><span class="sk sk-tag"></span><span class="sk sk-title"></span><span class="sk sk-title sk-short"></span><span class="sk sk-line"></span><span class="sk sk-line sk-short"></span><span class="sk sk-buttons"></span></div>
+            <div class="sk sk-art"></div>
+            <div class="sk-bottom"><span class="sk sk-line"></span><span class="sk sk-count"></span></div>
           </div>
         </section>
         <aside class="ad-placement" data-ad-placement="home" data-no-translate aria-label="Publicidad" hidden><span class="ad-placement-label">Publicidad</span></aside>

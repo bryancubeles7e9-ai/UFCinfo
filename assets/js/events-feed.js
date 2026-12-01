@@ -8,8 +8,10 @@ export const eventsFeed = {
   automatic: false,
   unavailable: false,
   year: new Date().getUTCFullYear(),
+  // Goes up only when the published feed changes (or becomes unavailable), so callers can skip redraws.
+  revision: 0,
 };
-let updating = false;
+let updating = false, lastText = null;
 
 function validEvent(event, year) {
   return event && event.type === 'official' && ((Number.isInteger(event.number) && event.id === `ufc-${event.number}` && (!event.eventKind || event.eventKind === 'numbered')) || (event.number === null && event.eventKind === 'fight-night' && /^ufc-fight-night-[a-z]+-\d{2}-\d{4}$/.test(event.id)) || (event.number === null && event.eventKind === 'special' && event.id === 'ufc-freedom-250')) &&
@@ -37,7 +39,9 @@ export async function refreshEvents() {
     timer = setTimeout(() => controller.abort(), 12000);
     const response = await fetch(new URL('../data/ufc-events.json', import.meta.url), { cache:'no-cache', signal: controller.signal });
     if (!response.ok) throw new Error('Feed unavailable');
-    const feed = await response.json();
+    const text = await response.text();
+    if (text === lastText && !eventsFeed.unavailable) return true;   // Same file as last time: nothing to apply.
+    const feed = JSON.parse(text);
     if (feed.schemaVersion !== 1 || !Number.isInteger(feed.year) || !Array.isArray(feed.events) || feed.events.length > 100 ||
         !['UFC', 'UFCalendar', 'Cito', 'Cito + UFCalendar'].includes(feed.source) ||
         feed.sourceUrl !== (feed.source.startsWith('Cito') ? 'https://citoapi.com/ufc-api/' : feed.source === 'UFCalendar' ? 'https://www.ufcalendar.com' : 'https://www.ufc.com') ||
@@ -52,8 +56,11 @@ export async function refreshEvents() {
     eventsFeed.synchronizedAt = feed.synchronizedAt || eventsFeed.synchronizedAt;
     eventsFeed.automatic = feed.source !== 'UFC' || Boolean(feed.scheduleVerification?.verifiedIds?.length);
     eventsFeed.unavailable = false;
+    lastText = text;
+    eventsFeed.revision++;
     return true;
   } catch {
+    if (!eventsFeed.unavailable) eventsFeed.revision++;
     eventsFeed.unavailable = true;
     return false;
   } finally {

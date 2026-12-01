@@ -18,11 +18,14 @@ function validStats(entry, fighter) {
 }
 
 const byId = new Map(directoryFighters.map(fighter => [fighter.id, fighter]));
+let lastText = null;
 export async function refreshFighterRecords() {
   try {
     const response = await fetch(new URL('../data/fighter-records.json', import.meta.url), { cache:'no-cache' });
     if (!response.ok) return false;
-    const feed = await response.json();
+    const text = await response.text();
+    if (text === lastText) return false;   // Unchanged since the last check: nothing to redraw.
+    const feed = JSON.parse(text);
     if (feed.schemaVersion !== 1 || feed.source !== 'UFC' ||
         !feed.records || typeof feed.records !== 'object' || Array.isArray(feed.records)) return false;
     const updates = Object.entries(feed.records);
@@ -40,6 +43,7 @@ export async function refreshFighterRecords() {
         if (fighterInfo[id]) Object.assign(fighterInfo[id], entry.info);
       }
     }
+    lastText = text;
     return updates.length > 0;
   } catch {
     return false;

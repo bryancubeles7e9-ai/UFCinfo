@@ -74,6 +74,8 @@ import { compactMartialInfo, renderMartialDetails, martialDetails } from "./figh
 const store = createStore();
 let account = null;
 let eventFeedReady = false, pendingBoutLink = null, pendingSharedEvent = null;
+// False until the first paint (see the start-up below): updates arriving before it are already part of that paint.
+let firstPaint = false;
 // The address bar shows the shareable address of the open profile or card, and returns to / when it closes.
 // Each fighter's recent form going into this bout (results before the event only).
 function boutFormRow(event, bout) {
@@ -340,20 +342,38 @@ function homeCandidates(upcoming) {
     ...(upcoming[0]?.bouts.slice(0, 3).flatMap(b => [b.red, b.blue]) || [])];
   return [...new Map(names.map(directoryFighterByName).filter(f => f && !isLegend(f)).map(f => [f.id, f])).values()].slice(0, 12);
 }
+// Puts these blocks in the box, replacing only those whose markup changed: the others stay as they are, so their photos
+// do not flash and a countdown or animation in them is not restarted.
+function patchBlocks(box, blocks) {
+  const old = [...box.children];
+  const next = blocks.filter(Boolean).map(html => {
+    const kept = old.find(el => el.blockSource === html);
+    if (kept) { old.splice(old.indexOf(kept), 1); return kept; }
+    const template = document.createElement("template");
+    template.innerHTML = html.trim();
+    const el = template.content.childElementCount === 1 ? template.content.firstElementChild : document.createElement("div");
+    if (el.parentNode !== template.content) { el.style.display = "contents"; el.append(template.content); }
+    el.blockSource = html;
+    return el;
+  });
+  for (const el of old) el.remove();
+  next.forEach((el, i) => { if (box.children[i] !== el) box.insertBefore(el, box.children[i] || null); });
+}
 function renderHomeFeed() {
   const box = $("#home-for-you");
   if (!box || box.querySelector(".bout-video-player:not([hidden])")) return;   // Never interrupt a video that is playing.
   const favorites = store.state.favorites, upcoming = upcomingHomeEvents(), events = historyEvents();
   const media = fightVideosLoaded() && archiveLoaded();
   const daily = media ? fightOfTheDay({events, favorites, nextEvent: upcoming[0]}) : {html: "", item: null};
-  box.innerHTML = [
+  patchBlocks(box, [
     followedFightCard(followedFocus(favorites, upcoming)),
     favorites.length ? "" : makeItYours({candidates: homeCandidates(upcoming), followButton: f => followButton(f, true)}),
     favorites.length || homeVisit ? sinceLastVisit({previous: homeVisit, events, upcoming, favorites}) : "",
     pickemPanel(pickem.summary()),
-    daily.html,
+    // Until the videos and past seasons arrive, a placeholder keeps the room of the fight of the day.
+    media ? daily.html : '<div class="home-block home-block-placeholder sk" aria-hidden="true"></div>',
     media ? getReady({events, nextEvent: upcoming[0], skip: daily.item}) : "",
-  ].join("");
+  ]);
   recordVisit(availableOfficialEvents().map(e => e.id));
   updateCountdowns();
   if (!media && !homeMediaRequested) {
@@ -363,6 +383,7 @@ function renderHomeFeed() {
   }
 }
 document.addEventListener("ufcinfo:pickem-changed", () => {
+  if (!firstPaint) return;
   cancelAnimationFrame(homeFeedFrame);
   homeFeedFrame = requestAnimationFrame(renderHomeFeed);
 });
@@ -925,6 +946,7 @@ $("#confirm-dialog").addEventListener("close", () => {
   confirmAction = null;
 });
 document.addEventListener("octagon:rankings-updated", () => {
+  if (!firstPaint) return;
   applyFighterPhotos();
   renderAll();
   if ($("#fighter-dialog").open && $("#fighter-detail").dataset.fighterId) showProfile($("#fighter-detail").dataset.fighterId);
@@ -985,7 +1007,19 @@ document.addEventListener(
   },
   true,
 );
+// The first paint waits (2.5 s at most) for the published data, so the page never shows the copy bundled with the code
+// and then swaps it a moment later (another event, other photos). Until then the page shows placeholders («booting»).
+const firstFeeds = Promise.all([refreshEvents(), refreshFighterRecords(), refreshFighterPhotos()]);
+const feedsInTime = await Promise.race([firstFeeds.then(() => true), new Promise(resolve => setTimeout(resolve, 2500, false))]);
+let eventRevision = -1;
+if (feedsInTime) {
+  lab.updateDefault(eventsFeed.events);
+  pickem.update(eventsFeed.events);
+  eventRevision = eventsFeed.revision;
+}
 account = initializeAccount({store, onChange: renderAll});
+firstPaint = true;
+applyFighterPhotos();   // Rankings that arrived during the wait decide which photo (champion or not) each fighter shows.
 renderAll({deferHidden: true});
 // Arriving through a shared address: show its section, then open the profile or the card.
 const sharedPath = parseSharePath(location.pathname);
@@ -1006,30 +1040,40 @@ else if (sharedPath?.kind === 'fighter') resetSharePath();
 updateCountdowns();
 persist();
 setInterval(updateCountdowns, 1000);
+document.documentElement.classList.remove("booting");
 
-async function updateEventFeed() {
-  await refreshEvents();
+// Applies the events feed. The periodic checks (and coming back to the tab) redraw only when the published file changed.
+function applyEventFeed() {
   eventFeedReady = true;
-  lab.updateDefault(eventsFeed.events);
-  pickem.update(eventsFeed.events);
-  if ($("#fighter-dialog").open) showProfile($("#fighter-detail").dataset.fighterId);
-  renderOverview();
-  renderEvents();
-  renderSaved();
-  const officialId = $("#event-detail").dataset.officialEventId;
-  if ($("#event-dialog").open && officialId) showOfficialEvent(officialId);
+  if (eventsFeed.revision !== eventRevision) {
+    eventRevision = eventsFeed.revision;
+    lab.updateDefault(eventsFeed.events);
+    pickem.update(eventsFeed.events);
+    if ($("#fighter-dialog").open) showProfile($("#fighter-detail").dataset.fighterId);
+    renderOverview();
+    renderEvents();
+    renderSaved();
+    const officialId = $("#event-detail").dataset.officialEventId;
+    if ($("#event-dialog").open && officialId) showOfficialEvent(officialId);
+  }
   openPendingBoutLink();
   openPendingSharedEvent();
 }
-updateEventFeed();
+async function updateEventFeed() {
+  await refreshEvents();
+  applyEventFeed();
+}
+function fighterDataChanged() {
+  renderAll();
+  if ($("#fighter-dialog").open && $("#fighter-detail").dataset.fighterId) showProfile($("#fighter-detail").dataset.fighterId);
+}
 async function updateFighterRecords() {
   const results = await Promise.all([refreshFighterRecords(), refreshFighterPhotos()]);
-  if (results.some(Boolean)) {
-    renderAll();
-    if ($("#fighter-dialog").open && $("#fighter-detail").dataset.fighterId) showProfile($("#fighter-detail").dataset.fighterId);
-  }
+  if (results.some(Boolean)) fighterDataChanged();
 }
-updateFighterRecords();
+// Data that arrived after the first paint (slow connection) is applied as soon as it lands.
+if (feedsInTime) applyEventFeed();
+else firstFeeds.then(([, records, photos]) => { applyEventFeed(); if (records || photos) fighterDataChanged(); });
 setInterval(updateFighterRecords, 300000);
 setInterval(updateEventFeed, 300000);
 document.addEventListener("visibilitychange", () => {

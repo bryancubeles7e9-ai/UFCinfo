@@ -5,7 +5,7 @@ function photoMode(fighter) {
   return current.some(b => b.type === 'undisputed') ? 'champion' : current.some(b => b.name === 'BMF') ? 'bmf' : 'regular';
 }
 const original = new Map(directoryFighters.map(f => [f.id, {image:f.image, mode:photoMode(f)}]));
-let snapshot = null;
+let snapshot = null, lastText = null;
 function validPhoto(photo) {
   if (!photo || !Number.isFinite(Date.parse(photo.consultedAt))) return false;
   if (photo.image !== undefined && !/^assets\/images\/(?:fighter-variants\/[a-f0-9]{64}\.(?:png|jpg|webp)|fighters\/[a-z0-9-]+\.(?:png|webp))$/.test(photo.image)) return false;
@@ -40,12 +40,15 @@ export async function refreshFighterPhotos() {
   try {
     const response = await fetch(new URL('../data/fighter-photos.json', import.meta.url), {cache:'no-cache'});
     if (!response.ok) return false;
-    const feed = await response.json();
+    const text = await response.text();
+    if (text === lastText) return false;   // Unchanged since the last check: nothing to redraw.
+    const feed = JSON.parse(text);
     if (feed.schemaVersion !== 1 || !feed.photos || typeof feed.photos !== 'object' || Array.isArray(feed.photos)) return false;
     if (Object.entries(feed.photos).some(([id, variants]) => !byId.has(id) || !variants || (variants.pendingNeutral !== undefined && typeof variants.pendingNeutral !== 'boolean') ||
         typeof variants !== 'object' || Array.isArray(variants) ||
         ['champion', 'regular', 'bmf'].some(key => variants[key] !== undefined && !validPhoto(variants[key])))) return false;
     snapshot = feed;
+    lastText = text;
     return applyFighterPhotos();
   } catch { return false; }
 }
