@@ -117,6 +117,7 @@ jobs:
           if [ -d assets/images/events ]; then git add assets/images/events; fi
           if [ -d assets/images/fighter-variants ]; then git add assets/images/fighter-variants; fi
           if [ -d assets/images/fighters ]; then git add assets/images/fighters; fi
+          if [ -d assets/images/thumbs ]; then git add assets/images/thumbs; fi
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

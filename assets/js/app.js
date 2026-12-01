@@ -992,6 +992,9 @@ document.addEventListener(
       event.target.closest("figure").querySelector("figcaption").textContent = "PÓSTER NO DISPONIBLE";
       return;
     }
+    // A thumbnail that is not there yet: show the full photo instead (see photo-thumb.js).
+    const full = event.target.dataset?.full;
+    if (full && event.target.getAttribute("src") !== full) { event.target.src = full; return; }
     if (event.target.matches?.('.fighter-row-identity img, .fighter-profile-photo img, .hero-fighter-photo')) {
       if (event.target.dataset.fallback) return;
       event.target.dataset.fallback = 'true';

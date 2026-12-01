@@ -13,6 +13,7 @@ import { resultHidden, hiddenResult } from './spoilers.js';
 import { boutPinKey } from './following.js';
 import { legendProfile } from './legend-profile.js';
 import { boutVideoBlock, fightVideosLoaded, videosFor } from './fight-videos.js';
+import { thumbSrcAttributes } from './photo-thumb.js';
 
 export function fighterHistory(fighter, events) {
   const seen = new Set();
@@ -28,7 +29,7 @@ export function fighterHistory(fighter, events) {
 }
 export function compactFighterRow(fighter, follow) {
   return `<article class="fighter-row ${hasCurrentBelt(fighter) ? 'is-champion' : ''} ${isLegend(fighter) ? 'is-legend' : ''}">
-    <button class="fighter-row-identity" data-profile="${esc(fighter.id)}" aria-label="Ver ficha de ${esc(fullName(fighter))}"><img src="${esc(fighter.image || 'assets/images/fighter-placeholder.svg')}" alt="" width="64" height="76" loading="lazy"><span><strong translate="no">${esc(fullName(fighter))}</strong><small>${esc(countryLabel(fighter, getLocale()) || 'País no documentado')}</small></span></button>
+    <button class="fighter-row-identity" data-profile="${esc(fighter.id)}" aria-label="Ver ficha de ${esc(fullName(fighter))}"><img ${thumbSrcAttributes(fighter.image || 'assets/images/fighter-placeholder.svg')} alt="" width="64" height="76" loading="lazy"><span><strong translate="no">${esc(fullName(fighter))}</strong><small>${esc(countryLabel(fighter, getLocale()) || 'País no documentado')}</small></span></button>
     <div class="fighter-row-division"><span>${esc(fighter.division)}</span><div class="fighter-row-badges">${legendBadge(fighter)}${championshipBadge(fighter)}</div></div>
     <div class="fighter-row-record"><small>Récord · V-D-E</small><strong>${esc(fighter.record || '—')}</strong></div>
     <div class="fighter-row-follow">${follow}</div>

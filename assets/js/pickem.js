@@ -10,6 +10,7 @@ import {countryLabel} from './fighter-country.js';
 import {renderBoutTime} from './bout-schedule.js';
 import {accountRequest} from './account.js';
 import {followedBoutFighters, followedBoutBadge} from './following.js';
+import { thumbSrcAttributes } from './photo-thumb.js';
 
 export function initializePickem({getFavoriteIds = () => []} = {}) {
   const root = document.querySelector('#pickem-content');
@@ -133,7 +134,7 @@ export function initializePickem({getFavoriteIds = () => []} = {}) {
       <div class="pickem-grid">${event.bouts.map((bout,i)=>`<fieldset class="pickem-bout ${resultBorder(bout,item)}${followedBoutFighters(bout,favoriteIds).length ? ' is-followed' : ''}"><legend>${esc({'main':'Principal','prelims':'Preliminares','early-prelims':'Preliminares previas'}[bout.section]||'Combate')} · ${esc(boutDivisionLabel(bout.division))}</legend>${followedBoutBadge(bout,favoriteIds)}${bout._void?'<p>Combate anulado</p>':renderBoutTime(event,bout)}<div class="pickem-options">${[bout.red,bout.blue].map((name,side)=>{
         const fighter=directoryFighterByName(name), chosen=selection(picks[pickKey(bout)],bout);
         const labels={general:'Victoria sin especificar',ko:'KO/TKO',submission:'Sumisión',decision:'Decisión'};
-        return `<div class="pickem-choice pickem-fighter ${chosen?.winner===name?'is-picked':''}"><img src="${esc(fighter?.image||'assets/images/fighter-placeholder.svg')}" alt="" loading="lazy" width="140" height="150"><span translate="no">${esc(name)}</span><small class="pickem-fighter-info"><span>Récord</span>: <span translate="no">${esc(fighter?.record || "—")}</span>${fighter && countryLabel(fighter,getLocale()) ? ` · <span translate="no">${esc(countryLabel(fighter,getLocale()))}</span>` : ""}</small>${fighter ? formChips(recentForm(fighter,{before:event.date}),{compact:true}) : ""}<div class="pickem-methods" role="group" aria-label="${esc(name)}">${pickMethods.map(method=>{
+        return `<div class="pickem-choice pickem-fighter ${chosen?.winner===name?'is-picked':''}"><img ${thumbSrcAttributes(fighter?.image||'assets/images/fighter-placeholder.svg')} alt="" loading="lazy" decoding="async" width="140" height="150"><span translate="no">${esc(name)}</span><small class="pickem-fighter-info"><span>Récord</span>: <span translate="no">${esc(fighter?.record || "—")}</span>${fighter && countryLabel(fighter,getLocale()) ? ` · <span translate="no">${esc(countryLabel(fighter,getLocale()))}</span>` : ""}</small>${fighter ? formChips(recentForm(fighter,{before:event.date}),{compact:true}) : ""}<div class="pickem-methods" role="group" aria-label="${esc(name)}">${pickMethods.map(method=>{
           const active=chosen?.winner===name && chosen.method===method;
           return `<button type="button" class="pickem-method ${active?'is-picked':''}" data-pick-bout="${i}" data-pick-side="${side}" data-pick-method="${method}" aria-pressed="${active}" ${locked||busy||bout._void?'disabled':''}><span>${labels[method]}</span><small>${method==='general'?100:350} <span>puntos</span></small></button>`;
         }).join('')}</div></div>`;

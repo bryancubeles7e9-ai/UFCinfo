@@ -6,6 +6,7 @@ import { fullName } from './data.js';
 import { directoryFighterByName } from './fighter-directory.js';
 import { followedBoutFighters } from './following.js';
 import { videosFor, boutVideoBlock, boutVideoKey, videoEntries, isSummaryVideo } from './fight-videos.js';
+import { thumbSrcAttributes } from './photo-thumb.js';
 
 const VISIT_KEY = 'ufcinfo-home-visit';
 const SESSION_KEY = 'ufcinfo-home-previous';
@@ -35,7 +36,7 @@ export function relativeTime(when, now = Date.now()) {
 }
 
 const ids = bout => [bout.red, bout.blue].map(name => directoryFighterByName(name)?.id).filter(Boolean);
-const portrait = fighter => esc(fighter?.image || 'assets/images/fighter-placeholder.svg');
+const portrait = fighter => thumbSrcAttributes(fighter?.image || 'assets/images/fighter-placeholder.svg');
 
 // The soonest announced bout of someone the visitor follows: it takes over the hero at the top.
 export function followedFocus(favorites, upcoming) {
@@ -54,7 +55,7 @@ export function followedFightCard(focus) {
   const fighters = [bout.red, bout.blue].map(directoryFighterByName);
   const live = event.status === 'live';
   return `<section class="home-block home-followed-fight"><article class="home-followed-card">` +
-    `<div class="home-daily-faces" aria-hidden="true">${fighters.map(f => `<img src="${portrait(f)}" alt="" width="120" height="146" loading="lazy" decoding="async">`).join('<span>VS</span>')}</div>` +
+    `<div class="home-daily-faces" aria-hidden="true">${fighters.map(f => `<img ${portrait(f)} alt="" width="120" height="146" loading="lazy" decoding="async">`).join('<span>VS</span>')}</div>` +
     `<div class="home-followed-copy"><p class="eyebrow">${live ? '<span class="live-dot" aria-hidden="true"></span><span>EN CURSO</span>' : '<span>TU LUCHADOR EN ACCIÓN</span>'}</p>` +
     `<p class="home-daily-reason"><span>Sigues a</span> <strong translate="no">${esc(fullName(fighter))}</strong></p>${boutLine(event, bout)}` +
     `${live ? '' : `<div class="countdown" data-official-countdown="${esc(event.date)}"></div>`}` +
@@ -87,7 +88,7 @@ export function makeItYours({candidates, followButton}) {
   if (!candidates.length) return '';
   return `<section class="home-block home-make-yours">${heading('ELIGE A TUS LUCHADORES', 'Hazlo tuyo.')}` +
     '<p class="home-block-lead">Sigue a tus favoritos y esta portada se adapta a ti: sus próximos combates, sus resultados y sus vídeos.</p>' +
-    `<div class="home-pick-fighters">${candidates.map(fighter => `<article class="home-pick-fighter"><img src="${portrait(fighter)}" alt="" width="96" height="116" loading="lazy" decoding="async">` +
+    `<div class="home-pick-fighters">${candidates.map(fighter => `<article class="home-pick-fighter"><img ${portrait(fighter)} alt="" width="96" height="116" loading="lazy" decoding="async">` +
       `<strong translate="no">${esc(fullName(fighter))}</strong><small>${esc(fighter.division || '')}</small>${followButton(fighter)}</article>`).join('')}</div></section>`;
 }
 
@@ -175,7 +176,7 @@ export function fightOfTheDay({events, favorites, nextEvent, now = Date.now()}) 
   const reason = mine.length ? `<span>Porque sigues a</span> <strong translate="no">${esc(followed.join(' · '))}</strong>`
     : next.length ? `<span>Vuelve a pelear en</span> <strong translate="no">${esc(nextEvent.title)}</strong>` : '<span>Elegida para hoy</span>';
   return {item, html: `<section class="home-block home-daily">${heading('PELEA DEL DÍA', 'Para ver hoy.')}<article class="home-daily-card">` +
-    `<div class="home-daily-faces" aria-hidden="true">${fighters.map(f => `<img src="${portrait(f)}" alt="" width="120" height="146" loading="lazy" decoding="async">`).join('<span>VS</span>')}</div>` +
+    `<div class="home-daily-faces" aria-hidden="true">${fighters.map(f => `<img ${portrait(f)} alt="" width="120" height="146" loading="lazy" decoding="async">`).join('<span>VS</span>')}</div>` +
     `<div class="home-daily-copy"><p class="home-daily-reason">${reason}</p>${boutLine(item.event, item.bout)}${boutVideoBlock(item.event.id, item.bout, item.index)}</div></article></section>`};
 }
 
@@ -196,7 +197,7 @@ export function getReady({events, nextEvent, skip = null}) {
   }
   if (!rows.length) return '';
   return `<section class="home-block home-ready">${heading(`<span>PREPÁRATE</span> · <span translate="no">${esc(nextEvent.title)}</span>`, 'Antes de la próxima velada.')}` +
-    `<ol class="home-ready-list">${rows.map(({fighter, rival, found}) => `<li><div class="home-ready-who"><img src="${portrait(fighter)}" alt="" width="64" height="78" loading="lazy" decoding="async">` +
+    `<ol class="home-ready-list">${rows.map(({fighter, rival, found}) => `<li><div class="home-ready-who"><img ${portrait(fighter)} alt="" width="64" height="78" loading="lazy" decoding="async">` +
       `<div><strong translate="no">${esc(fullName(fighter))}</strong><small><span>Próximo rival:</span> <span translate="no">${esc(rival)}</span></small></div></div>` +
       `<div class="home-ready-video"><span class="eyebrow">SU ÚLTIMA PELEA EN VÍDEO</span>${boutLine(found.event, found.bout)}${boutVideoBlock(found.event.id, found.bout, found.index)}</div></li>`).join('')}</ol></section>`;
 }
