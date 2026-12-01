@@ -361,7 +361,11 @@ class AccountMigrationTests(unittest.TestCase):
                 self.assertEqual(json.loads(row["favorites"]), ["topuria"])
                 self.assertEqual(db.execute("SELECT user_id FROM sessions").fetchone()[0], "legacy")
                 with self.assertRaises(sqlite3.IntegrityError):
-                    db.execute("INSERT INTO users VALUES (?,?,?,?,?,?,?)", ("duplicate", "OLD@example.test", row["salt"], hashed, '[]', 0, 1))
+                    db.execute("INSERT INTO users (id,username,salt,password,favorites,revision,updated_at) VALUES (?,?,?,?,?,?,?)", ("duplicate", "OLD@example.test", row["salt"], hashed, '[]', 0, 1))
+                # The upgrade also adds the optional email and Google link without touching the account.
+                self.assertIsNone(row["email"])
+                self.assertIsNone(row["google_sub"])
+                self.assertEqual(row["has_password"], 1)
 
 if __name__ == "__main__":
     unittest.main()

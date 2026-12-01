@@ -67,3 +67,21 @@ Las nuevas cuentas usan nombres de 3 a 24 caracteres: letras ASCII, números, gu
 Al arrancar, el servidor migra automáticamente las cuentas antiguas: conserva su identificador, contraseña, seguimiento y sesiones. Para esas cuentas, el nombre de usuario inicial es su correo anterior; pueden usarlo en el formulario de inicio de sesión. Las cuentas nuevas no piden correo.
 
 Los usuarios se almacenan en la tabla `users` de `accounts.sqlite3`. En Render, debe existir el disco persistente montado en `/var/data` y el comando de inicio debe usar `--database /var/data/accounts.sqlite3` para conservarlos tras reinicios y despliegues.
+
+## Entrar con Google
+
+El diálogo de acceso ofrece **«Continuar con Google»** (OpenID Connect con código de autorización, solo biblioteca estándar de Python). El botón solo aparece si el servidor tiene configuradas `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`.
+
+- **Primera vez:** Google devuelve el email verificado y un identificador de la cuenta. Si ninguna cuenta tiene ese identificador ni ese email verificado, la persona elige su nombre de usuario (el que se ve en el ranking) y se crea la cuenta, sin contraseña propia.
+- **Siguientes veces:** entra directamente. Si el email de Google coincide con el email verificado de una cuenta existente, se une a ella.
+- **Cuentas con contraseña:** desde «Tu cuenta» pueden pulsar **«Vincular con Google»** y desde entonces entrar de las dos formas.
+- **Seguridad:** cada intento usa un `state` de un solo uso (guardado como huella en `oauth_states` y atado a una cookie del navegador, 10 minutos); el ID token se pide directamente a Google con el secreto del cliente y se comprueban emisor, audiencia, caducidad y email verificado. Las cuentas creadas con Google no aceptan contraseña y confirman su borrado escribiendo su nombre de usuario.
+- **Datos:** columnas `email`, `email_verified`, `google_sub` y `has_password` en `users` (se añaden solas al arrancar). Se exportan con «Descargar mis datos» y se borran con la cuenta. La política de privacidad lo explica.
+
+**Activarlo** (una vez):
+
+1. En Google Cloud Console, en el mismo proyecto de la clave de YouTube: «APIs y servicios» › «Pantalla de consentimiento de OAuth» (tipo externo; nombre UFCinfo; email de asistencia; dominio autorizado `onrender.com`; enlace a `https://ufcinfo.onrender.com/privacidad`). Publicar la aplicación («En producción»): con los permisos `openid`, `email` y `profile` no hace falta verificación de Google.
+2. «Credenciales» › «Crear credenciales» › «ID de cliente de OAuth» › «Aplicación web». Orígenes de JavaScript autorizados: `https://ufcinfo.onrender.com`. URI de redireccionamiento autorizado: `https://ufcinfo.onrender.com/api/auth/google/callback`.
+3. En Render (servicio ufcinfo › Environment), añadir `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` con los valores de ese cliente. Render reinicia el servicio y el botón aparece.
+
+Si se cambia de dominio, hay que añadir el nuevo origen y la nueva URI de redireccionamiento en Google Cloud.

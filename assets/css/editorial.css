@@ -552,3 +552,13 @@ body.light .recent-form-streak.is-win{color:#1d7a43}
   .home-ready-list li{grid-template-columns:1fr;gap:10px}
 }
 @media (prefers-reduced-motion:reduce){.home-update{animation:none}.home-pick-fighter{transition:none}}
+
+/* «Continuar con Google» (account.js) */
+.google-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;color:#1f1f1f;font-weight:600;text-decoration:none;transition:box-shadow .15s,border-color .15s}
+.google-button:hover,.google-button:focus-visible{border-color:#9aa0a6;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.google-button svg,.google-link svg{flex:none}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:var(--muted);font-size:12px}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.google-link{display:inline-flex;align-items:center;gap:8px;margin:4px 0 8px}
+#auth-google-name{display:grid;gap:6px;margin-top:8px}
+#auth-google-name[hidden]{display:none}

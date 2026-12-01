@@ -19,7 +19,9 @@ from html import escape
 from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import urlsplit, unquote, parse_qs
+from urllib.parse import urlsplit, unquote, parse_qs, urlencode
+from urllib.request import Request, urlopen
+import base64
 from pickem import Competition, PickemError
 from adsense import publisher_id, ads_txt
 
@@ -29,6 +31,14 @@ COOKIE = "octagon_session"
 MAX_BODY = 16_384
 MIN_FREE_DISK = 50 * 1024 * 1024
 CLIENT_ERROR_LIMIT = (20, 500)  # Per address and in total, per hour.
+# «Continuar con Google» (OpenID Connect, authorization-code flow). Enabled when Render has GOOGLE_CLIENT_ID and
+# GOOGLE_CLIENT_SECRET; the redirect URI to register in Google Cloud is <public origin>/api/auth/google/callback.
+GOOGLE_AUTH = "https://accounts.google.com/o/oauth2/v2/auth"
+GOOGLE_TOKEN = "https://oauth2.googleapis.com/token"
+OAUTH_COOKIE = "octagon_oauth"
+SIGNUP_COOKIE = "octagon_google_signup"
+OAUTH_SECONDS = 600
+SIGNUP_SECONDS = 1800
 # Text assets are sent gzip-compressed: the fighter catalogue alone drops from about 1 MB to under 200 KB.
 COMPRESSIBLE = {".js", ".mjs", ".css", ".json", ".html", ".svg", ".txt", ".xml", ".webmanifest"}
 _compressed = {}
@@ -140,6 +150,15 @@ class Database:
             if "email" in columns and "username" not in columns:
                 db.execute("ALTER TABLE users RENAME COLUMN email TO username")
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS unique_username ON users(username COLLATE NOCASE)")
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
+            for column, definition in (("email", "TEXT"), ("email_verified", "INTEGER NOT NULL DEFAULT 0"),
+                                       ("google_sub", "TEXT"), ("has_password", "INTEGER NOT NULL DEFAULT 1")):
+                if column not in columns:
+                    db.execute(f"ALTER TABLE users ADD COLUMN {column} {definition}")
+            db.execute("CREATE UNIQUE INDEX IF NOT EXISTS unique_google ON users(google_sub) WHERE google_sub IS NOT NULL")
+            # One-time states of the Google sign-in (login, link, pending sign-up); only their hash is stored.
+            db.execute("""CREATE TABLE IF NOT EXISTS oauth_states (
+                state_hash TEXT PRIMARY KEY, purpose TEXT NOT NULL, user_id TEXT, payload TEXT, expires_at INTEGER NOT NULL)""")
             self.apply_renames(db, os.environ.get("ACCOUNT_RENAMES", ""))
         os.chmod(self.path, 0o600)
 
@@ -215,6 +234,44 @@ class Database:
             db.executemany("INSERT INTO auth_attempts VALUES (?, ?)", [(scope, now) for scope, _ in scopes])
 
 
+def google_settings():
+    client_id, secret = os.environ.get("GOOGLE_CLIENT_ID", "").strip(), os.environ.get("GOOGLE_CLIENT_SECRET", "").strip()
+    return (client_id, secret) if client_id and secret else None
+
+
+def google_identity(code, redirect_uri, settings, now=None):
+    """Exchange the authorization code at Google's token endpoint and read the ID token.
+
+    The token comes straight from Google over TLS in answer to our own client secret, so its claims can be read
+    without verifying the signature (OpenID Connect Core 3.1.3.7); issuer, audience, expiry and the verified email
+    are still checked."""
+    client_id, secret = settings
+    body = urlencode({"code": code, "client_id": client_id, "client_secret": secret,
+                      "redirect_uri": redirect_uri, "grant_type": "authorization_code"}).encode()
+    request = Request(GOOGLE_TOKEN, data=body, headers={"Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"})
+    with urlopen(request, timeout=10) as response:
+        token = json.load(response).get("id_token", "")
+    try:
+        payload = token.split(".")[1]
+        claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+    except (IndexError, ValueError):
+        raise ValueError("Google answered without a valid ID token")
+    now = now or time.time()
+    if claims.get("iss") not in {"https://accounts.google.com", "accounts.google.com"} or claims.get("aud") != client_id:
+        raise ValueError("ID token issued for another client")
+    if not isinstance(claims.get("exp"), (int, float)) or claims["exp"] < now:
+        raise ValueError("Expired ID token")
+    email = claims.get("email")
+    if not claims.get("sub") or not isinstance(email, str) or claims.get("email_verified") not in (True, "true"):
+        raise ValueError("Google account without a verified email")
+    return {"sub": str(claims["sub"]), "email": email.strip().lower(), "name": str(claims.get("name") or "")}
+
+
+def suggested_username(email, name=""):
+    base = re.sub(r"[^a-z0-9_\-]+", "", (email.split("@")[0] if email else name).lower())[:20]
+    return base if len(base) >= 3 else (base + "fan")[:20]
+
+
 def make_handler(database, public_origin, fighter_ids):
     secure = public_origin.startswith("https://")
     allowed_origins = {public_origin}
@@ -283,10 +340,114 @@ def make_handler(database, public_origin, fighter_ids):
                 self.send_header("Content-Encoding", "gzip")
                 self.send_header("Vary", "Accept-Encoding")
             self.send_header("Content-Length", str(len(payload)))
-            if cookie:
-                self.send_header("Set-Cookie", cookie)
+            for value in ([cookie] if isinstance(cookie, str) else cookie or []):
+                self.send_header("Set-Cookie", value)
             self.end_headers()
             self.wfile.write(payload)
+
+        def plain_cookie(self, name, value="", seconds=0):
+            return f"{name}={value}; Path=/api/auth/google; HttpOnly; SameSite=Lax; Max-Age={seconds}" + ("; Secure" if secure else "")
+
+        def read_cookie(self, name):
+            try:
+                cookie = SimpleCookie(self.headers.get("Cookie", ""))
+                return cookie[name].value if name in cookie else ""
+            except Exception:
+                return ""
+
+        def redirect(self, location, cookies=()):
+            self.send_response(302)
+            self.send_header("Location", location)
+            self.send_header("Cache-Control", "no-store")
+            for value in cookies:
+                self.send_header("Set-Cookie", value)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def start_session(self, user_id):
+            """New session for the account (replacing this browser's previous one); returns its cookie and CSRF token."""
+            token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
+            with database.connect() as db:
+                db.execute("DELETE FROM sessions WHERE expires_at<=?", (int(time.time()),))
+                old = self.session_token()
+                if old:
+                    db.execute("DELETE FROM sessions WHERE token_hash=?", (hashlib.sha256(old.encode()).hexdigest(),))
+                db.execute("INSERT INTO sessions VALUES (?,?,?,?)", (hashlib.sha256(token.encode()).hexdigest(), user_id, csrf, int(time.time()) + SESSION_SECONDS))
+            return self.cookie(token), csrf
+
+        def take_state(self, value, purposes):
+            """A one-time Google state of these purposes, deleted as it is read (None when unknown or expired)."""
+            if not value:
+                return None
+            digest = hashlib.sha256(value.encode()).hexdigest()
+            with database.connect() as db:
+                db.execute("DELETE FROM oauth_states WHERE expires_at<=?", (int(time.time()),))
+                row = db.execute("SELECT * FROM oauth_states WHERE state_hash=?", (digest,)).fetchone()
+                if row and row["purpose"] in purposes:
+                    db.execute("DELETE FROM oauth_states WHERE state_hash=?", (digest,))
+                    return dict(row)
+            return None
+
+        def google_route(self, path):
+            """Browser navigations of «Continuar con Google»: they end in a redirect back to the site."""
+            if self.headers.get("Host") not in allowed_hosts:
+                raise APIError(403, "Origen no permitido.")
+            settings = google_settings()
+            back = lambda result: "/?cuenta=" + result
+            if not settings:
+                return self.redirect(back("google-no-disponible"))
+            query = parse_qs(urlsplit(self.path).query)
+            if path == "/api/auth/google/start":
+                linking = query.get("link") == ["1"]
+                row = self.session(False) if linking else None
+                if linking and not row:
+                    return self.redirect(back("google-error"))
+                state = secrets.token_urlsafe(32)
+                with database.connect() as db:
+                    db.execute("INSERT INTO oauth_states VALUES (?,?,?,?,?)", (hashlib.sha256(state.encode()).hexdigest(),
+                               "link" if linking else "login", row["id"] if row else None, None, int(time.time()) + OAUTH_SECONDS))
+                params = {"client_id": settings[0], "redirect_uri": public_origin + "/api/auth/google/callback", "response_type": "code",
+                          "scope": "openid email profile", "state": state, "prompt": "select_account"}
+                return self.redirect(GOOGLE_AUTH + "?" + urlencode(params), [self.plain_cookie(OAUTH_COOKIE, state, OAUTH_SECONDS)])
+            # Callback: the state must match this browser's cookie and an unused stored state.
+            state = (query.get("state") or [""])[0]
+            clear = [self.plain_cookie(OAUTH_COOKIE)]
+            stored = self.take_state(state, {"login", "link"}) if state and hmac.compare_digest(state, self.read_cookie(OAUTH_COOKIE)) else None
+            if not stored:
+                return self.redirect(back("google-error"), clear)
+            if query.get("error") or not query.get("code"):
+                return self.redirect(back("google-cancelado"), clear)
+            database.rate_limit(self.client_address[0], "google")
+            try:
+                identity = google_identity(query["code"][0], public_origin + "/api/auth/google/callback", settings)
+            except (OSError, ValueError) as error:
+                print(f"Google sign-in failed: {error}", flush=True)
+                return self.redirect(back("google-error"), clear)
+            with database.connect() as db:
+                owner = db.execute("SELECT id FROM users WHERE google_sub=?", (identity["sub"],)).fetchone()
+                if stored["purpose"] == "link":
+                    current = self.session(False)
+                    if not current or current["id"] != stored["user_id"]:
+                        return self.redirect(back("google-error"), clear)
+                    if owner and owner["id"] != current["id"]:
+                        return self.redirect(back("google-en-uso"), clear)
+                    db.execute("""UPDATE users SET google_sub=?, email=COALESCE(email, ?), email_verified=CASE WHEN email IS NULL OR email=? THEN 1 ELSE email_verified END
+                                  WHERE id=?""", (identity["sub"], identity["email"], identity["email"], current["id"]))
+                    return self.redirect(back("google-vinculado"), clear)
+                if not owner:
+                    # Same verified email as an existing account: it is the same person.
+                    owner = db.execute("SELECT id FROM users WHERE email=? COLLATE NOCASE AND email_verified=1", (identity["email"],)).fetchone()
+                    if owner:
+                        db.execute("UPDATE users SET google_sub=? WHERE id=?", (identity["sub"], owner["id"]))
+            if owner:
+                session_cookie, _ = self.start_session(owner["id"])
+                return self.redirect(back("google-ok"), clear + [session_cookie])
+            # New person: they choose the name shown in the leaderboard before the account exists.
+            pending = secrets.token_urlsafe(32)
+            with database.connect() as db:
+                db.execute("INSERT INTO oauth_states VALUES (?,?,?,?,?)", (hashlib.sha256(pending.encode()).hexdigest(), "signup", None,
+                           json.dumps(identity), int(time.time()) + SIGNUP_SECONDS))
+            return self.redirect(back("google-nombre"), clear + [self.plain_cookie(SIGNUP_COOKIE, pending, SIGNUP_SECONDS)])
 
         def cookie(self, token="", clear=False):
             return f"{COOKIE}={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age={0 if clear else SESSION_SECONDS}" + ("; Secure" if secure else "")
@@ -331,7 +492,11 @@ def make_handler(database, public_origin, fighter_ids):
             return ids
 
         def user_response(self, row):
-            return {"user": {"id": row["id"], "username": row["username"]}, "csrf": row["csrf"],
+            keys = row.keys() if hasattr(row, "keys") else row
+            account = {"id": row["id"], "username": row["username"], "google": bool(row["google_sub"]) if "google_sub" in keys else False,
+                       "hasPassword": bool(row["has_password"]) if "has_password" in keys else True,
+                       "email": row["email"] if "email" in keys and row["email"] and row["email_verified"] else None}
+            return {"user": account, "csrf": row["csrf"],
                     "favorites": json.loads(row["favorites"]), "revision": row["revision"], "updatedAt": row["updated_at"]}
 
         def verify_origin(self):
@@ -364,6 +529,8 @@ def make_handler(database, public_origin, fighter_ids):
                     self.send_header("Content-Length", str(len(payload)))
                     self.end_headers()
                     return self.wfile.write(payload)
+                if self.command == "GET" and path in {"/api/auth/google/start", "/api/auth/google/callback"}:
+                    return self.google_route(path)
                 self.verify_origin()
                 if self.command == "POST" and path == "/api/client-errors":
                     data = self.body()
@@ -395,7 +562,48 @@ def make_handler(database, public_origin, fighter_ids):
                     return self.json_response(200, competition.save(row["id"], self.body()))
                 if self.command == "GET" and path == "/api/auth/session":
                     row = self.session(False)
-                    return self.json_response(200, self.user_response(row) if row else {"user": None})
+                    return self.json_response(200, {**(self.user_response(row) if row else {"user": None}), "googleEnabled": bool(google_settings())})
+                if self.command == "GET" and path == "/api/auth/google/pending":
+                    value = self.read_cookie(SIGNUP_COOKIE)
+                    with database.connect() as db:
+                        row = db.execute("SELECT payload FROM oauth_states WHERE state_hash=? AND purpose='signup' AND expires_at>?",
+                                         (hashlib.sha256(value.encode()).hexdigest(), int(time.time()))).fetchone() if value else None
+                    if not row:
+                        raise APIError(404, "El acceso con Google ha caducado. Vuelve a intentarlo.")
+                    identity = json.loads(row["payload"])
+                    return self.json_response(200, {"email": identity["email"], "suggested": suggested_username(identity["email"], identity.get("name", ""))})
+                if self.command == "POST" and path == "/api/auth/google/complete":
+                    data = self.body()
+                    username = data.get("username")
+                    if not isinstance(username, str) or not re.fullmatch(r"[a-z0-9_\-]{3,24}", username.strip().lower()):
+                        raise APIError(400, "El nombre de usuario debe tener entre 3 y 24 caracteres: letras, números, guiones o guiones bajos.")
+                    username = username.strip().lower()
+                    database.rate_limit(self.client_address[0], username)
+                    value = self.read_cookie(SIGNUP_COOKIE)
+                    with database.connect() as db:
+                        row = db.execute("SELECT payload FROM oauth_states WHERE state_hash=? AND purpose='signup' AND expires_at>?",
+                                         (hashlib.sha256(value.encode()).hexdigest(), int(time.time()))).fetchone() if value else None
+                    if not row:
+                        raise APIError(404, "El acceso con Google ha caducado. Vuelve a intentarlo.")
+                    identity = json.loads(row["payload"])
+                    initial = self.favorites({"favorites": data.get("favorites", [])})
+                    user_id = str(uuid.uuid4())
+                    try:
+                        with database.connect() as db:
+                            # No password of its own: an unusable random one keeps the table's constraints.
+                            db.execute("""INSERT INTO users (id,username,salt,password,favorites,updated_at,email,email_verified,google_sub,has_password)
+                                          VALUES (?,?,?,?,?,?,?,1,?,0)""", (user_id, username, secrets.token_bytes(16), secrets.token_bytes(64),
+                                          json.dumps(initial), int(time.time()), identity["email"], identity["sub"]))
+                    except sqlite3.IntegrityError as error:
+                        if "google" in str(error):
+                            raise APIError(409, "Esta cuenta de Google ya tiene una cuenta en UFCinfo. Inicia sesión con Google.")
+                        raise APIError(409, "Este nombre de usuario ya está registrado. Elige otro.")
+                    self.take_state(value, {"signup"})
+                    session_cookie, csrf = self.start_session(user_id)
+                    with database.connect() as db:
+                        account = dict(db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone())
+                    account["csrf"] = csrf
+                    return self.json_response(201, self.user_response(account), [session_cookie, self.plain_cookie(SIGNUP_COOKIE)])
                 if self.command == "GET" and path == "/api/me/following":
                     return self.json_response(200, self.user_response(self.session()))
                 if self.command == "POST" and path in {"/api/auth/register", "/api/auth/login"}:
@@ -429,21 +637,18 @@ def make_handler(database, public_origin, fighter_ids):
                             except sqlite3.IntegrityError:
                                 raise APIError(409, "Este nombre de usuario ya está registrado. Elige otro o inicia sesión.")
                         else:
+                            if existing and not existing["has_password"]:
+                                raise APIError(401, "Esta cuenta se creó con Google. Usa «Continuar con Google».")
                             if not existing or not hmac.compare_digest(hashed, existing["password"]):
                                 raise APIError(401, "Nombre de usuario o contraseña incorrectos.")
                             user_id = existing["id"]
                     finally:
                         password_slots.release()
-                    token, csrf = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
+                    session_cookie, csrf = self.start_session(user_id)
                     with database.connect() as db:
-                        db.execute("DELETE FROM sessions WHERE expires_at<=?", (int(time.time()),))
-                        old = self.session_token()
-                        if old:
-                            db.execute("DELETE FROM sessions WHERE token_hash=?", (hashlib.sha256(old.encode()).hexdigest(),))
-                        db.execute("INSERT INTO sessions VALUES (?,?,?,?)", (hashlib.sha256(token.encode()).hexdigest(),user_id,csrf,int(time.time())+SESSION_SECONDS))
                         row = dict(db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone())
                         row["csrf"] = csrf
-                    return self.json_response(201 if registering else 200, self.user_response(row), self.cookie(token))
+                    return self.json_response(201 if registering else 200, self.user_response(row), session_cookie)
                 if self.command == "GET" and path == "/api/me/export":
                     # Right of access: everything the server keeps about the account, as a JSON download.
                     row = self.session()
@@ -452,7 +657,8 @@ def make_handler(database, public_origin, fighter_ids):
                         alias = db.execute("SELECT alias FROM pickem_profiles WHERE user_id=?", (row["id"],)).fetchone() if "pickem_profiles" in tables else None
                         entries = [{"event": e["event_id"], "picks": json.loads(e["picks"]), "updatedAt": e["updated_at"]}
                                    for e in db.execute("SELECT * FROM pickem_entries WHERE user_id=? ORDER BY updated_at", (row["id"],))] if "pickem_entries" in tables else []
-                    payload = json.dumps({"exportedAt": int(time.time()), "account": {"username": row["username"], "updatedAt": row["updated_at"]},
+                    payload = json.dumps({"exportedAt": int(time.time()), "account": {"username": row["username"], "updatedAt": row["updated_at"], "email": row["email"],
+                                                      "emailVerified": bool(row["email_verified"]), "googleLinked": bool(row["google_sub"])},
                                           "following": json.loads(row["favorites"]), "pickem": {"alias": alias[0] if alias else None, "entries": entries},
                                           "note": "Las contraseñas se guardan solo como huella cifrada (scrypt) y no se pueden recuperar."},
                                          ensure_ascii=False, indent=2).encode()
@@ -468,19 +674,25 @@ def make_handler(database, public_origin, fighter_ids):
                     row = self.session()
                     if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):
                         raise APIError(403, "La sesión no pudo validar la solicitud.")
-                    password = self.body().get("password")
-                    if not isinstance(password, str) or not password or len(password) > 256:
+                    data = self.body()
+                    password = data.get("password")
+                    if not row["has_password"]:
+                        if data.get("confirm") != row["username"]:
+                            raise APIError(400, "Escribe tu nombre de usuario para confirmar.")
+                        password = None
+                    elif not isinstance(password, str) or not password or len(password) > 256:
                         raise APIError(400, "Escribe tu contraseña para confirmar.")
                     database.rate_limit(self.client_address[0], row["username"])
-                    if not password_slots.acquire(blocking=False):
-                        raise APIError(503, "El servidor está ocupado. Inténtalo de nuevo.")
-                    try:
-                        with database.connect() as db:
-                            account = db.execute("SELECT salt,password FROM users WHERE id=?", (row["id"],)).fetchone()
-                        if not account or not hmac.compare_digest(password_hash(password, account["salt"]), account["password"]):
-                            raise APIError(401, "La contraseña no es correcta.")
-                    finally:
-                        password_slots.release()
+                    if password is not None:
+                        if not password_slots.acquire(blocking=False):
+                            raise APIError(503, "El servidor está ocupado. Inténtalo de nuevo.")
+                        try:
+                            with database.connect() as db:
+                                account = db.execute("SELECT salt,password FROM users WHERE id=?", (row["id"],)).fetchone()
+                            if not account or not hmac.compare_digest(password_hash(password, account["salt"]), account["password"]):
+                                raise APIError(401, "La contraseña no es correcta.")
+                        finally:
+                            password_slots.release()
                     with database.connect() as db:
                         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
                         for table in ("pickem_entries", "pickem_profiles"):

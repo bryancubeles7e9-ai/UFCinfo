@@ -1,4 +1,4 @@
-import { $ } from "./utils.js";
+import { $, toast } from "./utils.js";
 import { directoryFighterById } from "./fighter-directory.js";
 
 export function reconcileFollowing(base, desired, remote) {
@@ -62,7 +62,7 @@ const validFavorites = value => Array.isArray(value) && value.length <= 165 && n
 
 export function initializeAccount({store, onChange}) {
   let user = null, csrf = "", revision = 0, base = [], dirty = false, generation = 0, expired = false;
-  let worker = null, timer = null, mode = "login", available = true, ready = false, busy = false;
+  let worker = null, timer = null, mode = "login", available = true, ready = false, busy = false, googleEnabled = false, googleSignup = null;
   const cacheKey = id => `octagon-following-sync:${id}`;
   const status = message => { $("#account-sync-status").textContent = message; if (user) $("#storage-status").textContent = expired ? "○ Sesión caducada" : dirty ? "○ Cuenta · cambios pendientes" : "● Cuenta sincronizada"; };
   function pendingCache() {
@@ -103,6 +103,19 @@ export function initializeAccount({store, onChange}) {
     $("#auth-username").pattern = mode === "register" ? "[A-Za-z0-9_\\-]{3,24}" : ".*";
     $("#auth-username").readOnly = !!user && expired;
     $("#auth-signed-username").textContent = user?.username || "";
+    // «Continuar con Google»: only when the server has it configured.
+    $("#auth-google").hidden = !googleEnabled || !!user || !!googleSignup;
+    $("#auth-google-name").hidden = !googleSignup || !!user;
+    if (googleSignup) { $("#auth-form").hidden = true; document.querySelector("#auth-dialog .auth-tabs").hidden = true; $("#auth-title").textContent = "Crea tu cuenta"; }
+    $("#auth-google-submit").disabled = busy;
+    $("#auth-google-submit").textContent = busy ? "Espera…" : "Crear mi cuenta";
+    $("#auth-google-status").hidden = !user?.google;
+    $("#auth-google-linked-email").textContent = user?.email || "";
+    $("#auth-google-link").hidden = !googleEnabled || !user || !!user.google || expired;
+    const passwordless = user && user.hasPassword === false;
+    $("#account-delete-label").textContent = passwordless ? "Escribe tu nombre de usuario para confirmar" : "Escribe tu contraseña para confirmar";
+    $("#account-delete-password").type = passwordless ? "text" : "password";
+    $("#account-delete-password").autocomplete = passwordless ? "off" : "current-password";
   }
   function validateRemote(data) {
     if (!data.user?.id || !data.user?.username || !validFavorites(data.favorites) || !Number.isInteger(data.revision) || typeof data.csrf !== "string") throw new AccountError("La cuenta devolvió datos no válidos.");
@@ -229,7 +242,8 @@ export function initializeAccount({store, onChange}) {
     if (busy || !user) return;
     busy = true; render(); $("#account-delete-confirm").disabled = true;
     try {
-      await accountRequest("me/delete", {method:"POST", csrf, body:{password:$("#account-delete-password").value}});
+      const answer = $("#account-delete-password").value;
+      await accountRequest("me/delete", {method:"POST", csrf, body: user.hasPassword === false ? {confirm: answer.trim().toLowerCase()} : {password: answer}});
       const id = user.id;
       clearTimeout(timer);
       try { localStorage.removeItem(cacheKey(id)); } catch { /* Nothing cached. */ }
@@ -242,12 +256,62 @@ export function initializeAccount({store, onChange}) {
     } catch (error) { $("#account-delete-error").textContent = error.message; }
     finally { busy=false; $("#account-delete-confirm").disabled = false; render(); }
   });
+  // Back from Google: /?cuenta=google-… tells how it went (the address is cleaned at once).
+  const googleMessages = {
+    "google-ok": "Sesión iniciada con Google.",
+    "google-vinculado": "Tu cuenta está vinculada con Google: ya puedes entrar con él.",
+    "google-en-uso": "Esa cuenta de Google ya está vinculada a otra cuenta de UFCinfo.",
+    "google-cancelado": "Has cancelado el acceso con Google.",
+    "google-error": "No se pudo completar el acceso con Google. Inténtalo de nuevo.",
+    "google-no-disponible": "El acceso con Google todavía no está disponible.",
+  };
+  const params = new URLSearchParams(location.search);
+  const googleResult = params.get("cuenta");
+  if (googleResult?.startsWith("google-")) {
+    params.delete("cuenta");
+    history.replaceState(history.state, "", location.pathname + (params.size ? `?${params}` : "") + location.hash);
+  }
+  async function afterGoogle() {
+    if (!googleResult?.startsWith("google-")) return;
+    if (googleResult === "google-nombre") {
+      try {
+        googleSignup = await accountRequest("auth/google/pending");
+        $("#auth-google-email").textContent = googleSignup.email;
+        $("#auth-google-username").value = googleSignup.suggested;
+        $("#auth-error").textContent = "";
+        render(); $("#auth-dialog").showModal(); $("#auth-google-username").select();
+      } catch (error) { toast(error.message); }
+      return;
+    }
+    const message = googleMessages[googleResult];
+    if (!message) return;
+    if (["google-ok"].includes(googleResult)) { toast(message); return; }
+    open();
+    if (googleResult === "google-vinculado") status(message);
+    else $("#auth-error").textContent = message;
+  }
+  $("#auth-google-name").addEventListener("submit", async event => {
+    event.preventDefault(); if (busy || !googleSignup) return;
+    busy = true; render(); $("#auth-error").textContent = "";
+    try {
+      const data = await accountRequest("auth/google/complete", {method:"POST", body:{username:$("#auth-google-username").value, favorites:$("#auth-google-import").checked ? [...store.state.favorites] : []}});
+      googleSignup = null;
+      await activate(data);
+      $("#auth-dialog").close();
+      toast("Cuenta creada con Google.");
+    } catch (error) {
+      $("#auth-error").textContent = error.message;
+      if (error.status === 404) { googleSignup = null; }
+    }
+    finally { busy=false; render(); }
+  });
+  $("#auth-dialog").addEventListener("close", () => { if (googleSignup && !busy) { googleSignup = null; render(); } });
   $("#account-logout").addEventListener("click", logout);
   $("#auth-logout").addEventListener("click", logout);
   document.addEventListener("visibilitychange", () => {if (!document.hidden) refresh();});
   window.addEventListener("online", refresh);
   setInterval(refresh, 60000);
   render(); status("Comprobando si tienes una sesión abierta…");
-  accountRequest("auth/session").then(data => data.user ? activate(data) : status("Modo invitado · Datos guardados en este navegador.")).catch(error => {available=false; status(error.message);}).finally(() => {ready=true;render();});
+  accountRequest("auth/session").then(data => { googleEnabled = Boolean(data.googleEnabled); return data.user ? activate(data) : status("Modo invitado · Datos guardados en este navegador."); }).catch(error => {available=false; status(error.message);}).finally(() => {ready=true;render();afterGoogle();});
   return {notifyLocalChange};
 }
