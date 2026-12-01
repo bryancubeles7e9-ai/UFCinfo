@@ -2,7 +2,7 @@
 // (assets/data/video-bouts.json, written by scripts/import-video-bouts.py). They never appear in Carteleras or in
 // the fight history: they load the first time a profile's «Vídeos» tab or Mi esquina's videos are shown.
 let events = null, loading = null;
-const SLUG = /^ufc-[a-z0-9-]+$/;
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;   // ufc-245, ufc-fight-night-phoenix-2019, tuf-28-finale-2018…
 const validBout = b => b && typeof b.red === 'string' && typeof b.blue === 'string' && b.red && b.blue && b.red !== b.blue;
 export function validVideoBoutEvent(e) {
   return Boolean(e && SLUG.test(e.id || '') && typeof e.title === 'string' && Number.isFinite(Date.parse(e.date)) &&

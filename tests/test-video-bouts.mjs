@@ -5,6 +5,7 @@ const published = new URL('../assets/data/video-bouts.json', import.meta.url);
 const sample = {schemaVersion: 1, source: 'UFC', years: [2018, 2019, 2020], events: [
   {id: 'ufc-245', number: 245, title: 'UFC 245', date: '2019-12-15T03:00:00+00:00', bouts: [{red: 'Kamaru Usman', blue: 'Colby Covington', round: '5', time: '4:10'}]},
   {id: 'ufc-fight-night-phoenix-2019', title: 'UFC Fight Night', date: '2019-02-17T22:00:00+00:00', bouts: [{red: 'Francis Ngannou', blue: 'Cain Velasquez'}]},
+  {id: 'tuf-28-finale-2018', title: 'UFC Fight Night', date: '2018-12-01T01:00:00+00:00', bouts: [{red: 'Kamaru Usman', blue: 'Rafael dos Anjos'}]},
   {id: 'bad id', title: 'X', date: 'nope', bouts: []},
 ]};
 let requests = 0, answer = sample;
@@ -14,7 +15,7 @@ assert.equal(feed.videoBoutsLoaded(), false);
 assert.equal(await feed.loadVideoBouts(), true);
 await feed.loadVideoBouts();
 assert.equal(requests, 1, 'Loaded once');
-assert.deepEqual(feed.videoOnlyEvents().map(e => e.id), ['ufc-245', 'ufc-fight-night-phoenix-2019'], 'Invalid cards are left out');
+assert.deepEqual(feed.videoOnlyEvents().map(e => e.id), ['ufc-245', 'ufc-fight-night-phoenix-2019', 'tuf-28-finale-2018'], 'Invalid cards are left out');
 const phoenix = feed.videoOnlyEvent('ufc-fight-night-phoenix-2019');
 assert.equal(phoenix.videoOnly, true);
 assert.equal(phoenix.status, 'completed');
