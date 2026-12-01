@@ -28,8 +28,414 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-12-01T22:40:45.709320+00:00",
+ "synchronizedAt": "2026-12-01T23:14:45.233845+00:00",
  "videos": {
+  "fight-night-atlantic-city-2018|merab dvalishvili|ricky simon": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "-XIbgasL2Wg",
+    "language": "es",
+    "publishedAt": "2023-04-26T21:23:34Z",
+    "title": "#UFCVegas72 Pelea Gratis:  Simon vs Dvalishvili"
+   }
+  ],
+  "fight-night-liverpool-2018|darren till|stephen thompson": [
+   {
+    "channel": "@ufc",
+    "id": "jieiLeQPKHs",
+    "language": "en",
+    "publishedAt": "2024-07-23T21:00:20Z",
+    "title": "Darren Till vs Stephen Thompson Full Fight - EA Alter Egos: European Elites"
+   }
+  ],
+  "fight-night-moscow-sept-15-2018|magomed ankalaev|marcin prachnio": [
+   {
+    "channel": "@UFCEurasia",
+    "id": "aQTRrbOA7fY",
+    "language": "ru",
+    "publishedAt": "2025-03-16T15:25:46Z",
+    "title": "Магомед Анкалаев vs Марчин Прахнио | Полный бой"
+   }
+  ],
+  "fight-night-santiago-2018|alexandre pantoja|brandon moreno": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "KNV_A9_9dLg",
+    "language": "es",
+    "publishedAt": "2023-06-21T15:00:11Z",
+    "title": "#UFC290 Pelea Gratis: Pantoja vs Moreno"
+   }
+  ],
+  "fight-night-sao-paulo-sept-22-2018|charles oliveira|christos giagos": [
+   {
+    "channel": "@ufcbr",
+    "id": "NIqBBN95DIQ",
+    "language": "pt",
+    "publishedAt": "2026-11-26T21:00:23Z",
+    "title": "Charles \"do Bronxs\" Oliveira x Christos Giagos | LUTA COMPLETA"
+   }
+  ],
+  "ufc-221|israel adesanya|rob wilkinson": [
+   {
+    "channel": "@ufc",
+    "id": "T_jyPnHyytQ",
+    "language": "en",
+    "publishedAt": "2020-04-03T14:00:11Z",
+    "title": "UFC Debut: Israel Adesanya vs Rob Wilkinson | Free Fight"
+   },
+   {
+    "channel": "@ufc",
+    "id": "zea_QpSpfGs",
+    "language": "en",
+    "publishedAt": "2021-12-23T14:00:20Z",
+    "title": "UFC Debut: Israel Adesanya vs Rob Wilkinson | Free Fight"
+   },
+   {
+    "channel": "@ufcbr",
+    "id": "Cr-Ry778yc0",
+    "language": "pt",
+    "publishedAt": "2026-11-23T11:00:29Z",
+    "title": "Rob Wilkinson x Israel Adesanya | LUTA COMPLETA"
+   }
+  ],
+  "ufc-225|charles oliveira|clay guida": [
+   {
+    "channel": "@ufcbr",
+    "id": "gVkRD8fccq4",
+    "language": "pt",
+    "publishedAt": "2026-11-26T20:00:00Z",
+    "title": "Clay Guida x Charles \"do Bronxs\" Oliveira | LUTA COMPLETA"
+   }
+  ],
+  "ufc-225|robert whittaker|yoel romero": [
+   {
+    "channel": "@ufc",
+    "id": "7CAkyfHMhhA",
+    "language": "en",
+    "publishedAt": "2024-04-10T01:00:03Z",
+    "title": "Robert Whittaker vs. Yoel Romero 2 Full Fight - EA Alter Egos Champion Series"
+   },
+   {
+    "channel": "@UFCEurasia",
+    "id": "rnSZxZUr58A",
+    "language": "ru",
+    "publishedAt": "2025-07-23T15:01:27Z",
+    "title": "Роберт Уиттакер vs Йоэль Ромеро | Полный бой"
+   }
+  ],
+  "ufc-227|cody garbrandt|tj dillashaw": [
+   {
+    "channel": "@UFCEurasia",
+    "id": "tAkK3iQ7ELU",
+    "language": "ru",
+    "publishedAt": "2025-07-02T15:01:53Z",
+    "title": "ТиДжей Диллашоу vs Коди Гарбрандт | Полный бой"
+   },
+   {
+    "channel": "@UFCEurasia",
+    "id": "MH36nQVV5cE",
+    "language": "ru",
+    "publishedAt": "2025-07-09T15:00:43Z",
+    "title": "Ти Джей Диллашоу vs Коди Гарбрандт 2 | Полный бой"
+   },
+   {
+    "channel": "@ufc",
+    "id": "2sDiRbsha4A",
+    "language": "en",
+    "publishedAt": "2025-12-18T12:45:00Z",
+    "title": "TJ Dillashaw vs Cody Garbrandt 1 | FULL FIGHT | UFC Classics"
+   }
+  ],
+  "ufc-228|jessica andrade|karolina kowalkiewicz": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "ck8nZV2EquA",
+    "language": "es",
+    "publishedAt": "2022-04-20T22:17:27Z",
+    "title": "UFC Vegas 52 Pelea Gratis: Andrade vs Kowalkiewicz"
+   }
+  ],
+  "ufc-229|alexander volkov|derrick lewis": [
+   {
+    "channel": "@ufc",
+    "id": "xPZxupLTCg0",
+    "language": "en",
+    "publishedAt": "2025-06-11T15:51:57Z",
+    "title": "Derrick Lewis vs Alexander Volkov | FULL FIGHT | UFC Classics"
+   }
+  ],
+  "ufc-229|conor mcgregor|khabib nurmagomedov": [
+   {
+    "channel": "@ufc",
+    "id": "JuBBIJ7adjM",
+    "language": "en",
+    "publishedAt": "2023-10-14T02:00:06Z",
+    "title": "Khabib Nurmagomedov vs Conor McGregor | FULL FIGHT"
+   }
+  ],
+  "ufc-231|brian ortega|max holloway": [
+   {
+    "channel": "@ufc",
+    "id": "AgoyvEWTRfA",
+    "language": "en",
+    "publishedAt": "2024-04-09T22:00:07Z",
+    "title": "Max Holloway vs Brian Ortega Full Fight - EA Alter Egos Champion Series"
+   }
+  ],
+  "ufc-234|anderson silva|israel adesanya": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "Skv1dKPwdiY",
+    "language": "es",
+    "publishedAt": "2024-08-13T19:05:36Z",
+    "title": "#UFC305 Pelea Gratis: Adesanya vs. Silva"
+   },
+   {
+    "channel": "@ufcbr",
+    "id": "ycyW6Yqcr0o",
+    "language": "pt",
+    "publishedAt": "2026-11-23T19:00:14Z",
+    "title": "Israel Adesanya x Anderson Silva | LUTA COMPLETA"
+   }
+  ],
+  "ufc-236|israel adesanya|kelvin gastelum": [
+   {
+    "channel": "@ufc",
+    "id": "J19ORjYOehE",
+    "language": "en",
+    "publishedAt": "2025-06-20T12:00:40Z",
+    "title": "Israel Adesanya vs Kelvin Gastelum | FULL FIGHT | 2025 Hall of Fame Inductee"
+   },
+   {
+    "channel": "@UFCEurasia",
+    "id": "sPxMt48sRbc",
+    "language": "ru",
+    "publishedAt": "2026-07-21T14:00:27Z",
+    "title": "Исраэль Адесанья vs Келвин Гастелум | Полный бой"
+   },
+   {
+    "channel": "@ufcbr",
+    "id": "h5DA_TcleZs",
+    "language": "pt",
+    "publishedAt": "2026-11-23T21:00:24Z",
+    "title": "Kelvin Gastelum x Israel Adesanya | LUTA COMPLETA"
+   },
+   {
+    "channel": "@ufc",
+    "id": "xJXxxQA5-ok",
+    "language": "en",
+    "publishedAt": "2026-11-30T17:30:24Z",
+    "title": "Israel Adesanya vs Kelvin Gastelum | FULL FIGHT | UFC Saudi Arabia"
+   },
+   {
+    "channel": "@UFCEspanol",
+    "id": "k0cKfgT4m10",
+    "language": "es",
+    "publishedAt": "2026-12-01T17:39:59Z",
+    "title": "Israel Adesanya vs. Kelvin Gastelum: Pelea Gratis | UFC Saudi Arabia"
+   }
+  ],
+  "ufc-238|alexa grasso|karolina kowalkiewicz": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "A2VbU_bmS-Y",
+    "language": "es",
+    "publishedAt": "2026-07-29T19:28:58Z",
+    "title": "#NocheUFC Pelea Gratis: Grasso vs Kowalkiewicz"
+   }
+  ],
+  "ufc-241|paulo costa|yoel romero": [
+   {
+    "channel": "@ufc",
+    "id": "mQCvriuwRDo",
+    "language": "en",
+    "publishedAt": "2024-04-24T20:31:27Z",
+    "title": "UFC Classic: Yoel Romero vs Paulo Costa | FULL FIGHT"
+   }
+  ],
+  "ufc-242|dustin poirier|khabib nurmagomedov": [
+   {
+    "channel": "@ufc",
+    "id": "hIpyHEgXfm4",
+    "language": "en",
+    "publishedAt": "2025-12-26T12:45:07Z",
+    "title": "Khabib Nurmagomedov vs Dustin Poirier | FULL FIGHT | UFC Classics"
+   }
+  ],
+  "ufc-243|israel adesanya|robert whittaker": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "ZK5Mjq0UGoE",
+    "language": "es",
+    "publishedAt": "2022-01-28T20:27:56Z",
+    "title": "UFC 271Pelea Gratis: Adesanya vs Whittaker"
+   },
+   {
+    "channel": "@ufcbr",
+    "id": "jUVn_Vkh9hg",
+    "language": "pt",
+    "publishedAt": "2026-11-23T23:00:17Z",
+    "title": "Robert Whittaker x Israel Adesanya | LUTA COMPLETA"
+   }
+  ],
+  "ufc-245|alexander volkanovski|max holloway": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "t_5G7bGTPxs",
+    "language": "es",
+    "publishedAt": "2022-06-28T02:15:20Z",
+    "title": "#UFC276 Pelea Gratis: Volkanovski vs Holloway 1"
+   }
+  ],
+  "ufc-245|petr yan|urijah faber": [
+   {
+    "channel": "@ufc",
+    "id": "64Ji8E6KV14",
+    "language": "en",
+    "publishedAt": "2026-10-14T14:00:31Z",
+    "title": "Petr Yan vs Urijah Faber | FULL FIGHT | UFC 333"
+   }
+  ],
+  "ufc-246|conor mcgregor|donald cerrone": [
+   {
+    "channel": "@ufc",
+    "id": "to9GcH1mEGQ",
+    "language": "en",
+    "publishedAt": "2026-06-29T14:00:01Z",
+    "title": "Conor McGregor vs Donald Cerrone | FULL FIGHT | UFC 329"
+   },
+   {
+    "channel": "@UFCEspanol",
+    "id": "gTlh6uRfq6U",
+    "language": "es",
+    "publishedAt": "2026-07-06T09:37:03Z",
+    "title": "#UFC329 Pelea Gratis: McGregor vs. Cerrone"
+   }
+  ],
+  "ufc-248|israel adesanya|yoel romero": [
+   {
+    "channel": "@ufcbr",
+    "id": "HkSyQrda8K0",
+    "language": "pt",
+    "publishedAt": "2026-11-24T01:00:14Z",
+    "title": "Israel Adesanya x Yoel Romero | LUTA COMPLETA"
+   }
+  ],
+  "ufc-248|joanna jedrzejczyk|zhang weili": [
+   {
+    "channel": "@ufc",
+    "id": "i_AL3LLUnHY",
+    "language": "en",
+    "publishedAt": "2026-05-26T11:45:02Z",
+    "title": "Zhang Weili vs Joanna Jędrzejczyk 1 | FULL FIGHT | UFC Classics"
+   }
+  ],
+  "ufc-250|aljamain sterling|cory sandhagen": [
+   {
+    "channel": "@UFCEurasia",
+    "id": "-AHOvhBKGW4",
+    "language": "ru",
+    "publishedAt": "2023-04-26T18:00:00Z",
+    "title": "Алджэмейн Стерлинг vs Кори Сэндхаген: Полный бой"
+   }
+  ],
+  "ufc-251|alexander volkanovski|max holloway": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "rXVF_mTnTbc",
+    "language": "es",
+    "publishedAt": "2022-06-23T23:23:04Z",
+    "title": "#UFC276 Pelea Gratis: Volkanovski vs Holloway 2"
+   }
+  ],
+  "ufc-251|jessica andrade|rose namajunas": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "kz211Dyi9g8",
+    "language": "es",
+    "publishedAt": "2022-05-03T19:16:17Z",
+    "title": "#UFC274 Pelea Gratis: Namajunas vs. Andrade 2"
+   }
+  ],
+  "ufc-251|jose aldo|petr yan": [
+   {
+    "channel": "@UFCEurasia",
+    "id": "RR4_lM86tGg",
+    "language": "ru",
+    "publishedAt": "2026-09-03T14:00:38Z",
+    "title": "Петр Ян vs Жозе Алдо | Полный бой"
+   }
+  ],
+  "ufc-253|dominick reyes|jan bachowicz": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "dd1F57oTTTs",
+    "language": "es",
+    "publishedAt": "2022-05-08T17:07:42Z",
+    "title": "UFC Vegas 54 Pelea Gratis: Blachowicz vs Reyes"
+   }
+  ],
+  "ufc-253|israel adesanya|paulo costa": [
+   {
+    "channel": "@UFCEurasia",
+    "id": "XerNHSjKwB4",
+    "language": "ru",
+    "publishedAt": "2022-10-28T10:53:13Z",
+    "title": "Исраэль Адесанья vs Пауло Коста: Полный бой"
+   },
+   {
+    "channel": "@ufcbr",
+    "id": "nhqixoDZ1UA",
+    "language": "pt",
+    "publishedAt": "2026-11-24T11:00:38Z",
+    "title": "Israel Adesanya x Paulo \"Borrachinha\" Costa | LUTA COMPLETA"
+   }
+  ],
+  "ufc-254|jared cannonier|robert whittaker": [
+   {
+    "channel": "@UFCEurasia",
+    "id": "I0DegDT3ISU",
+    "language": "ru",
+    "publishedAt": "2022-08-30T08:56:38Z",
+    "title": "Роберт Уиттакер vs Джаред Каннонир: Полный бой"
+   }
+  ],
+  "ufc-254|justin gaethje|khabib nurmagomedov": [
+   {
+    "channel": "@ufc",
+    "id": "MQcXEWPesAw",
+    "language": "en",
+    "publishedAt": "2020-12-31T19:30:01Z",
+    "title": "Khabib Nurmagomedov vs Justin Gaethje | FULL FIGHT"
+   }
+  ],
+  "ufc-256|charles oliveira|tony ferguson": [
+   {
+    "channel": "@ufcbr",
+    "id": "8uHqCZLjDFM",
+    "language": "pt",
+    "publishedAt": "2026-11-27T11:00:25Z",
+    "title": "Tony Ferguson x Charles \"do Bronxs\" Oliveira | LUTA COMPLETA"
+   }
+  ],
+  "ufc-256|mackenzie dern|virna jandiroba": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "0NS6kJB_S0s",
+    "language": "es",
+    "publishedAt": "2025-10-16T19:15:06Z",
+    "title": "#UFC321 Pelea Gratis: Dern vs Jandiroba 1"
+   }
+  ],
+  "ufc-256|rafael fiziev|renato moicano": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "rOiQXGCilZw",
+    "language": "es",
+    "publishedAt": "2025-06-14T00:00:59Z",
+    "title": "#UFCBaku Pelea Gratis: Rafael Fiziev vs Renato Moicano"
+   }
+  ],
   "ufc-257|amanda ribas|marina rodriguez": [
    {
     "channel": "@UFCEspanol",
@@ -121,6 +527,15 @@
     "title": "Charles \"do Bronxs\" Oliveira x Michael Chandler | LUTA COMPLETA"
    }
   ],
+  "ufc-263|brandon moreno|deiveson figueiredo": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "Xqq2htxnCfE",
+    "language": "es",
+    "publishedAt": "2022-07-26T19:32:30Z",
+    "title": "#UFC277 Pelea Gratis Moreno vs. Figueiredo 2"
+   }
+  ],
   "ufc-263|israel adesanya|marvin vettori": [
    {
     "channel": "@ufcbr",
@@ -128,6 +543,13 @@
     "language": "pt",
     "publishedAt": "2026-11-23T13:00:07Z",
     "title": "Israel Adesanya x Marvin Vettori | LUTA COMPLETA"
+   },
+   {
+    "channel": "@ufcbr",
+    "id": "Bhq4aQCUAMg",
+    "language": "pt",
+    "publishedAt": "2026-11-24T13:00:14Z",
+    "title": "Israel Adesanya x Marvin Vettori 2 | LUTA COMPLETA"
    }
   ],
   "ufc-265|michael chiesa|vicente luque": [
@@ -280,6 +702,22 @@
     "title": "#UFC277 Pelea Gratis: Kara France vs Garbrandt"
    }
   ],
+  "ufc-270|brandon moreno|deiveson figueiredo": [
+   {
+    "channel": "@ufc",
+    "id": "_3gKbsCRtEc",
+    "language": "en",
+    "publishedAt": "2026-09-22T14:00:30Z",
+    "title": "Deiveson Figueiredo vs Brandon Moreno 3 | FULL FIGHT | UFC 332"
+   },
+   {
+    "channel": "@UFCEspanol",
+    "id": "eA1hLQb-Aic",
+    "language": "es",
+    "publishedAt": "2026-10-01T22:52:12Z",
+    "title": "#UFC332 Pelea Gratis: Figueiredo vs Moreno 3"
+   }
+  ],
   "ufc-271|derek brunson|jared cannonier": [
    {
     "channel": "@UFCEspanol",
@@ -305,6 +743,13 @@
     "language": "es",
     "publishedAt": "2022-06-27T23:50:17Z",
     "title": "#UFC276 Pelea Gratis: Adesanya vs Whittaker 2"
+   },
+   {
+    "channel": "@ufcbr",
+    "id": "BtXkNFYWrbg",
+    "language": "pt",
+    "publishedAt": "2026-11-24T15:00:25Z",
+    "title": "Israel Adesanya x Robert Whittaker 2 | LUTA COMPLETA"
    }
   ],
   "ufc-272|colby covington|jorge masvidal": [
@@ -688,20 +1133,6 @@
     "language": "es",
     "publishedAt": "2023-06-29T19:31:37Z",
     "title": "#UFC290 Pelea Gratis: Moreno vs Figueiredo 4"
-   },
-   {
-    "channel": "@ufc",
-    "id": "_3gKbsCRtEc",
-    "language": "en",
-    "publishedAt": "2026-09-22T14:00:30Z",
-    "title": "Deiveson Figueiredo vs Brandon Moreno 3 | FULL FIGHT | UFC 332"
-   },
-   {
-    "channel": "@UFCEspanol",
-    "id": "eA1hLQb-Aic",
-    "language": "es",
-    "publishedAt": "2026-10-01T22:52:12Z",
-    "title": "#UFC332 Pelea Gratis: Figueiredo vs Moreno 3"
    }
   ],
   "ufc-283|gilbert burns|neil magny": [
@@ -1847,15 +2278,6 @@
     "title": "Movsar Evloev vs Aljamain Sterling | FULL FIGHT | UFC London"
    }
   ],
-  "ufc-311|ailin perez|karol rosa": [
-   {
-    "channel": "@UFCEspanol",
-    "id": "Bp73cH09f94",
-    "language": "es",
-    "publishedAt": "2026-01-09T21:01:49Z",
-    "title": "#UFCMexico Pelea Completa: Ailin Perez vs Karol Rosa"
-   }
-  ],
   "ufc-311|islam makhachev|renato moicano": [
    {
     "channel": "@EurosportEspaña",
@@ -2254,6 +2676,13 @@
     "language": "en",
     "publishedAt": "2026-06-30T14:00:20Z",
     "title": "Max Holloway vs Dustin Poirier 3 | FULL FIGHT | UFC 329"
+   },
+   {
+    "channel": "@UFCEspanol",
+    "id": "LFMWLXqV9y0",
+    "language": "es",
+    "publishedAt": "2026-07-06T09:35:17Z",
+    "title": "#UFC329 Pelea Gratis: Holloway vs. Poirier 2"
    }
   ],
   "ufc-319|baisangur susurkaev|eric nolan": [
@@ -3020,6 +3449,24 @@
     "title": "Cyril GANE VS Josh HOKIT | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate título peso pesado - UFC 334"
    }
   ],
+  "ufc-australia-2018|junior dos santos|tai tuivasa": [
+   {
+    "channel": "@UFCEurasia",
+    "id": "YehHNTdlDvU",
+    "language": "ru",
+    "publishedAt": "2025-06-16T15:00:55Z",
+    "title": "Джуниор Дос Сантос vs Тай Туиваса | Полный бой"
+   }
+  ],
+  "ufc-china-2018|curtis blaydes|francis ngannou": [
+   {
+    "channel": "@ufc",
+    "id": "NR3SEWZ481E",
+    "language": "en",
+    "publishedAt": "2021-11-24T18:06:26Z",
+    "title": "On This Day: Blaydes vs Ngannou 2 | UFC Beijing, 2018 | FREE FIGHT"
+   }
+  ],
   "ufc-fight-night-april-04-2026|chris duncan|renato moicano": [
    {
     "channel": "@EurosportEspaña",
@@ -3089,6 +3536,15 @@
     "title": "#UFCParis Pelea Gratis: Allen vs. Curtis 2"
    }
   ],
+  "ufc-fight-night-april-14-2018|dustin poirier|justin gaethje": [
+   {
+    "channel": "@ufc",
+    "id": "GoUjizSdLEw",
+    "language": "en",
+    "publishedAt": "2023-11-20T19:11:46Z",
+    "title": "Dustin Poirier vs Justin Gaethje 1 | FULL FIGHT"
+   }
+  ],
   "ufc-fight-night-april-15-2023|billy quarantillo|edson barboza": [
    {
     "channel": "@UFCEspanol",
@@ -3123,6 +3579,29 @@
     "language": "en",
     "publishedAt": "2026-10-12T16:00:12Z",
     "title": "Mike Malott vs Gilbert Burns  | FULL FIGHT | UFC Edmonton"
+   }
+  ],
+  "ufc-fight-night-april-20-2019|arman tsarukyan|islam makhachev": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "S16PxVgBoio",
+    "language": "es",
+    "publishedAt": "2025-01-09T18:39:36Z",
+    "title": "#UFC311 Pelea Completa: Islam Makhachev vs. Arman Tsarukyan 1"
+   },
+   {
+    "channel": "@UFCEurasia",
+    "id": "MA5jyiEBxww",
+    "language": "ru",
+    "publishedAt": "2025-11-13T14:00:37Z",
+    "title": "Ислам Махачев vs Арман Царукян | Полный бой"
+   },
+   {
+    "channel": "@ufc",
+    "id": "_-dxHXd9B2Y",
+    "language": "en",
+    "publishedAt": "2026-03-26T11:45:04Z",
+    "title": "Islam Makhachev vs Arman Tsarukyan | FULL FIGHT | UFC Classics"
    }
   ],
   "ufc-fight-night-april-25-2026|alexander hernandez|rafa garcia": [
@@ -3269,6 +3748,15 @@
     "language": "es",
     "publishedAt": "2026-10-01T23:24:22Z",
     "title": "#UFC332 Pelea Gratis: Ribovics vs. Brener"
+   }
+  ],
+  "ufc-fight-night-august-03-2019|colby covington|robbie lawler": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "B59kaP3du6A",
+    "language": "es",
+    "publishedAt": "2024-12-10T04:22:38Z",
+    "title": "#UFCTampa Pelea Completa: Colby Covington vs. Robbie Lawler"
    }
   ],
   "ufc-fight-night-august-03-2024|cory sandhagen|umar nurmagomedov": [
@@ -3442,6 +3930,33 @@
     "title": "#UFCVegas106 Pelea Gratis: Morales vs Magny"
    }
   ],
+  "ufc-fight-night-august-29-2020|aleksandar rakic|anthony smith": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "o-zEJ4seEHY",
+    "language": "es",
+    "publishedAt": "2024-10-16T17:00:47Z",
+    "title": "#UFC308 Pelea Completa: Rakic vs Smith"
+   }
+  ],
+  "ufc-fight-night-brazil-2019|charles oliveira|david teymur": [
+   {
+    "channel": "@ufcbr",
+    "id": "Kqxuz5kYW9o",
+    "language": "pt",
+    "publishedAt": "2026-11-26T23:00:01Z",
+    "title": "Charles \"do Bronxs\" Oliveira x David Teymur | LUTA COMPLETA"
+   }
+  ],
+  "ufc-fight-night-brooklyn-jan-19-2019|alexander hernandez|donald cerrone": [
+   {
+    "channel": "@UFCEurasia",
+    "id": "roJ0GOycst0",
+    "language": "ru",
+    "publishedAt": "2025-12-15T16:30:20Z",
+    "title": "Дональд Серроне vs Александр Хернандез | Полный бой"
+   }
+  ],
   "ufc-fight-night-december-02-2023|arman tsarukyan|beneil dariush": [
    {
     "channel": "@UFCEurasia",
@@ -3587,6 +4102,24 @@
     "language": "es",
     "publishedAt": "2022-04-13T18:13:19Z",
     "title": "#UFCVegas51 Pelea Gratis: Muhammad vs Thompson"
+   }
+  ],
+  "ufc-fight-night-december-19-2020|greg hardy|marcin tybura": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "EPGwefVmxno",
+    "language": "es",
+    "publishedAt": "2023-07-19T19:58:41Z",
+    "title": "#UFCLondon Pelea Gratis: Tybura vs Hardy"
+   }
+  ],
+  "ufc-fight-night-december-19-2020|marlon moraes|rob font": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "MTOf0Aiai90",
+    "language": "es",
+    "publishedAt": "2022-04-26T19:31:38Z",
+    "title": "#UFCVegas53 Pelea Gratis: Font vs Moraes"
    }
   ],
   "ufc-fight-night-february-01-2025|israel adesanya|nassourdine imavov": [
@@ -4404,6 +4937,31 @@
     "title": "Mateusz Gamrot vs Arman Tsarukyan | FULL FIGHT"
    }
   ],
+  "ufc-fight-night-june-27-2020|dan hooker|dustin poirier": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "mr64Pu9LZ7A",
+    "language": "es",
+    "publishedAt": "2024-03-06T01:00:16Z",
+    "title": "#UFC299 Pelea Gratis: Poirier vs Hooker"
+   },
+   {
+    "channel": "@ufc",
+    "id": "m3N1WuErSlg",
+    "language": "en",
+    "publishedAt": "2025-12-30T12:45:08Z",
+    "title": "Dustin Poirier vs Dan Hooker | FULL FIGHT | UFC Classics"
+   }
+  ],
+  "ufc-fight-night-london-march-17-2018|alexander volkov|fabricio werdum": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "S89pl71o_0k",
+    "language": "es",
+    "publishedAt": "2022-05-31T17:34:18Z",
+    "title": "#UFCVegas56 Pelea Gratis: Volkov vs Werdum"
+   }
+  ],
   "ufc-fight-night-march-02-2024|abdul kareem al selwady|loik radzhabov": [
    {
     "channel": "@UFCEurasia",
@@ -4454,13 +5012,22 @@
     "title": "Alex \"Poatan\" Pereira x Bruno \"Blindado\" Silva | LUTA COMPLETA"
    }
   ],
-  "ufc-fight-night-march-12-2022|marlon moraes|song yadong": [
+  "ufc-fight-night-march-14-2020|charles oliveira|kevin lee": [
    {
-    "channel": "@UFCEurasia",
-    "id": "ZPZeHejRsps",
-    "language": "ru",
-    "publishedAt": "2022-09-12T16:30:03Z",
-    "title": "Сонг Ядонг vs Марлон Мораес:  Полный бой"
+    "channel": "@ufcbr",
+    "id": "0XxBDC-jTqk",
+    "language": "pt",
+    "publishedAt": "2026-11-27T02:00:32Z",
+    "title": "Kevin Lee x Charles \"do Bronxs\" Oliveira | LUTA COMPLETA"
+   }
+  ],
+  "ufc-fight-night-march-14-2020|demian maia|gilbert burns": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "u3yl9bzZg6k",
+    "language": "es",
+    "publishedAt": "2024-03-05T20:00:07Z",
+    "title": "#UFC299 Pelea Gratis: Burns vs. Maia"
    }
   ],
   "ufc-fight-night-march-14-2026|amanda lemos|gillian robertson": [
@@ -4824,6 +5391,24 @@
     "title": "EL SIGLO XXII ESTÁ AQUÍ | GILBERT BURNS VS MICHAEL MORALES - RESUMEN, HIGHLIGHTS | UFC FIGHT NIGHT"
    }
   ],
+  "ufc-fight-night-may-18-2019|charles oliveira|nik lentz": [
+   {
+    "channel": "@ufcbr",
+    "id": "A-vL0k-lyXs",
+    "language": "pt",
+    "publishedAt": "2026-11-27T00:00:25Z",
+    "title": "Charles \"do Bronxs\" Oliveira x Nik Lentz 3 | LUTA COMPLETA"
+   }
+  ],
+  "ufc-fight-night-may-30-2020|gilbert burns|tyron woodley": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "64eTWP_STxw",
+    "language": "es",
+    "publishedAt": "2026-04-12T19:00:00Z",
+    "title": "#UFCWinnipeg Pelea Gratis: Burns vs Woodley"
+   }
+  ],
   "ufc-fight-night-may-30-2026|alonzo menifield|zhang mingyang": [
    {
     "channel": "@EurosportEspaña",
@@ -4919,6 +5504,15 @@
     "title": "#UFCVegas80 Pelea Gratis: Dawson vs Madsen"
    }
   ],
+  "ufc-fight-night-november-07-2020|khalid taha|raoni barcelos": [
+   {
+    "channel": "@ufc",
+    "id": "ag2DmZQO7MM",
+    "language": "en",
+    "publishedAt": "2026-09-23T16:00:26Z",
+    "title": "Raoni Barcelos vs Khalid Taha | FULL FIGHT | UFC Vegas 121"
+   }
+  ],
   "ufc-fight-night-november-07-2026|johnny walker|waldo cortes acosta": [
    {
     "channel": "@EurosportEspaña",
@@ -4981,6 +5575,15 @@
     "language": "es",
     "publishedAt": "2022-06-22T22:12:35Z",
     "title": "#UFC276 Pelea Gratis: Holloway vs Rodríguez"
+   }
+  ],
+  "ufc-fight-night-november-16-2019|charles oliveira|jared gordon": [
+   {
+    "channel": "@ufcbr",
+    "id": "jgoy9poDwYw",
+    "language": "pt",
+    "publishedAt": "2026-11-27T01:00:16Z",
+    "title": "Charles \"do Bronxs\" Oliveira x Jared Gordon | LUTA COMPLETA"
    }
   ],
   "ufc-fight-night-november-18-2023|ailin perez|lucie pudilova": [
@@ -5171,6 +5774,22 @@
     "language": "es",
     "publishedAt": "2025-04-21T19:00:18Z",
     "title": "#UFCKansas Pelea Gratis: Mingyang vs Diaz"
+   }
+  ],
+  "ufc-fight-night-october-10-2020|impa kasanganay|joaquin buckley": [
+   {
+    "channel": "@ufc",
+    "id": "RKXLDGQXEHE",
+    "language": "en",
+    "publishedAt": "2026-10-13T16:00:36Z",
+    "title": "Joaquin Buckley vs Impa Kasanganay | FULL FIGHT | UFC Edmonton"
+   },
+   {
+    "channel": "@UFCEspanol",
+    "id": "RNGgJXFuAHM",
+    "language": "es",
+    "publishedAt": "2026-10-13T21:07:45Z",
+    "title": "#UFCEdmonton Pelea Gratis: Buckley vs Kasanganay"
    }
   ],
   "ufc-fight-night-october-10-2026|brendan allen|christian leroy duncan": [
@@ -5366,6 +5985,15 @@
     "language": "es",
     "publishedAt": "2026-11-01T11:39:05Z",
     "title": "Renato MOICANO VS Tom NOLAN | RESUMEN EN ESPAÑOL Y HIGHLIGHTS | Combate estelar - UFC Vegas 123"
+   }
+  ],
+  "ufc-fight-night-raleigh-january-25-blaydes-jds|curtis blaydes|junior dos santos": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "yBmGlmMmR9w",
+    "language": "es",
+    "publishedAt": "2022-03-22T07:18:02Z",
+    "title": "#UFCColumbus Pelea Gratis: Blaydes vs Dos Santos"
    }
   ],
   "ufc-fight-night-september-02-2023|ange loosa|rhys mckee": [
@@ -5581,6 +6209,15 @@
     "title": "#UFCVegas101 Pelea Gratis: Kopylov vs. Fremd"
    }
   ],
+  "ufc-fight-night-september-19-2020|mackenzie dern|randa markos": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "3k6AE671WLo",
+    "language": "es",
+    "publishedAt": "2023-05-17T19:41:07Z",
+    "title": "#UFCVegas73 Pelea Gratis: Dern vs Markos"
+   }
+  ],
   "ufc-fight-night-september-23-2023|aj fletcher|bryan battle": [
    {
     "channel": "@UFCEspanol",
@@ -5652,6 +6289,15 @@
     "title": "Tom Nolan vs Charlie Campbell | FULL FIGHT | UFC Vegas 123"
    }
   ],
+  "ufc-fight-night-september-28-2019|jack hermansson|jared cannonier": [
+   {
+    "channel": "@UFCEurasia",
+    "id": "Os13HX_8QIY",
+    "language": "ru",
+    "publishedAt": "2022-12-12T09:15:00Z",
+    "title": "Джаред Каннонир vs Джек Херманссон: Полный бой"
+   }
+  ],
   "ufc-fight-night-september-28-2024|ailin perez|daria zhelezniakova": [
    {
     "channel": "@UFCEspanol",
@@ -5691,6 +6337,15 @@
     "language": "es",
     "publishedAt": "2025-01-23T21:12:52Z",
     "title": "#UFCSaudiArabia - Pelea Completa: Nassourdine Imavov vs. Brendan Allen"
+   }
+  ],
+  "ufc-fight-night-stockholm-2019|aleksandar rakic|jimi manuwa": [
+   {
+    "channel": "@UFCEspanol",
+    "id": "C1CH1q5NF_U",
+    "language": "es",
+    "publishedAt": "2022-05-08T17:06:17Z",
+    "title": "UFC Vegas 54 Pelea Gratis: Rakic vs Manuwa"
    }
   ],
   "ufc-freedom-250|alex pereira|ciryl gane": [
@@ -5766,6 +6421,15 @@
     "language": "en",
     "publishedAt": "2026-09-09T14:00:32Z",
     "title": "Mauricio Ruffy vs Michael Chandler | FULL FIGHT | Crypto.com UFC 331"
+   }
+  ],
+  "ufc-milwaukee-2018|charles oliveira|jim miller": [
+   {
+    "channel": "@ufcbr",
+    "id": "P1sYr8UeLiI",
+    "language": "pt",
+    "publishedAt": "2026-11-26T22:00:27Z",
+    "title": "Jim Miller x Charles \"do Bronxs\" Oliveira 2 | LUTA COMPLETA"
    }
   ]
  }
