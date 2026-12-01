@@ -423,17 +423,23 @@ def make_handler(database, public_origin, fighter_ids):
             except (OSError, ValueError) as error:
                 print(f"Google sign-in failed: {error}", flush=True)
                 return self.redirect(back("google-error"), clear)
+            # Every change is committed (the «with» block ends) before the browser is redirected: the page asks for the
+            # session as soon as it loads.
+            if stored["purpose"] == "link":
+                current = self.session(False)
+                with database.connect() as db:
+                    owner = db.execute("SELECT id FROM users WHERE google_sub=?", (identity["sub"],)).fetchone()
+                    if not current or current["id"] != stored["user_id"]:
+                        result = "google-error"
+                    elif owner and owner["id"] != current["id"]:
+                        result = "google-en-uso"
+                    else:
+                        db.execute("""UPDATE users SET google_sub=?, email=COALESCE(email, ?), email_verified=CASE WHEN email IS NULL OR email=? THEN 1 ELSE email_verified END
+                                      WHERE id=?""", (identity["sub"], identity["email"], identity["email"], current["id"]))
+                        result = "google-vinculado"
+                return self.redirect(back(result), clear)
             with database.connect() as db:
                 owner = db.execute("SELECT id FROM users WHERE google_sub=?", (identity["sub"],)).fetchone()
-                if stored["purpose"] == "link":
-                    current = self.session(False)
-                    if not current or current["id"] != stored["user_id"]:
-                        return self.redirect(back("google-error"), clear)
-                    if owner and owner["id"] != current["id"]:
-                        return self.redirect(back("google-en-uso"), clear)
-                    db.execute("""UPDATE users SET google_sub=?, email=COALESCE(email, ?), email_verified=CASE WHEN email IS NULL OR email=? THEN 1 ELSE email_verified END
-                                  WHERE id=?""", (identity["sub"], identity["email"], identity["email"], current["id"]))
-                    return self.redirect(back("google-vinculado"), clear)
                 if not owner:
                     # Same verified email as an existing account: it is the same person.
                     owner = db.execute("SELECT id FROM users WHERE email=? COLLATE NOCASE AND email_verified=1", (identity["email"],)).fetchone()
