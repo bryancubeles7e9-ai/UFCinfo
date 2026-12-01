@@ -559,6 +559,16 @@ body.light .recent-form-streak.is-win{color:#1d7a43}
 .google-button svg,.google-link svg{flex:none}
 .auth-divider{display:flex;align-items:center;gap:12px;margin:16px 0 12px;color:var(--muted);font-size:12px}
 .auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
-.google-link{display:inline-flex;align-items:center;gap:8px;margin:4px 0 8px}
+.google-link{display:inline-flex;align-items:center;gap:8px;margin:4px 8px 8px 0;vertical-align:middle}
+#auth-logout{vertical-align:middle;margin:4px 0 8px}
 #auth-google-name{display:grid;gap:6px;margin-top:8px}
 #auth-google-name[hidden]{display:none}
+
+/* Forgotten password and account email (account.js) */
+.auth-forgot-link{display:block;margin:12px auto 0}
+#auth-forgot-form,#auth-reset-form{display:grid;gap:8px;margin-top:8px}
+#auth-forgot-form[hidden],#auth-reset-form[hidden]{display:none}
+#auth-forgot-back{justify-self:center}
+.auth-email-section{margin:14px 0;padding:12px 0;border-top:1px solid var(--line)}
+.auth-email-row{display:flex;gap:8px;flex-wrap:wrap}
+.auth-email-row input{flex:1 1 200px;min-width:0}

@@ -50,7 +50,10 @@ export function translate(text) {
     .replace(/Llevas (\d+) de (\d+) pronósticos/g, (_, a, b) => language === 'ca' ? `Portes ${a} de ${b} pronòstics` : `${a} of ${b} picks made`)
     .replace(/(\d+) vídeos nuevos en total\./g, (_, n) => language === 'ca' ? `${n} vídeos nous en total.` : `${n} new videos in total.`)
     .replace(/([\d.,\u00a0\u202f]+) puntos · (\d+) aciertos/g, (_, a, b) => language === 'ca' ? `${a} punts · ${b} encerts` : `${a} points · ${b} correct`);
-  const translated = home.replace(pattern, match => dictionary[match] ?? match);
+  const mail = home
+    .replace(/^Te hemos enviado un enlace a (\S+)\. Ábrelo para confirmarlo \(revisa también la carpeta de spam\)\.$/, (_, a) => language === 'ca' ? `T’hem enviat un enllaç a ${a}. Obre’l per confirmar-lo (revisa també la carpeta de correu brossa).` : `We sent a link to ${a}. Open it to confirm (check your spam folder too).`)
+    .replace(/^Email confirmado: (\S+)$/, (_, a) => language === 'ca' ? `Correu confirmat: ${a}` : `Email confirmed: ${a}`);
+  const translated = mail.replace(pattern, match => dictionary[match] ?? match);
   if (language === 'ca') return translated
     .replace(/(\d+) de (\d+) luchadores/g, '$1 de $2 lluitadors')
     .replace(/(\d+) publicaciones/g, '$1 publicacions')

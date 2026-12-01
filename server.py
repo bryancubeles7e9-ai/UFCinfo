@@ -22,6 +22,9 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
 from urllib.request import Request, urlopen
 import base64
+import smtplib
+from email.message import EmailMessage
+from email.utils import formataddr
 from pickem import Competition, PickemError
 from adsense import publisher_id, ads_txt
 
@@ -38,6 +41,12 @@ GOOGLE_TOKEN = "https://oauth2.googleapis.com/token"
 OAUTH_COOKIE = "octagon_oauth"
 SIGNUP_COOKIE = "octagon_google_signup"
 OAUTH_SECONDS = 600
+# Account emails (verify an address, reset a password) through Gmail with an app password: SMTP_USER and
+# SMTP_PASSWORD in Render. Without them the options are hidden.
+SMTP_HOST, SMTP_PORT = "smtp.gmail.com", 587
+RESET_SECONDS = 3600
+VERIFY_SECONDS = 24 * 3600
+EMAIL_PATTERN = re.compile(r"[^@\s<>\"'(),;:]+@[^@\s<>\"'(),;:]+\.[a-z]{2,}", re.I)
 SIGNUP_SECONDS = 1800
 # Text assets are sent gzip-compressed: the fighter catalogue alone drops from about 1 MB to under 200 KB.
 COMPRESSIBLE = {".js", ".mjs", ".css", ".json", ".html", ".svg", ".txt", ".xml", ".webmanifest"}
@@ -156,6 +165,10 @@ class Database:
                 if column not in columns:
                     db.execute(f"ALTER TABLE users ADD COLUMN {column} {definition}")
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS unique_google ON users(google_sub) WHERE google_sub IS NOT NULL")
+            # One-time links sent by email (verify an address, reset a password); only their hash is stored.
+            db.execute("""CREATE TABLE IF NOT EXISTS email_tokens (
+                token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), purpose TEXT NOT NULL,
+                email TEXT NOT NULL, expires_at INTEGER NOT NULL)""")
             # One-time states of the Google sign-in (login, link, pending sign-up); only their hash is stored.
             db.execute("""CREATE TABLE IF NOT EXISTS oauth_states (
                 state_hash TEXT PRIMARY KEY, purpose TEXT NOT NULL, user_id TEXT, payload TEXT, expires_at INTEGER NOT NULL)""")
@@ -232,6 +245,48 @@ class Database:
                 if count >= maximum:
                     raise APIError(429, "Demasiados intentos. Espera 15 minutos antes de volver a intentarlo.")
             db.executemany("INSERT INTO auth_attempts VALUES (?, ?)", [(scope, now) for scope, _ in scopes])
+
+
+def mail_settings():
+    user, password = os.environ.get("SMTP_USER", "").strip(), os.environ.get("SMTP_PASSWORD", "").replace(" ", "")
+    return (user, password) if user and password else None
+
+
+MAIL_TEXT = {
+    "es": {
+        "verify": ("Confirma tu email en UFCinfo", "Hola, {name}:\n\nPara confirmar que este es tu email en UFCinfo, abre este enlace (válido 24 horas):\n{link}\n\nCon tu email confirmado podrás recuperar tu contraseña si la olvidas.\nSi no has sido tú, ignora este mensaje."),
+        "reset": ("Cambia tu contraseña de UFCinfo", "Hola, {name}:\n\nHemos recibido una petición para cambiar la contraseña de tu cuenta de UFCinfo. Abre este enlace para elegir una nueva (válido 1 hora, un solo uso):\n{link}\n\nSi no lo has pedido tú, ignora este mensaje: tu contraseña no cambia."),
+        "footer": "UFCinfo · Mensaje automático de tu cuenta; no respondas a este email.",
+    },
+    "en": {
+        "verify": ("Confirm your email on UFCinfo", "Hi {name},\n\nTo confirm this is your email on UFCinfo, open this link (valid for 24 hours):\n{link}\n\nWith a confirmed email you can recover your password if you forget it.\nIf this wasn't you, ignore this message."),
+        "reset": ("Change your UFCinfo password", "Hi {name},\n\nWe received a request to change the password of your UFCinfo account. Open this link to choose a new one (valid for 1 hour, single use):\n{link}\n\nIf you didn't ask for it, ignore this message: your password stays the same."),
+        "footer": "UFCinfo · Automatic message about your account; do not reply to this email.",
+    },
+    "ca": {
+        "verify": ("Confirma el teu correu a UFCinfo", "Hola, {name}:\n\nPer confirmar que aquest és el teu correu a UFCinfo, obre aquest enllaç (vàlid 24 hores):\n{link}\n\nAmb el correu confirmat podràs recuperar la contrasenya si l’oblides.\nSi no has estat tu, ignora aquest missatge."),
+        "reset": ("Canvia la contrasenya d’UFCinfo", "Hola, {name}:\n\nHem rebut una petició per canviar la contrasenya del teu compte d’UFCinfo. Obre aquest enllaç per triar-ne una de nova (vàlid 1 hora, un sol ús):\n{link}\n\nSi no ho has demanat tu, ignora aquest missatge: la contrasenya no canvia."),
+        "footer": "UFCinfo · Missatge automàtic del teu compte; no responguis aquest correu.",
+    },
+}
+
+
+def send_mail(to, purpose, name, link, language="es"):
+    """Send one account email through Gmail (STARTTLS). Raises OSError/SMTPException when it cannot."""
+    settings = mail_settings()
+    if not settings:
+        raise OSError("Account emails are not configured")
+    texts = MAIL_TEXT.get(language, MAIL_TEXT["es"])
+    subject, body = texts[purpose]
+    message = EmailMessage()
+    message["From"] = formataddr(("UFCinfo", settings[0]))
+    message["To"] = to
+    message["Subject"] = subject
+    message.set_content(body.format(name=name, link=link) + "\n\n— " + texts["footer"])
+    with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=20) as smtp:
+        smtp.starttls()
+        smtp.login(*settings)
+        smtp.send_message(message)
 
 
 def google_settings():
@@ -374,6 +429,40 @@ def make_handler(database, public_origin, fighter_ids):
                     db.execute("DELETE FROM sessions WHERE token_hash=?", (hashlib.sha256(old.encode()).hexdigest(),))
                 db.execute("INSERT INTO sessions VALUES (?,?,?,?)", (hashlib.sha256(token.encode()).hexdigest(), user_id, csrf, int(time.time()) + SESSION_SECONDS))
             return self.cookie(token), csrf
+
+        def send_link(self, account, purpose, email, language=None, background=False):
+            """Store a one-time link for the account and email it; resets go out in the background (same answer time)."""
+            token = secrets.token_urlsafe(32)
+            seconds = RESET_SECONDS if purpose == "reset" else VERIFY_SECONDS
+            with database.connect() as db:
+                db.execute("DELETE FROM email_tokens WHERE expires_at<=? OR (user_id=? AND purpose=?)", (int(time.time()), account["id"], purpose))
+                db.execute("INSERT INTO email_tokens VALUES (?,?,?,?,?)", (hashlib.sha256(token.encode()).hexdigest(), account["id"], purpose, email, int(time.time()) + seconds))
+            link = f"{public_origin}/?cuenta={'restablecer' if purpose == 'reset' else 'verificar'}&token={token}"
+            language = language if language in MAIL_TEXT else "es"
+            def deliver():
+                try:
+                    send_mail(email, purpose, account["username"], link, language)
+                except (OSError, smtplib.SMTPException) as error:
+                    print(f"Account email not sent ({purpose}): {type(error).__name__}: {error}", flush=True)
+                    if not background:
+                        raise APIError(502, "No se pudo enviar el email. Inténtalo más tarde.")
+            if background:
+                threading.Thread(target=deliver, daemon=True).start()
+            else:
+                deliver()
+
+        def take_token(self, value, purpose):
+            """A valid one-time email link of this purpose, consumed as it is read."""
+            if not isinstance(value, str) or not 20 <= len(value) <= 100:
+                raise APIError(400, "El enlace no es válido.")
+            digest = hashlib.sha256(value.encode()).hexdigest()
+            with database.connect() as db:
+                row = db.execute("SELECT * FROM email_tokens WHERE token_hash=? AND purpose=?", (digest, purpose)).fetchone()
+                if row:
+                    db.execute("DELETE FROM email_tokens WHERE token_hash=?", (digest,))
+            if not row or row["expires_at"] <= time.time():
+                raise APIError(410, "El enlace ha caducado o ya se usó. Pide uno nuevo.")
+            return dict(row)
 
         def take_state(self, value, purposes):
             """A one-time Google state of these purposes, deleted as it is read (None when unknown or expired)."""
@@ -568,7 +657,72 @@ def make_handler(database, public_origin, fighter_ids):
                     return self.json_response(200, competition.save(row["id"], self.body()))
                 if self.command == "GET" and path == "/api/auth/session":
                     row = self.session(False)
-                    return self.json_response(200, {**(self.user_response(row) if row else {"user": None}), "googleEnabled": bool(google_settings())})
+                    return self.json_response(200, {**(self.user_response(row) if row else {"user": None}), "googleEnabled": bool(google_settings()), "mailEnabled": bool(mail_settings())})
+                if self.command == "POST" and path == "/api/me/email":
+                    # Add or change the account's email: it only counts once the link sent to it is opened.
+                    row = self.session()
+                    if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):
+                        raise APIError(403, "La sesión no pudo validar la solicitud.")
+                    data = self.body()
+                    email = (data.get("email") or "").strip().lower() if isinstance(data.get("email"), str) else ""
+                    if not mail_settings():
+                        raise APIError(503, "El envío de emails todavía no está disponible.")
+                    if len(email) > 254 or not EMAIL_PATTERN.fullmatch(email):
+                        raise APIError(400, "Escribe un email válido.")
+                    database.rate_limit(self.client_address[0], "email:" + row["id"])
+                    with database.connect() as db:
+                        taken = db.execute("SELECT id FROM users WHERE email=? COLLATE NOCASE AND email_verified=1 AND id!=?", (email, row["id"])).fetchone()
+                    if taken:
+                        raise APIError(409, "Ese email ya está confirmado en otra cuenta.")
+                    self.send_link(row, "verify", email, data.get("language"))
+                    return self.json_response(200, {"sent": True, "email": email})
+                if self.command == "POST" and path == "/api/auth/email/verify":
+                    data = self.body()
+                    token = self.take_token(data.get("token"), "verify")
+                    with database.connect() as db:
+                        taken = db.execute("SELECT id FROM users WHERE email=? COLLATE NOCASE AND email_verified=1 AND id!=?", (token["email"], token["user_id"])).fetchone()
+                        if taken:
+                            raise APIError(409, "Ese email ya está confirmado en otra cuenta.")
+                        db.execute("UPDATE users SET email=?, email_verified=1 WHERE id=?", (token["email"], token["user_id"]))
+                    return self.json_response(200, {"verified": True, "email": token["email"]})
+                if self.command == "POST" and path == "/api/auth/password/forgot":
+                    # Same answer whether or not the account exists, so nobody can probe usernames or emails.
+                    data = self.body()
+                    login = (data.get("login") or "").strip().lower() if isinstance(data.get("login"), str) else ""
+                    if not mail_settings():
+                        raise APIError(503, "El envío de emails todavía no está disponible.")
+                    if not login or len(login) > 254:
+                        raise APIError(400, "Escribe tu nombre de usuario o tu email.")
+                    database.rate_limit(self.client_address[0], "reset:" + login)
+                    with database.connect() as db:
+                        account = db.execute("""SELECT * FROM users WHERE email_verified=1 AND email IS NOT NULL
+                                                AND (username=? COLLATE NOCASE OR email=? COLLATE NOCASE)""", (login, login)).fetchone()
+                    if account:
+                        self.send_link(account, "reset", account["email"], data.get("language"), background=True)
+                    return self.json_response(200, {"sent": True})
+                if self.command == "POST" and path == "/api/auth/password/reset":
+                    data = self.body()
+                    password = data.get("password")
+                    if not isinstance(password, str) or len(password) < 12 or len(password) > 256:
+                        raise APIError(400, "La contraseña debe tener al menos 12 caracteres.")
+                    token = self.take_token(data.get("token"), "reset")
+                    salt = secrets.token_bytes(16)
+                    if not password_slots.acquire(blocking=False):
+                        raise APIError(503, "El servidor está ocupado. Inténtalo de nuevo.")
+                    try:
+                        hashed = password_hash(password, salt)
+                    finally:
+                        password_slots.release()
+                    with database.connect() as db:
+                        # New password: every other session and pending reset link of the account stops working.
+                        db.execute("UPDATE users SET salt=?, password=?, has_password=1 WHERE id=?", (salt, hashed, token["user_id"]))
+                        db.execute("DELETE FROM sessions WHERE user_id=?", (token["user_id"],))
+                        db.execute("DELETE FROM email_tokens WHERE user_id=? AND purpose='reset'", (token["user_id"],))
+                    session_cookie, csrf = self.start_session(token["user_id"])
+                    with database.connect() as db:
+                        account = dict(db.execute("SELECT * FROM users WHERE id=?", (token["user_id"],)).fetchone())
+                    account["csrf"] = csrf
+                    return self.json_response(200, self.user_response(account), session_cookie)
                 if self.command == "GET" and path == "/api/auth/google/pending":
                     value = self.read_cookie(SIGNUP_COOKIE)
                     with database.connect() as db:
@@ -705,6 +859,7 @@ def make_handler(database, public_origin, fighter_ids):
                             if table in tables:
                                 db.execute(f"DELETE FROM {table} WHERE user_id=?", (row["id"],))
                         db.execute("DELETE FROM sessions WHERE user_id=?", (row["id"],))
+                        db.execute("DELETE FROM email_tokens WHERE user_id=?", (row["id"],))
                         db.execute("DELETE FROM users WHERE id=?", (row["id"],))
                     return self.json_response(200, {"user": None, "deleted": True}, self.cookie(clear=True))
                 if (self.command, path) in {("POST", "/api/auth/logout"), ("PUT", "/api/me/following")}:

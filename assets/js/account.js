@@ -1,4 +1,5 @@
 import { $, toast } from "./utils.js";
+import { getLanguage } from "./i18n.js";
 import { directoryFighterById } from "./fighter-directory.js";
 
 export function reconcileFollowing(base, desired, remote) {
@@ -62,7 +63,7 @@ const validFavorites = value => Array.isArray(value) && value.length <= 165 && n
 
 export function initializeAccount({store, onChange}) {
   let user = null, csrf = "", revision = 0, base = [], dirty = false, generation = 0, expired = false;
-  let worker = null, timer = null, mode = "login", available = true, ready = false, busy = false, googleEnabled = false, googleSignup = null;
+  let worker = null, timer = null, mode = "login", available = true, ready = false, busy = false, googleEnabled = false, googleSignup = null, mailEnabled = false, panel = "", resetToken = "";
   const cacheKey = id => `octagon-following-sync:${id}`;
   const status = message => { $("#account-sync-status").textContent = message; if (user) $("#storage-status").textContent = expired ? "○ Sesión caducada" : dirty ? "○ Cuenta · cambios pendientes" : "● Cuenta sincronizada"; };
   function pendingCache() {
@@ -106,11 +107,24 @@ export function initializeAccount({store, onChange}) {
     // «Continuar con Google»: only when the server has it configured.
     $("#auth-google").hidden = !googleEnabled || !!user || !!googleSignup;
     $("#auth-google-name").hidden = !googleSignup || !!user;
+    // Forgotten password and the new-password form (from the emailed link) replace the sign-in form.
+    $("#auth-forgot-open").hidden = !mailEnabled || mode !== "login" || !!user;
+    $("#auth-forgot-form").hidden = panel !== "forgot" || !!user;
+    $("#auth-reset-form").hidden = panel !== "reset";
+    if (panel) { $("#auth-form").hidden = true; document.querySelector("#auth-dialog .auth-tabs").hidden = true; $("#auth-google").hidden = true;
+      $("#auth-title").textContent = panel === "reset" ? "Nueva contraseña" : "Recupera tu contraseña"; }
+    $("#auth-forgot-submit").disabled = $("#auth-reset-submit").disabled = $("#auth-email-submit").disabled = busy;
+    // Email of the account: shown when confirmed; a form to add or change it.
+    $("#auth-email-section").hidden = !user || expired || (!mailEnabled && !user?.email);
+    $("#auth-email-current").hidden = !user?.email;
+    $("#auth-email-value").textContent = user?.email || "";
+    $("#auth-email-form").hidden = !mailEnabled;
+    $("#auth-email-label").textContent = user?.email ? "Cambiar de email" : "Añade tu email para poder recuperar la contraseña";
     if (googleSignup) { $("#auth-form").hidden = true; document.querySelector("#auth-dialog .auth-tabs").hidden = true; $("#auth-title").textContent = "Crea tu cuenta"; }
     $("#auth-google-submit").disabled = busy;
     $("#auth-google-submit").textContent = busy ? "Espera…" : "Crear mi cuenta";
     $("#auth-google-status").hidden = !user?.google;
-    $("#auth-google-linked-email").textContent = user?.email || "";
+
     $("#auth-google-link").hidden = !googleEnabled || !user || !!user.google || expired;
     const passwordless = user && user.hasPassword === false;
     $("#account-delete-label").textContent = passwordless ? "Escribe tu nombre de usuario para confirmar" : "Escribe tu contraseña para confirmar";
@@ -267,11 +281,25 @@ export function initializeAccount({store, onChange}) {
   };
   const params = new URLSearchParams(location.search);
   const googleResult = params.get("cuenta");
-  if (googleResult?.startsWith("google-")) {
-    params.delete("cuenta");
+  const linkToken = params.get("token") || "";
+  if (googleResult?.startsWith("google-") || ["verificar", "restablecer"].includes(googleResult)) {
+    params.delete("cuenta"); params.delete("token");
     history.replaceState(history.state, "", location.pathname + (params.size ? `?${params}` : "") + location.hash);
   }
   async function afterGoogle() {
+    if (googleResult === "verificar" && linkToken) {
+      try {
+        const data = await accountRequest("auth/email/verify", {method:"POST", body:{token:linkToken}});
+        if (user) user = {...user, email: data.email};
+        render(); toast(`Email confirmado: ${data.email}`);
+      } catch (error) { toast(error.message); }
+      return;
+    }
+    if (googleResult === "restablecer" && linkToken) {
+      resetToken = linkToken; panel = "reset"; $("#auth-error").textContent = "";
+      render(); $("#auth-dialog").showModal(); $("#auth-reset-password").focus();
+      return;
+    }
     if (!googleResult?.startsWith("google-")) return;
     if (googleResult === "google-nombre") {
       try {
@@ -305,13 +333,48 @@ export function initializeAccount({store, onChange}) {
     }
     finally { busy=false; render(); }
   });
-  $("#auth-dialog").addEventListener("close", () => { if (googleSignup && !busy) { googleSignup = null; render(); } });
+  $("#auth-dialog").addEventListener("close", () => { if (googleSignup && !busy) { googleSignup = null; render(); } if (panel && !busy) { panel = ""; resetToken = ""; render(); } });
+  // Forgotten password: always the same answer, whether or not the account exists.
+  $("#auth-forgot-open").addEventListener("click", () => { panel = "forgot"; $("#auth-error").textContent = ""; $("#auth-forgot-status").textContent = "";
+    $("#auth-forgot-login").value = $("#auth-username").value; render(); $("#auth-forgot-login").focus(); });
+  $("#auth-forgot-back").addEventListener("click", () => { panel = ""; $("#auth-error").textContent = ""; render(); });
+  $("#auth-forgot-form").addEventListener("submit", async event => {
+    event.preventDefault(); if (busy) return;
+    busy = true; render(); $("#auth-error").textContent = "";
+    try {
+      await accountRequest("auth/password/forgot", {method:"POST", body:{login:$("#auth-forgot-login").value, language:getLanguage()}});
+      $("#auth-forgot-status").textContent = "Si existe una cuenta con ese nombre o email y tiene el email confirmado, te hemos enviado un enlace. Revisa también la carpeta de spam.";
+    } catch (error) { $("#auth-error").textContent = error.message; }
+    finally { busy = false; render(); }
+  });
+  $("#auth-reset-form").addEventListener("submit", async event => {
+    event.preventDefault(); if (busy || !resetToken) return;
+    busy = true; render(); $("#auth-error").textContent = "";
+    try {
+      const data = await accountRequest("auth/password/reset", {method:"POST", body:{token:resetToken, password:$("#auth-reset-password").value}});
+      resetToken = ""; panel = ""; $("#auth-reset-password").value = "";
+      await activate(data);
+      $("#auth-dialog").close();
+      toast("Contraseña cambiada. Ya has iniciado sesión.");
+    } catch (error) { $("#auth-error").textContent = error.message; }
+    finally { busy = false; render(); }
+  });
+  $("#auth-email-form").addEventListener("submit", async event => {
+    event.preventDefault(); if (busy || !user) return;
+    busy = true; render(); $("#auth-email-status").textContent = "";
+    try {
+      const data = await accountRequest("me/email", {method:"POST", csrf, body:{email:$("#auth-email-input").value, language:getLanguage()}});
+      $("#auth-email-input").value = "";
+      $("#auth-email-status").textContent = `Te hemos enviado un enlace a ${data.email}. Ábrelo para confirmarlo (revisa también la carpeta de spam).`;
+    } catch (error) { $("#auth-email-status").textContent = error.message; }
+    finally { busy = false; render(); }
+  });
   $("#account-logout").addEventListener("click", logout);
   $("#auth-logout").addEventListener("click", logout);
   document.addEventListener("visibilitychange", () => {if (!document.hidden) refresh();});
   window.addEventListener("online", refresh);
   setInterval(refresh, 60000);
   render(); status("Comprobando si tienes una sesión abierta…");
-  accountRequest("auth/session").then(data => { googleEnabled = Boolean(data.googleEnabled); return data.user ? activate(data) : status("Modo invitado · Datos guardados en este navegador."); }).catch(error => {available=false; status(error.message);}).finally(() => {ready=true;render();afterGoogle();});
+  accountRequest("auth/session").then(data => { googleEnabled = Boolean(data.googleEnabled); mailEnabled = Boolean(data.mailEnabled); return data.user ? activate(data) : status("Modo invitado · Datos guardados en este navegador."); }).catch(error => {available=false; status(error.message);}).finally(() => {ready=true;render();afterGoogle();});
   return {notifyLocalChange};
 }

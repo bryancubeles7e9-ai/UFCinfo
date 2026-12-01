@@ -85,3 +85,18 @@ El diálogo de acceso ofrece **«Continuar con Google»** (OpenID Connect con c�
 3. En Render (servicio ufcinfo › Environment), añadir `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` con los valores de ese cliente. Render reinicia el servicio y el botón aparece.
 
 Si se cambia de dominio, hay que añadir el nuevo origen y la nueva URI de redireccionamiento en Google Cloud.
+
+## Email de la cuenta y contraseña olvidada
+
+- **Añadir el email:** en «Tu cuenta», la persona escribe su email y recibe un enlace de confirmación (24 horas, un solo uso). Solo cuenta cuando lo abre. Un email confirmado no puede estar en dos cuentas. Las cuentas creadas con Google ya lo tienen confirmado.
+- **¿Has olvidado tu contraseña?:** con el nombre de usuario o el email. Si la cuenta tiene el email confirmado, recibe un enlace (1 hora, un solo uso) para elegir una contraseña nueva; la respuesta es la misma exista o no la cuenta, para que nadie pueda averiguar qué usuarios hay. Al cambiarla se cierran las demás sesiones y queda iniciada la sesión. También sirve para que una cuenta creada con Google tenga contraseña.
+- **Seguridad:** los enlaces se guardan solo como huella (`email_tokens`), con límite de intentos por dirección IP y por cuenta; la dirección se limpia de la barra en cuanto se abre el enlace.
+- **Envío:** por Gmail (SMTP con STARTTLS en `smtp.gmail.com:587`) desde una cuenta de Gmail de UFCinfo con una contraseña de aplicación. Los mensajes van en el idioma de la web (español, inglés o catalán). Si falta la configuración, las opciones no aparecen.
+
+**Activarlo** (una vez):
+
+1. Crear (o usar) una cuenta de Gmail para la web, por ejemplo `ufcinfo.web@gmail.com`.
+2. En esa cuenta: «Gestionar tu cuenta de Google» › «Seguridad» › activar la **verificación en dos pasos**; después, en `myaccount.google.com/apppasswords`, crear una **contraseña de aplicación** (nombre: UFCinfo). Google muestra 16 letras.
+3. En Render (servicio ufcinfo › Environment), añadir `SMTP_USER` (la dirección de Gmail) y `SMTP_PASSWORD` (la contraseña de aplicación). Render reinicia el servicio.
+
+Límite de Gmail: unos 500 mensajes al día. Con un dominio propio se puede cambiar el remitente más adelante sin tocar el resto.
