@@ -1,0 +1,34 @@
+name: Comprobar la web publicada
+# Manual check of the live site from GitHub: health, whether «Continuar con Google» is configured and where its
+# sign-in sends the browser. Prints no credentials (the client id is not shown). Changes nothing.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Consultar ufcinfo.onrender.com
+        run: |
+          site=https://ufcinfo.onrender.com
+          echo "Salud: $(curl -s --max-time 30 $site/api/health/full)"
+          echo "Google configurado: $(curl -s --max-time 30 $site/api/auth/session | python3 -c 'import json,sys; print(json.load(sys.stdin).get("googleEnabled"))')"
+          location=$(curl -s --max-time 30 -o /dev/null -w '%{redirect_url}' $site/api/auth/google/start)
+          python3 - "$location" <<'EOF'
+          import sys
+          from urllib.parse import urlsplit, parse_qs
+          url = urlsplit(sys.argv[1])
+          query = parse_qs(url.query)
+          print("Inicio con Google redirige a:", url.netloc + url.path if url.netloc else sys.argv[1])
+          print("  redirect_uri:", query.get("redirect_uri", ["-"])[0])
+          print("  scope:", query.get("scope", ["-"])[0])
+          print("  client_id presente:", bool(query.get("client_id")))
+          EOF
+          # What Google answers to that request (an error page names the problem, e.g. redirect_uri_mismatch).
+          page=$(curl -s -L --max-time 30 "$location" | tr -d '\n' | head -c 400000)
+          for text in redirect_uri_mismatch invalid_client "Access blocked" "Acceso bloqueado" deleted_client disabled_client; do
+            case "$page" in *"$text"*) echo "Google responde con error: $text";; esac
+          done
+          echo "Comprobación terminada."
