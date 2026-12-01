@@ -10782,6 +10782,594 @@
     "description": "UFC 324 · 25 de gen. del 2026 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Justin Gaethje vs Paddy Pimblett (títol interí del pes lleuger). Cartellera, resultats i horaris a UFCinfo."
    }
   },
+  "ufc-fight-night-december-18-2021": {
+   "id": "ufc-fight-night-december-18-2021",
+   "title": "UFC Fight Night: Derrick Lewis vs Chris Daukaus — UFCinfo",
+   "description": "UFC Fight Night · 19 dic 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Derrick Lewis vs Chris Daukaus (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Derrick Lewis vs Chris Daukaus — UFCinfo",
+    "description": "UFC Fight Night · Dec 19, 2021 · Meta APEX, Las Vegas, United States. Main event: Derrick Lewis vs Chris Daukaus (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Derrick Lewis vs Chris Daukaus — UFCinfo",
+    "description": "UFC Fight Night · 19 de des. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Derrick Lewis vs Chris Daukaus (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-269": {
+   "id": "ufc-269",
+   "title": "UFC 269: Charles Oliveira vs Dustin Poirier — UFCinfo",
+   "description": "UFC 269 · 12 dic 2021 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Charles Oliveira vs Dustin Poirier (título del peso ligero). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 269: Charles Oliveira vs Dustin Poirier — UFCinfo",
+    "description": "UFC 269 · Dec 12, 2021 · T-Mobile Arena, Las Vegas, United States. Main event: Charles Oliveira vs Dustin Poirier (lightweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 269: Charles Oliveira vs Dustin Poirier — UFCinfo",
+    "description": "UFC 269 · 12 de des. del 2021 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Charles Oliveira vs Dustin Poirier (títol del pes lleuger). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-december-04-2021": {
+   "id": "ufc-fight-night-december-04-2021",
+   "title": "UFC Fight Night: Rob Font vs José Aldo — UFCinfo",
+   "description": "UFC Fight Night · 5 dic 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Rob Font vs José Aldo (peso gallo). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Rob Font vs José Aldo — UFCinfo",
+    "description": "UFC Fight Night · Dec 5, 2021 · Meta APEX, Las Vegas, United States. Main event: Rob Font vs José Aldo (bantamweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Rob Font vs José Aldo — UFCinfo",
+    "description": "UFC Fight Night · 5 de des. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Rob Font vs José Aldo (pes gall). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-november-20-2021": {
+   "id": "ufc-fight-night-november-20-2021",
+   "title": "UFC Fight Night: Ketlen Vieira vs Miesha Tate — UFCinfo",
+   "description": "UFC Fight Night · 20 nov 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Ketlen Vieira vs Miesha Tate (peso gallo femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Ketlen Vieira vs Miesha Tate — UFCinfo",
+    "description": "UFC Fight Night · Nov 20, 2021 · Meta APEX, Las Vegas, United States. Main event: Ketlen Vieira vs Miesha Tate (women's bantamweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Ketlen Vieira vs Miesha Tate — UFCinfo",
+    "description": "UFC Fight Night · 20 de nov. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Ketlen Vieira vs Miesha Tate (pes gall femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-november-13-2021": {
+   "id": "ufc-fight-night-november-13-2021",
+   "title": "UFC Fight Night: Max Holloway vs Yair Rodriguez — UFCinfo",
+   "description": "UFC Fight Night · 13 nov 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Max Holloway vs Yair Rodriguez (peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Max Holloway vs Yair Rodriguez — UFCinfo",
+    "description": "UFC Fight Night · Nov 13, 2021 · Meta APEX, Las Vegas, United States. Main event: Max Holloway vs Yair Rodriguez (featherweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Max Holloway vs Yair Rodriguez — UFCinfo",
+    "description": "UFC Fight Night · 13 de nov. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Max Holloway vs Yair Rodriguez (pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-268": {
+   "id": "ufc-268",
+   "title": "UFC 268: Kamaru Usman vs Colby Covington — UFCinfo",
+   "description": "UFC 268 · 7 nov 2021 · Madison Square Garden, New York, Estados Unidos. Combate estelar: Kamaru Usman vs Colby Covington (título del peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 268: Kamaru Usman vs Colby Covington — UFCinfo",
+    "description": "UFC 268 · Nov 7, 2021 · Madison Square Garden, New York, United States. Main event: Kamaru Usman vs Colby Covington (welterweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 268: Kamaru Usman vs Colby Covington — UFCinfo",
+    "description": "UFC 268 · 7 de nov. del 2021 · Madison Square Garden, New York, Estats Units. Combat estel·lar: Kamaru Usman vs Colby Covington (títol del pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-267": {
+   "id": "ufc-267",
+   "title": "UFC 267: Jan Błachowicz vs Glover Teixeira — UFCinfo",
+   "description": "UFC 267 · 30 oct 2021 · Etihad Arena, Yas Island/Yas West, Emiratos Árabes Unidos. Combate estelar: Jan Błachowicz vs Glover Teixeira (título del peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 267: Jan Błachowicz vs Glover Teixeira — UFCinfo",
+    "description": "UFC 267 · Oct 30, 2021 · Etihad Arena, Yas Island/Yas West, United Arab Emirates. Main event: Jan Błachowicz vs Glover Teixeira (light heavyweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 267: Jan Błachowicz vs Glover Teixeira — UFCinfo",
+    "description": "UFC 267 · 30 d’oct. del 2021 · Etihad Arena, Yas Island/Yas West, Emirats Àrabs Units. Combat estel·lar: Jan Błachowicz vs Glover Teixeira (títol del pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-october-23-2021": {
+   "id": "ufc-fight-night-october-23-2021",
+   "title": "UFC Fight Night: Paulo Costa vs Marvin Vettori — UFCinfo",
+   "description": "UFC Fight Night · 23 oct 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Paulo Costa vs Marvin Vettori (peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Paulo Costa vs Marvin Vettori — UFCinfo",
+    "description": "UFC Fight Night · Oct 23, 2021 · Meta APEX, Las Vegas, United States. Main event: Paulo Costa vs Marvin Vettori (light heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Paulo Costa vs Marvin Vettori — UFCinfo",
+    "description": "UFC Fight Night · 23 d’oct. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Paulo Costa vs Marvin Vettori (pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-october-16-2021": {
+   "id": "ufc-fight-night-october-16-2021",
+   "title": "UFC Fight Night: Aspen Ladd vs Norma Dumont — UFCinfo",
+   "description": "UFC Fight Night · 16 oct 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Aspen Ladd vs Norma Dumont (peso pluma femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Aspen Ladd vs Norma Dumont — UFCinfo",
+    "description": "UFC Fight Night · Oct 16, 2021 · Meta APEX, Las Vegas, United States. Main event: Aspen Ladd vs Norma Dumont (women's featherweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Aspen Ladd vs Norma Dumont — UFCinfo",
+    "description": "UFC Fight Night · 16 d’oct. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Aspen Ladd vs Norma Dumont (pes ploma femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-october-09-2021": {
+   "id": "ufc-fight-night-october-09-2021",
+   "title": "UFC Fight Night: Mackenzie Dern vs Marina Rodriguez — UFCinfo",
+   "description": "UFC Fight Night · 9 oct 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Mackenzie Dern vs Marina Rodriguez (peso paja femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Mackenzie Dern vs Marina Rodriguez — UFCinfo",
+    "description": "UFC Fight Night · Oct 9, 2021 · Meta APEX, Las Vegas, United States. Main event: Mackenzie Dern vs Marina Rodriguez (women's strawweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Mackenzie Dern vs Marina Rodriguez — UFCinfo",
+    "description": "UFC Fight Night · 9 d’oct. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Mackenzie Dern vs Marina Rodriguez (pes palla femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-october-02-2021": {
+   "id": "ufc-fight-night-october-02-2021",
+   "title": "UFC Fight Night: Thiago Santos vs Johnny Walker — UFCinfo",
+   "description": "UFC Fight Night · 2 oct 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Thiago Santos vs Johnny Walker (peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Thiago Santos vs Johnny Walker — UFCinfo",
+    "description": "UFC Fight Night · Oct 2, 2021 · Meta APEX, Las Vegas, United States. Main event: Thiago Santos vs Johnny Walker (light heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Thiago Santos vs Johnny Walker — UFCinfo",
+    "description": "UFC Fight Night · 2 d’oct. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Thiago Santos vs Johnny Walker (pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-266": {
+   "id": "ufc-266",
+   "title": "UFC 266: Alexander Volkanovski vs Brian Ortega — UFCinfo",
+   "description": "UFC 266 · 26 sept 2021 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Alexander Volkanovski vs Brian Ortega (título del peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 266: Alexander Volkanovski vs Brian Ortega — UFCinfo",
+    "description": "UFC 266 · Sep 26, 2021 · T-Mobile Arena, Las Vegas, United States. Main event: Alexander Volkanovski vs Brian Ortega (featherweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 266: Alexander Volkanovski vs Brian Ortega — UFCinfo",
+    "description": "UFC 266 · 26 de set. del 2021 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Alexander Volkanovski vs Brian Ortega (títol del pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-september-18-2021": {
+   "id": "ufc-fight-night-september-18-2021",
+   "title": "UFC Fight Night: Anthony Smith vs Ryan Spann — UFCinfo",
+   "description": "UFC Fight Night · 18 sept 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Anthony Smith vs Ryan Spann (peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Anthony Smith vs Ryan Spann — UFCinfo",
+    "description": "UFC Fight Night · Sep 18, 2021 · Meta APEX, Las Vegas, United States. Main event: Anthony Smith vs Ryan Spann (light heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Anthony Smith vs Ryan Spann — UFCinfo",
+    "description": "UFC Fight Night · 18 de set. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Anthony Smith vs Ryan Spann (pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-september-04-2021": {
+   "id": "ufc-fight-night-september-04-2021",
+   "title": "UFC Fight Night: Derek Brunson vs Darren Till — UFCinfo",
+   "description": "UFC Fight Night · 4 sept 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Derek Brunson vs Darren Till (peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Derek Brunson vs Darren Till — UFCinfo",
+    "description": "UFC Fight Night · Sep 4, 2021 · Meta APEX, Las Vegas, United States. Main event: Derek Brunson vs Darren Till (middleweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Derek Brunson vs Darren Till — UFCinfo",
+    "description": "UFC Fight Night · 4 de set. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Derek Brunson vs Darren Till (pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-august-28-2021": {
+   "id": "ufc-fight-night-august-28-2021",
+   "title": "UFC Fight Night: Edson Barboza vs Giga Chikadze — UFCinfo",
+   "description": "UFC Fight Night · 29 ago 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Edson Barboza vs Giga Chikadze (peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Edson Barboza vs Giga Chikadze — UFCinfo",
+    "description": "UFC Fight Night · Aug 29, 2021 · Meta APEX, Las Vegas, United States. Main event: Edson Barboza vs Giga Chikadze (featherweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Edson Barboza vs Giga Chikadze — UFCinfo",
+    "description": "UFC Fight Night · 29 d’ag. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Edson Barboza vs Giga Chikadze (pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-august-21-2021": {
+   "id": "ufc-fight-night-august-21-2021",
+   "title": "UFC Fight Night: Jared Cannonier vs Kelvin Gastelum — UFCinfo",
+   "description": "UFC Fight Night · 22 ago 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Jared Cannonier vs Kelvin Gastelum (peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Jared Cannonier vs Kelvin Gastelum — UFCinfo",
+    "description": "UFC Fight Night · Aug 22, 2021 · Meta APEX, Las Vegas, United States. Main event: Jared Cannonier vs Kelvin Gastelum (middleweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Jared Cannonier vs Kelvin Gastelum — UFCinfo",
+    "description": "UFC Fight Night · 22 d’ag. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Jared Cannonier vs Kelvin Gastelum (pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-265": {
+   "id": "ufc-265",
+   "title": "UFC 265: Derrick Lewis vs Ciryl Gane — UFCinfo",
+   "description": "UFC 265 · 8 ago 2021 · Toyota Center, Houston, Estados Unidos. Combate estelar: Derrick Lewis vs Ciryl Gane (título interino del peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 265: Derrick Lewis vs Ciryl Gane — UFCinfo",
+    "description": "UFC 265 · Aug 8, 2021 · Toyota Center, Houston, United States. Main event: Derrick Lewis vs Ciryl Gane (interim heavyweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 265: Derrick Lewis vs Ciryl Gane — UFCinfo",
+    "description": "UFC 265 · 8 d’ag. del 2021 · Toyota Center, Houston, Estats Units. Combat estel·lar: Derrick Lewis vs Ciryl Gane (títol interí del pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-july-31-2021": {
+   "id": "ufc-fight-night-july-31-2021",
+   "title": "UFC Fight Night: Uriah Hall vs Sean Strickland — UFCinfo",
+   "description": "UFC Fight Night · 1 ago 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Uriah Hall vs Sean Strickland (peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Uriah Hall vs Sean Strickland — UFCinfo",
+    "description": "UFC Fight Night · Aug 1, 2021 · Meta APEX, Las Vegas, United States. Main event: Uriah Hall vs Sean Strickland (middleweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Uriah Hall vs Sean Strickland — UFCinfo",
+    "description": "UFC Fight Night · 1 d’ag. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Uriah Hall vs Sean Strickland (pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-july-24-2021": {
+   "id": "ufc-fight-night-july-24-2021",
+   "title": "UFC Fight Night: Cory Sandhagen vs TJ Dillashaw — UFCinfo",
+   "description": "UFC Fight Night · 24 jul 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Cory Sandhagen vs TJ Dillashaw (peso gallo). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Cory Sandhagen vs TJ Dillashaw — UFCinfo",
+    "description": "UFC Fight Night · Jul 24, 2021 · Meta APEX, Las Vegas, United States. Main event: Cory Sandhagen vs TJ Dillashaw (bantamweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Cory Sandhagen vs TJ Dillashaw — UFCinfo",
+    "description": "UFC Fight Night · 24 de jul. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Cory Sandhagen vs TJ Dillashaw (pes gall). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-july-17-2021": {
+   "id": "ufc-fight-night-july-17-2021",
+   "title": "UFC Fight Night: Islam Makhachev vs Thiago Moisés — UFCinfo",
+   "description": "UFC Fight Night · 18 jul 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Islam Makhachev vs Thiago Moisés (peso ligero). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Islam Makhachev vs Thiago Moisés — UFCinfo",
+    "description": "UFC Fight Night · Jul 18, 2021 · Meta APEX, Las Vegas, United States. Main event: Islam Makhachev vs Thiago Moisés (lightweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Islam Makhachev vs Thiago Moisés — UFCinfo",
+    "description": "UFC Fight Night · 18 de jul. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Islam Makhachev vs Thiago Moisés (pes lleuger). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-264": {
+   "id": "ufc-264",
+   "title": "UFC 264: Dustin Poirier vs Conor McGregor — UFCinfo",
+   "description": "UFC 264 · 11 jul 2021 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Dustin Poirier vs Conor McGregor (peso ligero). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 264: Dustin Poirier vs Conor McGregor — UFCinfo",
+    "description": "UFC 264 · Jul 11, 2021 · T-Mobile Arena, Las Vegas, United States. Main event: Dustin Poirier vs Conor McGregor (lightweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 264: Dustin Poirier vs Conor McGregor — UFCinfo",
+    "description": "UFC 264 · 11 de jul. del 2021 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Dustin Poirier vs Conor McGregor (pes lleuger). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-june-26-2021": {
+   "id": "ufc-fight-night-june-26-2021",
+   "title": "UFC Fight Night: Ciryl Gane vs Alexander Volkov — UFCinfo",
+   "description": "UFC Fight Night · 26 jun 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Ciryl Gane vs Alexander Volkov (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Ciryl Gane vs Alexander Volkov — UFCinfo",
+    "description": "UFC Fight Night · Jun 26, 2021 · Meta APEX, Las Vegas, United States. Main event: Ciryl Gane vs Alexander Volkov (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Ciryl Gane vs Alexander Volkov — UFCinfo",
+    "description": "UFC Fight Night · 26 de juny del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Ciryl Gane vs Alexander Volkov (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-june-19-2021": {
+   "id": "ufc-fight-night-june-19-2021",
+   "title": "UFC Fight Night: Chan Sung Jung vs Dan Ige — UFCinfo",
+   "description": "UFC Fight Night · 19 jun 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Chan Sung Jung vs Dan Ige (peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Chan Sung Jung vs Dan Ige — UFCinfo",
+    "description": "UFC Fight Night · Jun 19, 2021 · Meta APEX, Las Vegas, United States. Main event: Chan Sung Jung vs Dan Ige (featherweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Chan Sung Jung vs Dan Ige — UFCinfo",
+    "description": "UFC Fight Night · 19 de juny del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Chan Sung Jung vs Dan Ige (pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-263": {
+   "id": "ufc-263",
+   "title": "UFC 263: Israel Adesanya vs Marvin Vettori — UFCinfo",
+   "description": "UFC 263 · 13 jun 2021 · Desert Diamond Arena, Glendale, Estados Unidos. Combate estelar: Israel Adesanya vs Marvin Vettori (título del peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 263: Israel Adesanya vs Marvin Vettori — UFCinfo",
+    "description": "UFC 263 · Jun 13, 2021 · Desert Diamond Arena, Glendale, United States. Main event: Israel Adesanya vs Marvin Vettori (middleweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 263: Israel Adesanya vs Marvin Vettori — UFCinfo",
+    "description": "UFC 263 · 13 de juny del 2021 · Desert Diamond Arena, Glendale, Estats Units. Combat estel·lar: Israel Adesanya vs Marvin Vettori (títol del pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-june-05-2021": {
+   "id": "ufc-fight-night-june-05-2021",
+   "title": "UFC Fight Night: Jairzinho Rozenstruik vs Augusto Sakai — UFCinfo",
+   "description": "UFC Fight Night · 5 jun 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Jairzinho Rozenstruik vs Augusto Sakai (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Jairzinho Rozenstruik vs Augusto Sakai — UFCinfo",
+    "description": "UFC Fight Night · Jun 5, 2021 · Meta APEX, Las Vegas, United States. Main event: Jairzinho Rozenstruik vs Augusto Sakai (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Jairzinho Rozenstruik vs Augusto Sakai — UFCinfo",
+    "description": "UFC Fight Night · 5 de juny del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Jairzinho Rozenstruik vs Augusto Sakai (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-may-22-2021": {
+   "id": "ufc-fight-night-may-22-2021",
+   "title": "UFC Fight Night: Rob Font vs Cody Garbrandt — UFCinfo",
+   "description": "UFC Fight Night · 22 may 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Rob Font vs Cody Garbrandt (peso gallo). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Rob Font vs Cody Garbrandt — UFCinfo",
+    "description": "UFC Fight Night · May 22, 2021 · Meta APEX, Las Vegas, United States. Main event: Rob Font vs Cody Garbrandt (bantamweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Rob Font vs Cody Garbrandt — UFCinfo",
+    "description": "UFC Fight Night · 22 de maig del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Rob Font vs Cody Garbrandt (pes gall). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-262": {
+   "id": "ufc-262",
+   "title": "UFC 262: Charles Oliveira vs Michael Chandler — UFCinfo",
+   "description": "UFC 262 · 16 may 2021 · Toyota Center, Houston, Estados Unidos. Combate estelar: Charles Oliveira vs Michael Chandler (título del peso ligero). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 262: Charles Oliveira vs Michael Chandler — UFCinfo",
+    "description": "UFC 262 · May 16, 2021 · Toyota Center, Houston, United States. Main event: Charles Oliveira vs Michael Chandler (lightweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 262: Charles Oliveira vs Michael Chandler — UFCinfo",
+    "description": "UFC 262 · 16 de maig del 2021 · Toyota Center, Houston, Estats Units. Combat estel·lar: Charles Oliveira vs Michael Chandler (títol del pes lleuger). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-may-08-2021": {
+   "id": "ufc-fight-night-may-08-2021",
+   "title": "UFC Fight Night: Marina Rodriguez vs Michelle Waterson-Gomez — UFCinfo",
+   "description": "UFC Fight Night · 9 may 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Marina Rodriguez vs Michelle Waterson-Gomez (peso mosca femenino). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Marina Rodriguez vs Michelle Waterson-Gomez — UFCinfo",
+    "description": "UFC Fight Night · May 9, 2021 · Meta APEX, Las Vegas, United States. Main event: Marina Rodriguez vs Michelle Waterson-Gomez (women's flyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Marina Rodriguez vs Michelle Waterson-Gomez — UFCinfo",
+    "description": "UFC Fight Night · 9 de maig del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Marina Rodriguez vs Michelle Waterson-Gomez (pes mosca femení). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-may-01-2021": {
+   "id": "ufc-fight-night-may-01-2021",
+   "title": "UFC Fight Night: Dominick Reyes vs Jiří Procházka — UFCinfo",
+   "description": "UFC Fight Night · 2 may 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Dominick Reyes vs Jiří Procházka (peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Dominick Reyes vs Jiří Procházka — UFCinfo",
+    "description": "UFC Fight Night · May 2, 2021 · Meta APEX, Las Vegas, United States. Main event: Dominick Reyes vs Jiří Procházka (light heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Dominick Reyes vs Jiří Procházka — UFCinfo",
+    "description": "UFC Fight Night · 2 de maig del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Dominick Reyes vs Jiří Procházka (pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-261": {
+   "id": "ufc-261",
+   "title": "UFC 261: Kamaru Usman vs Jorge Masvidal — UFCinfo",
+   "description": "UFC 261 · 25 abr 2021 · VyStar Veterans Memorial Arena, Jacksonville, Estados Unidos. Combate estelar: Kamaru Usman vs Jorge Masvidal (título del peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 261: Kamaru Usman vs Jorge Masvidal — UFCinfo",
+    "description": "UFC 261 · Apr 25, 2021 · VyStar Veterans Memorial Arena, Jacksonville, United States. Main event: Kamaru Usman vs Jorge Masvidal (welterweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 261: Kamaru Usman vs Jorge Masvidal — UFCinfo",
+    "description": "UFC 261 · 25 d’abr. del 2021 · VyStar Veterans Memorial Arena, Jacksonville, Estats Units. Combat estel·lar: Kamaru Usman vs Jorge Masvidal (títol del pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-april-17-2021": {
+   "id": "ufc-fight-night-april-17-2021",
+   "title": "UFC Fight Night: Robert Whittaker vs Kelvin Gastelum — UFCinfo",
+   "description": "UFC Fight Night · 18 abr 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Robert Whittaker vs Kelvin Gastelum (peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Robert Whittaker vs Kelvin Gastelum — UFCinfo",
+    "description": "UFC Fight Night · Apr 18, 2021 · Meta APEX, Las Vegas, United States. Main event: Robert Whittaker vs Kelvin Gastelum (middleweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Robert Whittaker vs Kelvin Gastelum — UFCinfo",
+    "description": "UFC Fight Night · 18 d’abr. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Robert Whittaker vs Kelvin Gastelum (pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-april-10-2021": {
+   "id": "ufc-fight-night-april-10-2021",
+   "title": "UFC Fight Night: Marvin Vettori vs Kevin Holland — UFCinfo",
+   "description": "UFC Fight Night · 10 abr 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Marvin Vettori vs Kevin Holland (peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Marvin Vettori vs Kevin Holland — UFCinfo",
+    "description": "UFC Fight Night · Apr 10, 2021 · Meta APEX, Las Vegas, United States. Main event: Marvin Vettori vs Kevin Holland (middleweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Marvin Vettori vs Kevin Holland — UFCinfo",
+    "description": "UFC Fight Night · 10 d’abr. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Marvin Vettori vs Kevin Holland (pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-260": {
+   "id": "ufc-260",
+   "title": "UFC 260: Stipe Miocic vs Francis Ngannou — UFCinfo",
+   "description": "UFC 260 · 28 mar 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Stipe Miocic vs Francis Ngannou (título del peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 260: Stipe Miocic vs Francis Ngannou — UFCinfo",
+    "description": "UFC 260 · Mar 28, 2021 · Meta APEX, Las Vegas, United States. Main event: Stipe Miocic vs Francis Ngannou (heavyweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 260: Stipe Miocic vs Francis Ngannou — UFCinfo",
+    "description": "UFC 260 · 28 de març del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Stipe Miocic vs Francis Ngannou (títol del pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-march-20-2021": {
+   "id": "ufc-fight-night-march-20-2021",
+   "title": "UFC Fight Night: Derek Brunson vs Kevin Holland — UFCinfo",
+   "description": "UFC Fight Night · 21 mar 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Derek Brunson vs Kevin Holland (peso medio). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Derek Brunson vs Kevin Holland — UFCinfo",
+    "description": "UFC Fight Night · Mar 21, 2021 · Meta APEX, Las Vegas, United States. Main event: Derek Brunson vs Kevin Holland (middleweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Derek Brunson vs Kevin Holland — UFCinfo",
+    "description": "UFC Fight Night · 21 de març del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Derek Brunson vs Kevin Holland (pes mitjà). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-march-13-2021": {
+   "id": "ufc-fight-night-march-13-2021",
+   "title": "UFC Fight Night: Leon Edwards vs Belal Muhammad — UFCinfo",
+   "description": "UFC Fight Night · 14 mar 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Leon Edwards vs Belal Muhammad (peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Leon Edwards vs Belal Muhammad — UFCinfo",
+    "description": "UFC Fight Night · Mar 14, 2021 · Meta APEX, Las Vegas, United States. Main event: Leon Edwards vs Belal Muhammad (welterweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Leon Edwards vs Belal Muhammad — UFCinfo",
+    "description": "UFC Fight Night · 14 de març del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Leon Edwards vs Belal Muhammad (pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-259": {
+   "id": "ufc-259",
+   "title": "UFC 259: Jan Błachowicz vs Israel Adesanya — UFCinfo",
+   "description": "UFC 259 · 7 mar 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Jan Błachowicz vs Israel Adesanya (título del peso semipesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 259: Jan Błachowicz vs Israel Adesanya — UFCinfo",
+    "description": "UFC 259 · Mar 7, 2021 · Meta APEX, Las Vegas, United States. Main event: Jan Błachowicz vs Israel Adesanya (light heavyweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 259: Jan Błachowicz vs Israel Adesanya — UFCinfo",
+    "description": "UFC 259 · 7 de març del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Jan Błachowicz vs Israel Adesanya (títol del pes semipesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-february-27-2021": {
+   "id": "ufc-fight-night-february-27-2021",
+   "title": "UFC Fight Night: Jairzinho Rozenstruik vs Ciryl Gane — UFCinfo",
+   "description": "UFC Fight Night · 28 feb 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Jairzinho Rozenstruik vs Ciryl Gane (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Jairzinho Rozenstruik vs Ciryl Gane — UFCinfo",
+    "description": "UFC Fight Night · Feb 28, 2021 · Meta APEX, Las Vegas, United States. Main event: Jairzinho Rozenstruik vs Ciryl Gane (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Jairzinho Rozenstruik vs Ciryl Gane — UFCinfo",
+    "description": "UFC Fight Night · 28 de febr. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Jairzinho Rozenstruik vs Ciryl Gane (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-february-20-2021": {
+   "id": "ufc-fight-night-february-20-2021",
+   "title": "UFC Fight Night: Curtis Blaydes vs Derrick Lewis — UFCinfo",
+   "description": "UFC Fight Night · 21 feb 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Curtis Blaydes vs Derrick Lewis (peso pesado). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Curtis Blaydes vs Derrick Lewis — UFCinfo",
+    "description": "UFC Fight Night · Feb 21, 2021 · Meta APEX, Las Vegas, United States. Main event: Curtis Blaydes vs Derrick Lewis (heavyweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Curtis Blaydes vs Derrick Lewis — UFCinfo",
+    "description": "UFC Fight Night · 21 de febr. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Curtis Blaydes vs Derrick Lewis (pes pesant). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-258": {
+   "id": "ufc-258",
+   "title": "UFC 258: Kamaru Usman vs Gilbert Burns — UFCinfo",
+   "description": "UFC 258 · 14 feb 2021 · Meta APEX, Las Vegas, Estados Unidos. Combate estelar: Kamaru Usman vs Gilbert Burns (título del peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": "assets/images/events/ufc-258.jpg",
+   "en": {
+    "title": "UFC 258: Kamaru Usman vs Gilbert Burns — UFCinfo",
+    "description": "UFC 258 · Feb 14, 2021 · Meta APEX, Las Vegas, United States. Main event: Kamaru Usman vs Gilbert Burns (welterweight title). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 258: Kamaru Usman vs Gilbert Burns — UFCinfo",
+    "description": "UFC 258 · 14 de febr. del 2021 · Meta APEX, Las Vegas, Estats Units. Combat estel·lar: Kamaru Usman vs Gilbert Burns (títol del pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-257": {
+   "id": "ufc-257",
+   "title": "UFC 257: Dustin Poirier vs Conor McGregor — UFCinfo",
+   "description": "UFC 257 · 24 ene 2021 · UFC Fight Island, Abu Dhabi, Emiratos Árabes Unidos. Combate estelar: Dustin Poirier vs Conor McGregor (peso ligero). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC 257: Dustin Poirier vs Conor McGregor — UFCinfo",
+    "description": "UFC 257 · Jan 24, 2021 · UFC Fight Island, Abu Dhabi, United Arab Emirates. Main event: Dustin Poirier vs Conor McGregor (lightweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC 257: Dustin Poirier vs Conor McGregor — UFCinfo",
+    "description": "UFC 257 · 24 de gen. del 2021 · UFC Fight Island, Abu Dhabi, Emirats Àrabs Units. Combat estel·lar: Dustin Poirier vs Conor McGregor (pes lleuger). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-january-20-2021": {
+   "id": "ufc-fight-night-january-20-2021",
+   "title": "UFC Fight Night: Michael Chiesa vs Neil Magny — UFCinfo",
+   "description": "UFC Fight Night · 20 ene 2021 · UFC Fight Island, Abu Dhabi, Emiratos Árabes Unidos. Combate estelar: Michael Chiesa vs Neil Magny (peso wélter). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Michael Chiesa vs Neil Magny — UFCinfo",
+    "description": "UFC Fight Night · Jan 20, 2021 · UFC Fight Island, Abu Dhabi, United Arab Emirates. Main event: Michael Chiesa vs Neil Magny (welterweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Michael Chiesa vs Neil Magny — UFCinfo",
+    "description": "UFC Fight Night · 20 de gen. del 2021 · UFC Fight Island, Abu Dhabi, Emirats Àrabs Units. Combat estel·lar: Michael Chiesa vs Neil Magny (pes wèlter). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
+  "ufc-fight-night-january-16-2021": {
+   "id": "ufc-fight-night-january-16-2021",
+   "title": "UFC Fight Night: Max Holloway vs Calvin Kattar — UFCinfo",
+   "description": "UFC Fight Night · 16 ene 2021 · UFC Fight Island, Abu Dhabi, Emiratos Árabes Unidos. Combate estelar: Max Holloway vs Calvin Kattar (peso pluma). Cartelera, resultados y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: Max Holloway vs Calvin Kattar — UFCinfo",
+    "description": "UFC Fight Night · Jan 16, 2021 · UFC Fight Island, Abu Dhabi, United Arab Emirates. Main event: Max Holloway vs Calvin Kattar (featherweight). Fight card, results and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: Max Holloway vs Calvin Kattar — UFCinfo",
+    "description": "UFC Fight Night · 16 de gen. del 2021 · UFC Fight Island, Abu Dhabi, Emirats Àrabs Units. Combat estel·lar: Max Holloway vs Calvin Kattar (pes ploma). Cartellera, resultats i horaris a UFCinfo."
+   }
+  },
   "ufc-fight-night-december-17-2022": {
    "id": "ufc-fight-night-december-17-2022",
    "title": "UFC Fight Night: Jared Cannonier vs Sean Strickland — UFCinfo",
