@@ -35,6 +35,10 @@ posters = importlib.util.module_from_spec(poster_spec)
 poster_spec.loader.exec_module(posters)
 
 
+# Numbered cards that may fall in each season (a little wider than the real span: the date check drops the others).
+NUMBERED = {2015: range(181, 196), 2016: range(194, 209), 2017: range(207, 222), 2018: range(219, 234),
+            2019: range(232, 247), 2020: range(245, 258), 2021: range(255, 271), 2022: range(268, 284),
+            2023: range(282, 298), 2024: range(296, 312), 2025: range(310, 325)}
 UNPUBLISHED = 'Resultado no publicado por UFC'
 NO_CONTEST = re.compile(r'could not continue|overturned|no contest', re.I)
 NOTES = []   # Why numbered cards were skipped, printed at the end (they should all exist).
@@ -211,7 +215,7 @@ def write_archive(year, cards):
 def main():
     year = int(sys.argv[1])
     # Numbered cards of each season (the date check discards any that fall in another year).
-    numbers = {2023: range(282, 298), 2024: range(296, 312), 2025: range(310, 325)}.get(year, range(0))
+    numbers = NUMBERED.get(year, range(0))
     events, missing = import_year(year, numbers)
     for event in events:
         print(f"{event['date'][:10]} {event['slug']}: {len(event['bouts'])} combates" + (f" ({event['incomplete']} sin resultado completo)" if event['incomplete'] else ''))
