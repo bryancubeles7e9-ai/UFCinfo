@@ -151,6 +151,29 @@ function followButton(fighter, compact = false) {
   const following = store.state.favorites.includes(fighter.id);
   return `<button class="${compact ? `favorite-button ${following ? "selected" : ""}` : "outline-button small"}" data-favorite="${esc(fighter.id)}" aria-pressed="${following}" aria-label="${following ? "Dejar de seguir a" : "Seguir a"} ${esc(fullName(fighter))}">${compact ? following ? "♥" : "♡" : following ? "✓ Siguiendo · Dejar de seguir" : "♡ Seguir luchador"}</button>`;
 }
+// Follow/unfollow feels instant: every heart of that fighter changes in place at once and the celebration starts on
+// the same buttons; the rest of the page is redrawn only after the animation (and the catalogue being looked at is
+// not redrawn at all, unless it shows only followed fighters), so nothing flickers or closes.
+let followRender = 0;
+function syncFollowButtons(id, following) {
+  const name = fullName(directoryFighterById(id));
+  for (const button of document.querySelectorAll("[data-favorite]")) {
+    if (button.dataset.favorite !== id) continue;
+    button.setAttribute("aria-pressed", String(following));
+    button.setAttribute("aria-label", `${following ? "Dejar de seguir a" : "Seguir a"} ${name}`);
+    if (button.classList.contains("favorite-button")) {
+      button.classList.toggle("selected", following);
+      button.textContent = following ? "♥" : "♡";
+    } else button.textContent = following ? "✓ Siguiendo · Dejar de seguir" : "♡ Seguir luchador";
+  }
+}
+function followChanged(id, following, fromDialog = false) {
+  persist();
+  syncFollowButtons(id, following);
+  if (following) animateFollow(id, fromDialog);
+  clearTimeout(followRender);
+  followRender = setTimeout(() => { followRender = 0; renderAll({keepCatalog: true}); }, following ? 900 : 200);
+}
 function animateFollow(id, fromDialog = false) {
   if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
   const scope = fromDialog ? $("#fighter-dialog") : document.querySelector(".view:not([hidden])");
@@ -542,13 +565,15 @@ function whenIdle(view, work) {
   if (window.requestIdleCallback) requestIdleCallback(run, {timeout: 2000}); else setTimeout(run, 300);
 }
 // Sections the visitor is not looking at are redrawn when the browser is idle, or as soon as they are opened.
-function renderAll({deferHidden = true} = {}) {
+function renderAll({deferHidden = true, keepCatalog = false} = {}) {
   document.body.classList.toggle("light", store.state.theme === "light");
   try { localStorage.setItem("ufcinfo-theme", store.state.theme); } catch { /* Other pages fall back to the system theme. */ }
   renderOverview();
   renderEvents();
   for (const [view, work] of [["luchadores", renderFighters], ["guardados", renderSaved], ["pickem", () => pickem.render()]]) {
     if (deferHidden && currentView() !== view) whenIdle(view, work);
+    // After a follow, the catalogue on screen already shows the new hearts: redraw it when it is next opened.
+    else if (keepCatalog && view === "luchadores" && !onlyFavorites) deferredViews.set(view, work);
     else { deferredViews.delete(view); work(); }
   }
   const officialId = $("#event-detail").dataset.officialEventId;
@@ -699,13 +724,7 @@ document.addEventListener("click", (event) => {
     const index = store.state.favorites.indexOf(id);
     if (index < 0) store.state.favorites.push(id);
     else store.state.favorites.splice(index, 1);
-    persist();
-    renderAll();
-    if ($("#fighter-dialog").open) {
-      $("#fighter-dialog").close();
-      showProfile(id);
-    }
-    if (index < 0) animateFollow(id, fromDialog);
+    followChanged(id, index < 0, fromDialog);
     toast(index < 0 ? "Siguiendo al luchador" : "Has dejado de seguir al luchador");
     return;
   }
@@ -808,9 +827,7 @@ $("#follow-selected").addEventListener("click", () => {
   const id = $("#follow-fighter").value;
   if (!directoryFighterById(id) || store.state.favorites.includes(id)) return;
   store.state.favorites.push(id);
-  persist();
-  renderAll();
-  animateFollow(id);
+  followChanged(id, true);
   toast("Luchador añadido a tu esquina");
 });
 $("#favorites-only").addEventListener("click", () => {
