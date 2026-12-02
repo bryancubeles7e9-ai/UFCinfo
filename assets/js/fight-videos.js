@@ -49,7 +49,7 @@ export function videosFor(eventId, bout) {
   // before rematches; a version blocked there gives way to another one, or the bout shows no video).
   const country = visitorCountry();
   const bySource = new Map();
-  for (const video of (videos[boutVideoKey(eventId, bout.red, bout.blue)] || []).filter(v => validId(v.id) && playsIn(v, country))) {
+  for (const video of (videos[boutVideoKey(eventId, bout.red, bout.blue)] || []).filter(v => validId(v.id) && playsIn(v, country) && !failed.has(v.id))) {
     const kept = bySource.get(sourceOf(video));
     if (!kept || String(video.publishedAt) > String(kept.publishedAt)) bySource.set(sourceOf(video), video);
   }
@@ -94,9 +94,41 @@ export function playerHTML(eventId, bout, videoId) {
   const list = all.filter(v => isSummary(v) === isSummary(current));   // Language versions of the same kind of video.
   const languages = list.length > 1 ? `<div class="bout-video-languages" role="group" aria-label="Idioma del comentario">${list.map(v =>
     `<button type="button" data-video-id="${esc(v.id)}" aria-pressed="${v.id === current.id}" translate="no">${esc(languageNames[sourceOf(v)] || v.language)}</button>`).join('')}</div>` : '';
-  return `<div class="bout-video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(current.id)}?rel=0&amp;autoplay=1" ` +
+  const origin = encodeURIComponent(globalThis.location?.origin || '');
+  return `<div class="bout-video-frame"><iframe class="bout-video-iframe" data-video-id="${esc(current.id)}" src="https://www.youtube-nocookie.com/embed/${esc(current.id)}?rel=0&amp;autoplay=1&amp;enablejsapi=1&amp;origin=${origin}" ` +
     `title="${esc(`${isSummary(current) ? 'Resumen' : 'Pelea completa'}: ${bout.red} vs ${bout.blue}`)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>` +
-    `${languages}<p class="data-note">${isSummary(current) ? 'Resumen de Eurosport España en YouTube.' : 'Vídeo oficial de UFC en YouTube.'}</p>`;
+    `${languages}<p class="data-note">${isSummary(current) ? 'Resumen de Eurosport España en YouTube.' : 'Vídeo oficial de UFC en YouTube.'} ${youtubeLink(current.id)}</p>`;
+}
+const youtubeLink = id => `<a class="text-link" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">Ver en YouTube ›</a>`;
+
+// Videos the embedded player could not play on this device (an error from YouTube): for this visit they are left
+// out, so the bout uses another version or shows no video.
+const failed = new Set();
+export const markVideoFailed = id => failed.add(id);
+export const videoFailed = id => failed.has(id);
+// What the player shows when no version plays here. Code 150/101: the owner does not allow it on other sites;
+// 151 and others: YouTube blocks it for this account or network (Restricted Mode on school or work accounts).
+export function unavailableHTML(videoId, code) {
+  const reason = [100, 101, 150].includes(code)
+    ? 'YouTube no permite ver este vídeo fuera de su web.'
+    : 'YouTube no permite ver este vídeo con tu cuenta o tu red (por ejemplo, el modo restringido de una cuenta del centro de estudios o del trabajo).';
+  return `<p class="bout-video-unavailable">${reason} ${youtubeLink(videoId)}</p>`;
+}
+// The YouTube player reports its errors by postMessage once the page says it is listening (enablejsapi=1).
+// onError(iframe, code) is called for an embedded fight video that fails.
+export function watchPlayerErrors(onError) {
+  document.addEventListener('load', event => {
+    const frame = event.target;
+    if (frame?.classList?.contains('bout-video-iframe')) frame.contentWindow?.postMessage(JSON.stringify({event: 'listening', id: frame.dataset.videoId, channel: 'widget'}), '*');
+  }, true);
+  window.addEventListener('message', event => {
+    if (!/^https:\/\/www\.youtube(?:-nocookie)?\.com$/.test(event.origin) || typeof event.data !== 'string') return;
+    let data;
+    try { data = JSON.parse(event.data); } catch { return; }
+    if (data?.event !== 'onError') return;
+    const frame = [...document.querySelectorAll('.bout-video-iframe')].find(f => f.contentWindow === event.source);
+    if (frame) onError(frame, Number(data.info));
+  });
 }
 
 // Every linked video with its bout key (for «Desde tu última visita» on the home page).

@@ -30,7 +30,7 @@ import { getLocale, initializeLanguage, translate } from "./i18n.js";
 import { initializeUnits } from "./units.js";
 import { initializeHeaderFit } from "./header-fit.js";
 import { loadFightHistory, historyReady, recentForm, formChips } from "./recent-form.js";
-import { boutVideoBlock, eventVideoFlag, loadFightVideos, fightVideosLoaded, playerHTML, videosFor } from "./fight-videos.js";
+import { boutVideoBlock, eventVideoFlag, loadFightVideos, fightVideosLoaded, playerHTML, videosFor, watchPlayerErrors, markVideoFailed, unavailableHTML } from "./fight-videos.js";
 import { spoilersEnabled, setSpoilersEnabled, revealResult, resultHidden, hiddenResult } from "./spoilers.js";
 import { initializeAccount } from "./account.js";
 import { eventCalendar } from "./calendar.js";
@@ -697,6 +697,21 @@ function exportCalendar(id) {
   download(new Blob([eventCalendar(event)], { type: "text/calendar;charset=utf-8" }), `${event.id}.ics`);
   toast("Calendario descargado");
 }
+// A video that does not play on this device (YouTube reports an error): try the next version of the same kind; when
+// none is left, say why and offer it on YouTube.
+watchPlayerErrors((frame, code) => {
+  const block = frame.closest(".bout-video");
+  if (!block) return;
+  const failedId = frame.dataset.videoId;
+  const toggle = block.querySelector('.bout-video-button[aria-expanded="true"]');
+  const summary = toggle?.dataset.videoKind === "summary";
+  markVideoFailed(failedId);
+  const card = findOfficialEvent(block.dataset.videoEvent) || videoOnlyEvent(block.dataset.videoEvent);
+  const bout = card?.bouts[Number(block.dataset.boutVideo)];
+  const next = bout && videosFor(card.id, bout).find(v => (v.kind === "summary") === summary);
+  block.querySelector(".bout-video-player").innerHTML = next ? playerHTML(card.id, bout, next.id) : unavailableHTML(failedId, code);
+  if (toggle && next) toggle.dataset.videoId = next.id;
+});
 document.addEventListener("click", (event) => {
   const videoButton = event.target.closest('.bout-video-button, .bout-video-languages [data-video-id]');
   if (videoButton) {

@@ -611,3 +611,6 @@ body.light .recent-form-streak.is-win{color:#1d7a43}
  .event-filters .event-season-buttons{display:flex;flex-wrap:nowrap;width:100%}
  .event-filters .event-season-buttons button{flex:1 1 0;min-width:0;padding-inline:2px}
 }
+
+/* Fight video that does not play on this device: the reason and a link to YouTube, in place of the player. */
+.bout-video-unavailable{margin:0;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--muted);font-size:13px;line-height:1.6}

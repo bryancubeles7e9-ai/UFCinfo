@@ -9,7 +9,7 @@ assert.equal(countryFrom({timeZone: 'America/Mexico_City', languages: ['es-ES']}
 assert.equal(countryFrom({timeZone: 'Etc/UTC', languages: ['es', 'es-AR']}), 'AR', 'Unknown zone: region of the language');
 assert.equal(countryFrom({timeZone: 'Etc/UTC', languages: ['es']}), null);
 
-const { playsIn, useFightVideos, videosFor } = await import('../assets/js/fight-videos.js?country');
+const { playsIn, useFightVideos, videosFor, markVideoFailed, unavailableHTML } = await import('../assets/js/fight-videos.js?country');
 assert.equal(playsIn({id: 'x'}, 'ES'), true);
 assert.equal(playsIn({blocked: ['ES', 'FR']}, 'ES'), false);
 assert.equal(playsIn({blocked: ['FR']}, 'ES'), true);
@@ -27,4 +27,9 @@ useFightVideos({schemaVersion: 1, videos: {'ufc-308|ilia topuria|max holloway': 
 const bout = {red: 'Ilia Topuria', blue: 'Max Holloway'};
 assert.deepEqual(videosFor('ufc-308', bout).map(v => v.id), ['BBBBBBBBBBB', 'CCCCCCCCCCC'],
   'The older Spanish upload replaces the newer one that plays nowhere');
-console.log('PASS: vídeos según el país del visitante: zona horaria, listas de YouTube y otra versión si hay');
+// A version the player could not play on this device (YouTube error) gives way to the next one.
+markVideoFailed('BBBBBBBBBBB');
+assert.deepEqual(videosFor('ufc-308', bout).map(v => v.id), ['CCCCCCCCCCC']);
+assert.match(unavailableHTML('CCCCCCCCCCC', 151), /modo restringido.*youtube\.com\/watch\?v=CCCCCCCCCCC/);
+assert.match(unavailableHTML('CCCCCCCCCCC', 150), /fuera de su web/);
+console.log('PASS: vídeos según el país del visitante, versión alternativa si el reproductor falla y aviso con enlace a YouTube');

@@ -207,3 +207,22 @@ class RegionRestrictionTest(unittest.TestCase):
         found = {'ufc-308|a|b': [{'id': 'aaaaaaaaaaa', 'blocked': ['ES']}, {'id': 'bbbbbbbbbbb'}]}
         m.apply_regions(found, {'aaaaaaaaaaa': None, 'bbbbbbbbbbb': {'allowed': ['US']}})
         self.assertEqual(found['ufc-308|a|b'], [{'id': 'aaaaaaaaaaa'}, {'id': 'bbbbbbbbbbb', 'allowed': ['US']}])
+
+
+class PlayableTest(unittest.TestCase):
+    def test_only_videos_that_play_inside_the_site_are_kept(self):
+        def item(vid, **extra):
+            status = {'privacyStatus': 'public', 'embeddable': True, 'uploadStatus': 'processed', **extra.pop('status', {})}
+            return {'id': vid, 'status': status, 'contentDetails': {'duration': 'PT15M', **extra}}
+        items = [item('ok'), item('age', contentRating={'ytRating': 'ytAgeRestricted'}), item('noembed', status={'embeddable': False}),
+                 item('private', status={'privacyStatus': 'unlisted'}), item('processing', status={'uploadStatus': 'uploaded'}),
+                 item('region', regionRestriction={'allowed': ['BR']})]
+        original = m.api
+        m.api = lambda *args, **kwargs: {'items': items}
+        try:
+            regions = {}
+            found = m.details(['ok', 'age', 'noembed', 'private', 'processing', 'region'], 'key', regions)
+        finally:
+            m.api = original
+        self.assertEqual(found, {'ok': 900, 'region': 900})
+        self.assertEqual(regions, {'ok': None, 'region': {'allowed': ['BR']}})

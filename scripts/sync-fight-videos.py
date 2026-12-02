@@ -10,7 +10,8 @@ Usage: YOUTUBE_API_KEY=… python3 scripts/sync-fight-videos.py [--dry-run]
   and links a video to a bout only when the two names around «vs» are that bout's fighters (surname and, outside
   Cyrillic titles, any first name), the event took place before the video was published and the video lasts about
   as long as the fight. Rematches are told apart by the number after the names («… 2»), the event number or the date.
-- Checks the saved videos every run and drops those that are no longer public or embeddable.
+- Checks the saved videos every run and drops those that no longer play inside the site (not public, not
+  embeddable, age-restricted) and notes the countries where YouTube blocks each one.
 Writes assets/data/fight-videos.json. Without YOUTUBE_API_KEY it changes nothing.
 """
 from datetime import datetime, timezone
@@ -308,15 +309,19 @@ def uploads(playlist, key):
 
 
 def details(ids, key, regions=None):
-    """Length in seconds of the videos that are public and embeddable (the others are left out). When given a dict,
+    """Length in seconds of the videos that play inside another page: public, embeddable, processed and not
+    age-restricted (the others are left out). When given a dict,
     regions receives the countries where YouTube does not play each video: {'blocked': [...]} or {'allowed': [...]}."""
     found = {}
     ids = sorted(ids)
     for start in range(0, len(ids), 50):
         data = api('videos', key, part='status,contentDetails', id=','.join(ids[start:start + 50]), maxResults=50)
         for item in data.get('items', []):
-            status = item.get('status', {})
-            if status.get('privacyStatus') == 'public' and status.get('embeddable', True):
+            status, content = item.get('status', {}), item.get('contentDetails', {})
+            # Age-restricted videos ask the visitor to sign in to YouTube and never play inside another page.
+            age = content.get('contentRating', {}).get('ytRating') == 'ytAgeRestricted'
+            processed = status.get('uploadStatus', 'processed') == 'processed'
+            if status.get('privacyStatus') == 'public' and status.get('embeddable', True) and processed and not age:
                 found[item['id']] = iso_seconds(item.get('contentDetails', {}).get('duration', ''))
                 if regions is not None:
                     regions[item['id']] = region_rule(item.get('contentDetails', {}).get('regionRestriction'))
