@@ -321,7 +321,7 @@ def len_pages_full(page):
     return len(page.get('items', [])) >= 50 or page.get('pageInfo', {}).get('totalResults', 0) >= 20000
 
 
-BACKFILL_QUERY = 'free fight|full fight|pelea completa|luta completa'
+BACKFILL_QUERY = '"free fight"'   # One exact phrase: YouTube ranks OR searches loosely.
 
 
 def months_between(start, end):
