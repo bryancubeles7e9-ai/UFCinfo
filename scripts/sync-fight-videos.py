@@ -474,11 +474,15 @@ def main():
             print(f"  YouTube solo lista los últimos 20.000 vídeos de {handle}: llega hasta {reach['oldest'][:10]}")
             # The older stretch is searched once a week (or with --backfill); its videos are kept in between.
             if not summaries and ('--backfill' in sys.argv or datetime.now(timezone.utc).weekday() == 0):
-                extra = [v for v in backfill(info['id'], reach['oldest'], key) if candidate(v)]
+                listed = list(backfill(info['id'], reach['oldest'], key))
+                extra = [v for v in listed if candidate(v)]
+                if '--dry-run' in sys.argv:
+                    for v in listed[:12]:
+                        print(f"    · {v['publishedAt'][:10]} {v['title']}")
                 known = {v['id'] for v, _, _ in possible}
                 extra = [v for v in extra if v['id'] not in known]
                 possible.extend((v, language, handle) for v in extra)
-                print(f"  {len(extra)} posibles peleas completas más antiguas encontradas con la búsqueda en {handle}")
+                print(f"  Búsqueda en {handle} hasta {reach['oldest'][:10]}: {len(listed)} vídeos; {len(extra)} posibles peleas completas más antiguas")
         if '--dry-run' in sys.argv and not full:
             suggest_channels(info['title'], key)
         if '--dry-run' in sys.argv and samples:
