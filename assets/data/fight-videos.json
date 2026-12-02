@@ -28,7 +28,7 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-12-01T23:14:45.233845+00:00",
+ "synchronizedAt": "2026-12-02T03:33:15.321939+00:00",
  "videos": {
   "fight-night-atlantic-city-2018|merab dvalishvili|ricky simon": [
    {
@@ -2323,6 +2323,15 @@
     "language": "ru",
     "publishedAt": "2026-05-31T14:00:25Z",
     "title": "Мераб Двалишвили vs Умар Нурмагомедов | Полный бой"
+   }
+  ],
+  "ufc-312|gabriel santos|jack jenkins": [
+   {
+    "channel": "@ufcbr",
+    "id": "jcueRwv0xOM",
+    "language": "pt",
+    "publishedAt": "2026-12-02T01:00:06Z",
+    "title": "Jack Jenkins x Gabriel \"Mosquitinho\" Santos | LUTA COMPLETA"
    }
   ],
   "ufc-312|tatiana suarez|zhang weili": [
