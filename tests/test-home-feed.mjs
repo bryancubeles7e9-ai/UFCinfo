@@ -58,4 +58,13 @@ const nextCard = { id: 'n', title: 'UFC 402', bouts: [{ red: 'Alex Pereira', blu
 assert.match(feed.getReady({ events: [finished], nextEvent: nextCard }), /PREPÁRATE[\s\S]*Alex Pereira[\s\S]*Próximo rival/);
 assert.equal(feed.getReady({ events: [finished], nextEvent: nextCard, skip: day.item }), '');
 
+// «Pelea del día» jumps across seasons: a month of days shows many different fights, old and new.
+const names = Array.from({length: 40}, (_, i) => [`Rojo Prueba${i}`, `Azul Prueba${i}`]);
+const classics = names.map(([red, blue], i) => ({id: `ufc-${200 + i}`, title: `UFC ${200 + i}`, status: 'completed', type: 'official',
+  date: new Date(Date.UTC(2018 + Math.floor(i / 6), i % 12, 1)).toISOString(), bouts: [{red, blue}]}));
+videos.useFightVideos({schemaVersion: 1, videos: Object.fromEntries(classics.map(e => [videos.boutVideoKey(e.id, e.bouts[0].red, e.bouts[0].blue),
+  [{id: 'AAAAAAAAAAA', language: 'en', channel: '@ufc', publishedAt: '2026-01-01'}]]))});
+const month = Array.from({length: 30}, (_, i) => feed.fightOfTheDay({events: classics, favorites: [], nextEvent: null, now: Date.UTC(2026, 11, 1 + i)}).item.event);
+assert.ok(new Set(month.map(e => e.id)).size >= 20, 'different fights on different days');
+assert.ok(new Set(month.map(e => e.date.slice(0, 4))).size >= 5, 'spread over the seasons');
 console.log('PASS: inicio personalizado (última visita, tu luchador, Pick’em, novedades, pelea del día y Prepárate)');

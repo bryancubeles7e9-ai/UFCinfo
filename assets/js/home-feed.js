@@ -170,7 +170,9 @@ export function fightOfTheDay({events, favorites, nextEvent, now = Date.now()}) 
   const mine = all.filter(item => item.ids.some(id => following.has(id)));
   const next = all.filter(item => item.ids.some(id => nextIds.has(id)));
   const pool = mine.length ? mine : next.length ? next : all;
-  const item = pool[dayNumber(now) % pool.length];
+  // Days jump across the list (sorted by date) instead of walking it, so seasons and classics alternate; the step is
+  // prime, so every fight comes up once before any repeats (unless the list length is a multiple of it).
+  const item = pool[(dayNumber(now) * 7919) % pool.length];
   const fighters = [item.bout.red, item.bout.blue].map(directoryFighterByName);
   const followed = fighters.filter(f => f && following.has(f.id)).map(fullName);
   const reason = mine.length ? `<span>Porque sigues a</span> <strong translate="no">${esc(followed.join(' · '))}</strong>`

@@ -364,8 +364,9 @@ function patchBlocks(box, blocks) {
 function renderHomeFeed() {
   const box = $("#home-for-you");
   if (!box || box.querySelector(".bout-video-player:not([hidden])")) return;   // Never interrupt a video that is playing.
-  const favorites = store.state.favorites, upcoming = upcomingHomeEvents(), events = historyEvents();
-  const media = fightVideosLoaded() && archiveLoaded();
+  // The video blocks also draw on the 2018–2020 fights kept only for their videos (classics in «Pelea del día»).
+  const favorites = store.state.favorites, upcoming = upcomingHomeEvents(), events = videoEvents();
+  const media = fightVideosLoaded() && archiveLoaded() && videoBoutsLoaded();
   const daily = media ? fightOfTheDay({events, favorites, nextEvent: upcoming[0]}) : {html: "", item: null};
   patchBlocks(box, [
     followedFightCard(followedFocus(favorites, upcoming)),
@@ -380,7 +381,7 @@ function renderHomeFeed() {
   updateCountdowns();
   if (!media && !homeMediaRequested) {
     homeMediaRequested = true;
-    const load = () => Promise.all([fightVideosLoaded() || loadFightVideos(), archiveLoaded() || loadEventArchive()]).then(renderHomeFeed);
+    const load = () => Promise.all([fightVideosLoaded() || loadFightVideos(), archiveLoaded() || loadEventArchive(), videoBoutsLoaded() || loadVideoBouts()]).then(renderHomeFeed);
     if (window.requestIdleCallback) requestIdleCallback(load, {timeout: 2500}); else setTimeout(load, 800);
   }
 }
