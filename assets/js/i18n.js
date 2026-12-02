@@ -1,3 +1,4 @@
+import { redrawKeepingImages } from './keep-images.js';
 // English and Catalan dictionaries live in ./i18n/dictionaries.js and load on demand.
 let dictionaries = null;
 let pattern = null;
@@ -77,7 +78,7 @@ export function setLanguage(next) {
   if (typeof document !== 'undefined') {
     document.documentElement.lang = next;
     // Translate once the dictionaries are available (immediately after the first time).
-    languageReady().then(() => { if (language === next) document.dispatchEvent(new Event('ufcinfo:language-changed')); });
+    languageReady().then(() => { if (language === next) redrawKeepingImages(); });
   }
   return true;
 }

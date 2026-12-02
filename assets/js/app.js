@@ -16,6 +16,7 @@ import { initializePickem } from './pickem.js';
 import { renderBoutTime, scheduleExplanation } from './bout-schedule.js';
 import { compactFighterRow, fighterProfile, renderFighterHistory, renderFighterVideos, videoEventLink } from './fighter-presentation.js';
 import { loadVideoBouts, videoBoutsLoaded, videoOnlyEvents, videoOnlyEvent } from './video-bouts.js';
+import { redrawKeepingImages } from './keep-images.js';
 import { isAwaitingResults, visibleOfficialEvents } from './event-visibility.js';
 import { isLegend, legendBadge, renderLegacyDetails } from "./fighter-legacy.js";
 import { createCatalogPagination } from "./catalog-pagination.js";
@@ -1122,7 +1123,7 @@ initializeLanguage();
 initializeUnits();
 initializeHeaderFit();
 // Recent form arrives after the first view: then redraw (same path as a language change, which keeps open dialogs).
-(window.requestIdleCallback || (fn => setTimeout(fn, 800)))(() => loadFightHistory().then(ready => { if (ready) document.dispatchEvent(new Event("ufcinfo:language-changed")); }));
+(window.requestIdleCallback || (fn => setTimeout(fn, 800)))(() => loadFightHistory().then(ready => { if (ready) redrawKeepingImages(); }));
 initializeFilterIndicators();
 
 initializeDataHealth();

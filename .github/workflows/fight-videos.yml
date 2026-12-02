@@ -10,6 +10,10 @@ on:
         description: 'Publicar el resultado (si no, solo muestra lo que encontraría)'
         type: boolean
         default: true
+      backfill:
+        description: 'Buscar ya las subidas antiguas que la lista de YouTube no alcanza (normalmente solo los lunes)'
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -34,9 +38,11 @@ jobs:
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+          BACKFILL: ${{ inputs.backfill }}
         run: |
           args=""
           if [ "$PUBLISH" != "true" ]; then args="--dry-run"; fi
+          if [ "$BACKFILL" = "true" ]; then args="$args --backfill"; fi
           python3 scripts/sync-fight-videos.py $args
           python3 -c "import json; json.load(open('assets/data/fight-videos.json'))"
       - name: Publicar

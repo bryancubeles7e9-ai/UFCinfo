@@ -1,6 +1,7 @@
 // Measurement units: metric (cm, kg) or US customary (feet and inches, pounds).
 // Visitors whose browser is set to US English start with US units; anyone can switch in the header.
 import { getLocale } from './i18n.js';
+import { redrawKeepingImages } from './keep-images.js';
 
 const storageKey = 'ufcinfo-units';
 let units = 'metric';
@@ -36,7 +37,7 @@ export function setUnits(next) {
   units = next;
   try { globalThis.localStorage?.setItem(storageKey, next); } catch { /* Works for this visit. */ }
   // Same redraw as a language change: lists, open profiles and Fight Lab keep their state.
-  if (typeof document !== 'undefined') document.dispatchEvent(new Event('ufcinfo:language-changed'));
+  if (typeof document !== 'undefined') redrawKeepingImages();
   return true;
 }
 

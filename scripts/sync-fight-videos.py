@@ -286,8 +286,9 @@ def channel(handle, key):
     return {'id': item['id'], 'title': item['snippet']['title'], 'uploads': item['contentDetails']['relatedPlaylists']['uploads']}
 
 
-def uploads(playlist, key):
-    """Uploads newest first, back to SINCE."""
+def uploads(playlist, key, reach=None):
+    """Uploads newest first, back to SINCE. reach (a dict) receives the oldest date read and whether YouTube's
+    limit cut the list short."""
     token = None
     while True:
         params = {'part': 'snippet', 'playlistId': playlist, 'maxResults': 50}
@@ -302,10 +303,65 @@ def uploads(playlist, key):
                 continue
             if published[:10] < SINCE:
                 return
+            if reach is not None:
+                reach['oldest'] = published
             yield {'id': video, 'title': snippet.get('title', ''), 'publishedAt': published}
         token = page.get('nextPageToken')
         if not token:
+            # YouTube lists only the latest 20,000 uploads of a channel: when the list ends before SINCE, the older
+            # ones are reached through searches (see backfill).
+            if reach is not None and reach.get('oldest') and len_pages_full(page):
+                reach['truncated'] = True
             return
+
+
+def len_pages_full(page):
+    """The last page of a list YouTube cut short is as full as the others (50 items); a channel's real first upload
+    usually ends a shorter page."""
+    return len(page.get('items', [])) >= 50 or page.get('pageInfo', {}).get('totalResults', 0) >= 20000
+
+
+BACKFILL_QUERY = 'free fight|full fight|pelea completa|luta completa'
+
+
+def months_between(start, end):
+    """[(from, to)] month by month, from start (YYYY-MM-DD) up to end (an ISO date), as RFC 3339 times."""
+    year, month = int(start[:4]), int(start[5:7])
+    windows = []
+    while f'{year:04d}-{month:02d}' <= end[:7]:
+        nxt = (year + month // 12, month % 12 + 1)
+        windows.append((f'{year:04d}-{month:02d}-01T00:00:00Z', f'{nxt[0]:04d}-{nxt[1]:02d}-01T00:00:00Z'))
+        year, month = nxt
+    return windows
+
+
+def backfill(channel_id, oldest, key, pages=4):
+    """Full fights a channel uploaded between SINCE and the oldest upload its list reached, found with YouTube's
+    search month by month (100 quota units per page of 50 results)."""
+    seen = set()
+    for after, before in months_between(SINCE, oldest):
+        token = None
+        for _ in range(pages):
+            params = {'part': 'snippet', 'channelId': channel_id, 'type': 'video', 'q': BACKFILL_QUERY, 'order': 'date',
+                      'publishedAfter': after, 'publishedBefore': before, 'maxResults': 50}
+            if token:
+                params['pageToken'] = token
+            page = api('search', key, **params)
+            for item in page.get('items', []):
+                video = item.get('id', {}).get('videoId')
+                snippet = item.get('snippet', {})
+                if video and video not in seen and snippet.get('publishedAt', '') < oldest:
+                    seen.add(video)
+                    yield {'id': video, 'title': html_text(snippet.get('title', '')), 'publishedAt': snippet.get('publishedAt', '')}
+            token = page.get('nextPageToken')
+            if not token:
+                break
+
+
+def html_text(text):
+    """Search results escape the title (&amp;, &#39;…); the uploads list does not."""
+    import html
+    return html.unescape(text)
 
 
 def details(ids, key, regions=None):
@@ -388,7 +444,7 @@ def main():
         return 0
     state = read_state()
     bouts = load_bouts()
-    channels, found, scanned, possible, guesses = {}, {}, 0, [], []
+    channels, found, scanned, possible, guesses, truncated = {}, {}, 0, [], [], {}
     for handle, language in CHANNELS.items():
         info = channel(handle, key)
         if not info:
@@ -399,16 +455,30 @@ def main():
         full = 0
         samples = []
         start = scanned
-        for video in uploads(info['uploads'], key):
+        reach = {}
+        summaries = handle in SUMMARY_CHANNELS
+
+        def candidate(video):
+            return (summaries and SUMMARY.search(video['title']) and sides(video['title'])) or \
+                (not summaries and FULL_FIGHT.search(video['title']) and not NOT_A_FIGHT.search(video['title']) and sides(video['title']))
+        for video in uploads(info['uploads'], key, reach):
             scanned += 1
-            summaries = handle in SUMMARY_CHANNELS
-            if (summaries and SUMMARY.search(video['title']) and sides(video['title'])) or \
-                    (not summaries and FULL_FIGHT.search(video['title']) and not NOT_A_FIGHT.search(video['title']) and sides(video['title'])):
+            if candidate(video):
                 possible.append((video, language, handle))
                 full += 1
             elif re.search(r'ufc|mma', video['title'], re.I) and len(samples) < 15:
                 samples.append(video['title'])
-        print(f"  {scanned - start} vídeos desde {SINCE}; {full} posibles {'resúmenes' if handle in SUMMARY_CHANNELS else 'peleas completas'} en {handle}")
+        print(f"  {scanned - start} vídeos desde {SINCE}; {full} posibles {'resúmenes' if summaries else 'peleas completas'} en {handle}")
+        if reach.get('truncated'):
+            truncated[handle] = reach['oldest']
+            print(f"  YouTube solo lista los últimos 20.000 vídeos de {handle}: llega hasta {reach['oldest'][:10]}")
+            # The older stretch is searched once a week (or with --backfill); its videos are kept in between.
+            if not summaries and ('--backfill' in sys.argv or datetime.now(timezone.utc).weekday() == 0):
+                extra = [v for v in backfill(info['id'], reach['oldest'], key) if candidate(v)]
+                known = {v['id'] for v, _, _ in possible}
+                extra = [v for v in extra if v['id'] not in known]
+                possible.extend((v, language, handle) for v in extra)
+                print(f"  {len(extra)} posibles peleas completas más antiguas encontradas con la búsqueda en {handle}")
         if '--dry-run' in sys.argv and not full:
             suggest_channels(info['title'], key)
         if '--dry-run' in sys.argv and samples:
@@ -419,7 +489,11 @@ def main():
         print('::error::No se pudo leer ningún canal; se conservan los vídeos guardados.')
         return 1
     # Videos found before on a channel that could not be read today are kept (and checked again below).
-    saved = [(video, bout) for bout, videos in state.get('videos', {}).items() for video in videos if video['channel'] not in channels]
+    # So are those older than what a cut-short channel list reached (the weekly search finds them again).
+    searched = {v['id'] for v, _, _ in possible}
+    saved = [(video, bout) for bout, videos in state.get('videos', {}).items() for video in videos
+             if video['channel'] not in channels or (video['channel'] in truncated and video['publishedAt'] < truncated[video['channel']]
+                                                     and video['id'] not in searched)]
     regions = {}
     lengths = details({video['id'] for video, _, _ in possible} | {video['id'] for video, _ in saved}, key, regions)
     for video, language, handle in possible:

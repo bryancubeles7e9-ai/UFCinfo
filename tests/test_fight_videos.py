@@ -226,3 +226,32 @@ class PlayableTest(unittest.TestCase):
             m.api = original
         self.assertEqual(found, {'ok': 900, 'region': 900})
         self.assertEqual(regions, {'ok': None, 'region': {'allowed': ['BR']}})
+
+
+class BackfillTest(unittest.TestCase):
+    def test_months_cover_since_to_the_oldest_upload_read(self):
+        windows = m.months_between('2018-01-01', '2018-03-14T10:00:00Z')
+        self.assertEqual(windows, [('2018-01-01T00:00:00Z', '2018-02-01T00:00:00Z'), ('2018-02-01T00:00:00Z', '2018-03-01T00:00:00Z'),
+                                   ('2018-03-01T00:00:00Z', '2018-04-01T00:00:00Z')])
+        self.assertEqual(m.months_between('2018-12-01', '2019-01-02')[-1], ('2019-01-01T00:00:00Z', '2019-02-01T00:00:00Z'))
+
+    def test_search_returns_older_uploads_once_with_plain_titles(self):
+        calls = []
+        def api(path, key, **params):
+            calls.append(params)
+            if params.get('pageToken'):
+                return {'items': [{'id': {'videoId': 'dup'}, 'snippet': {'title': 'Dup', 'publishedAt': '2018-01-20T00:00:00Z'}}]}
+            return {'nextPageToken': 'p2', 'items': [
+                {'id': {'videoId': 'a'}, 'snippet': {'title': 'Free Fight: Whittaker vs Romero 2 &amp; more', 'publishedAt': '2018-01-10T00:00:00Z'}},
+                {'id': {'videoId': 'dup'}, 'snippet': {'title': 'Dup', 'publishedAt': '2018-01-20T00:00:00Z'}},
+                {'id': {'videoId': 'late'}, 'snippet': {'title': 'Already listed', 'publishedAt': '2018-02-01T00:00:00Z'}}]}
+        original, since = m.api, m.SINCE
+        m.api, m.SINCE = api, '2018-01-01'
+        try:
+            found = list(m.backfill('UC1', '2018-01-31T00:00:00Z', 'key'))
+        finally:
+            m.api, m.SINCE = original, since
+        self.assertEqual([v['id'] for v in found], ['a', 'dup'])
+        self.assertEqual(found[0]['title'], 'Free Fight: Whittaker vs Romero 2 & more')
+        self.assertEqual(calls[0]['channelId'], 'UC1')
+        self.assertEqual(calls[0]['publishedAfter'], '2018-01-01T00:00:00Z')
