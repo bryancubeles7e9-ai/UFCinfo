@@ -3,6 +3,7 @@
 // itself loads only when the visitor presses «Ver pelea completa» (youtube-nocookie.com).
 import { escapeHTML as esc } from './utils.js';
 import { getLanguage } from './i18n.js';
+import { visitorCountry } from './visitor-country.js';
 
 let videos = null;
 let loading = null;
@@ -34,13 +35,21 @@ const isSummary = video => video.kind === 'summary';
 // One version per source: Eurosport, and each UFC channel by its commentary language.
 const sourceOf = video => (video.channel === SUMMARY_CHANNEL ? 'eurosport' : video.language);
 const validId = id => /^[A-Za-z0-9_-]{11}$/.test(id);
+// Whether YouTube plays a video in a country (fight-videos.json keeps its «blocked» or «allowed» list). With no
+// country known only the videos that play nowhere are left out.
+export function playsIn(video, country) {
+  if (Array.isArray(video.allowed)) return video.allowed.length > 0 && (!country || video.allowed.includes(country));
+  return !country || !(Array.isArray(video.blocked) && video.blocked.includes(country));
+}
 
 // Videos of a bout: full fights in the visitor's preferred commentary language first, then summaries.
 export function videosFor(eventId, bout) {
   if (!videos || !bout) return [];
-  // One video per source: the most recent upload (UFC re-uploads big fights before rematches).
+  // One video per source: the most recent upload that plays in the visitor's country (UFC re-uploads big fights
+  // before rematches; a version blocked there gives way to another one, or the bout shows no video).
+  const country = visitorCountry();
   const bySource = new Map();
-  for (const video of (videos[boutVideoKey(eventId, bout.red, bout.blue)] || []).filter(v => validId(v.id))) {
+  for (const video of (videos[boutVideoKey(eventId, bout.red, bout.blue)] || []).filter(v => validId(v.id) && playsIn(v, country))) {
     const kept = bySource.get(sourceOf(video));
     if (!kept || String(video.publishedAt) > String(kept.publishedAt)) bySource.set(sourceOf(video), video);
   }

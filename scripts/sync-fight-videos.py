@@ -307,8 +307,9 @@ def uploads(playlist, key):
             return
 
 
-def details(ids, key):
-    """Length in seconds of the videos that are public and embeddable (the others are left out)."""
+def details(ids, key, regions=None):
+    """Length in seconds of the videos that are public and embeddable (the others are left out). When given a dict,
+    regions receives the countries where YouTube does not play each video: {'blocked': [...]} or {'allowed': [...]}."""
     found = {}
     ids = sorted(ids)
     for start in range(0, len(ids), 50):
@@ -317,6 +318,32 @@ def details(ids, key):
             status = item.get('status', {})
             if status.get('privacyStatus') == 'public' and status.get('embeddable', True):
                 found[item['id']] = iso_seconds(item.get('contentDetails', {}).get('duration', ''))
+                if regions is not None:
+                    regions[item['id']] = region_rule(item.get('contentDetails', {}).get('regionRestriction'))
+    return found
+
+
+def region_rule(restriction):
+    """YouTube's regionRestriction as saved in fight-videos.json: the countries it is blocked in, or the only ones it
+    plays in (ISO 3166-1 alpha-2 codes, sorted). None when it plays everywhere."""
+    restriction = restriction or {}
+    for kind in ('allowed', 'blocked'):
+        codes = restriction.get(kind)
+        if isinstance(codes, list):
+            codes = sorted({c for c in codes if isinstance(c, str) and re.fullmatch(r'[A-Z]{2}', c)})
+            if kind == 'allowed' or codes:
+                return {kind: codes}
+    return None
+
+
+def apply_regions(found, regions):
+    """Writes each video's current country rule (or removes it): rights change, so every run refreshes it."""
+    for videos in found.values():
+        for video in videos:
+            video.pop('blocked', None)
+            video.pop('allowed', None)
+            if regions.get(video['id']):
+                video.update(regions[video['id']])
     return found
 
 
@@ -388,7 +415,8 @@ def main():
         return 1
     # Videos found before on a channel that could not be read today are kept (and checked again below).
     saved = [(video, bout) for bout, videos in state.get('videos', {}).items() for video in videos if video['channel'] not in channels]
-    lengths = details({video['id'] for video, _, _ in possible} | {video['id'] for video, _ in saved}, key)
+    regions = {}
+    lengths = details({video['id'] for video, _, _ in possible} | {video['id'] for video, _ in saved}, key, regions)
     for video, language, handle in possible:
         if video['id'] not in lengths:
             continue
@@ -424,6 +452,10 @@ def main():
         if video['id'] in lengths and not any(v['id'] == video['id'] for v in found.get(bout, [])):
             found.setdefault(bout, []).append(video)
     found = {bout: sorted(videos, key=lambda v: v['publishedAt']) for bout, videos in found.items()}
+    apply_regions(found, regions)
+    limited = [v for videos in found.values() for v in videos if 'blocked' in v or 'allowed' in v]
+    in_spain = [v for v in limited if 'ES' in v.get('blocked', []) or ('allowed' in v and 'ES' not in v['allowed'])]
+    print(f'{len(limited)} vídeos con restricción por países; {len(in_spain)} no se ven en España')
     before = {v['id'] for videos in state.get('videos', {}).values() for v in videos}
     after = {v['id'] for videos in found.values() for v in videos}
     print(f'{scanned} vídeos revisados; {len(found)} combates con vídeo ({len(after - before)} vídeos nuevos, {len(before - after)} retirados)')

@@ -193,3 +193,17 @@ class FightVideoSyncTests(unittest.TestCase):
         os.environ.pop('YOUTUBE_API_KEY')
         self.assertEqual(m.main(), 0)
         self.assertFalse(self.target.exists())
+
+
+class RegionRestrictionTest(unittest.TestCase):
+    def test_region_rule_keeps_youtube_country_lists(self):
+        self.assertIsNone(m.region_rule(None))
+        self.assertIsNone(m.region_rule({'blocked': []}))
+        self.assertEqual(m.region_rule({'blocked': ['FR', 'ES', 'ES', 'xx', 3]}), {'blocked': ['ES', 'FR']})
+        self.assertEqual(m.region_rule({'allowed': ['US', 'MX']}), {'allowed': ['MX', 'US']})
+        self.assertEqual(m.region_rule({'allowed': []}), {'allowed': []})   # Plays nowhere.
+
+    def test_every_run_refreshes_the_rule(self):
+        found = {'ufc-308|a|b': [{'id': 'aaaaaaaaaaa', 'blocked': ['ES']}, {'id': 'bbbbbbbbbbb'}]}
+        m.apply_regions(found, {'aaaaaaaaaaa': None, 'bbbbbbbbbbb': {'allowed': ['US']}})
+        self.assertEqual(found['ufc-308|a|b'], [{'id': 'aaaaaaaaaaa'}, {'id': 'bbbbbbbbbbb', 'allowed': ['US']}])
