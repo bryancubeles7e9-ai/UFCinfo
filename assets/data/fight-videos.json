@@ -28,10 +28,14 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-12-02T03:33:15.321939+00:00",
+ "synchronizedAt": "2026-12-02T10:32:41.258730+00:00",
  "videos": {
   "fight-night-atlantic-city-2018|merab dvalishvili|ricky simon": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "-XIbgasL2Wg",
     "language": "es",
@@ -41,6 +45,10 @@
   ],
   "fight-night-liverpool-2018|darren till|stephen thompson": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "jieiLeQPKHs",
     "language": "en",
@@ -50,6 +58,10 @@
   ],
   "fight-night-moscow-sept-15-2018|magomed ankalaev|marcin prachnio": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "aQTRrbOA7fY",
     "language": "ru",
@@ -59,6 +71,10 @@
   ],
   "fight-night-santiago-2018|alexandre pantoja|brandon moreno": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "KNV_A9_9dLg",
     "language": "es",
@@ -68,6 +84,9 @@
   ],
   "fight-night-sao-paulo-sept-22-2018|charles oliveira|christos giagos": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "NIqBBN95DIQ",
     "language": "pt",
@@ -77,6 +96,10 @@
   ],
   "ufc-221|israel adesanya|rob wilkinson": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "T_jyPnHyytQ",
     "language": "en",
@@ -84,6 +107,10 @@
     "title": "UFC Debut: Israel Adesanya vs Rob Wilkinson | Free Fight"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "zea_QpSpfGs",
     "language": "en",
@@ -91,6 +118,9 @@
     "title": "UFC Debut: Israel Adesanya vs Rob Wilkinson | Free Fight"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "Cr-Ry778yc0",
     "language": "pt",
@@ -100,6 +130,9 @@
   ],
   "ufc-225|charles oliveira|clay guida": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "gVkRD8fccq4",
     "language": "pt",
@@ -109,6 +142,10 @@
   ],
   "ufc-225|robert whittaker|yoel romero": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "7CAkyfHMhhA",
     "language": "en",
@@ -116,6 +153,10 @@
     "title": "Robert Whittaker vs. Yoel Romero 2 Full Fight - EA Alter Egos Champion Series"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "rnSZxZUr58A",
     "language": "ru",
@@ -132,6 +173,10 @@
     "title": "ТиДжей Диллашоу vs Коди Гарбрандт | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "MH36nQVV5cE",
     "language": "ru",
@@ -148,6 +193,9 @@
   ],
   "ufc-228|jessica andrade|karolina kowalkiewicz": [
    {
+    "blocked": [
+     "BR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ck8nZV2EquA",
     "language": "es",
@@ -175,6 +223,10 @@
   ],
   "ufc-231|brian ortega|max holloway": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "AgoyvEWTRfA",
     "language": "en",
@@ -184,6 +236,10 @@
   ],
   "ufc-234|anderson silva|israel adesanya": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Skv1dKPwdiY",
     "language": "es",
@@ -191,6 +247,9 @@
     "title": "#UFC305 Pelea Gratis: Adesanya vs. Silva"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "ycyW6Yqcr0o",
     "language": "pt",
@@ -200,6 +259,10 @@
   ],
   "ufc-236|israel adesanya|kelvin gastelum": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "J19ORjYOehE",
     "language": "en",
@@ -207,6 +270,10 @@
     "title": "Israel Adesanya vs Kelvin Gastelum | FULL FIGHT | 2025 Hall of Fame Inductee"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "sPxMt48sRbc",
     "language": "ru",
@@ -214,6 +281,9 @@
     "title": "Исраэль Адесанья vs Келвин Гастелум | Полный бой"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "h5DA_TcleZs",
     "language": "pt",
@@ -221,6 +291,10 @@
     "title": "Kelvin Gastelum x Israel Adesanya | LUTA COMPLETA"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "xJXxxQA5-ok",
     "language": "en",
@@ -228,6 +302,10 @@
     "title": "Israel Adesanya vs Kelvin Gastelum | FULL FIGHT | UFC Saudi Arabia"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "k0cKfgT4m10",
     "language": "es",
@@ -237,6 +315,10 @@
   ],
   "ufc-238|alexa grasso|karolina kowalkiewicz": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "A2VbU_bmS-Y",
     "language": "es",
@@ -246,6 +328,10 @@
   ],
   "ufc-241|paulo costa|yoel romero": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "mQCvriuwRDo",
     "language": "en",
@@ -264,6 +350,9 @@
   ],
   "ufc-243|israel adesanya|robert whittaker": [
    {
+    "blocked": [
+     "BR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ZK5Mjq0UGoE",
     "language": "es",
@@ -271,6 +360,9 @@
     "title": "UFC 271Pelea Gratis: Adesanya vs Whittaker"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "jUVn_Vkh9hg",
     "language": "pt",
@@ -280,6 +372,10 @@
   ],
   "ufc-245|alexander volkanovski|max holloway": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "t_5G7bGTPxs",
     "language": "es",
@@ -289,6 +385,10 @@
   ],
   "ufc-245|petr yan|urijah faber": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "64Ji8E6KV14",
     "language": "en",
@@ -298,6 +398,10 @@
   ],
   "ufc-246|conor mcgregor|donald cerrone": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "to9GcH1mEGQ",
     "language": "en",
@@ -314,6 +418,9 @@
   ],
   "ufc-248|israel adesanya|yoel romero": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "HkSyQrda8K0",
     "language": "pt",
@@ -323,6 +430,10 @@
   ],
   "ufc-248|joanna jedrzejczyk|zhang weili": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "i_AL3LLUnHY",
     "language": "en",
@@ -332,6 +443,10 @@
   ],
   "ufc-250|aljamain sterling|cory sandhagen": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "-AHOvhBKGW4",
     "language": "ru",
@@ -341,6 +456,10 @@
   ],
   "ufc-251|alexander volkanovski|max holloway": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "rXVF_mTnTbc",
     "language": "es",
@@ -350,6 +469,10 @@
   ],
   "ufc-251|jessica andrade|rose namajunas": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "kz211Dyi9g8",
     "language": "es",
@@ -359,6 +482,10 @@
   ],
   "ufc-251|jose aldo|petr yan": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "RR4_lM86tGg",
     "language": "ru",
@@ -368,6 +495,9 @@
   ],
   "ufc-253|dominick reyes|jan bachowicz": [
    {
+    "blocked": [
+     "BR"
+    ],
     "channel": "@UFCEspanol",
     "id": "dd1F57oTTTs",
     "language": "es",
@@ -377,6 +507,10 @@
   ],
   "ufc-253|israel adesanya|paulo costa": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "XerNHSjKwB4",
     "language": "ru",
@@ -384,6 +518,9 @@
     "title": "Исраэль Адесанья vs Пауло Коста: Полный бой"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "nhqixoDZ1UA",
     "language": "pt",
@@ -393,6 +530,10 @@
   ],
   "ufc-254|jared cannonier|robert whittaker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "I0DegDT3ISU",
     "language": "ru",
@@ -402,6 +543,10 @@
   ],
   "ufc-254|justin gaethje|khabib nurmagomedov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "MQcXEWPesAw",
     "language": "en",
@@ -411,6 +556,9 @@
   ],
   "ufc-256|charles oliveira|tony ferguson": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "8uHqCZLjDFM",
     "language": "pt",
@@ -420,6 +568,10 @@
   ],
   "ufc-256|mackenzie dern|virna jandiroba": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "0NS6kJB_S0s",
     "language": "es",
@@ -429,6 +581,10 @@
   ],
   "ufc-256|rafael fiziev|renato moicano": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "rOiQXGCilZw",
     "language": "es",
@@ -438,6 +594,10 @@
   ],
   "ufc-257|amanda ribas|marina rodriguez": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "s__XDv7kkXA",
     "language": "es",
@@ -447,6 +607,10 @@
   ],
   "ufc-257|arman tsarukyan|matt frevola": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "BxikkNQKbQ4",
     "language": "ru",
@@ -456,6 +620,10 @@
   ],
   "ufc-258|alexa grasso|maycee barber": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "aDXmHMQE1-A",
     "language": "en",
@@ -465,6 +633,10 @@
   ],
   "ufc-259|amanda lemos|livinha souza": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "tk8r_nTxXBs",
     "language": "es",
@@ -474,6 +646,10 @@
   ],
   "ufc-260|tyron woodley|vicente luque": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "SlLZR-pd7D8",
     "language": "es",
@@ -483,6 +659,10 @@
   ],
   "ufc-261|jorge masvidal|kamaru usman": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "08arcfS7v_c",
     "language": "ru",
@@ -490,6 +670,10 @@
     "title": "Камару Усман vs Хорхе Масвидаль 2: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "KdEJDVXtP4w",
     "language": "es",
@@ -499,6 +683,10 @@
   ],
   "ufc-262|charles oliveira|michael chandler": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Z-B99m_jqJs",
     "language": "es",
@@ -506,6 +694,10 @@
     "title": "#UFC289 Pelea Gratis: Oliveira vs Chandler"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "0sfSSDXhv4E",
     "language": "es",
@@ -513,6 +705,10 @@
     "title": "#UFC289 Pelea Gratis: Oliveira vs Chandler"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "5rzjt3oO9JM",
     "language": "es",
@@ -520,6 +716,9 @@
     "title": "Pelea Completa: Charles Oliveira vs Michael Chandler 1"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "vKT0qTphmGw",
     "language": "pt",
@@ -538,6 +737,9 @@
   ],
   "ufc-263|israel adesanya|marvin vettori": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "IT9nnlcxII0",
     "language": "pt",
@@ -545,6 +747,9 @@
     "title": "Israel Adesanya x Marvin Vettori | LUTA COMPLETA"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "Bhq4aQCUAMg",
     "language": "pt",
@@ -572,6 +777,10 @@
   ],
   "ufc-266|lauren murphy|valentina shevchenko": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "inVogRDqpj8",
     "language": "es",
@@ -579,6 +788,10 @@
     "title": "#UFC275 Pelea Gratis: Shevchenko vs Murphy"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "saEqwWyxxAE",
     "language": "es",
@@ -586,6 +799,10 @@
     "title": "#NocheUFC Pelea Gratis: Shevchenko vs Murphy"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "vh1W2PBFrn8",
     "language": "es",
@@ -595,6 +812,10 @@
   ],
   "ufc-267|glover teixeira|jan bachowicz": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "ILlgifH9XiA",
     "language": "es",
@@ -604,6 +825,10 @@
   ],
   "ufc-267|lerone murphy|makwan amirkhani": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "WPoYFBaeLG0",
     "language": "es",
@@ -613,6 +838,9 @@
   ],
   "ufc-268|alex pereira|andreas michailidis": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "iAMIETs52SI",
     "language": "pt",
@@ -622,6 +850,10 @@
   ],
   "ufc-268|frankie edgar|marlon vera": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "5GVSzEt8a7I",
     "language": "es",
@@ -631,6 +863,9 @@
   ],
   "ufc-268|ian machado garry|jordan williams": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "xzbYU2eqE4g",
     "language": "pt",
@@ -647,6 +882,10 @@
     "title": "#UFC274 Pelea Gratis: Gaethje vs Chandler"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "nvUeKjuxiOs",
     "language": "es",
@@ -656,6 +895,10 @@
   ],
   "ufc-269|amanda nunes|julianna pena": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "tB_Xg1LbMVQ",
     "language": "es",
@@ -663,6 +906,10 @@
     "title": "PELEA COMPLETA: Julianna Peña vs Amanda Nuñez"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "8pX-lTxYlKE",
     "language": "es",
@@ -672,6 +919,10 @@
   ],
   "ufc-269|charles oliveira|dustin poirier": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "i6srwekM-RU",
     "language": "en",
@@ -679,6 +930,10 @@
     "title": "Charles Oliveira vs Dustin Poirier | FULL FIGHT | UFC 317"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "clG3LV28bC0",
     "language": "es",
@@ -686,6 +941,9 @@
     "title": "#UFC317 Pelea Gratis: Oliveira vs. Poirier"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "jrPmuj7XD3I",
     "language": "pt",
@@ -695,6 +953,10 @@
   ],
   "ufc-269|cody garbrandt|kai kara france": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "qmjZZSSWA5E",
     "language": "es",
@@ -704,6 +966,10 @@
   ],
   "ufc-270|brandon moreno|deiveson figueiredo": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "_3gKbsCRtEc",
     "language": "en",
@@ -711,6 +977,10 @@
     "title": "Deiveson Figueiredo vs Brandon Moreno 3 | FULL FIGHT | UFC 332"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "eA1hLQb-Aic",
     "language": "es",
@@ -720,6 +990,10 @@
   ],
   "ufc-271|derek brunson|jared cannonier": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "-wo9ND7JJEc",
     "language": "es",
@@ -729,6 +1003,10 @@
   ],
   "ufc-271|derrick lewis|tai tuivasa": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "R2XZlw3mhlo",
     "language": "es",
@@ -738,6 +1016,10 @@
   ],
   "ufc-271|israel adesanya|robert whittaker": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "jzAer0kvaHA",
     "language": "es",
@@ -745,6 +1027,9 @@
     "title": "#UFC276 Pelea Gratis: Adesanya vs Whittaker 2"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "BtXkNFYWrbg",
     "language": "pt",
@@ -754,6 +1039,10 @@
   ],
   "ufc-272|colby covington|jorge masvidal": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "WSDzNVPMDLM",
     "language": "ru",
@@ -761,6 +1050,10 @@
     "title": "Колби Ковингтон vs Хорхе Масвидаль: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "bdsoGyUHCn0",
     "language": "ru",
@@ -770,6 +1063,10 @@
   ],
   "ufc-272|greg hardy|serghei spivac": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "CdzuUZVKrC4",
     "language": "es",
@@ -779,6 +1076,10 @@
   ],
   "ufc-273|aljamain sterling|petr yan": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "I6WajDmm3yk",
     "language": "ru",
@@ -786,6 +1087,10 @@
     "title": "Алджэмейн Стерлинг vs Петр Ян 2: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "u4H-_8AL-Dk",
     "language": "ru",
@@ -795,6 +1100,9 @@
   ],
   "ufc-273|darian weeks|ian machado garry": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "-F5BZf862aE",
     "language": "pt",
@@ -804,6 +1112,10 @@
   ],
   "ufc-273|gilbert burns|khamzat chimaev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "xfsJG-ra4cg",
     "language": "es",
@@ -811,6 +1123,10 @@
     "title": "#UFC294 Pelea Gratis: Chimaev vs. Burns"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "X_bkkTV4cdI",
     "language": "ru",
@@ -827,6 +1143,9 @@
     "title": "Charles Oliveira vs Justin Gaethje | FULL FIGHT"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "nBdVnZ1Krjw",
     "language": "pt",
@@ -834,6 +1153,10 @@
     "title": "Charles \"do Bronxs\" Oliveira x Justin Gaethje | LUTA COMPLETA"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "cL_FMfcZLsY",
     "language": "es",
@@ -843,6 +1166,10 @@
   ],
   "ufc-274|michael chandler|tony ferguson": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "UFvf1LZ8t_4",
     "language": "es",
@@ -850,6 +1177,10 @@
     "title": "#UFCWhiteHouse Pelea Gratis: Chandler vs. Ferguson"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "eed-e7O1MfE",
     "language": "en",
@@ -859,6 +1190,10 @@
   ],
   "ufc-275|glover teixeira|jiri prochazka": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "fINYXxD3L_4",
     "language": "ru",
@@ -868,6 +1203,10 @@
   ],
   "ufc-276|alex pereira|sean strickland": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "SqQ8VRUKx2g",
     "language": "ru",
@@ -882,15 +1221,32 @@
     "title": "Alex Pereira vs Sean Strickland | FULL FIGHT"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "7KjPVyNZFow",
     "language": "pt",
     "publishedAt": "2026-11-29T11:00:16Z",
     "title": "Sean Strickland x Alex \"Poatan\" Pereira | LUTA COMPLETA"
+   },
+   {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
+    "channel": "@UFCEspanol",
+    "id": "eY7VnPz2Fl4",
+    "language": "es",
+    "publishedAt": "2026-12-02T06:22:16Z",
+    "title": "Alex Pereira vs Sean Strickland: Pelea Gratis | UFC 335"
    }
   ],
   "ufc-276|gabe green|ian machado garry": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "u1M1kIuh4uw",
     "language": "pt",
@@ -900,6 +1256,9 @@
   ],
   "ufc-276|israel adesanya|jared cannonier": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "oSDjIelFcXc",
     "language": "pt",
@@ -909,6 +1268,10 @@
   ],
   "ufc-277|anthony smith|magomed ankalaev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "1AMABXCSpF4",
     "language": "es",
@@ -916,6 +1279,10 @@
     "title": "#UFCVegas84 Pelea Gratis: Ankalaev vs Smith"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "LRv31rVFvHE",
     "language": "es",
@@ -925,6 +1292,10 @@
   ],
   "ufc-277|brandon moreno|kai kara france": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "KA9cN0zOPXI",
     "language": "es",
@@ -934,6 +1305,10 @@
   ],
   "ufc-278|luke rockhold|paulo costa": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "OaynjeyqRzE",
     "language": "ru",
@@ -941,6 +1316,10 @@
     "title": "Пауло Коста vs Люк Рокхолд: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "_6zsBGPbr6Q",
     "language": "es",
@@ -950,6 +1329,10 @@
   ],
   "ufc-279|anton turkalj|jailton almeida": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "P5sReaaWEhg",
     "language": "es",
@@ -959,6 +1342,10 @@
   ],
   "ufc-279|ion cutelaba|johnny walker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ZX-NXOzTTNQ",
     "language": "es",
@@ -966,6 +1353,10 @@
     "title": "#UFCVegas84 Pelea Gratis: Walker vs Cutelaba"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "smcRrydukko",
     "language": "es",
@@ -984,6 +1375,10 @@
   ],
   "ufc-280|aljamain sterling|tj dillashaw": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "n82e_lo9RRM",
     "language": "ru",
@@ -993,6 +1388,10 @@
   ],
   "ufc-280|belal muhammad|sean brady": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "FPkAi3CKryg",
     "language": "es",
@@ -1000,6 +1399,10 @@
     "title": "#UFCQatar Pelea Gratis: Muhammad vs Brady"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "4O8jKxpLd0s",
     "language": "en",
@@ -1009,6 +1412,10 @@
   ],
   "ufc-280|beneil dariush|mateusz gamrot": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "BOAIEqdFOf0",
     "language": "ru",
@@ -1018,6 +1425,20 @@
   ],
   "ufc-280|charles oliveira|islam makhachev": [
    {
+    "allowed": [
+     "AM",
+     "AZ",
+     "BY",
+     "GE",
+     "KG",
+     "KZ",
+     "MD",
+     "RU",
+     "TJ",
+     "TM",
+     "UA",
+     "UZ"
+    ],
     "channel": "@UFCEurasia",
     "id": "34Tk9Z3AOvo",
     "language": "ru",
@@ -1025,6 +1446,10 @@
     "title": "Ислам Махачев vs Чарльз Оливейра: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "EInrqZhDmrY",
     "language": "es",
@@ -1032,6 +1457,10 @@
     "title": "#UFC302 Pelea Gratis: Makhachev vs. Oliveira"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "iCuWMr0BOIk",
     "language": "ru",
@@ -1050,6 +1479,10 @@
   ],
   "ufc-281|alex pereira|israel adesanya": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "l8s2fsfIpUA",
     "language": "ru",
@@ -1064,6 +1497,9 @@
     "title": "Алекс Перейра vs Исраэль Адесанья | Полный бой"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "qeTFeAECTyA",
     "language": "pt",
@@ -1073,6 +1509,10 @@
   ],
   "ufc-282|bryce mitchell|ilia topuria": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "N8zmkHN75ls",
     "language": "ru",
@@ -1082,6 +1522,10 @@
   ],
   "ufc-282|chris curtis|joaquin buckley": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "uEEdITssFXs",
     "language": "es",
@@ -1091,6 +1535,10 @@
   ],
   "ufc-282|darren till|dricus du plessis": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "f33qcBlb68M",
     "language": "es",
@@ -1098,6 +1546,10 @@
     "title": "#UFC290 Pelea Gratis: DuPlessis vs Till"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "hczfuFoRazA",
     "language": "ru",
@@ -1105,6 +1557,10 @@
     "title": "Дрикус Дю Плесси vs Даррен Тилл: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "5Jy-khrAUWQ",
     "language": "es",
@@ -1112,6 +1568,10 @@
     "title": "#UFC297 Pelea Gratis: Du Plessis vs Till"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "6axGAzvP-UE",
     "language": "es",
@@ -1121,6 +1581,10 @@
   ],
   "ufc-283|brandon moreno|deiveson figueiredo": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "GPrzwbgg8yU",
     "language": "es",
@@ -1128,6 +1592,10 @@
     "title": "#UFC290 Pelea Gratis: Moreno vs Figueiredo 4"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Tp9RfcIxcZk",
     "language": "es",
@@ -1137,6 +1605,10 @@
   ],
   "ufc-283|gilbert burns|neil magny": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "hk2BNAZriKI",
     "language": "ru",
@@ -1146,6 +1618,10 @@
   ],
   "ufc-283|johnny walker|paul craig": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "s4B6eBBmYXc",
     "language": "es",
@@ -1155,6 +1631,10 @@
   ],
   "ufc-284|alexander volkanovski|islam makhachev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "h9oj6HEdZSI",
     "language": "ru",
@@ -1162,6 +1642,10 @@
     "title": "Ислам Махачев vs Александр Волкановски: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "xJFbXIGMKws",
     "language": "ru",
@@ -1178,6 +1662,10 @@
   ],
   "ufc-284|josh emmett|yair rodriguez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "AOT4pqtAnrM",
     "language": "es",
@@ -1185,6 +1673,10 @@
     "title": "#UFC290 Pelea Gratis: Rodriguez vs Emmett"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "26waTMKV1PA",
     "language": "ru",
@@ -1194,6 +1686,10 @@
   ],
   "ufc-285|alexa grasso|valentina shevchenko": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "9X6ZJnLCr1c",
     "language": "es",
@@ -1201,6 +1697,10 @@
     "title": "#NocheUFC Pelea Gratis: Grasso vs Shevchenko 1"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "gYkuU7o8OX0",
     "language": "es",
@@ -1208,6 +1708,10 @@
     "title": "#NocheUFC Pelea Gratis: Shevchenko vs. Grasso 1"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "P0U_W35_cJw",
     "language": "es",
@@ -1217,6 +1721,10 @@
   ],
   "ufc-285|ciryl gane|jon jones": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "M4DE1TRJvns",
     "language": "es",
@@ -1226,6 +1734,10 @@
   ],
   "ufc-285|esteban ribovics|loik radzhabov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "fo74Trl91u8",
     "language": "ru",
@@ -1235,6 +1747,9 @@
   ],
   "ufc-285|ian machado garry|song kenan": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "gSSCBR6tHzQ",
     "language": "pt",
@@ -1244,6 +1759,10 @@
   ],
   "ufc-286|juliana miller|veronica hardy": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "tYli6SdxsGE",
     "language": "es",
@@ -1253,6 +1772,10 @@
   ],
   "ufc-286|justin gaethje|rafael fiziev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "OUlrjl-7QYU",
     "language": "es",
@@ -1262,6 +1785,10 @@
   ],
   "ufc-286|marvin vettori|roman dolidze": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "pdkfQ9QY-nY",
     "language": "es",
@@ -1271,6 +1798,10 @@
   ],
   "ufc-287|adrian yanez|rob font": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "J09eYMZyofE",
     "language": "ru",
@@ -1280,6 +1811,10 @@
   ],
   "ufc-287|alex pereira|israel adesanya": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "IVXgOlEOF-Q",
     "language": "ru",
@@ -1287,6 +1822,10 @@
     "title": "Исраэль Адесанья vs Алекс Перейра 2: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "vx3vs0p6TEs",
     "language": "en",
@@ -1294,6 +1833,10 @@
     "title": "Israel Adesanya vs Alex Pereira 2 | FULL FIGHT"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "dNFrMIFdI-0",
     "language": "es",
@@ -1301,6 +1844,9 @@
     "title": "#UFCSeattle Pelea Gratis: Adesanya vs. Pereira 2"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "ksx3X9DXKBQ",
     "language": "pt",
@@ -1310,6 +1856,10 @@
   ],
   "ufc-288|aljamain sterling|henry cejudo": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ye2gmhJa0xc",
     "language": "es",
@@ -1319,6 +1869,10 @@
   ],
   "ufc-289|beneil dariush|charles oliveira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "qDSdudtsz1A",
     "language": "ru",
@@ -1326,6 +1880,10 @@
     "title": "Чарльз Оливейра vs Бенил Дариуш: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "PT"
+    ],
     "channel": "@UFCEspanol",
     "id": "97DLP-U1F0I",
     "language": "es",
@@ -1333,6 +1891,9 @@
     "title": "#UFCRio Pelea Gratis: Oliveira vs. Dariush"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "6sj04w2sgaw",
     "language": "pt",
@@ -1342,6 +1903,10 @@
   ],
   "ufc-290|alexander volkanovski|yair rodriguez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "OhB4IPuwdgQ",
     "language": "ru",
@@ -1349,6 +1914,10 @@
     "title": "Александр Волкановски vs Яир Родригез: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "FczWLCToWE0",
     "language": "es",
@@ -1358,6 +1927,10 @@
   ],
   "ufc-290|bo nickal|val woodburn": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "MlUYcuoYVQU",
     "language": "es",
@@ -1367,6 +1940,10 @@
   ],
   "ufc-290|dricus du plessis|robert whittaker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Ns8My2V_aiY",
     "language": "es",
@@ -1374,6 +1951,10 @@
     "title": "#UFC297 Pelea Gratis: Du Plessis vs Whittaker"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "0ZWqh8kTUwo",
     "language": "ru",
@@ -1381,6 +1962,10 @@
     "title": "Дрикус Дю Плесси vs Роберт Уиттакер: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "AU9_XdqjTkc",
     "language": "es",
@@ -1388,6 +1973,10 @@
     "title": "#UFC297 Pelea Gratis: Du Plessis vs Whittaker"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "cmbYT9MHDi0",
     "language": "es",
@@ -1397,6 +1986,9 @@
   ],
   "ufc-291|alex pereira|jan bachowicz": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "60VsRFZwRhk",
     "language": "pt",
@@ -1406,6 +1998,10 @@
   ],
   "ufc-291|derrick lewis|marcos rogerio de lima": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "xBmJxQ2RfPo",
     "language": "es",
@@ -1415,6 +2011,10 @@
   ],
   "ufc-291|dustin poirier|justin gaethje": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "2UhTcnCRueY",
     "language": "es",
@@ -1424,6 +2024,10 @@
   ],
   "ufc-291|king green|tony ferguson": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "NWdVy3k-SYE",
     "language": "es",
@@ -1440,6 +2044,10 @@
   ],
   "ufc-292|aljamain sterling|sean omalley": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "cWhYqYpcNKU",
     "language": "es",
@@ -1449,6 +2057,9 @@
   ],
   "ufc-292|ian machado garry|neil magny": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "fBtW4sTwOSY",
     "language": "pt",
@@ -1458,6 +2069,10 @@
   ],
   "ufc-293|carlos ulberg|da woon jung": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "OIi00xClU7Y",
     "language": "es",
@@ -1467,6 +2082,10 @@
   ],
   "ufc-293|israel adesanya|sean strickland": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "m3jNtOxIyDA",
     "language": "es",
@@ -1474,6 +2093,10 @@
     "title": "#UFC297 Pelea Gratis: Strickland vs Adesanya"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "o_7h3nXHAm8",
     "language": "ru",
@@ -1481,6 +2104,10 @@
     "title": "Шон Стриклэнд vs Исраэль Адесанья: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "EtBzF4qSrnc",
     "language": "es",
@@ -1488,6 +2115,10 @@
     "title": "#UFC297 Pelea Gratis: Strickland vs Adesanya"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "1fKG01EWvM4",
     "language": "es",
@@ -1495,6 +2126,10 @@
     "title": "#UFC302 Pelea Gratis: Strickland vs. Adesanya"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "yOuTpiocY3w",
     "language": "en",
@@ -1502,6 +2137,10 @@
     "title": "Sean Strickland vs Israel Adesanya | FULL FIGHT | UFC Houston"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "VhuOa60BVy0",
     "language": "ru",
@@ -1511,6 +2150,10 @@
   ],
   "ufc-294|johnny walker|magomed ankalaev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "8Wor_RT4Q8E",
     "language": "es",
@@ -1520,6 +2163,10 @@
   ],
   "ufc-294|kamaru usman|khamzat chimaev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "4wfriSQAmaA",
     "language": "ru",
@@ -1534,6 +2181,10 @@
     "title": "Khamzat Chimaev vs Kamaru Usman | FULL FIGHT | UFC 294"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "MnkKt_82g_c",
     "language": "ru",
@@ -1543,6 +2194,9 @@
   ],
   "ufc-295|alex pereira|jiri prochazka": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "SCaukDCCe9M",
     "language": "pt",
@@ -1552,6 +2206,10 @@
   ],
   "ufc-295|benoit saint denis|matt frevola": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "rB5YKooYA1U",
     "language": "ru",
@@ -1559,6 +2217,10 @@
     "title": "Бенуа Сэн-Дени vs Мэтт Фревола: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "XvUaIhHnwHM",
     "language": "es",
@@ -1568,6 +2230,10 @@
   ],
   "ufc-295|diego lopes|pat sabatini": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "5eA7xNFwdMQ",
     "language": "es",
@@ -1575,6 +2241,9 @@
     "title": "#UFC300 Pelea Gratis: Diego Lopes vs Pat Sabatini"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "ya3SsomciM0",
     "language": "pt",
@@ -1584,6 +2253,10 @@
   ],
   "ufc-296|bryce mitchell|josh emmett": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "p3mu3jNGxJg",
     "language": "es",
@@ -1593,6 +2266,10 @@
   ],
   "ufc-296|colby covington|leon edwards": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "PITOhb1HKQo",
     "language": "es",
@@ -1602,6 +2279,10 @@
   ],
   "ufc-297|arnold allen|movsar evloev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "A5IpkoL0JCQ",
     "language": "ru",
@@ -1611,6 +2292,10 @@
   ],
   "ufc-297|dricus du plessis|sean strickland": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "RCw6lEJVsss",
     "language": "es",
@@ -1618,6 +2303,10 @@
     "title": "#UFC305 Pelea Gratis: Du Plessis vs. Strickland"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "z3UZULOBAEw",
     "language": "es",
@@ -1627,6 +2316,10 @@
   ],
   "ufc-297|mayra bueno silva|raquel pennington": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "CYiyIWA4gJs",
     "language": "es",
@@ -1636,6 +2329,10 @@
   ],
   "ufc-297|mike malott|neil magny": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "vu8V3yJ5X-w",
     "language": "es",
@@ -1645,6 +2342,10 @@
   ],
   "ufc-298|alexander volkanovski|ilia topuria": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "qwXLe2R_GZc",
     "language": "es",
@@ -1654,6 +2355,9 @@
   ],
   "ufc-298|geoff neal|ian machado garry": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "w3yQIWDoBpc",
     "language": "pt",
@@ -1663,6 +2367,10 @@
   ],
   "ufc-298|henry cejudo|merab dvalishvili": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "g9jbSZ2MssY",
     "language": "es",
@@ -1670,6 +2378,10 @@
     "title": "#NocheUFC Pelea Gratis: Dvalishvili vs. Cejudo"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "pYQUXExi7UA",
     "language": "es",
@@ -1679,6 +2391,10 @@
   ],
   "ufc-299|benoit saint denis|dustin poirier": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "G4HksWLfGhE",
     "language": "es",
@@ -1686,6 +2402,10 @@
     "title": "#UFC302 Pelea Gratis: Poirier vs. Saint Denis"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "uBqnkknefN4",
     "language": "en",
@@ -1695,6 +2415,10 @@
   ],
   "ufc-299|josh parisian|robelis despaigne": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "gt5n1wHnDXA",
     "language": "es",
@@ -1704,6 +2428,10 @@
   ],
   "ufc-299|katlyn cerminara|maycee barber": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "BpR7jGCuuUk",
     "language": "es",
@@ -1713,6 +2441,10 @@
   ],
   "ufc-299|kevin holland|michael venom page": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "XCHthhECt0k",
     "language": "es",
@@ -1722,6 +2454,10 @@
   ],
   "ufc-299|marlon vera|sean omalley": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "bzepkQN58gE",
     "language": "en",
@@ -1729,6 +2465,10 @@
     "title": "Sean O'Malley vs Marlon 'Chito' Vera | FULL FIGHT | UFC 316"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "OY_ISlQoCvI",
     "language": "en",
@@ -1736,6 +2476,10 @@
     "title": "Sean O'Malley vs Marlon Vera 2 | FULL FIGHT | UFC 324"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "jNHnqbyZtF0",
     "language": "es",
@@ -1745,6 +2489,10 @@
   ],
   "ufc-299|petr yan|song yadong": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "F_9SK-vWOSc",
     "language": "ru",
@@ -1752,6 +2500,10 @@
     "title": "Петр Ян vs Сонг Ядонг | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "pu03D8xpv2M",
     "language": "ru",
@@ -1761,6 +2513,10 @@
   ],
   "ufc-300|alex pereira|jamahal hill": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "wCABa5gnr6U",
     "language": "es",
@@ -1768,6 +2524,9 @@
     "title": "#UFC320 Pelea Gratis: Pereira vs. Hill"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "osP6Muyl2qk",
     "language": "pt",
@@ -1777,6 +2536,52 @@
   ],
   "ufc-300|arman tsarukyan|charles oliveira": [
    {
+    "blocked": [
+     "AR",
+     "AU",
+     "BL",
+     "BO",
+     "BR",
+     "BY",
+     "BZ",
+     "CA",
+     "CL",
+     "CO",
+     "CR",
+     "CU",
+     "DO",
+     "EC",
+     "FR",
+     "GB",
+     "GF",
+     "GP",
+     "GT",
+     "GY",
+     "HN",
+     "HT",
+     "HU",
+     "IS",
+     "LI",
+     "LT",
+     "LU",
+     "LV",
+     "MF",
+     "MK",
+     "MQ",
+     "MX",
+     "NI",
+     "NZ",
+     "PA",
+     "PE",
+     "PR",
+     "PY",
+     "RS",
+     "SR",
+     "SV",
+     "US",
+     "UY",
+     "VE"
+    ],
     "channel": "@UFCEurasia",
     "id": "EBbKU3F7SoA",
     "language": "ru",
@@ -1784,6 +2589,10 @@
     "title": "Арман Царукян vs Чарльз Оливейра | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "9q2pcPN_QcM",
     "language": "es",
@@ -1791,6 +2600,10 @@
     "title": "#UFC311 Pelea Completa: Arman Tsarukyan vs. Charles Oliveira"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "cdwtnmEP7OI",
     "language": "en",
@@ -1798,6 +2611,10 @@
     "title": "Arman Tsarukyan vs Charles Oliveira | FULL FIGHT | UFC Qatar"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Eah5sQUvs68",
     "language": "es",
@@ -1807,6 +2624,9 @@
   ],
   "ufc-300|diego lopes|sodiq yusuff": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "K5J9l43AKZ4",
     "language": "pt",
@@ -1816,6 +2636,10 @@
   ],
   "ufc-300|jalin turner|renato moicano": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "gF2Zktd4Sio",
     "language": "es",
@@ -1825,6 +2649,10 @@
   ],
   "ufc-300|justin gaethje|max holloway": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "DdgEbBpPD_4",
     "language": "es",
@@ -1834,6 +2662,10 @@
   ],
   "ufc-301|alessandro costa|kevin borjas": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "4Uy47p5lj8Y",
     "language": "es",
@@ -1843,6 +2675,10 @@
   ],
   "ufc-301|alexandre pantoja|steve erceg": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "jcQd9h2Mikg",
     "language": "es",
@@ -1852,6 +2688,10 @@
   ],
   "ufc-301|anthony smith|vitor petrino": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "AicGLLXK7so",
     "language": "es",
@@ -1861,6 +2701,10 @@
   ],
   "ufc-301|caio borralho|paul craig": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "6w7PBewENZs",
     "language": "es",
@@ -1868,6 +2712,10 @@
     "title": "Pelea Completa: Borralho vs Craig"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "B12Pq1lYc44",
     "language": "es",
@@ -1877,6 +2725,10 @@
   ],
   "ufc-301|ihor potieria|michel pereira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "aKV3QgskAjI",
     "language": "es",
@@ -1886,6 +2738,10 @@
   ],
   "ufc-302|dustin poirier|islam makhachev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "0Hv1ID74ynU",
     "language": "es",
@@ -1895,6 +2751,10 @@
   ],
   "ufc-302|paulo costa|sean strickland": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "o2dGZdAkcYc",
     "language": "es",
@@ -1904,6 +2764,10 @@
   ],
   "ufc-303|alex pereira|jiri prochazka": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "OcKAVfSnkzM",
     "language": "ru",
@@ -1911,6 +2775,10 @@
     "title": "Алекс Перейра vs Иржи Прохазка 2 | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "aW8lSafHAYQ",
     "language": "en",
@@ -1918,6 +2786,9 @@
     "title": "Alex Pereira vs Jiří Procházka 2 | FULL FIGHT | UFC Freedom 250"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "LZlg2Oc3ODU",
     "language": "pt",
@@ -1927,6 +2798,9 @@
   ],
   "ufc-303|dan ige|diego lopes": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "d1uWHH_Lxzs",
     "language": "pt",
@@ -1936,6 +2810,9 @@
   ],
   "ufc-303|ian machado garry|michael venom page": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "3ksGy9MUsQU",
     "language": "pt",
@@ -1945,6 +2822,10 @@
   ],
   "ufc-304|belal muhammad|leon edwards": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "3eGSoCvMJWE",
     "language": "es",
@@ -1954,6 +2835,10 @@
   ],
   "ufc-304|curtis blaydes|tom aspinall": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "tKLJ42w0fUM",
     "language": "en",
@@ -1961,6 +2846,10 @@
     "title": "Tom Aspinall vs Curtis Blaydes 2 | FULL FIGHT | UFC 321"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "wBDfCQ3ime8",
     "language": "es",
@@ -1968,6 +2857,10 @@
     "title": "#UFC32 Pelea Gratis: Aspinall vs Blaydes 2"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Qu11X9lvVyo",
     "language": "es",
@@ -1977,6 +2870,10 @@
   ],
   "ufc-305|carlos prates|li jingliang": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "xgQ-VaxVjB8",
     "language": "es",
@@ -1986,6 +2883,10 @@
   ],
   "ufc-305|dan hooker|mateusz gamrot": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "5f0IcEH5Wt4",
     "language": "es",
@@ -1995,6 +2896,10 @@
   ],
   "ufc-305|dricus du plessis|israel adesanya": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "clIOR9_gu4g",
     "language": "en",
@@ -2002,6 +2907,10 @@
     "title": "Dricus Du Plessis vs Israel Adesanya | FULL FIGHT | UFC 319"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "jLTuhXQRMSg",
     "language": "es",
@@ -2009,6 +2918,10 @@
     "title": "#UFC319 Pelea Gratis:  Du Plessis vs Adesanya"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ApiGQkDHXPs",
     "language": "es",
@@ -2016,6 +2929,10 @@
     "title": "#UFC319 Pelea Completa: Plessis vs Adesanya"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "iJE9otJOQMM",
     "language": "en",
@@ -2023,6 +2940,10 @@
     "title": "Dricus Du Plessis vs Israel Adesanya | FULL FIGHT | UFC Oklahoma City"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "DHuCtbJcjHw",
     "language": "es",
@@ -2032,6 +2953,10 @@
   ],
   "ufc-305|kai kara france|steve erceg": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "8sXMxUtUIvM",
     "language": "es",
@@ -2041,6 +2966,10 @@
   ],
   "ufc-306|brian ortega|diego lopes": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "541ZCPdSdIU",
     "language": "es",
@@ -2048,6 +2977,9 @@
     "title": "#NocheUFC Pelea Gratis: Lopes vs Ortega"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "jdompGViBpg",
     "language": "pt",
@@ -2057,6 +2989,10 @@
   ],
   "ufc-306|ignacio bahamondes|manuel torres": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "eFqHxxFZFd0",
     "language": "es",
@@ -2066,6 +3002,10 @@
   ],
   "ufc-306|merab dvalishvili|sean omalley": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "_gZBmlmIl1s",
     "language": "es",
@@ -2073,6 +3013,10 @@
     "title": "#UFC311 Pelea Completa:  Merab Dvalishvili VS. Sean O’Malley"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "_wXXGezcmWo",
     "language": "es",
@@ -2082,6 +3026,10 @@
   ],
   "ufc-307|alex pereira|khalil rountree jr": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "6wU4grLracM",
     "language": "es",
@@ -2089,6 +3037,9 @@
     "title": "Pelea Completa: Alex Pereira vs. Khalil Rountree"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "OwiKsrR_vqc",
     "language": "pt",
@@ -2105,6 +3056,10 @@
   ],
   "ufc-307|joaquin buckley|stephen thompson": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "j6-DqJfHl_Y",
     "language": "es",
@@ -2114,6 +3069,10 @@
   ],
   "ufc-307|kevin holland|roman dolidze": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "iCupPKjpAqM",
     "language": "es",
@@ -2123,6 +3082,10 @@
   ],
   "ufc-308|armen petrosyan|shara magomedov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "m8Lngrf6ijQ",
     "language": "en",
@@ -2132,6 +3095,10 @@
   ],
   "ufc-308|ilia topuria|max holloway": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "V5GgsqA_uv0",
     "language": "en",
@@ -2139,6 +3106,10 @@
     "title": "Ilia Topuria vs Max Holloway | FULL FIGHT | UFC 317"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "JcALYkho0lA",
     "language": "es",
@@ -2155,6 +3126,10 @@
   ],
   "ufc-308|khamzat chimaev|robert whittaker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "DlAuBhsCHyI",
     "language": "en",
@@ -2162,6 +3137,10 @@
     "title": "Khamzat Chimaev vs Robert Whittaker | FULL FIGHT | UFC 319"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "yDRQ5MtX5y8",
     "language": "es",
@@ -2169,6 +3148,10 @@
     "title": "#UFC319 Pelea Gratis: Chimaev vs. Whittaker"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "YZm8pRVtNP4",
     "language": "ru",
@@ -2178,6 +3161,10 @@
   ],
   "ufc-308|mateusz rebecki|myktybek orolbai": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "hUsjJmGIcU8",
     "language": "ru",
@@ -2187,6 +3174,10 @@
   ],
   "ufc-309|bo nickal|paul craig": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "qLy9Sih7Bks",
     "language": "es",
@@ -2196,6 +3187,9 @@
   ],
   "ufc-309|charles oliveira|michael chandler": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "Z8DsbWrGvLU",
     "language": "pt",
@@ -2205,6 +3199,10 @@
   ],
   "ufc-309|james llontop|mauricio ruffy": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "MQuOPvrLSkg",
     "language": "ru",
@@ -2223,6 +3221,10 @@
   ],
   "ufc-309|jonathan martinez|marcus mcghee": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "OlBqI66U1cQ",
     "language": "es",
@@ -2232,6 +3234,10 @@
   ],
   "ufc-310|alexander volkov|ciryl gane": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Icl8pAvfpgM",
     "language": "es",
@@ -2241,6 +3247,10 @@
   ],
   "ufc-310|alexandre pantoja|kai asakura": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "hdUvYM7B5hU",
     "language": "es",
@@ -2248,6 +3258,10 @@
     "title": "#UFC317 Pelea Gratis: Pantoja vs. Asakura"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "SYBhYG1ncwc",
     "language": "en",
@@ -2255,6 +3269,10 @@
     "title": "Alexandre Pantoja vs Kai Asakura | FULL FIGHT | UFC 317"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "H3DtCTuAnyY",
     "language": "en",
@@ -2264,6 +3282,10 @@
   ],
   "ufc-310|aljamain sterling|movsar evloev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "HHfwEbFM5m4",
     "language": "ru",
@@ -2271,6 +3293,10 @@
     "title": "Мовсар Евлоев vs Алджамейн Стерлинг | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "SjRGrNZSvy4",
     "language": "en",
@@ -2280,6 +3306,9 @@
   ],
   "ufc-311|islam makhachev|renato moicano": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "ixggzJf6l2c",
     "kind": "summary",
@@ -2288,6 +3317,10 @@
     "title": "MAKHACHEV VS MOICANO: EL Nº1 MANTIENE EL TÍTULO CON UNA SUMISIÓN | RESUMEN, HIGHLIGHTS, UFC 311"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "zai3e0M6DZ8",
     "language": "en",
@@ -2295,6 +3328,10 @@
     "title": "Islam Makhachev vs Renato Moicano | FULL FIGHT | VeChain UFC 322"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "UArGWcZFNls",
     "language": "ru",
@@ -2302,6 +3339,10 @@
     "title": "Ислам Махачев vs Ренато Мойкано | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "vF9i3Q4jPus",
     "language": "es",
@@ -2311,6 +3352,10 @@
   ],
   "ufc-311|merab dvalishvili|umar nurmagomedov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "VazxJSDXUs4",
     "language": "es",
@@ -2318,6 +3363,10 @@
     "title": "Pelea Completa: Dvalishvili vs Nurmagomedov"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "t5UE_2ztpo8",
     "language": "ru",
@@ -2327,6 +3376,9 @@
   ],
   "ufc-312|gabriel santos|jack jenkins": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "jcueRwv0xOM",
     "language": "pt",
@@ -2336,6 +3388,10 @@
   ],
   "ufc-312|tatiana suarez|zhang weili": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "zL3T_s8JG2w",
     "language": "es",
@@ -2345,6 +3401,10 @@
   ],
   "ufc-313|alex pereira|magomed ankalaev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "6qvc5qhN8Yo",
     "language": "en",
@@ -2352,6 +3412,10 @@
     "title": "Magomed Ankalaev vs Alex Pereira 1 | FULL FIGHT | UFC 320"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "rNHoecPj7KQ",
     "language": "ru",
@@ -2359,6 +3423,10 @@
     "title": "Магомед Анкалаев vs Алекс Перейра | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "dj0r8DKjJtE",
     "language": "en",
@@ -2366,6 +3434,10 @@
     "title": "Magomed Ankalaev vs Alex Pereira | FULL FIGHT | UFC Abu Dhabi"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "g528rgiXojc",
     "language": "es",
@@ -2375,6 +3447,10 @@
   ],
   "ufc-313|ignacio bahamondes|jalin turner": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "tlYCMkpIzY8",
     "language": "es",
@@ -2384,6 +3460,10 @@
   ],
   "ufc-313|justin gaethje|rafael fiziev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "2LSLy-Pkh7Y",
     "language": "en",
@@ -2391,6 +3471,10 @@
     "title": "Justin Gaethje vs Rafael Fiziev 2 | FULL FIGHT | UFC 324"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "z54i10AaaWA",
     "language": "es",
@@ -2400,6 +3484,10 @@
   ],
   "ufc-313|king green|mauricio ruffy": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "uqH7Z9Me_-c",
     "language": "es",
@@ -2409,6 +3497,10 @@
   ],
   "ufc-314|alexander volkanovski|diego lopes": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "qe3n4Mx4RyQ",
     "language": "en",
@@ -2416,6 +3508,10 @@
     "title": "Alexander Volkanovski vs Diego Lopes 1 | FULL FIGHT | UFC 325"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "TOYh9P8YpNo",
     "language": "ru",
@@ -2425,6 +3521,10 @@
   ],
   "ufc-314|bryce mitchell|jean silva": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "3GC_g0E143s",
     "language": "es",
@@ -2441,6 +3541,10 @@
   ],
   "ufc-314|dan ige|sean woodson": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "XBTHbI5zRMM",
     "language": "es",
@@ -2450,6 +3554,9 @@
   ],
   "ufc-314|marco tulio|tresean gore": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "mEEBLCEYMK0",
     "language": "pt",
@@ -2459,6 +3566,9 @@
   ],
   "ufc-314|michael chandler|paddy pimblett": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "MbvQksMDtp0",
     "kind": "summary",
@@ -2467,6 +3577,10 @@
     "title": "Michael Chandler VS Paddy Pimblett | Pelea coestelar - RESULTADO y RESUMEN | UFC 314 MIAMI"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "PCJBnCVlLQ0",
     "language": "en",
@@ -2474,6 +3588,10 @@
     "title": "Paddy Pimblett vs Michael Chandler | FULL FIGHT | UFC 324"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "ADaQy-owkoE",
     "language": "ru",
@@ -2481,6 +3599,10 @@
     "title": "Пэдди Пимблетт vs Майкл Чендлер | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "CK93Pgxgztw",
     "language": "en",
@@ -2488,6 +3610,10 @@
     "title": "Paddy Pimblett vs Michael Chandler | FULL FIGHT | UFC 329"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Bi2FvBeHuSg",
     "language": "es",
@@ -2495,6 +3621,10 @@
     "title": "#UFC329 Pelea Gratis: Pimblett vs. Chandler"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "5xCjIqZnqzs",
     "language": "es",
@@ -2504,6 +3634,10 @@
   ],
   "ufc-314|virna jandiroba|yan xiaonan": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "BuHjzb6_fcI",
     "language": "es",
@@ -2513,6 +3647,9 @@
   ],
   "ufc-315|aiemann zahabi|jose aldo": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "gTIDjtO74-M",
     "kind": "summary",
@@ -2523,6 +3660,10 @@
   ],
   "ufc-315|belal muhammad|jack della maddalena": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "-iwVHlWoU_U",
     "language": "en",
@@ -2530,6 +3671,10 @@
     "title": "Jack Della Maddalena vs Belal Muhammad | FULL FIGHT | VeChain UFC 322"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "akB8ke5hcSg",
     "language": "ru",
@@ -2537,6 +3682,10 @@
     "title": "Джек Делла Маддалена vs Белал Мухаммад | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "PA4Eg8bsnmM",
     "language": "es",
@@ -2544,6 +3693,10 @@
     "title": "VeChain #UFC322 Pelea Gratis: Della Maddalena vs Muhammad"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "fkuuE0MDieU",
     "language": "es",
@@ -2553,6 +3706,10 @@
   ],
   "ufc-315|benoit saint denis|kyle prepolec": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "fHaWtV8LtLc",
     "language": "es",
@@ -2562,6 +3719,10 @@
   ],
   "ufc-315|manon fiorot|valentina shevchenko": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "lTjS3rTi1BU",
     "language": "es",
@@ -2578,6 +3739,10 @@
     "title": "Kayla Harrison vs Julianna Peña | FULL FIGHT | Polymarket UFC 334"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "rFKRhKvC-Uc",
     "language": "es",
@@ -2587,6 +3752,9 @@
   ],
   "ufc-316|mario bautista|patchy mix": [
    {
+    "blocked": [
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "diIqR5OGgtg",
     "language": "es",
@@ -2596,6 +3764,10 @@
   ],
   "ufc-316|merab dvalishvili|sean omalley": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "vmhY-qvIvvI",
     "language": "en",
@@ -2603,6 +3775,10 @@
     "title": "Merab Dvalishvili vs Sean O'Malley 2 | FULL FIGHT | UFC 333"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "DNqNz-WqITA",
     "language": "es",
@@ -2612,6 +3788,10 @@
   ],
   "ufc-317|alexandre pantoja|kai kara france": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ZhYwVW8-oiE",
     "language": "es",
@@ -2621,6 +3801,10 @@
   ],
   "ufc-317|beneil dariush|renato moicano": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "wqKDXVHkSvk",
     "language": "es",
@@ -2630,6 +3814,10 @@
   ],
   "ufc-317|brandon royval|joshua van": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "nwO2UPz7p28",
     "language": "en",
@@ -2639,6 +3827,10 @@
   ],
   "ufc-317|charles oliveira|ilia topuria": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "LGqwZJU8Qlo",
     "language": "ru",
@@ -2646,6 +3838,10 @@
     "title": "Илия Топурия vs Чарльз Оливейра | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "aPA6kHYSRrg",
     "language": "en",
@@ -2655,6 +3851,10 @@
   ],
   "ufc-317|hyder amil|jose miguel delgado": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "CXv0za9tuAA",
     "language": "en",
@@ -2664,6 +3864,10 @@
   ],
   "ufc-318|brendan allen|marvin vettori": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "YfUVfpEv1Dg",
     "language": "es",
@@ -2673,6 +3877,10 @@
   ],
   "ufc-318|dustin poirier|max holloway": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "-AgELEx_fRU",
     "language": "en",
@@ -2687,6 +3895,10 @@
     "title": "Max Holloway vs Dustin Poirier 3 | FULL FIGHT | UFC 329"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "LFMWLXqV9y0",
     "language": "es",
@@ -2696,6 +3908,10 @@
   ],
   "ufc-319|baisangur susurkaev|eric nolan": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "GpzMgeFTylo",
     "language": "ru",
@@ -2705,6 +3921,10 @@
   ],
   "ufc-319|carlos prates|geoff neal": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "CyFcUA5d27o",
     "language": "es",
@@ -2714,6 +3934,10 @@
   ],
   "ufc-319|dricus du plessis|khamzat chimaev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "_q_1h8n0a3Q",
     "language": "ru",
@@ -2721,6 +3945,10 @@
     "title": "Хамзат Чимаев vs Дрикус Дю Плесси | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "P1Yl0iKipxs",
     "language": "en",
@@ -2730,6 +3958,10 @@
   ],
   "ufc-320|abus magomedov|joe pyfer": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "dR5QC9X3M1w",
     "language": "es",
@@ -2739,6 +3971,9 @@
   ],
   "ufc-320|alex pereira|magomed ankalaev": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "wsXuinMHJXw",
     "kind": "summary",
@@ -2754,6 +3989,9 @@
     "title": "Alex Pereira vs Magomed Ankalaev 2 | FULL FIGHT | UFC Classics"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "s9_1NRKw4f0",
     "language": "pt",
@@ -2763,6 +4001,9 @@
   ],
   "ufc-320|cory sandhagen|merab dvalishvili": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "oGOqp9Me4Q0",
     "kind": "summary",
@@ -2771,6 +4012,10 @@
     "title": "IMPARABLE | MERAB DVALISHVILI VS CORY SANDHAGEN | COMBATE COESTELAR - UFC 320 | RESUMEN Y HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "gLURUwUq32U",
     "language": "ru",
@@ -2778,6 +4023,10 @@
     "title": "Мераб Двалишвили vs Кори Сэндхаген | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ybGY68BAZ0Q",
     "language": "es",
@@ -2787,6 +4036,10 @@
   ],
   "ufc-320|jiri prochazka|khalil rountree jr": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "jScZixsd_EA",
     "language": "en",
@@ -2794,6 +4047,10 @@
     "title": "Jiri Prochazka vs Khalil Rountree | FULL FIGHT | UFC 327"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "KiBdlvdQa0s",
     "language": "es",
@@ -2810,6 +4067,10 @@
   ],
   "ufc-321|mackenzie dern|virna jandiroba": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "DKmdkjrZT0g",
     "language": "en",
@@ -2817,6 +4078,10 @@
     "title": "Mackenzie Dern vs Virna Jandiroba | FULL FIGHT | UFC 330"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "shL7SIgFsv8",
     "language": "es",
@@ -2826,6 +4091,10 @@
   ],
   "ufc-321|mario bautista|umar nurmagomedov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "x1FyGIPtFIY",
     "language": "ru",
@@ -2833,6 +4102,10 @@
     "title": "Умар Нурмагомедов vs Марио Баутиста | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "03QWfcDvTrU",
     "language": "ru",
@@ -2842,6 +4115,10 @@
   ],
   "ufc-322|bo nickal|rodolfo vieira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "ZH3sb_--GHA",
     "language": "en",
@@ -2851,6 +4128,10 @@
   ],
   "ufc-322|carlos prates|leon edwards": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "4WBFVtE5E9E",
     "language": "es",
@@ -2858,6 +4139,10 @@
     "title": "#UFCPerth Pelea Gratis: Prates vs Edwards"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "N86epPb_HpA",
     "language": "en",
@@ -2867,6 +4152,10 @@
   ],
   "ufc-322|gerald meerschaert|kyle daukaus": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "5PoK1CsbnxQ",
     "language": "es",
@@ -2874,6 +4163,10 @@
     "title": "#UFCWhiteHouse Pelea Gratis: Daukaus vs. Meerschaert"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "W6Row8U6OzQ",
     "language": "en",
@@ -2883,6 +4176,9 @@
   ],
   "ufc-322|islam makhachev|jack della maddalena": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "vvxluy99FdY",
     "kind": "summary",
@@ -2891,6 +4187,10 @@
     "title": "ESPERA TOPURIA | DELLA MADDALENA VS MAKHACHEV | #UFC322 - RESUMEN"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "BX_ZZV6Mq9w",
     "language": "ru",
@@ -2898,6 +4198,10 @@
     "title": "Ислам Махачев vs Джек Делла Маддалена | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "gJUgS7TyNwk",
     "language": "en",
@@ -2905,6 +4209,10 @@
     "title": "Islam Makhachev vs Jack Della Maddalena | FULL FIGHT | UFC 330"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "j8khRRxACjk",
     "language": "es",
@@ -2914,6 +4222,9 @@
   ],
   "ufc-323|alexandre pantoja|joshua van": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "b4Kn5UHYk9c",
     "kind": "summary",
@@ -2924,6 +4235,10 @@
   ],
   "ufc-323|brandon moreno|tatsuro taira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "bmSxou1nzg0",
     "language": "en",
@@ -2931,6 +4246,10 @@
     "title": "Tatsuro Taira vs Brandon Moreno | FULL FIGHT | UFC 327"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "MA31jigTReo",
     "language": "en",
@@ -2940,6 +4259,10 @@
   ],
   "ufc-323|chris duncan|terrance mckinney": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "W-Bo-yiSUP8",
     "language": "es",
@@ -2949,6 +4272,10 @@
   ],
   "ufc-323|grant dawson|manuel torres": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "pYzslbGkLrs",
     "language": "es",
@@ -2958,6 +4285,10 @@
   ],
   "ufc-323|henry cejudo|payton talbott": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "a4Q81kbvOXk",
     "language": "en",
@@ -2965,6 +4296,10 @@
     "title": "Payton Talbott vs Henry Cejudo | FULL FIGHT | UFC 332"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "oN7C1COgpZ4",
     "language": "es",
@@ -2983,6 +4318,9 @@
   ],
   "ufc-323|mairon santos|muhammad naimov": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "xQmNtWH-5iE",
     "language": "pt",
@@ -2992,6 +4330,9 @@
   ],
   "ufc-323|merab dvalishvili|petr yan": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "mN0Yvgedw7I",
     "kind": "summary",
@@ -3000,6 +4341,10 @@
     "title": "VENDETTA Y SANGRÍA | MERAB DVALISHVILI VS PETR YAN 2 | UFC 323 | RESUMEN Y HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "HscShxH_JtI",
     "language": "ru",
@@ -3007,6 +4352,10 @@
     "title": "Петр Ян vs  Мераб Двалишвили 2 | Полный Бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "n-JSLfJq4q8",
     "language": "en",
@@ -3016,6 +4365,10 @@
   ],
   "ufc-324|arnold allen|jean silva": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "LmdnDSV66dE",
     "language": "en",
@@ -3025,6 +4378,10 @@
   ],
   "ufc-324|derrick lewis|waldo cortes acosta": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Q_ogeCc0AV4",
     "language": "es",
@@ -3039,6 +4396,10 @@
     "title": "Waldo Cortes Acosta vs Derrick Lewis | FULL FIGHT | UFC Vegas 124"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "8VGxGtn17eo",
     "language": "es",
@@ -3048,6 +4409,9 @@
   ],
   "ufc-324|justin gaethje|paddy pimblett": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "9WsQwrO2CgU",
     "kind": "summary",
@@ -3065,6 +4429,10 @@
   ],
   "ufc-324|natalia silva|rose namajunas": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "ZejN0UzIfKE",
     "language": "en",
@@ -3072,6 +4440,10 @@
     "title": "Natalia Silva vs Rose Namajunas | FULL FIGHT | UFC 332"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "J6wcSMO2nBM",
     "language": "es",
@@ -3081,6 +4453,9 @@
   ],
   "ufc-324|sean omalley|song yadong": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "usjW5jeDf4c",
     "kind": "summary",
@@ -3089,6 +4464,10 @@
     "title": "SEAN O'MALLEY VS SONG YADONG | COMBATE COESTELAR | UFC 324 - RESUMEN Y HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "oflDi1pCvyo",
     "language": "en",
@@ -3098,6 +4477,9 @@
   ],
   "ufc-325|alexander volkanovski|diego lopes": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "4Uu3afQ_its",
     "kind": "summary",
@@ -3106,6 +4488,10 @@
     "title": "ALEXANDER VOLKANOVSKI VS DIEGO LOPES | COMBATE ESTELAR | UFC 325 - RESUMEN Y HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "Wn6Q1xnIW0w",
     "language": "en",
@@ -3113,6 +4499,10 @@
     "title": "Alexander Volkanovski vs Diego Lopes 2 | FULL FIGHT | UFC 333"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "6C1y61YoDYg",
     "language": "es",
@@ -3122,6 +4512,9 @@
   ],
   "ufc-325|benoit saint denis|dan hooker": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "oe1G3I4hZLg",
     "kind": "summary",
@@ -3130,6 +4523,10 @@
     "title": "DAN HOOKER VS BENOIT SAINT DENIS | COMBATE COESTELAR | UFC 325 - RESUMEN Y HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "yaaHIM5e6CI",
     "language": "en",
@@ -3137,6 +4534,10 @@
     "title": "Benoit Saint-Denis vs Dan Hooker | FULL FIGHT | UFC 329"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "8TRq9S3WgQw",
     "language": "es",
@@ -3146,6 +4547,10 @@
   ],
   "ufc-325|mauricio ruffy|rafael fiziev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "vi60whbGWmM",
     "language": "en",
@@ -3155,6 +4560,10 @@
   ],
   "ufc-326|brunno ferreira|gregory rodrigues": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "wP3Xm2kYwjk",
     "language": "en",
@@ -3164,6 +4573,9 @@
   ],
   "ufc-326|caio borralho|reinier de ridder": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "XPKqaC1CDI4",
     "kind": "summary",
@@ -3174,6 +4586,9 @@
   ],
   "ufc-326|charles oliveira|max holloway": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "9rKI23oZNbY",
     "kind": "summary",
@@ -3191,6 +4606,9 @@
   ],
   "ufc-327|azamat murzakanov|paulo costa": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "UFramGFBFCM",
     "kind": "summary",
@@ -3201,6 +4619,9 @@
   ],
   "ufc-327|carlos ulberg|jiri prochazka": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "DZXrtUAl3UY",
     "kind": "summary",
@@ -3211,6 +4632,10 @@
   ],
   "ufc-327|curtis blaydes|josh hokit": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "GpAkHnZcUh4",
     "language": "es",
@@ -3218,6 +4643,10 @@
     "title": "#UFCWhiteHouse Pelea Gratis: Hokit vs Blaydes"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "-QANVeelqyc",
     "language": "en",
@@ -3227,6 +4656,10 @@
   ],
   "ufc-327|esteban ribovics|mateusz gamrot": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "1UvtIoOk6N8",
     "language": "en",
@@ -3234,6 +4667,10 @@
     "title": "Mateusz Gamrot vs Esteban Ribovics | FULL FIGHT | UFC Vegas 120"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "vIy-dU-sfzg",
     "language": "es",
@@ -3243,6 +4680,9 @@
   ],
   "ufc-328|joel alvarez|yaroslav amosov": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "Y7tdOpOE1fo",
     "kind": "summary",
@@ -3253,6 +4693,9 @@
   ],
   "ufc-328|joshua van|tatsuro taira": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "rkgKVuo_xco",
     "kind": "summary",
@@ -3263,6 +4706,9 @@
   ],
   "ufc-328|khamzat chimaev|sean strickland": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "wlSIskN4vW4",
     "kind": "summary",
@@ -3273,6 +4719,10 @@
   ],
   "ufc-329|alessandro costa|cody durden": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "iF3vHc18Gxw",
     "language": "es",
@@ -3282,6 +4732,9 @@
   ],
   "ufc-329|benoit saint denis|paddy pimblett": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "0WQkuqAmfyg",
     "kind": "summary",
@@ -3292,6 +4745,9 @@
   ],
   "ufc-329|conor mcgregor|max holloway": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "wtw0DDftAz8",
     "kind": "summary",
@@ -3309,6 +4765,10 @@
     "title": "King Green vs Terrance McKinney | Full Fight"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "bYYj157QNzw",
     "language": "es",
@@ -3318,6 +4778,10 @@
   ],
   "ufc-329|tracy cortez|wang cong": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "A09GMoVm9S8",
     "language": "en",
@@ -3325,6 +4789,10 @@
     "title": "Wang Cong vs Tracy Cortez | FULL FIGHT | UFC 332"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "uWb-itiDKCY",
     "language": "es",
@@ -3334,6 +4802,9 @@
   ],
   "ufc-330|chidi njokuani|joel alvarez": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "jWCkNJmLNZQ",
     "kind": "summary",
@@ -3344,6 +4815,9 @@
   ],
   "ufc-330|gillian robertson|mackenzie dern": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "XzDuqFKSD6M",
     "kind": "summary",
@@ -3354,6 +4828,9 @@
   ],
   "ufc-330|ian machado garry|islam makhachev": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "hxGAjUwRYEY",
     "kind": "summary",
@@ -3364,6 +4841,9 @@
   ],
   "ufc-331|alexandre pantoja|joshua van": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "_C7Kb9HEHao",
     "kind": "summary",
@@ -3374,6 +4854,9 @@
   ],
   "ufc-331|arman tsarukyan|mauricio ruffy": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "HMQieMczdJU",
     "kind": "summary",
@@ -3384,6 +4867,9 @@
   ],
   "ufc-332|deiveson figueiredo|payton talbott": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "3cUC0xz_xSQ",
     "kind": "summary",
@@ -3401,6 +4887,10 @@
     "title": "Johnny Walker vs Mick Parkin | FULL FIGHT | UFC Vegas 124"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "gjk_q8eU7F8",
     "language": "es",
@@ -3410,6 +4900,9 @@
   ],
   "ufc-332|natalia silva|wang cong": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "iOdHmfkiE4c",
     "kind": "summary",
@@ -3420,6 +4913,9 @@
   ],
   "ufc-333|alexander volkanovski|movsar evloev": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "Jgt1YreoikE",
     "kind": "summary",
@@ -3430,6 +4926,9 @@
   ],
   "ufc-333|merab dvalishvili|petr yan": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "J0tZ58Y9iIs",
     "kind": "summary",
@@ -3440,6 +4939,9 @@
   ],
   "ufc-334|amanda nunes|kayla harrison": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "oHp6uPmOQMk",
     "kind": "summary",
@@ -3450,6 +4952,9 @@
   ],
   "ufc-334|ciryl gane|josh hokit": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "5VVZwLz8zXQ",
     "kind": "summary",
@@ -3460,6 +4965,10 @@
   ],
   "ufc-australia-2018|junior dos santos|tai tuivasa": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "YehHNTdlDvU",
     "language": "ru",
@@ -3469,6 +4978,10 @@
   ],
   "ufc-china-2018|curtis blaydes|francis ngannou": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "NR3SEWZ481E",
     "language": "en",
@@ -3478,6 +4991,9 @@
   ],
   "ufc-fight-night-april-04-2026|chris duncan|renato moicano": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "mkTg2Cc21RM",
     "kind": "summary",
@@ -3486,6 +5002,10 @@
     "title": "RESURGIR Y FRENAZO: RENATO MOICANO VS CHRIS DUNCAN | RESUMEN Y HIGHLIGHTS ESPAÑOL | UFC VEGAS 115"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "-BmqMDT3ERE",
     "language": "en",
@@ -3493,6 +5013,10 @@
     "title": "Renato Moicano vs Chris Duncan | FULL FIGHT | UFC Vegas 123"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "d-F2CnDPNwQ",
     "language": "es",
@@ -3502,6 +5026,10 @@
   ],
   "ufc-fight-night-april-04-2026|manolo zecchini|tommy mcmillen": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "-41lOqmirMA",
     "language": "es",
@@ -3511,6 +5039,9 @@
   ],
   "ufc-fight-night-april-04-2026|tabatha ricci|virna jandiroba": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "ecRnuvPSLT8",
     "kind": "summary",
@@ -3521,6 +5052,9 @@
   ],
   "ufc-fight-night-april-05-2025|josh emmett|lerone murphy": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "nt2793zCZzQ",
     "kind": "summary",
@@ -3529,6 +5063,10 @@
     "title": "JOSH EMMETT VS LERONE MURPHY | RESUMEN Y RESULTADO DEL COMBATE ESTELAR | UFC VEGAS 105"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "RURlgnqs4As",
     "language": "es",
@@ -3538,6 +5076,10 @@
   ],
   "ufc-fight-night-april-06-2024|brendan allen|chris curtis": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "zi37lPFDAoo",
     "language": "es",
@@ -3556,6 +5098,10 @@
   ],
   "ufc-fight-night-april-15-2023|billy quarantillo|edson barboza": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "l9SUQY6Z19s",
     "language": "es",
@@ -3565,6 +5111,9 @@
   ],
   "ufc-fight-night-april-18-2026|charles jourdain|kyler phillips": [
    {
+    "blocked": [
+     "NZ"
+    ],
     "channel": "@EurosportEspaña",
     "id": "L50Otq8x0AM",
     "kind": "summary",
@@ -3575,6 +5124,9 @@
   ],
   "ufc-fight-night-april-18-2026|gilbert burns|mike malott": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "80AVtlDzcaE",
     "kind": "summary",
@@ -3583,6 +5135,10 @@
     "title": "GILBERT BURNS VS MIKE MALOTT | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS | UFC WINNIPEG"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "jqctRYEnPAk",
     "language": "en",
@@ -3592,6 +5148,10 @@
   ],
   "ufc-fight-night-april-20-2019|arman tsarukyan|islam makhachev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "S16PxVgBoio",
     "language": "es",
@@ -3599,6 +5159,10 @@
     "title": "#UFC311 Pelea Completa: Islam Makhachev vs. Arman Tsarukyan 1"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "MA5jyiEBxww",
     "language": "ru",
@@ -3615,6 +5179,10 @@
   ],
   "ufc-fight-night-april-25-2026|alexander hernandez|rafa garcia": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "n3TSfUrKZ0E",
     "language": "es",
@@ -3624,6 +5192,9 @@
   ],
   "ufc-fight-night-april-25-2026|aljamain sterling|youssef zalal": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "F6JQ8-2NSU8",
     "kind": "summary",
@@ -3634,6 +5205,10 @@
   ],
   "ufc-fight-night-april-26-2025|anthony smith|zhang mingyang": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "cMTcU2gmOHw",
     "language": "es",
@@ -3643,6 +5218,10 @@
   ],
   "ufc-fight-night-april-26-2025|carlos prates|ian machado garry": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "QW8hfJlji7U",
     "language": "es",
@@ -3650,6 +5229,10 @@
     "title": "#UFCQatar Pelea Gratis Machado Garry vs Prates"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "yruaaEGyxdg",
     "language": "en",
@@ -3657,6 +5240,9 @@
     "title": "Ian Machado Garry vs Carlos Prates | FULL FIGHT"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "nZzd7FvvDCs",
     "language": "pt",
@@ -3666,6 +5252,10 @@
   ],
   "ufc-fight-night-april-26-2025|david onama|giga chikadze": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "QeB7zCB0Ems",
     "language": "es",
@@ -3675,6 +5265,10 @@
   ],
   "ufc-fight-night-april-27-2024|alex perez|matheus nicolau": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "FKbexRkekRw",
     "language": "es",
@@ -3684,6 +5278,10 @@
   ],
   "ufc-fight-night-april-27-2024|austen lane|jhonata diniz": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Xevml1ZikYY",
     "language": "es",
@@ -3693,6 +5291,10 @@
   ],
   "ufc-fight-night-april-29-2023|ricky simon|song yadong": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "VOX6QoHpjug",
     "language": "es",
@@ -3709,6 +5311,9 @@
   ],
   "ufc-fight-night-august-01-2026|daniel rodriguez|uros medic": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "9u7N1x9k1ps",
     "kind": "summary",
@@ -3719,6 +5324,9 @@
   ],
   "ufc-fight-night-august-01-2026|jan bachowicz|navajo stirling": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "ztkWOjDkhuU",
     "kind": "summary",
@@ -3736,6 +5344,10 @@
   ],
   "ufc-fight-night-august-02-2025|danny silva|kevin vallejos": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Ra-fvI3Ru1A",
     "language": "es",
@@ -3745,6 +5357,10 @@
   ],
   "ufc-fight-night-august-02-2025|elves brener|esteban ribovics": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "QuF1rwq1jy8",
     "language": "es",
@@ -3761,6 +5377,10 @@
   ],
   "ufc-fight-night-august-03-2019|colby covington|robbie lawler": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "B59kaP3du6A",
     "language": "es",
@@ -3770,6 +5390,52 @@
   ],
   "ufc-fight-night-august-03-2024|cory sandhagen|umar nurmagomedov": [
    {
+    "blocked": [
+     "AR",
+     "AU",
+     "BL",
+     "BO",
+     "BR",
+     "BY",
+     "BZ",
+     "CA",
+     "CL",
+     "CO",
+     "CR",
+     "CU",
+     "DO",
+     "EC",
+     "FR",
+     "GB",
+     "GF",
+     "GP",
+     "GT",
+     "GY",
+     "HN",
+     "HT",
+     "HU",
+     "IS",
+     "LI",
+     "LT",
+     "LU",
+     "LV",
+     "MF",
+     "MK",
+     "MQ",
+     "MX",
+     "NI",
+     "NZ",
+     "PA",
+     "PE",
+     "PR",
+     "PY",
+     "RS",
+     "SR",
+     "SV",
+     "US",
+     "UY",
+     "VE"
+    ],
     "channel": "@UFCEurasia",
     "id": "GOmQsCGR71g",
     "language": "ru",
@@ -3777,6 +5443,10 @@
     "title": "Умар Нурмагомедов vs Кори Сэндхаген | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "h752usZpI4Y",
     "language": "es",
@@ -3784,6 +5454,10 @@
     "title": "UFC311 Pelea Completa: Umar Nurmagomedov vs Cory Sandhagen"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "03hLrU6s-Kk",
     "language": "en",
@@ -3791,6 +5465,10 @@
     "title": "Umar Nurmagomedov vs Cory Sandhagen | FULL FIGHT | UFC Shanghai"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "NcCPNVPx3O4",
     "language": "es",
@@ -3800,6 +5478,10 @@
   ],
   "ufc-fight-night-august-03-2024|deiveson figueiredo|marlon vera": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "SLD3EsDGvEI",
     "language": "es",
@@ -3807,6 +5489,10 @@
     "title": "Pelea Completa: Figueiredo vs Vera"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ODdkwoHbxpc",
     "language": "es",
@@ -3816,6 +5502,10 @@
   ],
   "ufc-fight-night-august-03-2024|elves brener|joel alvarez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "A6SqlakijhA",
     "language": "es",
@@ -3825,6 +5515,10 @@
   ],
   "ufc-fight-night-august-03-2024|loopy godinez|mackenzie dern": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "n3VOG55ggp8",
     "language": "es",
@@ -3834,6 +5528,10 @@
   ],
   "ufc-fight-night-august-05-2023|diego lopes|gavin tucker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "RR9mpX0E5Yc",
     "language": "es",
@@ -3841,6 +5539,9 @@
     "title": "#UFC300 Pelea Gratis: Diego Lopes vs Gavin Tucker"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "oNujQkXhaOY",
     "language": "pt",
@@ -3850,6 +5551,10 @@
   ],
   "ufc-fight-night-august-05-2023|jessica andrade|tatiana suarez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "mVSKQ7DOBp8",
     "language": "es",
@@ -3857,6 +5562,10 @@
     "title": "Tatiana Suarez vs Jessica Andrade - Pelea Completa"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "J07KZbUoosQ",
     "language": "es",
@@ -3866,6 +5575,10 @@
   ],
   "ufc-fight-night-august-06-2022|jamahal hill|thiago santos": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "2vUkztyRGr4",
     "language": "es",
@@ -3875,6 +5588,9 @@
   ],
   "ufc-fight-night-august-08-2026|mateusz gamrot|quillan salkilld": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "Z2xW6jQCBaA",
     "kind": "summary",
@@ -3885,6 +5601,9 @@
   ],
   "ufc-fight-night-august-22-2026|anthony hernandez|gregory rodrigues": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "MxMcgfO3qY0",
     "kind": "summary",
@@ -3895,6 +5614,9 @@
   ],
   "ufc-fight-night-august-22-2026|serghei spivac|vitor petrino": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "_Q34RcH2In4",
     "kind": "summary",
@@ -3905,6 +5627,10 @@
   ],
   "ufc-fight-night-august-23-2025|aljamain sterling|brian ortega": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "AaJz4fFDbi8",
     "language": "es",
@@ -3914,6 +5640,10 @@
   ],
   "ufc-fight-night-august-24-2024|caio borralho|jared cannonier": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "QduiytND-7g",
     "language": "es",
@@ -3923,6 +5653,10 @@
   ],
   "ufc-fight-night-august-24-2024|edmen shahbazyan|gerald meerschaert": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "QGOW7ThZ2sw",
     "language": "es",
@@ -3932,6 +5666,10 @@
   ],
   "ufc-fight-night-august-24-2024|michael morales|neil magny": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "rcwixdOlXK4",
     "language": "es",
@@ -3950,6 +5688,9 @@
   ],
   "ufc-fight-night-brazil-2019|charles oliveira|david teymur": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "Kqxuz5kYW9o",
     "language": "pt",
@@ -3959,6 +5700,10 @@
   ],
   "ufc-fight-night-brooklyn-jan-19-2019|alexander hernandez|donald cerrone": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "roJ0GOycst0",
     "language": "ru",
@@ -3968,6 +5713,10 @@
   ],
   "ufc-fight-night-december-02-2023|arman tsarukyan|beneil dariush": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "9QZcovsNFbk",
     "language": "ru",
@@ -3977,6 +5726,10 @@
   ],
   "ufc-fight-night-december-03-2022|angela hill|emily ducote": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "k3sePRccRrw",
     "language": "es",
@@ -3986,6 +5739,10 @@
   ],
   "ufc-fight-night-december-03-2022|bryan barberena|rafael dos anjos": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "yCk9Aq2fdGQ",
     "language": "es",
@@ -4004,6 +5761,10 @@
   ],
   "ufc-fight-night-december-03-2022|sergei pavlovich|tai tuivasa": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "0gjQXW0yYTs",
     "language": "ru",
@@ -4011,6 +5772,10 @@
     "title": "Сергей Павлович vs Тай Туиваса: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "v_XMl2HQ2KI",
     "language": "es",
@@ -4020,6 +5785,10 @@
   ],
   "ufc-fight-night-december-04-2021|brad riddell|rafael fiziev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "XQUcYqmSyL0",
     "language": "es",
@@ -4027,6 +5796,10 @@
     "title": "#UFC286 Pelea Gratis: Fiziev vs Riddell"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "rgRAaw1GTK8",
     "language": "ru",
@@ -4036,6 +5809,10 @@
   ],
   "ufc-fight-night-december-09-2023|anthony smith|khalil rountree jr": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "b3bGX_-DRj0",
     "language": "es",
@@ -4043,6 +5820,10 @@
     "title": "PELEA COMPLETA: Khalil Rountree vs Anthony Smith"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "QhRThQarCvQ",
     "language": "es",
@@ -4052,6 +5833,10 @@
   ],
   "ufc-fight-night-december-09-2023|carlos hernandez|tatsuro taira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "hNUJkh8x_eU",
     "language": "es",
@@ -4061,6 +5846,10 @@
   ],
   "ufc-fight-night-december-13-2025|giga chikadze|kevin vallejos": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "06ieX218YS4",
     "language": "es",
@@ -4070,6 +5859,10 @@
   ],
   "ufc-fight-night-december-14-2024|bruno silva|manel kape": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "haL_EjK7rVo",
     "language": "es",
@@ -4079,6 +5872,10 @@
   ],
   "ufc-fight-night-december-14-2024|colby covington|joaquin buckley": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "f3RXQgCx614",
     "language": "es",
@@ -4088,6 +5885,52 @@
   ],
   "ufc-fight-night-december-17-2022|arman tsarukyan|damir ismagulov": [
    {
+    "blocked": [
+     "AR",
+     "AU",
+     "BL",
+     "BO",
+     "BR",
+     "BY",
+     "BZ",
+     "CA",
+     "CL",
+     "CO",
+     "CR",
+     "CU",
+     "DO",
+     "EC",
+     "FR",
+     "GB",
+     "GF",
+     "GP",
+     "GT",
+     "GY",
+     "HN",
+     "HT",
+     "HU",
+     "IS",
+     "LI",
+     "LT",
+     "LU",
+     "LV",
+     "MF",
+     "MK",
+     "MQ",
+     "MX",
+     "NI",
+     "NZ",
+     "PA",
+     "PE",
+     "PR",
+     "PY",
+     "RS",
+     "SR",
+     "SV",
+     "US",
+     "UY",
+     "VE"
+    ],
     "channel": "@UFCEurasia",
     "id": "DqezIPB7MqY",
     "language": "ru",
@@ -4106,6 +5949,10 @@
   ],
   "ufc-fight-night-december-18-2021|belal muhammad|stephen thompson": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "4baNJGdJBZM",
     "language": "es",
@@ -4115,6 +5962,10 @@
   ],
   "ufc-fight-night-december-19-2020|greg hardy|marcin tybura": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "EPGwefVmxno",
     "language": "es",
@@ -4124,6 +5975,10 @@
   ],
   "ufc-fight-night-december-19-2020|marlon moraes|rob font": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "MTOf0Aiai90",
     "language": "es",
@@ -4133,6 +5988,10 @@
   ],
   "ufc-fight-night-february-01-2025|israel adesanya|nassourdine imavov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "jZoKrJnfmR4",
     "language": "es",
@@ -4140,6 +5999,10 @@
     "title": "#UFCParis Pelea Completa: Nassourdine Imavov vs Adesanya"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "A6f-435hi20",
     "language": "es",
@@ -4149,6 +6012,9 @@
   ],
   "ufc-fight-night-february-01-2025|said nurmagomedov|vinicius oliveira": [
    {
+    "blocked": [
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "u0oMtFo1sVk",
     "language": "es",
@@ -4156,6 +6022,10 @@
     "title": "#UFCVegas113 Pelea Completa: Oliveira vs Nurmagomedov"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "c0R7OHv_UvY",
     "language": "en",
@@ -4165,6 +6035,10 @@
   ],
   "ufc-fight-night-february-04-2023|derrick lewis|serghei spivac": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "O1V6tUpXhZU",
     "language": "es",
@@ -4174,6 +6048,10 @@
   ],
   "ufc-fight-night-february-10-2024|brad tavares|gregory rodrigues": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "JmW1lvkqzvs",
     "language": "es",
@@ -4183,6 +6061,9 @@
   ],
   "ufc-fight-night-february-15-2025|gregory rodrigues|jared cannonier": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "pUCL1NBQbls",
     "kind": "summary",
@@ -4191,6 +6072,10 @@
     "title": "JARED CANNONIER VS GREGORY RODRIGUES | UFC FIGHT NIGHT VEGAS 102 | RESUMEN Y RESULTADO | HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "V85VXRDdLgU",
     "language": "es",
@@ -4200,6 +6085,10 @@
   ],
   "ufc-fight-night-february-18-2023|erin blanchfield|jessica andrade": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "3NMElY0D0jE",
     "language": "es",
@@ -4207,6 +6096,10 @@
     "title": "#UFCAtlanticCity Pelea Gratis: Blanchfield vs Andrade"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Rs_TstWImHk",
     "language": "es",
@@ -4216,6 +6109,9 @@
   ],
   "ufc-fight-night-february-20-2021|andrei arlovski|tom aspinall": [
    {
+    "blocked": [
+     "BR"
+    ],
     "channel": "@UFCEspanol",
     "id": "DRb9YThMmUU",
     "language": "es",
@@ -4225,6 +6121,10 @@
   ],
   "ufc-fight-night-february-21-2026|anthony hernandez|sean strickland": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "kQ8NRlPTML0",
     "language": "en",
@@ -4234,6 +6134,10 @@
   ],
   "ufc-fight-night-february-21-2026|dan ige|melquizael costa": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "5IaFFbJw7cM",
     "language": "es",
@@ -4252,6 +6156,10 @@
   ],
   "ufc-fight-night-february-22-2025|alonzo menifield|julius walker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "anJOjUK0ey8",
     "language": "en",
@@ -4261,6 +6169,9 @@
   ],
   "ufc-fight-night-february-22-2025|henry cejudo|song yadong": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "eohxCtWiVHQ",
     "kind": "summary",
@@ -4271,6 +6182,10 @@
   ],
   "ufc-fight-night-february-24-2024|brandon moreno|brandon royval": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "7Kn-PVnb2qs",
     "language": "es",
@@ -4280,6 +6195,10 @@
   ],
   "ufc-fight-night-february-24-2024|brian ortega|yair rodriguez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "qaugiI4T3CA",
     "language": "es",
@@ -4289,6 +6208,10 @@
   ],
   "ufc-fight-night-february-24-2024|daniel lacerda|edgar chairez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "bBbp9eJohws",
     "language": "es",
@@ -4296,6 +6219,10 @@
     "title": "#UFCMexico Pelea Gratis: Edgar Chairez vs Daniel Lacerda"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "GT1STdzJ8MY",
     "language": "es",
@@ -4305,6 +6232,10 @@
   ],
   "ufc-fight-night-february-25-2023|andre muniz|brendan allen": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "KLXUfitsCLo",
     "language": "es",
@@ -4314,6 +6245,10 @@
   ],
   "ufc-fight-night-february-26-2022|arman tsarukyan|joel alvarez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "v6c_KMa49KM",
     "language": "ru",
@@ -4323,6 +6258,10 @@
   ],
   "ufc-fight-night-february-26-2022|islam makhachev|king green": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "HFozJmSOiiQ",
     "language": "es",
@@ -4332,6 +6271,10 @@
   ],
   "ufc-fight-night-february-28-2026|angel pacheco|santiago luna": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "JgueXs1HYVg",
     "language": "es",
@@ -4341,6 +6284,9 @@
   ],
   "ufc-fight-night-february-28-2026|brandon moreno|loneer kavanagh": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "DlLQorBZL6g",
     "kind": "summary",
@@ -4349,6 +6295,10 @@
     "title": "BRANDON MORENO VS LONE'ER KAVANAGH | COMBATE ESTELAR | UFC MÉXICO - RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "rP_CS8MmfRQ",
     "language": "es",
@@ -4367,6 +6317,9 @@
   ],
   "ufc-fight-night-february-28-2026|david martinez|marlon vera": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "IBsnyjj9x8k",
     "kind": "summary",
@@ -4377,6 +6330,10 @@
   ],
   "ufc-fight-night-february-28-2026|douglas silva de andrade|javier reyes": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "82eKd7QUOYM",
     "language": "es",
@@ -4386,6 +6343,10 @@
   ],
   "ufc-fight-night-february-28-2026|ernesta kareckaite|regina tarin": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "7KX3HHBGhbY",
     "language": "es",
@@ -4395,6 +6356,10 @@
   ],
   "ufc-fight-night-january-11-2025|amanda ribas|mackenzie dern": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Kq7zNJYf1hY",
     "language": "es",
@@ -4404,6 +6369,10 @@
   ],
   "ufc-fight-night-january-13-2024|johnny walker|magomed ankalaev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "TolNkpRBYnc",
     "language": "es",
@@ -4413,6 +6382,10 @@
   ],
   "ufc-fight-night-january-14-2023|nassourdine imavov|sean strickland": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "zTHz8F7ORQo",
     "language": "es",
@@ -4420,6 +6393,10 @@
     "title": "#UFCVegas76 Pelea Gratis: Strickland vs. Imavov"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "5XFQEGex6kk",
     "language": "ru",
@@ -4429,6 +6406,10 @@
   ],
   "ufc-fight-night-july-01-2023|abus magomedov|sean strickland": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "-bT6bBHTEuI",
     "language": "ru",
@@ -4436,6 +6417,10 @@
     "title": "Шон Стрикланд vs Абус Магомедов: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "j2e_dDPSgZ4",
     "language": "es",
@@ -4443,6 +6428,10 @@
     "title": "#UFC297 Pelea Gratis: Strickland vs Magomedov"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "YJFOQ_fLTR4",
     "language": "es",
@@ -4452,6 +6441,10 @@
   ],
   "ufc-fight-night-july-09-2022|rafael dos anjos|rafael fiziev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "MmYwVdDDfeU",
     "language": "ru",
@@ -4461,6 +6454,10 @@
   ],
   "ufc-fight-night-july-12-2025|calvin kattar|steve garcia": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "OL3odi8Wxg4",
     "language": "es",
@@ -4470,6 +6467,10 @@
   ],
   "ufc-fight-night-july-12-2025|derrick lewis|tallison teixeira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ilqIYT6U15I",
     "language": "es",
@@ -4477,6 +6478,10 @@
     "title": "#UFCWhiteHouse Pelea Gratis: Lewis vs. Teixeira"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "lyUhQLeAV4o",
     "language": "en",
@@ -4486,6 +6491,10 @@
   ],
   "ufc-fight-night-july-16-2022|amanda lemos|michelle waterson gomez": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "ZT9I0u_cWoI",
     "language": "es",
@@ -4495,6 +6504,10 @@
   ],
   "ufc-fight-night-july-18-2026|alberto montes|tommy mcmillen": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "dNT72Z_8UM4",
     "language": "es",
@@ -4504,6 +6517,10 @@
   ],
   "ufc-fight-night-july-18-2026|austin bashi|jose miguel delgado": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Ky4CacuBJ8E",
     "language": "es",
@@ -4513,6 +6530,9 @@
   ],
   "ufc-fight-night-july-18-2026|christian leroy duncan|jared cannonier": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "BqjHOTkkeLU",
     "kind": "summary",
@@ -4521,6 +6541,10 @@
     "title": "Jared CANNONIER vs Christian LEROY DUNCAN | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC OKLAHOMA COESTELAR"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "MDn9dxHqM48",
     "language": "en",
@@ -4530,6 +6554,9 @@
   ],
   "ufc-fight-night-july-18-2026|dricus du plessis|kamaru usman": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "NUbd8cJXb30",
     "kind": "summary",
@@ -4540,6 +6567,10 @@
   ],
   "ufc-fight-night-july-22-2023|andre muniz|paul craig": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "HlLWw0TXkHk",
     "language": "es",
@@ -4549,6 +6580,10 @@
   ],
   "ufc-fight-night-july-23-2022|alexander gustafsson|nikita krylov": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "W62Ypm4VqTI",
     "language": "es",
@@ -4556,6 +6591,10 @@
     "title": "#UFC280 Pelea Gratis: Krylov vs Gustafsson"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "hzX1kESJazw",
     "language": "ru",
@@ -4565,6 +6604,10 @@
   ],
   "ufc-fight-night-july-23-2022|hannah goldy|molly mccann": [
    {
+    "blocked": [
+     "KR",
+     "US"
+    ],
     "channel": "@UFCEspanol",
     "id": "MMAG7Pqgkyg",
     "language": "es",
@@ -4583,6 +6626,10 @@
   ],
   "ufc-fight-night-july-24-2021|cory sandhagen|tj dillashaw": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "HuYDJieZSQk",
     "language": "en",
@@ -4590,6 +6637,10 @@
     "title": "UFC APEX Banger: TJ Dillashaw vs Cory Sandhagen | FREE FIGHT"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "UdUQolmxT2E",
     "language": "ru",
@@ -4599,6 +6650,9 @@
   ],
   "ufc-fight-night-july-25-2026|bogdan guskov|magomed ankalaev": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "RlQFd-ttsZg",
     "kind": "summary",
@@ -4609,6 +6663,9 @@
   ],
   "ufc-fight-night-july-25-2026|ramazan temirov|steve erceg": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "lBx6WYfmB5Y",
     "kind": "summary",
@@ -4619,6 +6676,10 @@
   ],
   "ufc-fight-night-july-26-2025|bogdan guskov|nikita krylov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "FUPftNhKbJo",
     "language": "es",
@@ -4637,6 +6698,10 @@
   ],
   "ufc-fight-night-july-26-2025|marcus mcghee|petr yan": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "1xytsBngZpg",
     "language": "es",
@@ -4646,6 +6711,10 @@
   ],
   "ufc-fight-night-july-26-2025|reinier de ridder|robert whittaker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "G__hs9JwJWU",
     "language": "es",
@@ -4655,6 +6724,10 @@
   ],
   "ufc-fight-night-june-04-2022|dan ige|movsar evloev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "7kVwER90OMQ",
     "language": "ru",
@@ -4664,6 +6737,10 @@
   ],
   "ufc-fight-night-june-05-2021|augusto sakai|jairzinho rozenstruik": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "iVxQ931_mDM",
     "language": "es",
@@ -4671,6 +6748,10 @@
     "title": "#UFCVegas56 Pelea Gratis: Rozenstruik vs Sakai"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ga5wlXH5ykw",
     "language": "es",
@@ -4680,6 +6761,10 @@
   ],
   "ufc-fight-night-june-05-2021|marcin tybura|walt harris": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "zhMsFVZ9vX8",
     "language": "es",
@@ -4689,6 +6774,10 @@
   ],
   "ufc-fight-night-june-06-2026|alessandro costa|matt schnell": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "IPwY-gYgSDw",
     "language": "es",
@@ -4698,6 +6787,9 @@
   ],
   "ufc-fight-night-june-06-2026|belal muhammad|gabriel bonfim": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "crQ92Ffu_1U",
     "kind": "summary",
@@ -4708,6 +6800,10 @@
   ],
   "ufc-fight-night-june-06-2026|brendan allen|edmen shahbazyan": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "r7tBPopcXoc",
     "language": "en",
@@ -4715,6 +6811,10 @@
     "title": "Brendan Allen vs Edmen Shahbazyan  | FULL FIGHT | UFC Vegas 122"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "fFO0PXpFOt0",
     "language": "es",
@@ -4724,6 +6824,10 @@
   ],
   "ufc-fight-night-june-06-2026|bruno silva|edgar chairez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Oad0G0U5tvs",
     "language": "es",
@@ -4733,6 +6837,10 @@
   ],
   "ufc-fight-night-june-08-2024|jared cannonier|nassourdine imavov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "jeP8N3hcctc",
     "language": "es",
@@ -4742,6 +6850,10 @@
   ],
   "ufc-fight-night-june-08-2024|raul rosas jr|ricky turcios": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "Li9Ge7oDxWM",
     "language": "en",
@@ -4751,6 +6863,10 @@
   ],
   "ufc-fight-night-june-14-2025|joaquin buckley|kamaru usman": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "-Dkp5HBB9qw",
     "language": "en",
@@ -4760,6 +6876,10 @@
   ],
   "ufc-fight-night-june-15-2024|alex perez|tatsuro taira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "i8mBB08U-io",
     "language": "es",
@@ -4769,6 +6889,10 @@
   ],
   "ufc-fight-night-june-17-2023|arman tsarukyan|joaquim silva": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "GUbjSH1HTg4",
     "language": "es",
@@ -4776,6 +6900,10 @@
     "title": "#UFCAustin Pelea Gratis: Tsarukyan vs Silva"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "A3OTBRAgOT0",
     "language": "ru",
@@ -4783,6 +6911,10 @@
     "title": "Арман Царукян vs Хоаким Силва: Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "i2a_YpBGjvk",
     "language": "ru",
@@ -4792,6 +6924,10 @@
   ],
   "ufc-fight-night-june-17-2023|jared cannonier|marvin vettori": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "MCZCJ4EzfjI",
     "language": "es",
@@ -4799,6 +6935,10 @@
     "title": "Pelea Completa: Cannonier vs Vettori"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "IKKyvtvDqRk",
     "language": "es",
@@ -4808,6 +6948,10 @@
   ],
   "ufc-fight-night-june-18-2022|adrian yanez|tony kelley": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "RG6mFeZK_2s",
     "language": "es",
@@ -4817,6 +6961,10 @@
   ],
   "ufc-fight-night-june-18-2022|damir ismagulov|guram kutateladze": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "MOi88e9H-I0",
     "language": "ru",
@@ -4826,6 +6974,9 @@
   ],
   "ufc-fight-night-june-20-2026|ion cutelaba|navajo stirling": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "YhAA-a_pN50",
     "kind": "summary",
@@ -4836,6 +6987,9 @@
   ],
   "ufc-fight-night-june-20-2026|kyoji horiguchi|manel kape": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "ydTN1P9upkY",
     "kind": "summary",
@@ -4855,6 +7009,10 @@
   ],
   "ufc-fight-night-june-21-2025|myktybek orolbai|tofiq musayev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "bpBX2fVZfzA",
     "language": "ru",
@@ -4864,6 +7022,10 @@
   ],
   "ufc-fight-night-june-21-2025|nazim sadykhov|nikolas motta": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "MYJVZRy-2P8",
     "language": "ru",
@@ -4873,6 +7035,10 @@
   ],
   "ufc-fight-night-june-22-2024|alexander volkov|sergei pavlovich": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "w5m9AQXnIuw",
     "language": "ru",
@@ -4880,6 +7046,10 @@
     "title": "Александр Волков vs Сергей Павлович | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "63VGVo9l3X0",
     "language": "es",
@@ -4887,6 +7057,10 @@
     "title": "#UFC310 Pelea Gratis: Alexander Volkov vs Sergei Pavlovich"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "Y4fh8egFg30",
     "language": "ru",
@@ -4896,6 +7070,10 @@
   ],
   "ufc-fight-night-june-22-2024|ikram aliskerov|robert whittaker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "TeCABPL7SX8",
     "language": "es",
@@ -4905,6 +7083,10 @@
   ],
   "ufc-fight-night-june-22-2024|johnny walker|volkan oezdemir": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ezTCUQh4d_A",
     "language": "es",
@@ -4914,6 +7096,10 @@
   ],
   "ufc-fight-night-june-24-2023|amanda ribas|maycee barber": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "ACmmXx_YpjI",
     "language": "es",
@@ -4923,6 +7109,10 @@
   ],
   "ufc-fight-night-june-24-2023|ilia topuria|josh emmett": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "k5nZePqI1o8",
     "language": "ru",
@@ -4948,6 +7138,10 @@
   ],
   "ufc-fight-night-june-27-2020|dan hooker|dustin poirier": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "mr64Pu9LZ7A",
     "language": "es",
@@ -4964,6 +7158,10 @@
   ],
   "ufc-fight-night-london-march-17-2018|alexander volkov|fabricio werdum": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "S89pl71o_0k",
     "language": "es",
@@ -4973,6 +7171,10 @@
   ],
   "ufc-fight-night-march-02-2024|abdul kareem al selwady|loik radzhabov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "b-dHAQC7PrA",
     "language": "ru",
@@ -4982,6 +7184,52 @@
   ],
   "ufc-fight-night-march-02-2024|bekzat almakhan|umar nurmagomedov": [
    {
+    "blocked": [
+     "AR",
+     "AU",
+     "BL",
+     "BO",
+     "BR",
+     "BY",
+     "BZ",
+     "CA",
+     "CL",
+     "CO",
+     "CR",
+     "CU",
+     "DO",
+     "EC",
+     "FR",
+     "GB",
+     "GF",
+     "GP",
+     "GT",
+     "GY",
+     "HN",
+     "HT",
+     "HU",
+     "IS",
+     "LI",
+     "LT",
+     "LU",
+     "LV",
+     "MF",
+     "MK",
+     "MQ",
+     "MX",
+     "NI",
+     "NZ",
+     "PA",
+     "PE",
+     "PR",
+     "PY",
+     "RS",
+     "SR",
+     "SV",
+     "US",
+     "UY",
+     "VE"
+    ],
     "channel": "@UFCEurasia",
     "id": "AEkDQxTF_OI",
     "language": "ru",
@@ -4991,6 +7239,10 @@
   ],
   "ufc-fight-night-march-11-2023|merab dvalishvili|petr yan": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "y6RxnkLDxqI",
     "language": "en",
@@ -4998,6 +7250,10 @@
     "title": "Merab Dvalishvili vs Petr Yan 1 | FULL FIGHT | UFC 323"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "zl-2VkS5OiI",
     "language": "ru",
@@ -5005,6 +7261,10 @@
     "title": "Петр Ян vs Мераб Двалишвили | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "twhYX9-YaVg",
     "language": "es",
@@ -5014,6 +7274,9 @@
   ],
   "ufc-fight-night-march-12-2022|alex pereira|bruno silva": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "dwpQKdxu5N0",
     "language": "pt",
@@ -5023,6 +7286,9 @@
   ],
   "ufc-fight-night-march-14-2020|charles oliveira|kevin lee": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "0XxBDC-jTqk",
     "language": "pt",
@@ -5032,6 +7298,10 @@
   ],
   "ufc-fight-night-march-14-2020|demian maia|gilbert burns": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "u3yl9bzZg6k",
     "language": "es",
@@ -5041,6 +7311,10 @@
   ],
   "ufc-fight-night-march-14-2026|amanda lemos|gillian robertson": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "bdcFomiwoRU",
     "language": "es",
@@ -5050,6 +7324,10 @@
   ],
   "ufc-fight-night-march-14-2026|andre fili|jose miguel delgado": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "fj31VqWrlqg",
     "language": "es",
@@ -5059,6 +7337,9 @@
   ],
   "ufc-fight-night-march-14-2026|josh emmett|kevin vallejos": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "_BSZqRm4ktg",
     "kind": "summary",
@@ -5067,6 +7348,10 @@
     "title": "JOSH EMMETT VS KEVIN VALLEJOS | COMBATE ESTELAR | UFC VEGAS 114 - RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Uln2_I9rvaE",
     "language": "es",
@@ -5076,6 +7361,10 @@
   ],
   "ufc-fight-night-march-14-2026|piera rodriguez|sam hughes": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "h-Mgbs-qIDk",
     "language": "es",
@@ -5085,6 +7374,10 @@
   ],
   "ufc-fight-night-march-15-2025|kevin vallejos|seungwoo choi": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "EAVmlVj1nZ4",
     "language": "es",
@@ -5092,6 +7385,10 @@
     "title": "#UFCVegas112 Pelea Completa: Kevin \"El Chino\" Vallejos vs. Choi"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Ego_atKHrmc",
     "language": "es",
@@ -5101,6 +7398,10 @@
   ],
   "ufc-fight-night-march-15-2025|ryan spann|waldo cortes acosta": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "wGJ6xExewEg",
     "language": "es",
@@ -5110,6 +7411,10 @@
   ],
   "ufc-fight-night-march-19-2022|arnold allen|dan hooker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "lzhMdwxX0t4",
     "language": "es",
@@ -5117,6 +7422,10 @@
     "title": "#UFCKansasCity Pelea Gratis: Allen vs Hooker"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Wjr8jQuAZ78",
     "language": "es",
@@ -5126,6 +7435,10 @@
   ],
   "ufc-fight-night-march-19-2022|ilia topuria|jai herbert": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "D4fAAYvt5RM",
     "language": "ru",
@@ -5135,6 +7448,9 @@
   ],
   "ufc-fight-night-march-21-2026|lerone murphy|movsar evloev": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "m4K2MDjARYI",
     "kind": "summary",
@@ -5143,6 +7459,10 @@
     "title": "MOVSAR EVLOEV VS LERONE MURPHY | COMBATE ESTELAR | UFC LONDRES 2026, RESUMEN Y HIGHLIGHTS EN ESPAÑOL"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "YtjBjqf7ZGk",
     "language": "en",
@@ -5150,6 +7470,10 @@
     "title": "Movsar Evloev vs Lerone Murphy | FULL FIGHT | UFC 333"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "DdK91B7fXhc",
     "language": "es",
@@ -5159,6 +7483,9 @@
   ],
   "ufc-fight-night-march-21-2026|luke riley|michael aswell jr": [
    {
+    "blocked": [
+     "NZ"
+    ],
     "channel": "@EurosportEspaña",
     "id": "Ya7clNgCxas",
     "kind": "summary",
@@ -5169,6 +7496,9 @@
   ],
   "ufc-fight-night-march-22-2025|leon edwards|sean brady": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "tzyTTYMAAw4",
     "kind": "summary",
@@ -5179,6 +7509,9 @@
   ],
   "ufc-fight-night-march-26-2022|alexa grasso|joanne wood": [
    {
+    "blocked": [
+     "BR"
+    ],
     "channel": "@UFCEspanol",
     "id": "uVXc8Novf8A",
     "language": "es",
@@ -5188,6 +7521,10 @@
   ],
   "ufc-fight-night-march-26-2022|chris daukaus|curtis blaydes": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "TcLv8NMb8WI",
     "language": "es",
@@ -5197,6 +7534,9 @@
   ],
   "ufc-fight-night-march-28-2026|alexa grasso|maycee barber": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "2_JLLtrYUj8",
     "kind": "summary",
@@ -5205,6 +7545,10 @@
     "title": "UNO DE LOS KO DEL AÑO: ALEXA GRASSO VS MAYCEE BARBER | RESUMEN Y HIGHLIGHTS ESPAÑOL | UFC SEATTLE"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "nyhnSyAVgrU",
     "language": "es",
@@ -5221,6 +7565,9 @@
   ],
   "ufc-fight-night-march-28-2026|israel adesanya|joe pyfer": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "CX5XEW71Dnk",
     "kind": "summary",
@@ -5231,6 +7578,9 @@
   ],
   "ufc-fight-night-march-29-2025|brandon moreno|steve erceg": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "a246rL05lEQ",
     "kind": "summary",
@@ -5239,6 +7589,10 @@
     "title": "BRANDON MORENO VS STEVE ERCEG | UFC FIGHT NIGHT MÉXICO 2025 - COMBATE ESTELAR | RESUMEN Y HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "2snmQ63Mdlo",
     "language": "es",
@@ -5248,6 +7602,10 @@
   ],
   "ufc-fight-night-march-29-2025|cj vergara|edgar chairez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "NFBG1_6bC6U",
     "language": "es",
@@ -5255,6 +7613,10 @@
     "title": "#UFCMexico Pelea Gratis: Edgar Chairez vs CJ Vergara"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "KtS9Uer9rbQ",
     "language": "es",
@@ -5264,6 +7626,10 @@
   ],
   "ufc-fight-night-march-29-2025|david martinez|saimon oliveira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "horvJzn814A",
     "language": "es",
@@ -5273,6 +7639,10 @@
   ],
   "ufc-fight-night-march-29-2025|kevin borjas|ronaldo rodriguez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "DDsrnqaSc60",
     "language": "es",
@@ -5282,6 +7652,10 @@
   ],
   "ufc-fight-night-may-01-2021|dominick reyes|jiri prochazka": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "GyVCklFCQCo",
     "language": "es",
@@ -5291,6 +7665,9 @@
   ],
   "ufc-fight-night-may-02-2026|beneil dariush|quillan salkilld": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "CETXwLWeFUs",
     "kind": "summary",
@@ -5299,6 +7676,10 @@
     "title": "BENEIL DARIUSH VS QUILLAN SALKILLD | COMBATE COESTELAR - RESUMEN Y HIGHLIGHTS | UFC PERTH"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "d0l2DUvXyPM",
     "language": "es",
@@ -5306,6 +7687,10 @@
     "title": "#UFCVegas120 Pelea Gratis: Salkilld vs Dariush"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "CB72KoTVHvY",
     "language": "en",
@@ -5315,6 +7700,9 @@
   ],
   "ufc-fight-night-may-02-2026|carlos prates|jack della maddalena": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "Vd2pXotzkYo",
     "kind": "summary",
@@ -5325,6 +7713,10 @@
   ],
   "ufc-fight-night-may-03-2025|bo nickal|reinier de ridder": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "i4ICk3jDxec",
     "language": "es",
@@ -5332,6 +7724,10 @@
     "title": "#UFCAbuDhabi Pelea Gratis: De Ridder vs Nickal"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "KGL-B6x3PPw",
     "language": "en",
@@ -5339,6 +7735,10 @@
     "title": "Reinier de Ridder vs Bo Nickal | FULL FIGHT | UFC 326"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "NbiQ-ks10lI",
     "language": "es",
@@ -5348,6 +7748,10 @@
   ],
   "ufc-fight-night-may-11-2024|derrick lewis|rodrigo nascimento": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Zc-I7yZ6wqU",
     "language": "es",
@@ -5357,6 +7761,10 @@
   ],
   "ufc-fight-night-may-11-2024|esteban ribovics|terrance mckinney": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "0SCdZCh8x1o",
     "language": "es",
@@ -5364,6 +7772,10 @@
     "title": "#UFC330 Pelea Gratis: Ribovics vs McKenney"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "hkeBRT9w29g",
     "language": "es",
@@ -5373,6 +7785,9 @@
   ],
   "ufc-fight-night-may-13-2023|daniel rodriguez|ian machado garry": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "WL8fhDpCL7E",
     "language": "pt",
@@ -5382,6 +7797,9 @@
   ],
   "ufc-fight-night-may-16-2026|arnold allen|melquizael costa": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "-v9qAa77pV8",
     "kind": "summary",
@@ -5392,6 +7810,9 @@
   ],
   "ufc-fight-night-may-17-2025|gilbert burns|michael morales": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "yAHSk9NAkD8",
     "kind": "summary",
@@ -5402,6 +7823,9 @@
   ],
   "ufc-fight-night-may-18-2019|charles oliveira|nik lentz": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "A-vL0k-lyXs",
     "language": "pt",
@@ -5411,6 +7835,10 @@
   ],
   "ufc-fight-night-may-30-2020|gilbert burns|tyron woodley": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "64eTWP_STxw",
     "language": "es",
@@ -5420,6 +7848,9 @@
   ],
   "ufc-fight-night-may-30-2026|alonzo menifield|zhang mingyang": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "hZz9Rutg4Pw",
     "kind": "summary",
@@ -5430,6 +7861,9 @@
   ],
   "ufc-fight-night-may-30-2026|deiveson figueiredo|song yadong": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "raWccvVuyRs",
     "kind": "summary",
@@ -5438,6 +7872,10 @@
     "title": "SONG YADONG VS DEIVESON FIGUEIREDO | COMBATE ESTELAR - RESUMEN Y HIGHLIGHTS | UFC MACAO"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "39dMa3RhavM",
     "language": "en",
@@ -5447,6 +7885,10 @@
   ],
   "ufc-fight-night-may-31-2025|ludovit klein|mateusz gamrot": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "0gIcsKUTiVA",
     "language": "es",
@@ -5456,6 +7898,9 @@
   ],
   "ufc-fight-night-november-01-2025|ante delija|waldo cortes acosta": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "1Ge_ygKPsDM",
     "kind": "summary",
@@ -5464,6 +7909,10 @@
     "title": "INSÓLITO: ¡DE LA DERROTA AL KO MÁS CELEBRADO! | CORTÉS ACOSTA VS DELIJA | #UFCVegas110 - RESUMEN"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "KHIcHq0ZGPI",
     "language": "es",
@@ -5473,6 +7922,9 @@
   ],
   "ufc-fight-night-november-01-2025|david onama|steve garcia": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "Ag8s3qqgARI",
     "kind": "summary",
@@ -5481,6 +7933,10 @@
     "title": "HAY UNA MÁQUINA SUELTA EN EL OCTÁGONO | STEVE GARCIA VS DAVID ONAMA | #UFCVegas110 - RESUMEN"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "jS_WDU48zaM",
     "language": "es",
@@ -5488,6 +7944,10 @@
     "title": "#UFCWhiteHouse Pelea Gratis: Garcia vs. Onama"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "PcrgLm758JU",
     "language": "en",
@@ -5497,6 +7957,10 @@
   ],
   "ufc-fight-night-november-02-2024|erin blanchfield|rose namajunas": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "lBhK7lGwQAU",
     "language": "es",
@@ -5506,6 +7970,10 @@
   ],
   "ufc-fight-night-november-05-2022|grant dawson|mark madsen": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "63pSQ1Rb5d8",
     "language": "es",
@@ -5515,6 +7983,10 @@
   ],
   "ufc-fight-night-november-07-2020|khalid taha|raoni barcelos": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "ag2DmZQO7MM",
     "language": "en",
@@ -5524,6 +7996,9 @@
   ],
   "ufc-fight-night-november-07-2026|johnny walker|waldo cortes acosta": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "KI1yaOyYSzM",
     "kind": "summary",
@@ -5534,6 +8009,9 @@
   ],
   "ufc-fight-night-november-07-2026|tatiana suarez|virna jandiroba": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "msc2ZXnJNIM",
     "kind": "summary",
@@ -5544,6 +8022,10 @@
   ],
   "ufc-fight-night-november-08-2025|christian leroy duncan|marco tulio": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "Ahb6P7DViFI",
     "language": "en",
@@ -5551,6 +8033,10 @@
     "title": "BRUTAL KNOCKOUT | Christian Leroy Duncan vs Marco Tulio | FULL FIGHT"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "0T69r8rHpN4",
     "language": "es",
@@ -5560,6 +8046,9 @@
   ],
   "ufc-fight-night-november-08-2025|gabriel bonfim|randy brown": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "X8SD-QG753s",
     "kind": "summary",
@@ -5570,6 +8059,10 @@
   ],
   "ufc-fight-night-november-09-2024|carlos prates|neil magny": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "sf187sUZx90",
     "language": "es",
@@ -5579,6 +8072,10 @@
   ],
   "ufc-fight-night-november-13-2021|max holloway|yair rodriguez": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "oEVI86BTaBE",
     "language": "es",
@@ -5588,6 +8085,9 @@
   ],
   "ufc-fight-night-november-16-2019|charles oliveira|jared gordon": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "jgoy9poDwYw",
     "language": "pt",
@@ -5597,6 +8097,10 @@
   ],
   "ufc-fight-night-november-18-2023|ailin perez|lucie pudilova": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "CbW-NTDSqrg",
     "language": "es",
@@ -5606,6 +8110,10 @@
   ],
   "ufc-fight-night-november-18-2023|amanda ribas|luana pinheiro": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "iAFgzHmXj68",
     "language": "es",
@@ -5615,6 +8123,10 @@
   ],
   "ufc-fight-night-november-18-2023|brendan allen|paul craig": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "aMn5GUIOhkU",
     "language": "es",
@@ -5624,6 +8136,10 @@
   ],
   "ufc-fight-night-november-18-2023|myktybek orolbai|uros medic": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "T8wUwg-vtRo",
     "language": "ru",
@@ -5633,6 +8149,10 @@
   ],
   "ufc-fight-night-november-20-2021|joanne wood|taila santos": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "wxW1GMfk3-o",
     "language": "es",
@@ -5642,6 +8162,9 @@
   ],
   "ufc-fight-night-november-20-2021|ketlen vieira|miesha tate": [
    {
+    "blocked": [
+     "BR"
+    ],
     "channel": "@UFCEspanol",
     "id": "nPTPkiRMye0",
     "language": "es",
@@ -5651,6 +8174,9 @@
   ],
   "ufc-fight-night-november-21-2026|aleksandre topuria|santiago luna": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "k-1b_NfPlPI",
     "kind": "summary",
@@ -5661,6 +8187,9 @@
   ],
   "ufc-fight-night-november-21-2026|aljamain sterling|kevin vallejos": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "U5uyxFsgsvw",
     "kind": "summary",
@@ -5671,6 +8200,9 @@
   ],
   "ufc-fight-night-november-21-2026|jiri prochazka|navajo stirling": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "aJZwM9DEFIc",
     "kind": "summary",
@@ -5681,6 +8213,9 @@
   ],
   "ufc-fight-night-november-22-2025|aleksandre topuria|bekzat almakhan": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "3XuV3ZqLucs",
     "kind": "summary",
@@ -5689,6 +8224,10 @@
     "title": "SEGUNDA BATALLA DEL CONQUISTADOR | ALEKSANDRE TOPURIA VS ALMAKHAN | UFC QATAR | RESUMEN Y HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "MGxrRwpI3no",
     "language": "es",
@@ -5703,6 +8242,10 @@
     "title": "Aleksandre Topuria vs Bekzat Almakhan | FULL FIGHT | UFC Qatar"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "zpuolfLWg8g",
     "language": "ru",
@@ -5712,6 +8255,10 @@
   ],
   "ufc-fight-night-november-22-2025|alex perez|asu almabayev": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "qRRCYyykuHc",
     "language": "ru",
@@ -5721,6 +8268,10 @@
   ],
   "ufc-fight-night-november-22-2025|arman tsarukyan|dan hooker": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "0re18oQPShU",
     "language": "en",
@@ -5730,6 +8281,10 @@
   ],
   "ufc-fight-night-november-22-2025|belal muhammad|ian machado garry": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "VAUmgZ7dZCc",
     "language": "en",
@@ -5737,6 +8292,10 @@
     "title": "Ian Machado Garry vs Belal Muhammad | FULL FIGHT | UFC 330"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "WWhUu-BU6W4",
     "language": "es",
@@ -5744,6 +8303,9 @@
     "title": "#UFC330 Pelea Gratis: Garry vs Muhammad"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "rnrBsMmgxGY",
     "language": "pt",
@@ -5753,6 +8315,10 @@
   ],
   "ufc-fight-night-november-22-2025|shamil gaziev|waldo cortes acosta": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "bsMWn2JLbz4",
     "language": "es",
@@ -5762,6 +8328,10 @@
   ],
   "ufc-fight-night-november-23-2024|deiveson figueiredo|petr yan": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "2kvHCM-DY74",
     "language": "es",
@@ -5769,6 +8339,10 @@
     "title": "#UFCAbuDhabi Pelea Gratis: Yan vs  Figueiredo"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "54yEW3H07fg",
     "language": "ru",
@@ -5778,6 +8352,10 @@
   ],
   "ufc-fight-night-november-23-2024|ozzy diaz|zhang mingyang": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Ol_s2LTVwoo",
     "language": "es",
@@ -5787,6 +8365,10 @@
   ],
   "ufc-fight-night-october-10-2020|impa kasanganay|joaquin buckley": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "RKXLDGQXEHE",
     "language": "en",
@@ -5794,6 +8376,10 @@
     "title": "Joaquin Buckley vs Impa Kasanganay | FULL FIGHT | UFC Edmonton"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "RNGgJXFuAHM",
     "language": "es",
@@ -5803,6 +8389,9 @@
   ],
   "ufc-fight-night-october-10-2026|brendan allen|christian leroy duncan": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "GPz7GYnfaao",
     "kind": "summary",
@@ -5813,6 +8402,9 @@
   ],
   "ufc-fight-night-october-10-2026|jai herbert|matheus camilo": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "GsgoRRbna5U",
     "kind": "summary",
@@ -5823,6 +8415,9 @@
   ],
   "ufc-fight-night-october-11-2025|charles oliveira|mateusz gamrot": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "w2FBdASI-zw",
     "kind": "summary",
@@ -5838,6 +8433,10 @@
     "title": "Charles Oliveira vs Mateusz Gamrot | FULL FIGHT | UFC 326"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "aBfDieDjX8Y",
     "language": "es",
@@ -5845,6 +8444,9 @@
     "title": "#UFC326 Pelea Gratis: Oliveira vs. Gamrot"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "t0Tx0FO4BC8",
     "language": "pt",
@@ -5852,6 +8454,10 @@
     "title": "Charles \"do Bronxs\" Oliveira x Mateusz Gamrot | LUTA COMPLETA"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "G_dmjHPj1Ow",
     "language": "ru",
@@ -5861,6 +8467,9 @@
   ],
   "ufc-fight-night-october-11-2025|joel alvarez|vicente luque": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "KxIJBCiGLFM",
     "kind": "summary",
@@ -5871,6 +8480,10 @@
   ],
   "ufc-fight-night-october-12-2024|brandon royval|tatsuro taira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "hWagdO7F8r4",
     "language": "en",
@@ -5880,6 +8493,10 @@
   ],
   "ufc-fight-night-october-14-2023|alatengheili|chris gutierrez": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "bm5tED83rng",
     "language": "es",
@@ -5889,6 +8506,10 @@
   ],
   "ufc-fight-night-october-15-2022|alexa grasso|viviane araujo": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "3hm_ldMqyFw",
     "language": "es",
@@ -5898,6 +8519,9 @@
   ],
   "ufc-fight-night-october-17-2026|erin blanchfield|jasmine jasudavicius": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "NR-Mkw-IWDg",
     "kind": "summary",
@@ -5908,6 +8532,9 @@
   ],
   "ufc-fight-night-october-17-2026|joaquin buckley|mike malott": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "YKzf-4tdD2w",
     "kind": "summary",
@@ -5918,6 +8545,10 @@
   ],
   "ufc-fight-night-october-18-2025|aiemann zahabi|marlon vera": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "HnnPPhcIBjQ",
     "language": "en",
@@ -5927,6 +8558,9 @@
   ],
   "ufc-fight-night-october-18-2025|brendan allen|reinier de ridder": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "JKZJpDq9xs8",
     "kind": "summary",
@@ -5935,6 +8569,10 @@
     "title": "EL FINAL MENOS ESPERADO | REINIER DE RIDDER VS BRENDAN ALLEN | UFC VANCOUVER | RESUMEN Y HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "GBr6_Al98tg",
     "language": "en",
@@ -5944,6 +8582,10 @@
   ],
   "ufc-fight-night-october-19-2024|anthony hernandez|michel pereira": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "SMNamExnYAI",
     "language": "es",
@@ -5951,6 +8593,10 @@
     "title": "#UFCSeattle Pelea Completa: Anthony Hernandez VS. Michel Pereira"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "8WGYLzHURl4",
     "language": "en",
@@ -5960,6 +8606,10 @@
   ],
   "ufc-fight-night-october-19-2024|asu almabayev|matheus nicolau": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "RFEXxj-LI2I",
     "language": "es",
@@ -5969,6 +8619,10 @@
   ],
   "ufc-fight-night-october-23-2021|marvin vettori|paulo costa": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "g5p4FzZxrvY",
     "language": "es",
@@ -5978,6 +8632,9 @@
   ],
   "ufc-fight-night-october-31-2026|jacobe smith|randy brown": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "Q__b2Nr5zWk",
     "kind": "summary",
@@ -5988,6 +8645,9 @@
   ],
   "ufc-fight-night-october-31-2026|renato moicano|tom nolan": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "ByvIyE07OCI",
     "kind": "summary",
@@ -6007,6 +8667,10 @@
   ],
   "ufc-fight-night-september-02-2023|ange loosa|rhys mckee": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "y0rni83vzzI",
     "language": "es",
@@ -6016,6 +8680,10 @@
   ],
   "ufc-fight-night-september-02-2023|ciryl gane|serghei spivac": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "VIT91lzhQEs",
     "language": "en",
@@ -6025,6 +8693,10 @@
   ],
   "ufc-fight-night-september-02-2023|manon fiorot|rose namajunas": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "GpI7O9Xdf9s",
     "language": "es",
@@ -6034,6 +8706,10 @@
   ],
   "ufc-fight-night-september-03-2022|abus magomedov|dustin stoltzfus": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "47G6wkYYUwQ",
     "language": "ru",
@@ -6043,6 +8719,9 @@
   ],
   "ufc-fight-night-september-03-2022|ciryl gane|tai tuivasa": [
    {
+    "blocked": [
+     "BR"
+    ],
     "channel": "@UFCEspanol",
     "id": "cKYFDgnYwvI",
     "language": "es",
@@ -6050,6 +8729,10 @@
     "title": "#UFC285 Pelea Gratis: Gane vs Tuivasa"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "4uYDqtbVsVQ",
     "language": "es",
@@ -6059,6 +8742,10 @@
   ],
   "ufc-fight-night-september-04-2021|luigi vendramini|paddy pimblett": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "X82ClCsaAKs",
     "language": "en",
@@ -6068,6 +8755,10 @@
   ],
   "ufc-fight-night-september-04-2021|serghei spivac|tom aspinall": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "HeGIXG_Fml0",
     "language": "es",
@@ -6077,6 +8768,9 @@
   ],
   "ufc-fight-night-september-05-2026|axel sola|fares ziam": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "e8UJ1fa2IEI",
     "kind": "summary",
@@ -6087,6 +8781,9 @@
   ],
   "ufc-fight-night-september-05-2026|dan hooker|salahdine parnasse": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "Vvarf0Yw2kA",
     "kind": "summary",
@@ -6097,6 +8794,9 @@
   ],
   "ufc-fight-night-september-05-2026|fabia sintes|michael aljarouj": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "eOPRLS3mEgc",
     "kind": "summary",
@@ -6107,6 +8807,9 @@
   ],
   "ufc-fight-night-september-12-2026|jean silva|jose miguel delgado": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "QmOB9IjGImU",
     "kind": "summary",
@@ -6117,6 +8820,10 @@
   ],
   "ufc-fight-night-september-13-2025|david martinez|rob font": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Ykwu9pbL_ko",
     "language": "es",
@@ -6126,6 +8833,10 @@
   ],
   "ufc-fight-night-september-13-2025|diego lopes|jean silva": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "0FlMvfWELZ8",
     "language": "en",
@@ -6133,6 +8844,10 @@
     "title": "Diego Lopes vs Jean Silva | FULL FIGHT | UFC 325"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "Tvbd_2bY-ZQ",
     "language": "ru",
@@ -6140,6 +8855,10 @@
     "title": "Диего Лопес vs Джин Силва | Полный бой"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "900H6ElMxsg",
     "language": "es",
@@ -6147,6 +8866,10 @@
     "title": "#UFCWhiteHouse Pelea Gratis: Lopes vs. Silva"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "mOsBzj-3NB8",
     "language": "en",
@@ -6154,6 +8877,9 @@
     "title": "Diego Lopes vs Jean Silva | FULL FIGHT | UFC Freedom 250"
    },
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "x8z6RlfqIsc",
     "language": "pt",
@@ -6163,6 +8889,10 @@
   ],
   "ufc-fight-night-september-13-2025|dustin stoltzfus|kelvin gastelum": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "72gc53cv9BU",
     "language": "es",
@@ -6172,6 +8902,10 @@
   ],
   "ufc-fight-night-september-13-2025|quang le|santiago luna": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Moe2EAaqsrs",
     "language": "es",
@@ -6179,6 +8913,10 @@
     "title": "#UFCMexico Pelea Gratis: Santiago Luna vs Quang Le"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "jTe2NzFuLco",
     "language": "es",
@@ -6188,6 +8926,10 @@
   ],
   "ufc-fight-night-september-16-2023|alexa grasso|valentina shevchenko": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "RhosJSynMFo",
     "language": "es",
@@ -6195,6 +8937,10 @@
     "title": "Pelea Completa: Alexa Grasso vs Valentina Shevchenko 2"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "im68-82w37s",
     "language": "es",
@@ -6202,6 +8948,10 @@
     "title": "#UFCSeattle Pelea Gratis: Grasso vs Shevchenko 2"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "5gSXLMxg6zk",
     "language": "es",
@@ -6211,6 +8961,10 @@
   ],
   "ufc-fight-night-september-16-2023|josh fremd|roman kopylov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Yp4ElgAq4jQ",
     "language": "es",
@@ -6220,6 +8974,10 @@
   ],
   "ufc-fight-night-september-19-2020|mackenzie dern|randa markos": [
    {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
     "channel": "@UFCEspanol",
     "id": "3k6AE671WLo",
     "language": "es",
@@ -6229,6 +8987,10 @@
   ],
   "ufc-fight-night-september-23-2023|aj fletcher|bryan battle": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "Nfr9EaGntqY",
     "language": "es",
@@ -6238,6 +9000,9 @@
   ],
   "ufc-fight-night-september-26-2026|ailin perez|norma dumont": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "vngEVncKYPA",
     "kind": "summary",
@@ -6248,6 +9013,9 @@
   ],
   "ufc-fight-night-september-26-2026|elves brener|josiah harrell": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "eohBQDaf0WQ",
     "language": "pt",
@@ -6257,6 +9025,9 @@
   ],
   "ufc-fight-night-september-26-2026|raoni barcelos|raul rosas jr": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "_mKvcvodqj8",
     "kind": "summary",
@@ -6267,6 +9038,9 @@
   ],
   "ufc-fight-night-september-27-2025|carlos ulberg|dominick reyes": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "mUqfBDSfKuU",
     "kind": "summary",
@@ -6275,6 +9049,10 @@
     "title": "¡LO MOLIÓ! | CARLOS ULBERG VS DOMINICK REYES | COMBATE ESTELAR - UFC PERTH | RESUMEN Y HIGHLIGHTS"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "9Oco_8WGc88",
     "language": "es",
@@ -6284,6 +9062,10 @@
   ],
   "ufc-fight-night-september-27-2025|charlie campbell|tom nolan": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "2glbd0bDLMI",
     "language": "es",
@@ -6291,6 +9073,10 @@
     "title": "#UFCVegas123 Pelea Gratis: Nolan vs Campbell"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "eJFY7ywrvcg",
     "language": "en",
@@ -6300,6 +9086,10 @@
   ],
   "ufc-fight-night-september-28-2019|jack hermansson|jared cannonier": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "Os13HX_8QIY",
     "language": "ru",
@@ -6309,6 +9099,10 @@
   ],
   "ufc-fight-night-september-28-2024|ailin perez|daria zhelezniakova": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "kf_oqEM37LE",
     "language": "es",
@@ -6318,6 +9112,10 @@
   ],
   "ufc-fight-night-september-28-2024|benoit saint denis|renato moicano": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "os2SVSVXWDA",
     "language": "en",
@@ -6325,6 +9123,10 @@
     "title": "Renato Moicano vs Benoît Saint Denis | FULL FIGHT | UFC Vegas 115"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "--axaAtb68M",
     "language": "es",
@@ -6332,6 +9134,10 @@
     "title": "#UFCVegas115 Pelea Gratis: Moicano vs. Saint Denis"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEurasia",
     "id": "CgU2cEET12Q",
     "language": "ru",
@@ -6341,6 +9147,10 @@
   ],
   "ufc-fight-night-september-28-2024|brendan allen|nassourdine imavov": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "k0fH3B9HQcM",
     "language": "es",
@@ -6350,6 +9160,9 @@
   ],
   "ufc-fight-night-stockholm-2019|aleksandar rakic|jimi manuwa": [
    {
+    "blocked": [
+     "BR"
+    ],
     "channel": "@UFCEspanol",
     "id": "C1CH1q5NF_U",
     "language": "es",
@@ -6359,6 +9172,9 @@
   ],
   "ufc-freedom-250|alex pereira|ciryl gane": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "Ku_FGxyTmvA",
     "kind": "summary",
@@ -6374,6 +9190,10 @@
     "title": "Ciryl Gane vs Alex Pereira | FULL FIGHT | Polymarket UFC 334"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "887PLy_0ke0",
     "language": "es",
@@ -6383,6 +9203,9 @@
   ],
   "ufc-freedom-250|derrick lewis|josh hokit": [
    {
+    "blocked": [
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "R813Pn--26o",
     "language": "en",
@@ -6390,6 +9213,10 @@
     "title": "Josh Hokit vs Derrick Lewis  | FULL FIGHT | Polymarket UFC 334"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@UFCEspanol",
     "id": "yqeYCoHrWH4",
     "language": "es",
@@ -6399,6 +9226,9 @@
   ],
   "ufc-freedom-250|diego lopes|steve garcia": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "FZhjjF4iRGA",
     "language": "pt",
@@ -6406,6 +9236,10 @@
     "title": "Diego Lopes x Steve Garcia | LUTA COMPLETA"
    },
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "bLiqIyPasu8",
     "language": "en",
@@ -6415,6 +9249,9 @@
   ],
   "ufc-freedom-250|ilia topuria|justin gaethje": [
    {
+    "allowed": [
+     "ES"
+    ],
     "channel": "@EurosportEspaña",
     "id": "9r-aLgeA2N8",
     "kind": "summary",
@@ -6425,6 +9262,10 @@
   ],
   "ufc-freedom-250|mauricio ruffy|michael chandler": [
    {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
     "channel": "@ufc",
     "id": "6kJcliSS8-U",
     "language": "en",
@@ -6434,6 +9275,9 @@
   ],
   "ufc-milwaukee-2018|charles oliveira|jim miller": [
    {
+    "allowed": [
+     "BR"
+    ],
     "channel": "@ufcbr",
     "id": "P1sYr8UeLiI",
     "language": "pt",
