@@ -28,7 +28,7 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-12-02T10:32:41.258730+00:00",
+ "synchronizedAt": "2026-12-03T08:13:29.561470+00:00",
  "videos": {
   "fight-night-atlantic-city-2018|merab dvalishvili|ricky simon": [
    {
@@ -7883,6 +7883,15 @@
     "title": "Song Yadong vs Deiveson Figueiredo | FULL FIGHT | UFC Shanghai"
    }
   ],
+  "ufc-fight-night-may-30-2026|sergei pavlovich|tallison teixeira": [
+   {
+    "channel": "@ufc",
+    "id": "yMRI6t14AUY",
+    "language": "en",
+    "publishedAt": "2026-12-02T15:00:00Z",
+    "title": "Sergei Pavlovich vs Tallison Teixeira | FULL FIGHT | UFC 335"
+   }
+  ],
   "ufc-fight-night-may-31-2025|ludovit klein|mateusz gamrot": [
    {
     "blocked": [
@@ -8463,6 +8472,18 @@
     "language": "ru",
     "publishedAt": "2026-11-28T14:00:01Z",
     "title": "Чарльз Оливейра vs Матеуш Гамрот | Полный бой"
+   }
+  ],
+  "ufc-fight-night-october-11-2025|clayton carpenter|jafel filho": [
+   {
+    "allowed": [
+     "BR"
+    ],
+    "channel": "@ufcbr",
+    "id": "6ktwvEbwL6c",
+    "language": "pt",
+    "publishedAt": "2026-12-03T00:00:36Z",
+    "title": "Jafel Filho x Clayton Carpenter | LUTA COMPLETA"
    }
   ],
   "ufc-fight-night-october-11-2025|joel alvarez|vicente luque": [
