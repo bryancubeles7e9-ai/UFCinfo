@@ -9567,5 +9567,17 @@
     "country": "Russia",
     "countrySource": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
     "countryConsulted": "2026-11-30"
+  },
+  {
+    "id": "ufc-chris-gutierrez",
+    "name": "Chris Gutierrez",
+    "aliases": [
+      "Chris Gutierrez"
+    ],
+    "source": "https://www.ufc.com/athlete/chris-gutierrez",
+    "code": "US",
+    "country": "United States",
+    "countrySource": "https://www.ufc.com/event/ufc-335",
+    "countryConsulted": "2026-12-03"
   }
 ]

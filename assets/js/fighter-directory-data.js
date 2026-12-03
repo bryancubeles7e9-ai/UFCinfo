@@ -34913,5 +34913,54 @@ export const additionalFighters = [
       "statisticsConsulted": "2026-11-30"
     },
     "photoCredit": "UFC"
+  },
+  {
+    "id": "ufc-chris-gutierrez",
+    "name": "Chris Gutierrez",
+    "aliases": [
+      "Chris Gutierrez"
+    ],
+    "source": "https://www.ufc.com/athlete/chris-gutierrez",
+    "code": "US",
+    "country": "United States",
+    "countrySource": "https://www.ufc.com/event/ufc-320",
+    "countryConsulted": "2026-10-10T22:09:21.078756+00:00",
+    "first": "Chris",
+    "last": "Gutierrez",
+    "supplemental": true,
+    "division": "Peso gallo",
+    "record": "22-6-2",
+    "nickname": "El Guapo",
+    "birthplace": "Jersey City, NJ, United States",
+    "officialStyle": "Freestyle",
+    "heightCm": 175,
+    "reachCm": 170,
+    "photoSource": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2025-10/GUTIERREZ_CHRIS_L_10-04.png?itok=n5xQXYog",
+    "image": "assets/images/fighters/ufc-chris-gutierrez.webp",
+    "consulted": "2026-12-03",
+    "info": {
+      "age": 34.0,
+      "gym": null,
+      "weightKg": null,
+      "legReachCm": 99.1,
+      "debut": "Nov. 30, 2018",
+      "strikesLanded": 4.4,
+      "strikesAbsorbed": 2.65,
+      "takedownAverage": 0.3,
+      "submissionAverage": 0.07,
+      "strikingDefense": 63.0,
+      "takedownDefense": 68.0,
+      "knockdownAverage": 0.44,
+      "strikingAccuracy": 58,
+      "takedownAccuracy": 0,
+      "koWins": 9.0,
+      "submissionWins": 1.0,
+      "firstRoundFinishes": 4.0,
+      "source": "https://www.ufc.com/athlete/chris-gutierrez",
+      "consulted": "2026-12-03",
+      "statisticsSource": "https://www.ufc.com/athlete/chris-gutierrez",
+      "statisticsConsulted": "2026-12-03"
+    },
+    "photoCredit": "UFC"
   }
 ];

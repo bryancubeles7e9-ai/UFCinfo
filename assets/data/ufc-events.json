@@ -3,7 +3,7 @@
   "year": 2026,
   "source": "UFC",
   "sourceUrl": "https://www.ufc.com",
-  "synchronizedAt": "2026-12-02T13:01:24.081767+00:00",
+  "synchronizedAt": "2026-12-03T07:02:29.657170+00:00",
   "events": [
     {
       "id": "ufc-337",
@@ -17,12 +17,12 @@
       "date": "2027-02-20T22:00:00+00:00",
       "status": "announced",
       "dataSource": "UFC",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "scheduleSource": "https://www.ufc.com/event/ufc-337",
       "sectionSchedule": {
         "eventDate": "2027-02-20T22:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-337",
-        "checkedAt": "2026-12-02T13:01:24.081767+00:00",
+        "checkedAt": "2026-12-03T07:02:29.657170+00:00",
         "starts": {
           "prelims": "2027-02-20T20:00:00+00:00",
           "main": "2027-02-20T22:00:00+00:00"
@@ -43,12 +43,12 @@
       "date": "2027-02-14T01:00:00+00:00",
       "status": "scheduled",
       "dataSource": "UFC",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
       "sectionSchedule": {
         "eventDate": "2027-02-14T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
-        "checkedAt": "2026-12-02T13:01:24.081767+00:00",
+        "checkedAt": "2026-12-03T07:02:29.657170+00:00",
         "starts": {
           "prelims": "2027-02-13T22:00:00+00:00",
           "main": "2027-02-14T01:00:00+00:00"
@@ -109,7 +109,7 @@
       "location": "Afterpay Arena, Sydney Olympic Park Australia",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "bouts": [
         {
           "section": null,
@@ -175,7 +175,7 @@
       "sectionSchedule": {
         "eventDate": "2027-02-07T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
-        "checkedAt": "2026-12-02T13:01:24.081767+00:00",
+        "checkedAt": "2026-12-03T07:02:29.657170+00:00",
         "starts": {
           "prelims": "2027-02-06T22:00:00+00:00",
           "main": "2027-02-07T01:00:00+00:00"
@@ -283,7 +283,7 @@
       "location": "Scotiabank Arena, Toronto Canada",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-336",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "dataSource": "UFC",
       "bouts": [
         {
@@ -398,7 +398,7 @@
       "sectionSchedule": {
         "eventDate": "2027-01-31T02:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-336",
-        "checkedAt": "2026-12-02T13:01:24.081767+00:00",
+        "checkedAt": "2026-12-03T07:02:29.657170+00:00",
         "starts": {
           "early-prelims": "2027-01-30T22:00:00+00:00",
           "prelims": "2027-01-31T00:00:00+00:00",
@@ -533,12 +533,12 @@
       "date": "2027-01-24T01:00:00+00:00",
       "status": "scheduled",
       "dataSource": "UFC",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
       "sectionSchedule": {
         "eventDate": "2027-01-24T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
-        "checkedAt": "2026-12-02T13:01:24.081767+00:00",
+        "checkedAt": "2026-12-03T07:02:29.657170+00:00",
         "starts": {
           "prelims": "2027-01-23T22:00:00+00:00",
           "main": "2027-01-24T01:00:00+00:00"
@@ -869,7 +869,7 @@
       "location": "American Airlines Center, Dallas United States",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "bouts": [
         {
           "section": null,
@@ -1023,7 +1023,7 @@
       "sectionSchedule": {
         "eventDate": "2027-01-17T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-        "checkedAt": "2026-12-02T13:01:24.081767+00:00",
+        "checkedAt": "2026-12-03T07:02:29.657170+00:00",
         "starts": {
           "prelims": "2027-01-16T22:00:00+00:00",
           "main": "2027-01-17T01:00:00+00:00"
@@ -1251,7 +1251,7 @@
       "location": "T-Mobile Arena, Las Vegas United States",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-335",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "bouts": [
         {
           "section": "main",
@@ -1309,6 +1309,28 @@
           "time": ""
         },
         {
+          "section": "prelims",
+          "red": "Chase Hooper",
+          "blue": "Chris Padilla",
+          "division": "Lightweight Bout",
+          "winner": null,
+          "outcome": null,
+          "method": "",
+          "round": "",
+          "time": ""
+        },
+        {
+          "section": "prelims",
+          "red": "Chris Gutierrez",
+          "blue": "Cody Haddon",
+          "division": "Bantamweight Bout",
+          "winner": null,
+          "outcome": null,
+          "method": "",
+          "round": "",
+          "time": ""
+        },
+        {
           "section": "early-prelims",
           "red": "Jacqueline Cavalcanti",
           "blue": "Michelle Montague",
@@ -1352,11 +1374,11 @@
       "sectionSchedule": {
         "eventDate": "2026-12-13T02:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-335",
-        "checkedAt": "2026-12-02T13:01:24.081767+00:00",
+        "checkedAt": "2026-12-03T07:02:29.657170+00:00",
         "starts": {
           "main": "2026-12-13T02:00:00+00:00",
-          "early-prelims": "2026-12-12T22:00:00+00:00",
-          "prelims": "2026-12-13T00:00:00+00:00"
+          "prelims": "2026-12-13T00:00:00+00:00",
+          "early-prelims": "2026-12-12T22:00:00+00:00"
         }
       },
       "pendingBoutRemovals": {},
@@ -1471,6 +1493,38 @@
             "round": "",
             "time": ""
           }
+        },
+        {
+          "kind": "added",
+          "checkedAt": "2026-12-03T07:02:29.657170+00:00",
+          "source": "UFC",
+          "bout": {
+            "section": "prelims",
+            "red": "Chase Hooper",
+            "blue": "Chris Padilla",
+            "division": "Lightweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          }
+        },
+        {
+          "kind": "added",
+          "checkedAt": "2026-12-03T07:02:29.657170+00:00",
+          "source": "UFC",
+          "bout": {
+            "section": "prelims",
+            "red": "Chris Gutierrez",
+            "blue": "Cody Haddon",
+            "division": "Bantamweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          }
         }
       ]
     },
@@ -1486,12 +1540,12 @@
       "date": "2026-12-05T18:00:00+00:00",
       "status": "scheduled",
       "dataSource": "UFC",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
       "sectionSchedule": {
         "eventDate": "2026-12-05T18:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
-        "checkedAt": "2026-12-02T13:01:24.081767+00:00",
+        "checkedAt": "2026-12-03T07:02:29.657170+00:00",
         "starts": {
           "main": "2026-12-05T18:00:00+00:00",
           "prelims": "2026-12-05T15:00:00+00:00"
@@ -1927,7 +1981,7 @@
       "status": "completed",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
-      "checkedAt": "2026-12-02",
+      "checkedAt": "2026-12-03",
       "bouts": [
         {
           "red": "Jiří Procházka",
@@ -2142,7 +2196,7 @@
       ],
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
       "resultsSource": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
-      "resultsCheckedAt": "2026-12-02T13:01:25.804673+00:00"
+      "resultsCheckedAt": "2026-12-03T07:02:30.720757+00:00"
     },
     {
       "id": "ufc-334",
@@ -9100,14 +9154,14 @@
     }
   ],
   "resultsVerification": {
-    "checkedAt": "2026-12-02T13:01:25.804673+00:00",
+    "checkedAt": "2026-12-03T07:02:30.720757+00:00",
     "verifiedIds": [
       "ufc-fight-night-november-21-2026"
     ],
     "failedIds": []
   },
   "scheduleVerification": {
-    "checkedAt": "2026-12-02T13:01:24.081767+00:00",
+    "checkedAt": "2026-12-03T07:02:29.657170+00:00",
     "verifiedIds": [
       "ufc-fight-night-december-05-2026",
       "ufc-335",
