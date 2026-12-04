@@ -3,7 +3,7 @@
   "year": 2026,
   "source": "UFC",
   "sourceUrl": "https://www.ufc.com",
-  "synchronizedAt": "2026-12-03T13:01:32.490126+00:00",
+  "synchronizedAt": "2026-12-04T07:01:34.946555+00:00",
   "events": [
     {
       "id": "ufc-337",
@@ -17,12 +17,12 @@
       "date": "2027-02-20T22:00:00+00:00",
       "status": "announced",
       "dataSource": "UFC",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "scheduleSource": "https://www.ufc.com/event/ufc-337",
       "sectionSchedule": {
         "eventDate": "2027-02-20T22:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-337",
-        "checkedAt": "2026-12-03T13:01:32.490126+00:00",
+        "checkedAt": "2026-12-04T07:01:34.946555+00:00",
         "starts": {
           "prelims": "2027-02-20T20:00:00+00:00",
           "main": "2027-02-20T22:00:00+00:00"
@@ -43,12 +43,12 @@
       "date": "2027-02-14T01:00:00+00:00",
       "status": "scheduled",
       "dataSource": "UFC",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
       "sectionSchedule": {
         "eventDate": "2027-02-14T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
-        "checkedAt": "2026-12-03T13:01:32.490126+00:00",
+        "checkedAt": "2026-12-04T07:01:34.946555+00:00",
         "starts": {
           "prelims": "2027-02-13T22:00:00+00:00",
           "main": "2027-02-14T01:00:00+00:00"
@@ -109,7 +109,7 @@
       "location": "Afterpay Arena, Sydney Olympic Park Australia",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "bouts": [
         {
           "section": null,
@@ -175,7 +175,7 @@
       "sectionSchedule": {
         "eventDate": "2027-02-07T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
-        "checkedAt": "2026-12-03T13:01:32.490126+00:00",
+        "checkedAt": "2026-12-04T07:01:34.946555+00:00",
         "starts": {
           "prelims": "2027-02-06T22:00:00+00:00",
           "main": "2027-02-07T01:00:00+00:00"
@@ -283,7 +283,7 @@
       "location": "Scotiabank Arena, Toronto Canada",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-336",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "dataSource": "UFC",
       "bouts": [
         {
@@ -398,7 +398,7 @@
       "sectionSchedule": {
         "eventDate": "2027-01-31T02:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-336",
-        "checkedAt": "2026-12-03T13:01:32.490126+00:00",
+        "checkedAt": "2026-12-04T07:01:34.946555+00:00",
         "starts": {
           "early-prelims": "2027-01-30T22:00:00+00:00",
           "prelims": "2027-01-31T00:00:00+00:00",
@@ -533,18 +533,47 @@
       "date": "2027-01-24T01:00:00+00:00",
       "status": "scheduled",
       "dataSource": "UFC",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
       "sectionSchedule": {
         "eventDate": "2027-01-24T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
-        "checkedAt": "2026-12-03T13:01:32.490126+00:00",
+        "checkedAt": "2026-12-04T07:01:34.946555+00:00",
         "starts": {
           "prelims": "2027-01-23T22:00:00+00:00",
           "main": "2027-01-24T01:00:00+00:00"
         }
       },
-      "pendingBoutRemovals": {},
+      "pendingBoutRemovals": {
+        "jamallemmers|ramirojimenez": {
+          "firstSeenAt": "2026-12-04T07:01:34.946555+00:00",
+          "comparable": true,
+          "snapshot": [
+            "annamelisano|marinaspasic",
+            "azamatbekoev|ericmcconico",
+            "christopheralvidrez|tymiller",
+            "daniildonchenko|neilmagny",
+            "ezraelliot|yadierdelvalle",
+            "gabrielbonfim|seanbrady",
+            "melissamullins|smillasundell",
+            "nickklein|trentmiller",
+            "patsabatini|viniciusoliveira",
+            "ramontaveras|romanpuga"
+          ],
+          "bout": {
+            "section": null,
+            "red": "Jamall Emmers",
+            "blue": "Ramiro Jimenez",
+            "division": "Featherweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          },
+          "source": "UFC"
+        }
+      },
       "cardChanges": [
         {
           "kind": "added",
@@ -810,17 +839,6 @@
         },
         {
           "section": null,
-          "red": "Jamall Emmers",
-          "blue": "Ramiro Jimenez",
-          "division": "Featherweight Bout",
-          "winner": null,
-          "outcome": null,
-          "method": "",
-          "round": "",
-          "time": ""
-        },
-        {
-          "section": null,
           "red": "Anna Melisano",
           "blue": "Marina Spasić",
           "division": "Women's Strawweight Bout",
@@ -851,6 +869,17 @@
           "method": "",
           "round": "",
           "time": ""
+        },
+        {
+          "section": null,
+          "red": "Jamall Emmers",
+          "blue": "Ramiro Jimenez",
+          "division": "Featherweight Bout",
+          "winner": null,
+          "outcome": null,
+          "method": "",
+          "round": "",
+          "time": ""
         }
       ],
       "poster": "assets/images/events/ufc-fight-night-january-23-2027.jpg",
@@ -869,7 +898,7 @@
       "location": "American Airlines Center, Dallas United States",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "bouts": [
         {
           "section": null,
@@ -1023,7 +1052,7 @@
       "sectionSchedule": {
         "eventDate": "2027-01-17T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-        "checkedAt": "2026-12-03T13:01:32.490126+00:00",
+        "checkedAt": "2026-12-04T07:01:34.946555+00:00",
         "starts": {
           "prelims": "2027-01-16T22:00:00+00:00",
           "main": "2027-01-17T01:00:00+00:00"
@@ -1251,7 +1280,7 @@
       "location": "T-Mobile Arena, Las Vegas United States",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-335",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "bouts": [
         {
           "section": "main",
@@ -1289,7 +1318,7 @@
         {
           "section": "main",
           "red": "Damian Pinas",
-          "blue": "Baisangur Susurkaev",
+          "blue": "Chris Ewert",
           "division": "Light Heavyweight Bout",
           "winner": null,
           "outcome": null,
@@ -1332,9 +1361,9 @@
         },
         {
           "section": "early-prelims",
-          "red": "Jacqueline Cavalcanti",
-          "blue": "Michelle Montague",
-          "division": "Women's Bantamweight Bout",
+          "red": "Quentin Pasley",
+          "blue": "Junior Tafa",
+          "division": "Light Heavyweight Bout",
           "winner": null,
           "outcome": null,
           "method": "",
@@ -1343,9 +1372,9 @@
         },
         {
           "section": "early-prelims",
-          "red": "Quentin Pasley",
-          "blue": "Junior Tafa",
-          "division": "Light Heavyweight Bout",
+          "red": "Jacqueline Cavalcanti",
+          "blue": "Michelle Montague",
+          "division": "Women's Bantamweight Bout",
           "winner": null,
           "outcome": null,
           "method": "",
@@ -1374,7 +1403,7 @@
       "sectionSchedule": {
         "eventDate": "2026-12-13T02:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-335",
-        "checkedAt": "2026-12-03T13:01:32.490126+00:00",
+        "checkedAt": "2026-12-04T07:01:34.946555+00:00",
         "starts": {
           "main": "2026-12-13T02:00:00+00:00",
           "prelims": "2026-12-13T00:00:00+00:00",
@@ -1525,6 +1554,49 @@
             "round": "",
             "time": ""
           }
+        },
+        {
+          "kind": "replaced",
+          "checkedAt": "2026-12-04T07:01:34.946555+00:00",
+          "source": "UFC",
+          "bout": {
+            "section": "main",
+            "red": "Damian Pinas",
+            "blue": "Baisangur Susurkaev",
+            "division": "Light Heavyweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          },
+          "replacement": {
+            "section": "main",
+            "red": "Damian Pinas",
+            "blue": "Chris Ewert",
+            "division": "Light Heavyweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          }
+        },
+        {
+          "kind": "added",
+          "checkedAt": "2026-12-04T07:01:34.946555+00:00",
+          "source": "UFC",
+          "bout": {
+            "section": "main",
+            "red": "Damian Pinas",
+            "blue": "Chris Ewert",
+            "division": "Light Heavyweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          }
         }
       ]
     },
@@ -1535,17 +1607,17 @@
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
       "title": "UFC Fight Night",
-      "subtitle": "Israel Adesanya vs Shara Magomedov",
+      "subtitle": "Israel Adesanya vs Roman Kopylov",
       "location": "The Venue, Riyadh Saudi Arabia",
       "date": "2026-12-05T18:00:00+00:00",
       "status": "scheduled",
       "dataSource": "UFC",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
       "sectionSchedule": {
         "eventDate": "2026-12-05T18:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
-        "checkedAt": "2026-12-03T13:01:32.490126+00:00",
+        "checkedAt": "2026-12-04T07:01:34.946555+00:00",
         "starts": {
           "main": "2026-12-05T18:00:00+00:00",
           "prelims": "2026-12-05T15:00:00+00:00"
@@ -1808,13 +1880,56 @@
             "round": "",
             "time": ""
           }
+        },
+        {
+          "kind": "replaced",
+          "checkedAt": "2026-12-04T07:01:34.946555+00:00",
+          "source": "UFC",
+          "bout": {
+            "section": "main",
+            "red": "Israel Adesanya",
+            "blue": "Shara Magomedov",
+            "division": "Middleweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          },
+          "replacement": {
+            "section": "main",
+            "red": "Israel Adesanya",
+            "blue": "Roman Kopylov",
+            "division": "Middleweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          }
+        },
+        {
+          "kind": "added",
+          "checkedAt": "2026-12-04T07:01:34.946555+00:00",
+          "source": "UFC",
+          "bout": {
+            "section": "main",
+            "red": "Israel Adesanya",
+            "blue": "Roman Kopylov",
+            "division": "Middleweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          }
         }
       ],
       "bouts": [
         {
           "section": "main",
           "red": "Israel Adesanya",
-          "blue": "Shara Magomedov",
+          "blue": "Roman Kopylov",
           "division": "Middleweight Bout",
           "winner": null,
           "outcome": null,
@@ -1967,8 +2082,8 @@
         }
       ],
       "poster": "assets/images/events/ufc-fight-night-december-05-2026.jpg",
-      "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2026-11/120526-ufc-fight-night-adesanya-vs-magomedov-EVENT-ART.jpg?h=d1cb525d&itok=XqunhUDk",
-      "posterAlt": "UFC middleweights Israel Adesanya and Shara Magomedov over multicolored background"
+      "posterSource": "https://www.ufc.com/s3/files/styles/background_image_sm/s3/2026-12/120526-ufc-fight-night-adesanya-vs-kopylov-TEMP-HERO.jpg?h=d1cb525d&itok=V8ivFZif",
+      "posterAlt": "UFC middleweights Israel Adesanya and Roman Kopylov side by side over a red and black background"
     },
     {
       "id": "ufc-fight-night-november-21-2026",
@@ -1981,7 +2096,7 @@
       "status": "completed",
       "type": "official",
       "source": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
-      "checkedAt": "2026-12-03",
+      "checkedAt": "2026-12-04",
       "bouts": [
         {
           "red": "Jiří Procházka",
@@ -2196,7 +2311,7 @@
       ],
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
       "resultsSource": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
-      "resultsCheckedAt": "2026-12-03T13:01:33.217141+00:00"
+      "resultsCheckedAt": "2026-12-04T07:01:36.392793+00:00"
     },
     {
       "id": "ufc-334",
@@ -9154,14 +9269,14 @@
     }
   ],
   "resultsVerification": {
-    "checkedAt": "2026-12-03T13:01:33.217141+00:00",
+    "checkedAt": "2026-12-04T07:01:36.392793+00:00",
     "verifiedIds": [
       "ufc-fight-night-november-21-2026"
     ],
     "failedIds": []
   },
   "scheduleVerification": {
-    "checkedAt": "2026-12-03T13:01:32.490126+00:00",
+    "checkedAt": "2026-12-04T07:01:34.946555+00:00",
     "verifiedIds": [
       "ufc-fight-night-december-05-2026",
       "ufc-335",

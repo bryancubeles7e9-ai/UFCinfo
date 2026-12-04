@@ -10107,6 +10107,20 @@
     "title": "Chris Gutierrez «El Guapo» — UFCinfo",
     "description": "Chris Gutierrez: Pes gall · rècord 22-6-2. Fitxa, estadístiques, historial i propers combats a UFCinfo."
    }
+  },
+  "chris-ewert": {
+   "id": "ufc-christopher-ewert",
+   "title": "Chris Ewert «El Tanke» — UFCinfo",
+   "description": "Chris Ewert: Peso semipesado · récord 7-1-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "image": "assets/images/fighters/ufc-christopher-ewert.webp",
+   "en": {
+    "title": "Chris Ewert «El Tanke» — UFCinfo",
+    "description": "Chris Ewert: Light heavyweight · record 7-1-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+   },
+   "ca": {
+    "title": "Chris Ewert «El Tanke» — UFCinfo",
+    "description": "Chris Ewert: Pes semipesant · rècord 7-1-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+   }
   }
  },
  "events": {
@@ -10210,16 +10224,16 @@
   },
   "ufc-fight-night-december-05-2026": {
    "id": "ufc-fight-night-december-05-2026",
-   "title": "UFC Fight Night: Israel Adesanya vs Shara Magomedov — UFCinfo",
-   "description": "UFC Fight Night · 5 dic 2026 · The Venue, Riyadh, Arabia Saudí. Combate estelar: Israel Adesanya vs Shara Magomedov (peso medio). Cartelera y horarios en UFCinfo.",
+   "title": "UFC Fight Night: Israel Adesanya vs Roman Kopylov — UFCinfo",
+   "description": "UFC Fight Night · 5 dic 2026 · The Venue, Riyadh, Arabia Saudí. Combate estelar: Israel Adesanya vs Roman Kopylov (peso medio). Cartelera y horarios en UFCinfo.",
    "image": "assets/images/events/ufc-fight-night-december-05-2026.jpg",
    "en": {
-    "title": "UFC Fight Night: Israel Adesanya vs Shara Magomedov — UFCinfo",
-    "description": "UFC Fight Night · Dec 5, 2026 · The Venue, Riyadh, Saudi Arabia. Main event: Israel Adesanya vs Shara Magomedov (middleweight). Fight card and times on UFCinfo."
+    "title": "UFC Fight Night: Israel Adesanya vs Roman Kopylov — UFCinfo",
+    "description": "UFC Fight Night · Dec 5, 2026 · The Venue, Riyadh, Saudi Arabia. Main event: Israel Adesanya vs Roman Kopylov (middleweight). Fight card and times on UFCinfo."
    },
    "ca": {
-    "title": "UFC Fight Night: Israel Adesanya vs Shara Magomedov — UFCinfo",
-    "description": "UFC Fight Night · 5 de des. del 2026 · The Venue, Riyadh, Aràbia Saudí. Combat estel·lar: Israel Adesanya vs Shara Magomedov (pes mitjà). Cartellera i horaris a UFCinfo."
+    "title": "UFC Fight Night: Israel Adesanya vs Roman Kopylov — UFCinfo",
+    "description": "UFC Fight Night · 5 de des. del 2026 · The Venue, Riyadh, Aràbia Saudí. Combat estel·lar: Israel Adesanya vs Roman Kopylov (pes mitjà). Cartellera i horaris a UFCinfo."
    }
   },
   "ufc-fight-night-november-21-2026": {

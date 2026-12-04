@@ -9579,5 +9579,17 @@
     "country": "United States",
     "countrySource": "https://www.ufc.com/event/ufc-335",
     "countryConsulted": "2026-12-03"
+  },
+  {
+    "id": "ufc-christopher-ewert",
+    "name": "Chris Ewert",
+    "aliases": [
+      "Chris Ewert"
+    ],
+    "source": "https://www.ufc.com/athlete/christopher-ewert",
+    "code": "CL",
+    "country": "Chile",
+    "countrySource": "https://www.ufc.com/event/ufc-335",
+    "countryConsulted": "2026-12-04"
   }
 ]

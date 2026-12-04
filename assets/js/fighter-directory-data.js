@@ -34962,5 +34962,54 @@ export const additionalFighters = [
       "statisticsConsulted": "2026-12-03"
     },
     "photoCredit": "UFC"
+  },
+  {
+    "id": "ufc-christopher-ewert",
+    "name": "Chris Ewert",
+    "aliases": [
+      "Chris Ewert"
+    ],
+    "source": "https://www.ufc.com/athlete/christopher-ewert",
+    "code": "CL",
+    "country": "Chile",
+    "countrySource": "https://www.ufc.com/event/ufc-335",
+    "countryConsulted": "2026-12-04",
+    "first": "Chris",
+    "last": "Ewert",
+    "supplemental": true,
+    "division": "Peso semipesado",
+    "record": "7-1-0",
+    "nickname": "El Tanke",
+    "birthplace": "Santiago, Chile",
+    "officialStyle": "Striker",
+    "heightCm": 185,
+    "reachCm": 198,
+    "photoSource": "https://ufc.com/images/styles/athlete_bio_full_body/s3/2026-11/EWERT_CHRIS_L_08-12.png?itok=W80Cr65-",
+    "image": "assets/images/fighters/ufc-christopher-ewert.webp",
+    "consulted": "2026-12-04",
+    "info": {
+      "age": 33.0,
+      "gym": "Ultimate Kombat Gym",
+      "weightKg": null,
+      "legReachCm": null,
+      "debut": "Jun. 28, 2025",
+      "strikesLanded": 3.4,
+      "strikesAbsorbed": 4.33,
+      "takedownAverage": 0.0,
+      "submissionAverage": 0.0,
+      "strikingDefense": 51.0,
+      "takedownDefense": 43.0,
+      "knockdownAverage": 0.0,
+      "strikingAccuracy": 38,
+      "takedownAccuracy": null,
+      "koWins": 5.0,
+      "submissionWins": null,
+      "firstRoundFinishes": 5.0,
+      "source": "https://www.ufc.com/athlete/christopher-ewert",
+      "consulted": "2026-12-04",
+      "statisticsSource": "https://www.ufc.com/athlete/christopher-ewert",
+      "statisticsConsulted": "2026-12-04"
+    },
+    "photoCredit": "UFC"
   }
 ];
