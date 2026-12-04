@@ -28,7 +28,7 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-12-03T08:13:29.561470+00:00",
+ "synchronizedAt": "2026-12-04T15:23:49.215600+00:00",
  "videos": {
   "fight-night-atlantic-city-2018|merab dvalishvili|ricky simon": [
    {
@@ -4863,6 +4863,15 @@
     "language": "es",
     "publishedAt": "2026-09-20T08:15:21Z",
     "title": "Arman TSARUKYAN VS Mauricio RUFFY | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC 331 - COMBATE COESTELAR"
+   }
+  ],
+  "ufc-332|ateba gautier|roman kopylov": [
+   {
+    "channel": "@ufc",
+    "id": "q61zEIMNHoY",
+    "language": "en",
+    "publishedAt": "2026-12-03T17:10:02Z",
+    "title": "Roman Kopylov vs Ateba Gautier | FULL FIGHT | UFC Saudi Arabia"
    }
   ],
   "ufc-332|deiveson figueiredo|payton talbott": [
