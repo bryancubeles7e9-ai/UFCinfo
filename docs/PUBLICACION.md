@@ -170,6 +170,10 @@ Desde tres horas antes del primer bloque hasta que llegan los resultados (siete 
 - **Dónde verla** (`assets/js/watch-guide.js`): emisora oficial según el país (zona horaria del dispositivo). Solo servicios oficiales; los derechos cambian, así que la tabla se revisa a mano (`WATCH_CONSULTED` y fuentes en el archivo). Los países sin entrada o con fuentes contradictorias (Canadá) enlazan la página de la velada en UFC.com, que lista la emisora de cada país.
 - **Añadir al calendario** (`assets/js/calendar-links.js`): Google Calendar o archivo `.ics` (Apple Calendar, Outlook), del primer bloque a tres horas después de la cartelera principal.
 
+### Panel en directo (resultados a mano)
+
+UFC.com no pone los resultados en la página durante la velada, así que las cuentas de `LIVE_ADMINS` (variable de entorno de Render, nombres de usuario separados por comas) ven en la cartelera, el día de la velada, un panel para marcar cada combate al acabar: método, asalto y ganador (o empate, sin resultado, quitar). Se guarda en la base de datos (`live_marks`) y `/api/live-results` lo sirve a todos por delante de lo que publique UFC.com; las páginas lo piden cada 30 s, sin redesplegar. Un combate con resultado cierra los anteriores (se pelean en orden). Si nadie marca, la pelea «en curso» sigue con la estimación por horario. Estos resultados no cuentan para el Pick'em ni se guardan en el historial: lo oficial llega como siempre al terminar la velada.
+
 ## Accesibilidad
 
 `tests/accessibility.mjs` revisa con axe-core (el motor de accesibilidad de Lighthouse; reglas WCAG 2.1 A/AA y buenas prácticas) doce pantallas: portada, Salón de leyendas en móvil y ordenador, ficha de leyenda (también en tema claro), ficha de luchador, cartelera, ranking, rumores, privacidad, 404 y el modo sin conexión. Se ejecuta en la prueba de navegador de GitHub junto a la de recorrido, así que Render no publica una versión con problemas de accesibilidad. Resultado del 26 de noviembre de 2026: ningún problema.

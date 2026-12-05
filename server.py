@@ -136,6 +136,19 @@ class APIError(Exception):
         self.status, self.body = status, {"error": message, **fields}
 
 
+def live_admins():
+    """Usernames allowed to mark results during a card, set in Render as LIVE_ADMINS="name1,name2"."""
+    return {name.strip().lower() for name in os.environ.get("LIVE_ADMINS", "").split(",") if name.strip()}
+
+
+LIVE_OUTCOMES = {"draw": "Empate", "nc": "Sin resultado (No contest)"}
+LIVE_METHODS = {"KO/TKO", "Sumisión", "Decisión unánime", "Decisión dividida", "Decisión mayoritaria", "Descalificación", "Otro"}
+
+
+def bout_pair(red, blue):
+    return "|".join(sorted(re.sub(r"\s+", " ", str(name)).strip().lower() for name in (red, blue)))
+
+
 class Database:
     def __init__(self, path):
         self.path = str(path)
@@ -173,6 +186,11 @@ class Database:
             # One-time states of the Google sign-in (login, link, pending sign-up); only their hash is stored.
             db.execute("""CREATE TABLE IF NOT EXISTS oauth_states (
                 state_hash TEXT PRIMARY KEY, purpose TEXT NOT NULL, user_id TEXT, payload TEXT, expires_at INTEGER NOT NULL)""")
+            # Results marked by hand during a card (live panel of the LIVE_ADMINS accounts), one row per bout.
+            db.execute("""CREATE TABLE IF NOT EXISTS live_marks (
+                event_id TEXT NOT NULL, pair TEXT NOT NULL, red TEXT NOT NULL, blue TEXT NOT NULL, winner TEXT,
+                outcome TEXT, method TEXT, round TEXT, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL,
+                PRIMARY KEY (event_id, pair))""")
             self.apply_renames(db, os.environ.get("ACCOUNT_RENAMES", ""))
         os.chmod(self.path, 0o600)
 
@@ -588,11 +606,27 @@ def make_handler(database, public_origin, fighter_ids):
                 raise APIError(400, "La lista de luchadores no es válida.")
             return ids
 
+        def live_payload(self, event_id):
+            """Results of a live card: hand-marked ones, then UFC.com's for the other bouts (never an error for
+            visitors: if UFC.com does not answer, only the hand-marked ones are given)."""
+            with database.connect() as db:
+                marks = [dict(r) for r in db.execute("SELECT * FROM live_marks WHERE event_id=?", (event_id,))]
+            try:
+                official = (live_results.results(event_id) or {}).get("results", [])
+            except (OSError, ValueError):
+                official = []
+            marked = {m["pair"] for m in marks}
+            results = [{"red": m["red"], "blue": m["blue"], "winner": m["winner"], "outcome": m["outcome"], "method": m["method"],
+                        "round": m["round"], "time": None, "source": "manual"} for m in marks]
+            results += [{**r, "source": "ufc"} for r in official if bout_pair(r["red"], r["blue"]) not in marked]
+            return {"event": event_id, "checkedAt": datetime.now().astimezone().isoformat(), "results": results}
+
         def user_response(self, row):
             keys = row.keys() if hasattr(row, "keys") else row
             account = {"id": row["id"], "username": row["username"], "google": bool(row["google_sub"]) if "google_sub" in keys else False,
                        "hasPassword": bool(row["has_password"]) if "has_password" in keys else True,
                        "email": row["email"] if "email" in keys and row["email"] and row["email_verified"] else None}
+            account["liveAdmin"] = row["username"].lower() in live_admins()
             return {"user": account, "csrf": row["csrf"],
                     "favorites": json.loads(row["favorites"]), "revision": row["revision"], "updatedAt": row["updated_at"]}
 
@@ -640,17 +674,42 @@ def make_handler(database, public_origin, fighter_ids):
                         print("client_error " + json.dumps(fields, ensure_ascii=False), flush=True)
                     return self.json_response(202, {"ok": True})
                 if self.command == "GET" and path == "/api/live-results":
-                    # Results of a card while it is being fought (live_results.py); public, cached two minutes.
+                    # Results of a card while it is being fought: those marked by hand in the live panel first, then
+                    # those UFC.com already shows (live_results.py, read at most every two minutes). Public.
                     event_id = parse_qs(urlsplit(self.path).query).get("event", [""])[0]
                     if not re.fullmatch(r"[a-z0-9-]{3,120}", event_id):
                         raise APIError(400, "Velada no válida.")
-                    try:
-                        payload = live_results.results(event_id)
-                    except (OSError, ValueError):
-                        raise APIError(503, "UFC.com no responde ahora mismo.")
-                    if payload is None:
+                    if not live_results.live_event(event_id):
                         raise APIError(404, "Esta velada no está en directo.")
-                    return self.json_response(200, payload)
+                    return self.json_response(200, self.live_payload(event_id))
+                if self.command == "POST" and path == "/api/admin/live-result":
+                    # Live panel: an administrator marks (or clears) the result of a bout as it ends.
+                    row = self.session(True)
+                    if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):
+                        raise APIError(403, "Sesión no válida. Vuelve a cargar la página.")
+                    if row["username"].lower() not in live_admins():
+                        raise APIError(403, "Tu cuenta no puede marcar resultados.")
+                    data = self.body()
+                    event = live_results.live_event(str(data.get("event", "")))
+                    if not event:
+                        raise APIError(404, "Esta velada no está en directo.")
+                    bout = next((b for b in event.get("bouts", []) if bout_pair(b["red"], b["blue"]) == bout_pair(data.get("red", ""), data.get("blue", ""))), None)
+                    if not bout:
+                        raise APIError(400, "Ese combate no está en la cartelera.")
+                    result = data.get("result")
+                    method = data.get("method") or None
+                    round_ = str(data.get("round") or "") or None
+                    if result not in ("red", "blue", "draw", "nc", "clear") or (method and method not in LIVE_METHODS) or (round_ and round_ not in {"1", "2", "3", "4", "5"}):
+                        raise APIError(400, "Resultado no válido.")
+                    with database.connect() as db:
+                        if result == "clear":
+                            db.execute("DELETE FROM live_marks WHERE event_id=? AND pair=?", (event["id"], bout_pair(bout["red"], bout["blue"])))
+                        else:
+                            db.execute("""INSERT OR REPLACE INTO live_marks VALUES (?,?,?,?,?,?,?,?,?,?)""", (
+                                event["id"], bout_pair(bout["red"], bout["blue"]), bout["red"], bout["blue"],
+                                bout[result] if result in ("red", "blue") else None, LIVE_OUTCOMES.get(result), method, round_,
+                                int(time.time()), row["username"]))
+                    return self.json_response(200, self.live_payload(event["id"]))
                 if self.command == "GET" and path == "/api/pickem/state":
                     row = self.session(False)
                     return self.json_response(200, competition.state(row["id"] if row else None))

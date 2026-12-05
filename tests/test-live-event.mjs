@@ -33,6 +33,11 @@ const withResult = {...card, bouts: card.bouts.map(b => b.red === 'Early2' ? {..
 assert.equal(live.liveState(withResult, at('2026-12-12T22:10:00Z')).current.red, 'Early1');
 // Results late: the estimated times move it on anyway (prelims block under way).
 assert.equal(live.liveState(card, at('2026-12-13T00:50:00Z')).current.red, 'Pre1');
+// A later bout with a result closes every earlier one, even unmarked.
+const skipped = {...card, bouts: card.bouts.map(b => b.red === 'Pre1' ? {...b, winner: 'Pre1'} : b)};
+assert.equal(live.liveState(skipped, at('2026-12-12T22:10:00Z')).current.red, 'Main2');
+// The main event decided: the card is over for live mode.
+assert.equal(live.liveState({...card, bouts: card.bouts.map(b => b.red === 'Main1' ? {...b, winner: 'Main1'} : b)}, at('2026-12-13T02:40:00Z')), null);
 // Never a winner in the state, and nothing once every result is in or for finished cards.
 const done = {...card, bouts: card.bouts.map(b => ({...b, winner: b.red}))};
 assert.equal(live.liveState(done, at('2026-12-13T03:00:00Z')), null);

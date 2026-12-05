@@ -39,8 +39,10 @@ export function liveState(event, now = Date.now()) {
   const main = Date.parse(event.date);
   if (!Number.isFinite(first) || now < first - 3 * hour || now > main + 7 * hour) return null;
   const order = runningOrder(event);
-  if (!order.length || order.every(finished)) return null;
-  const pending = order.filter(b => !finished(b));
+  // Bouts are fought one after another: one with a result means every earlier one is over too (even unmarked).
+  const lastDone = order.map(finished).lastIndexOf(true);
+  const pending = order.slice(lastDone + 1).filter(b => !finished(b));
+  if (!order.length || !pending.length) return null;
   if (now < first) return {phase: 'before', starts, startsIn: first - now, current: null, next: pending[0], remaining: pending.length, order};
   // On now: results arrive with some delay, so the estimated times also move it on. It is the later of the first
   // bout without a result and the last pending bout whose estimated start (the centre of its window) has passed.
@@ -51,6 +53,14 @@ export function liveState(event, now = Date.now()) {
   const headliner = order[order.length - 1];
   return {phase: 'live', starts, current, next, order, remaining: pending.length,
     untilHeadliner: Math.max(0, order.indexOf(headliner) - order.indexOf(current))};
+}
+
+// Event day for a card not yet completed (from three hours before its first block to seven after the main card):
+// the live panel stays open over this whole window, also once the last result is in, to correct it.
+export function inLiveWindow(event, now = Date.now()) {
+  if (!event || event.type !== 'official' || ['completed', 'cancelled', 'postponed'].includes(event.status)) return false;
+  const first = Math.min(...Object.values(blockStarts(event))), main = Date.parse(event.date);
+  return Number.isFinite(first) && now >= first - 3 * hour && now <= main + 7 * hour;
 }
 
 // The event the live bar follows: the official card whose live window contains now (the earliest if two overlap).
