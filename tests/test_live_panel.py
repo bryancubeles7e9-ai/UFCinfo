@@ -133,5 +133,24 @@ class LivePanelTests(unittest.TestCase):
         self.assertEqual(self.raw_get("/api/robot/install/" + "x" * 30 + "/ufcinfo-robot.user.js")[0], 404)
 
 
+    def test_pc_robot_download_has_its_own_key(self):
+        admin, cookie = self.account("otra")
+        browser_url = self.request("POST", "/api/robot/install", {}, cookie, admin["csrf"])[1]["url"]
+        browser_key = re.search(r'const KEY = "([^"]+)"', self.raw_get("/" + browser_url.split("/", 3)[3])[1])[1]
+        status, data, _ = self.request("POST", "/api/robot/install", {"kind": "pc"}, cookie, admin["csrf"])
+        self.assertTrue(data["url"].endswith("/ufcinfo_robot.py"), data)
+        status, program = self.raw_get("/" + data["url"].split("/", 3)[3])
+        self.assertEqual(status, 200)
+        self.assertIn('"""Robot de resultados en directo de UFCinfo para tu PC', program)
+        pc_key = re.search(r'^KEY = "([^"]+)"', program, re.M)[1]
+        compile(program, "ufcinfo_robot.py", "exec")
+        self.assertNotEqual(pc_key, browser_key)
+        self.assertEqual(self.robot_send(pc_key, [])[0], 200, "PC key works")
+        self.assertEqual(self.robot_send(browser_key, [])[0], 200, "Installing the PC robot keeps the browser key")
+        # A .user.js link cannot download the PC program (and the other way round).
+        url = self.request("POST", "/api/robot/install", {"kind": "pc"}, cookie, admin["csrf"])[1]["url"]
+        self.assertEqual(self.raw_get("/" + url.split("/", 3)[3].replace("ufcinfo_robot.py", "ufcinfo-robot.user.js"))[0], 404)
+
+
 if __name__ == "__main__":
     unittest.main()

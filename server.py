@@ -19,7 +19,7 @@ from html import escape
 from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from live_results import LiveResults
-from robot_script import robot_script
+from robot_script import robot_script, robot_pc_script
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
 from urllib.request import Request, urlopen
@@ -197,6 +197,10 @@ class Database:
                 code_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires_at INTEGER NOT NULL)""")
             db.execute("""CREATE TABLE IF NOT EXISTS robot_tokens (
                 token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), created_at INTEGER NOT NULL)""")
+            # Each kind of robot (browser «browser», PC «pc») has its own key: installing one keeps the other working.
+            for table in ("robot_codes", "robot_tokens"):
+                if "kind" not in {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}:
+                    db.execute(f"ALTER TABLE {table} ADD COLUMN kind TEXT NOT NULL DEFAULT 'browser'")
             self.apply_renames(db, os.environ.get("ACCOUNT_RENAMES", ""))
         os.chmod(self.path, 0o600)
 
@@ -612,20 +616,26 @@ def make_handler(database, public_origin, fighter_ids):
                 raise APIError(400, "La lista de luchadores no es válida.")
             return ids
 
-        def robot_install(self, code):
-            """The robot program with a new key inside (the account's earlier robot keys stop working)."""
+        def robot_install(self, code, kind):
+            """The robot program (browser or PC) with a new key inside; the account's earlier key of that kind stops
+            working, the other kind's keeps working."""
             with database.connect() as db:
-                found = db.execute("SELECT user_id FROM robot_codes WHERE code_hash=? AND expires_at>?",
+                found = db.execute("SELECT user_id, kind FROM robot_codes WHERE code_hash=? AND expires_at>?",
                                    (hashlib.sha256(code.encode()).hexdigest(), int(time.time()))).fetchone()
                 db.execute("DELETE FROM robot_codes WHERE code_hash=?", (hashlib.sha256(code.encode()).hexdigest(),))
-                if not found:
-                    raise APIError(404, "El enlace del robot ha caducado. Vuelve a pulsar «Instalar robot».")
+                if not found or found["kind"] != kind:
+                    raise APIError(404, "El enlace del robot ha caducado. Vuelve a pulsar el botón en «Tu cuenta».")
                 token = secrets.token_urlsafe(32)
-                db.execute("DELETE FROM robot_tokens WHERE user_id=?", (found["user_id"],))
-                db.execute("INSERT INTO robot_tokens VALUES (?,?,?)", (hashlib.sha256(token.encode()).hexdigest(), found["user_id"], int(time.time())))
-            payload = robot_script(public_origin, token).encode()
+                db.execute("DELETE FROM robot_tokens WHERE user_id=? AND kind=?", (found["user_id"], kind))
+                db.execute("INSERT INTO robot_tokens (token_hash, user_id, created_at, kind) VALUES (?,?,?,?)",
+                           (hashlib.sha256(token.encode()).hexdigest(), found["user_id"], int(time.time()), kind))
+            payload = (robot_pc_script(public_origin, token) if kind == "pc" else robot_script(public_origin, token)).encode()
             self.send_response(200)
-            self.send_header("Content-Type", "text/javascript; charset=utf-8")
+            if kind == "pc":
+                self.send_header("Content-Type", "text/x-python; charset=utf-8")
+                self.send_header("Content-Disposition", 'attachment; filename="ufcinfo_robot.py"')
+            else:
+                self.send_header("Content-Type", "text/javascript; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
             self.send_header("Content-Length", str(len(payload)))
             self.end_headers()
@@ -729,9 +739,9 @@ def make_handler(database, public_origin, fighter_ids):
                     return self.google_route(path)
                 # The live results robot runs on UFC.com in the administrator's browser: it is authenticated by its
                 # own key (not the session), so these two routes come before the same-origin checks.
-                install = re.fullmatch(r"/api/robot/install/([\w-]{20,80})/ufcinfo-robot\.user\.js", path)
+                install = re.fullmatch(r"/api/robot/install/([\w-]{20,80})/(ufcinfo-robot\.user\.js|ufcinfo_robot\.py)", path)
                 if self.command == "GET" and install:
-                    return self.robot_install(install[1])
+                    return self.robot_install(install[1], "pc" if install[2].endswith(".py") else "browser")
                 if self.command == "POST" and path == "/api/robot/live-results":
                     return self.robot_results()
                 self.verify_origin()
@@ -761,11 +771,14 @@ def make_handler(database, public_origin, fighter_ids):
                         raise APIError(403, "Sesión no válida. Vuelve a cargar la página.")
                     if row["username"].lower() not in live_admins():
                         raise APIError(403, "Tu cuenta no puede usar el robot.")
+                    kind = "pc" if (self.body() if self.headers.get("Content-Length", "0") != "0" else {}).get("kind") == "pc" else "browser"
                     code = secrets.token_urlsafe(32)
                     with database.connect() as db:
                         db.execute("DELETE FROM robot_codes WHERE expires_at<?", (int(time.time()),))
-                        db.execute("INSERT INTO robot_codes VALUES (?,?,?)", (hashlib.sha256(code.encode()).hexdigest(), row["id"], int(time.time()) + 600))
-                    return self.json_response(200, {"url": f"{public_origin}/api/robot/install/{code}/ufcinfo-robot.user.js"})
+                        db.execute("INSERT INTO robot_codes (code_hash, user_id, expires_at, kind) VALUES (?,?,?,?)",
+                                   (hashlib.sha256(code.encode()).hexdigest(), row["id"], int(time.time()) + 600, kind))
+                    name = "ufcinfo_robot.py" if kind == "pc" else "ufcinfo-robot.user.js"
+                    return self.json_response(200, {"url": f"{public_origin}/api/robot/install/{code}/{name}"})
                 if self.command == "GET" and path == "/api/pickem/state":
                     row = self.session(False)
                     return self.json_response(200, competition.state(row["id"] if row else None))

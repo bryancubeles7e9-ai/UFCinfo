@@ -405,5 +405,18 @@ export function initializeAccount({store, onChange}) {
       note.textContent = error.message || "No se pudo copiar el robot.";
     }
   });
+  // «Descargar robot para PC»: ufcinfo_robot.py with its own key (the browser robot keeps working).
+  $("#auth-robot-pc")?.addEventListener("click", async () => {
+    const note = $("#auth-robot-status");
+    note.textContent = "Preparando el robot para PC…";
+    try {
+      const data = await accountRequest("robot/install", {method: "POST", csrf, body: {kind: "pc"}});
+      const link = Object.assign(document.createElement("a"), {href: data.url, download: "ufcinfo_robot.py"});
+      document.body.append(link); link.click(); link.remove();
+      note.textContent = "Descargado ufcinfo_robot.py. Muévelo a una carpeta y ejecuta en ella: python ufcinfo_robot.py --instalar. No lo compartas: lleva tu clave.";
+    } catch (error) {
+      note.textContent = error.message || "No se pudo preparar el robot.";
+    }
+  });
   return {notifyLocalChange};
 }

@@ -101,3 +101,217 @@ def robot_script(origin, key):
     host = origin.split("://", 1)[-1].split("/", 1)[0].split(":", 1)[0]
     return (TEMPLATE.replace("__ORIGIN_JSON__", json.dumps(origin)).replace("__KEY_JSON__", json.dumps(key))
             .replace("__ORIGIN__", origin).replace("__HOST__", host))
+
+
+# The same reading as the browser robot, run by the PC robot inside its hidden browser (it returns the list).
+READ_JS = r"""() => {
+  const text = el => (el ? el.textContent.replace(/\s+/g, ' ').trim() : '');
+  const has = (root, part) => !!root && [...root.querySelectorAll('[class]')].concat(root).some(el => String(el.className).toLowerCase().includes(part));
+  const results = [];
+  for (const fight of document.querySelectorAll('.c-listing-fight')) {
+    const red = text(fight.querySelector('.c-listing-fight__corner-name--red'));
+    const blue = text(fight.querySelector('.c-listing-fight__corner-name--blue'));
+    if (!red || !blue) continue;
+    const redWin = has(fight.querySelector('.c-listing-fight__corner--red'), 'outcome--win');
+    const blueWin = has(fight.querySelector('.c-listing-fight__corner--blue'), 'outcome--win');
+    const draw = has(fight, 'outcome--draw'), nc = has(fight, 'outcome--nc');
+    if (redWin === blueWin && !draw && !nc) continue;
+    const method = text(fight.querySelector('.method')), round = text(fight.querySelector('.round')), time = text(fight.querySelector('.time'));
+    results.push({red, blue, winner: redWin !== blueWin ? (redWin ? red : blue) : null, outcome: draw ? 'draw' : nc ? 'nc' : null,
+      method, round: (round.match(/\d/) || [''])[0], time: (time.match(/\d{1,2}:\d{2}/) || [''])[0]});
+  }
+  return results;
+}"""
+
+PC_TEMPLATE = r'''#!/usr/bin/env python3
+"""Robot de resultados en directo de UFCinfo para tu PC (Windows).
+
+Trabaja en segundo plano, sin ventanas: cada pocos minutos mira en UFCinfo si hay una velada en curso; si la hay, abre
+su página de UFC.com en un navegador oculto, lee los resultados cada 30 segundos y los envía a UFCinfo con la clave de
+este robot. Se para solo al terminar la velada.
+
+Uso (en una ventana de «Símbolo del sistema» o PowerShell, dentro de la carpeta de este archivo):
+  python ufcinfo_robot.py --instalar      instala lo necesario y lo deja arrancando con Windows (y lo arranca ya)
+  python ufcinfo_robot.py --prueba URL    abre una página de velada de UFC.com y muestra lo que lee, sin enviar nada
+  python ufcinfo_robot.py --estado        muestra las últimas líneas de su registro (ufcinfo_robot.log)
+  python ufcinfo_robot.py --desinstalar   deja de arrancar con Windows y lo para
+
+Este archivo lleva dentro la clave del robot: no lo compartas. Si se filtra, descarga otro desde «Tu cuenta».
+"""
+import json
+import logging
+from logging.handlers import RotatingFileHandler
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from urllib.request import Request, urlopen
+
+ORIGIN = __ORIGIN_JSON__
+KEY = __KEY_JSON__
+UFC = "https://www.ufc.com/event/"
+TASK = "UFCinfo Robot"
+HERE = Path(__file__).resolve().parent
+READ_JS = __READ_JS__
+
+log = logging.getLogger("ufcinfo-robot")
+log.setLevel(logging.INFO)
+_handler = RotatingFileHandler(HERE / "ufcinfo_robot.log", maxBytes=500_000, backupCount=2, encoding="utf-8")
+_handler.setFormatter(logging.Formatter("%(asctime)s  %(message)s", "%Y-%m-%d %H:%M:%S"))
+log.addHandler(_handler)
+
+
+def get_json(url):
+    with urlopen(Request(url, headers={"User-Agent": "UFCinfo robot"}), timeout=30) as response:
+        return json.load(response)
+
+
+def live_event(now=None):
+    """La velada de UFCinfo en su ventana del día: desde 3 h antes del primer bloque hasta 7 h después del principal."""
+    now = now or datetime.now(timezone.utc)
+    feed = get_json(ORIGIN + "/assets/data/ufc-events.json")
+    for event in sorted(feed.get("events", []), key=lambda e: e["date"]):
+        if event.get("type") != "official" or event.get("status") in ("completed", "cancelled", "postponed"):
+            continue
+        main = datetime.fromisoformat(event["date"].replace("Z", "+00:00"))
+        schedule = event.get("sectionSchedule") or {}
+        starts = [datetime.fromisoformat(v.replace("Z", "+00:00")) for v in (schedule.get("starts") or {}).values()
+                  if schedule.get("eventDate") == event["date"]] or [main - timedelta(hours=4)]
+        if min(starts) - timedelta(hours=3) <= now <= main + timedelta(hours=7):
+            return event
+    return None
+
+
+def send(event_id, results):
+    data = json.dumps({"event": event_id, "results": results}).encode()
+    request = Request(ORIGIN + "/api/robot/live-results", data=data, method="POST",
+                      headers={"Content-Type": "application/json", "X-UFCinfo-Robot": KEY, "User-Agent": "UFCinfo robot"})
+    with urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def browser():
+    from playwright.sync_api import sync_playwright
+    return sync_playwright().start()
+
+
+def follow(event):
+    """Sigue una velada hasta que termina (o sale de su ventana): lee y envía los cambios cada 30 s."""
+    playwright = browser()
+    chromium = playwright.chromium.launch(headless=True)
+    page = chromium.new_page()
+    url = UFC + event["id"]
+    log.info("Velada en curso: %s · %s. Abriendo %s", event.get("title"), event.get("subtitle"), url)
+    page.goto(url, wait_until="domcontentloaded", timeout=90_000)
+    last, opened, checked = None, time.time(), time.time()
+    total = len(event.get("bouts") or [])
+    try:
+        while True:
+            if time.time() - opened > 600:   # Cada 10 minutos, página recién cargada.
+                page.reload(wait_until="domcontentloaded", timeout=90_000)
+                opened = time.time()
+            results = page.evaluate(READ_JS)
+            payload = json.dumps(results, sort_keys=True)
+            if results and payload != last:
+                try:
+                    answer = send(event["id"], results)
+                    last = payload
+                    log.info("Enviados %d resultados (%d guardados).", len(results), answer.get("saved", 0))
+                except Exception as error:
+                    log.info("No se pudo enviar (%s); se reintenta.", error)
+            if total and len(results) >= total:
+                log.info("Todos los combates tienen resultado: fin de la velada.")
+                return
+            if time.time() - checked > 300:
+                checked = time.time()
+                current = live_event()
+                if not current or current["id"] != event["id"]:
+                    log.info("La velada ha salido de su ventana del día.")
+                    return
+            time.sleep(30)
+    finally:
+        chromium.close()
+        playwright.stop()
+
+
+def run():
+    log.info("Robot en marcha (PC).")
+    while True:
+        try:
+            event = live_event()
+            if event:
+                follow(event)
+        except Exception as error:
+            log.info("Error: %s. Nuevo intento en 5 minutos.", error)
+        time.sleep(300)
+
+
+def test(url):
+    playwright = browser()
+    chromium = playwright.chromium.launch(headless=True)
+    page = chromium.new_page()
+    print("Abriendo", url, "…")
+    page.goto(url, wait_until="domcontentloaded", timeout=90_000)
+    page.wait_for_timeout(8000)
+    results = page.evaluate(READ_JS)
+    chromium.close()
+    playwright.stop()
+    if not results:
+        print("Aún no hay resultados en la página (o no se han podido leer).")
+    for r in results:
+        who = "Gana " + r["winner"] if r["winner"] else ("Empate" if r["outcome"] == "draw" else "Sin resultado")
+        print(f"- {who} · {r['red']} vs {r['blue']} · {r['method']} R{r['round']} {r['time']}")
+    print(f"{len(results)} combate(s) con resultado. Modo prueba: no se ha enviado nada.")
+
+
+def install():
+    print("Instalando lo necesario (puede tardar unos minutos la primera vez)…")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "playwright"])
+    subprocess.check_call([sys.executable, "-m", "playwright", "install", "chromium"])
+    pythonw = Path(sys.executable).with_name("pythonw.exe")
+    runner = str(pythonw if pythonw.exists() else sys.executable)
+    if os.name == "nt":
+        subprocess.check_call(["schtasks", "/Create", "/F", "/SC", "ONLOGON", "/RL", "LIMITED", "/TN", TASK,
+                               "/TR", f'"{runner}" "{Path(__file__).resolve()}"'])
+        subprocess.Popen([runner, str(Path(__file__).resolve())], cwd=HERE, creationflags=0x00000008 | 0x00000200)
+        print("Listo: el robot arranca con Windows y ya está en marcha en segundo plano.")
+    else:
+        print("Instalado. En este sistema arráncalo con: python ufcinfo_robot.py &")
+    print("Para ver qué hace: python ufcinfo_robot.py --estado")
+
+
+def uninstall():
+    if os.name == "nt":
+        subprocess.call(["schtasks", "/Delete", "/F", "/TN", TASK])
+        subprocess.call(["taskkill", "/F", "/FI", "WINDOWTITLE eq " + TASK], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.call(["wmic", "process", "where", f"CommandLine like '%%{Path(__file__).name}%%' and not CommandLine like '%%--desinstalar%%'", "call", "terminate"],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("El robot ya no arranca con Windows y se ha parado.")
+
+
+def status():
+    path = HERE / "ufcinfo_robot.log"
+    lines = path.read_text(encoding="utf-8").splitlines()[-25:] if path.exists() else []
+    print("\n".join(lines) if lines else "El robot todavía no ha escrito nada en su registro.")
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if args[:1] == ["--instalar"]:
+        install()
+    elif args[:1] == ["--desinstalar"]:
+        uninstall()
+    elif args[:1] == ["--estado"]:
+        status()
+    elif args[:1] == ["--prueba"]:
+        test(args[1] if len(args) > 1 else "https://www.ufc.com/events")
+    else:
+        run()
+'''
+
+
+def robot_pc_script(origin, key):
+    return (PC_TEMPLATE.replace("__ORIGIN_JSON__", json.dumps(origin)).replace("__KEY_JSON__", json.dumps(key))
+            .replace("__READ_JS__", "r'''" + READ_JS + "'''"))
