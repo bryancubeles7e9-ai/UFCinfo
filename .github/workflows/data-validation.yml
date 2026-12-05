@@ -43,6 +43,7 @@ jobs:
           node tests/test-photo-thumb.mjs
           node tests/test-video-bouts.mjs
           node tests/test-visitor-country.mjs
+          node tests/test-champion-history.mjs
           node tests/test-rumor-search-time.mjs
           node tests/test-rumor-candidate-groups.mjs
       - name: Probar datos publicados y estado visible

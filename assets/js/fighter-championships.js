@@ -1,5 +1,9 @@
 import { isLegend } from "./fighter-legacy.js";
 import { directoryFighters, directoryFighterByName } from "./fighter-directory.js";
+import { applyChampionHistory } from "./champion-history.js";
+
+// Former champions of the whole catalogue (champion-history.js), before the rankings mark who holds each belt now.
+applyChampionHistory(directoryFighterByName);
 
 const divisions = {
   flyweight: "Peso mosca", bantamweight: "Peso gallo",
