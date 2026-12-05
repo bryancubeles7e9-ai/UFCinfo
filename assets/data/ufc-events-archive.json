@@ -12942,7 +12942,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-296",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Leon Edwards",
@@ -13078,8 +13078,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-296.jpg",
-     "posterAlt": "Don't Miss UFC 296: Edwards vs Covington for the UFC Welterweight Title, Live From T-Mobile Arena On Saturday, December 16. ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-12/121623-UFC-296-EDWARDS-VS-COVINGTON-EVENT-ART.jpg?h=d1cb525d&itok=EBZkkq0T"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-12/121623-UFC-296-EDWARDS-VS-COVINGTON-EVENT-ART.jpg?h=d1cb525d&itok=ImTOW4xo"
     },
     {
      "id": "ufc-fight-night-december-09-2023",
@@ -13092,7 +13092,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-december-09-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Song Yadong",
@@ -13217,8 +13217,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-december-09-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Song vs Gutierrez Live From UFC APEX In Las Vegas On December 9, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-11/120923-ufc-fight-night-song-vs-gutierrez-EVENT-ART.jpg?h=d1cb525d&itok=dsF4xTCo"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-11/120923-ufc-fight-night-song-vs-gutierrez-EVENT-ART.jpg?h=d1cb525d&itok=cF1guNED"
     },
     {
      "id": "ufc-fight-night-december-02-2023",
@@ -13231,7 +13231,7 @@
      "location": "Moody Center, Austin United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-december-02-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Beneil Dariush",
@@ -13367,8 +13367,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-december-02-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Dariush vs Tsarukyan, Live From The Moody Center In Austin, Texas, on December 2, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-11/120223-ufc-fight-night-dariush-vs-tsarukyan-EVENT-ART.jpg?h=d1cb525d&itok=WP-qELsO"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-11/120223-ufc-fight-night-dariush-vs-tsarukyan-EVENT-ART.jpg?h=d1cb525d&itok=gODoVq3U"
     },
     {
      "id": "ufc-fight-night-november-18-2023",
@@ -13381,7 +13381,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-18-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Brendan Allen",
@@ -13553,7 +13553,7 @@
      "location": "Madison Square Garden, New York United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-295",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jiří Procházka",
@@ -13700,8 +13700,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-295.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 295: Procházka vs Pereira, Live From Madison Square Garden In New York On November 11, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-10/111123-ufc-295-prochazka-vs-pereira-EVENT-ART.jpg?h=d1cb525d&itok=e3AjWBsR"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-10/111123-ufc-295-prochazka-vs-pereira-EVENT-ART.jpg?h=d1cb525d&itok=OiYKTRyI"
     },
     {
      "id": "ufc-fight-night-november-04-2023",
@@ -13714,7 +13714,7 @@
      "location": "Ibirapuera Arena, São Paulo Brazil",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-04-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jailton Almeida",
@@ -13828,8 +13828,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-november-04-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Almeida vs Lewis, Live From Ibirapuera Arena In São Paulo, Brazil On November 4, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-10/110423-ufc-fight-night-almeida-vs-lewis-EVENT-ART.jpg?h=d1cb525d&itok=Oq_eLH08"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-10/110423-ufc-fight-night-almeida-vs-lewis-EVENT-ART.jpg?h=d1cb525d&itok=1wGo4Yns"
     },
     {
      "id": "ufc-294",
@@ -13842,7 +13842,7 @@
      "location": "Etihad Arena, Yas Island/Yas West United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-294",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Islam Makhachev",
@@ -13989,8 +13989,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-294.jpg",
-     "posterAlt": "Don't Miss UFC 294: Makhachev vs Volkanovski 2 for the UFC Lightweight Title, Live From Etihad Arena In Abu Dhabi On Saturday October 21, 2023. ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-10/102123-ufc-294-makhachev-vs-volkanovski-2-EVENT-ART.jpg?h=d1cb525d&itok=Rx4VtAew"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-10/102123-ufc-294-makhachev-vs-volkanovski-2-EVENT-ART.jpg?h=d1cb525d&itok=XotqTitr"
     },
     {
      "id": "ufc-fight-night-october-14-2023",
@@ -14003,7 +14003,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-14-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Sodiq Yusuff",
@@ -14128,8 +14128,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-october-14-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Yusuff vs Barboza, Live From The UFC APEX In Las Vegas, Nevada On October 14, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-10/101423-ufc-fight-night-yusuff-vs-barboza-EVENT-ART.jpg?h=d1cb525d&itok=51GUsFNn"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-10/101423-ufc-fight-night-yusuff-vs-barboza-EVENT-ART.jpg?h=d1cb525d&itok=fSkl2_XQ"
     },
     {
      "id": "ufc-fight-night-october-07-2023",
@@ -14142,7 +14142,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-07-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Grant Dawson",
@@ -14256,8 +14256,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-october-07-2023.jpg",
-     "posterAlt": "UFC Fight Night: Dawson vs Green will take place on Saturday, October 7, 2023 at the UFC APEX in Las Vegas, Nevada",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-09/100723-ufc-fight-night-dawson-vs-green-EVENT-ART.jpg?h=d1cb525d&itok=4xhxunw3"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-09/100723-ufc-fight-night-dawson-vs-green-EVENT-ART.jpg?h=d1cb525d&itok=xzsn8moc"
     },
     {
      "id": "ufc-fight-night-september-23-2023",
@@ -14270,7 +14270,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-23-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Rafael Fiziev",
@@ -14395,8 +14395,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-september-23-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Fiziev vs Gamrot, Live From The UFC APEX In Las Vegas, Nevada On September 23, 2023!",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-09/092323-ufc-fight-night-fiziev-vs-gamrot-EVENT-ART.jpg?h=d1cb525d&itok=HURqt49c"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-09/092323-ufc-fight-night-fiziev-vs-gamrot-EVENT-ART.jpg?h=d1cb525d&itok=XgjbnypD"
     },
     {
      "id": "ufc-fight-night-september-16-2023",
@@ -14409,7 +14409,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-16-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alexa Grasso",
@@ -14534,8 +14534,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-september-16-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Grasso vs Shevchenko 2, Live From T-Mobile Arena In Las Vegas, Nevada On September 16, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-08/091623-ufc-fight-night-grasso-vs-shevchenko-2-EVENT-ART.jpg?h=d1cb525d&itok=UHxMutlo"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-08/091623-ufc-fight-night-grasso-vs-shevchenko-2-EVENT-ART.jpg?h=d1cb525d&itok=683Uz-cI"
     },
     {
      "id": "ufc-293",
@@ -14548,7 +14548,7 @@
      "location": "Afterpay Arena, Sydney Olympic Park Australia",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-293",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Israel Adesanya",
@@ -14684,8 +14684,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-293.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 293: Adesanya vs Strickland, Live From Qudos Bank Arena In Sydney, Australia On September 9, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-08/090923-ufc-293-adesanya-vs-strickland-EVENT-ART.jpg?h=d1cb525d&itok=aDtkybmO"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-08/090923-ufc-293-adesanya-vs-strickland-EVENT-ART.jpg?h=d1cb525d&itok=nFnWS21x"
     },
     {
      "id": "ufc-fight-night-september-02-2023",
@@ -14698,7 +14698,7 @@
      "location": "Accor Arena, Paris France",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-02-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Ciryl Gane",
@@ -14823,8 +14823,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-september-02-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Gane vs Spivac, Live From The Accor Arena In Paris, France On September 2, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-08/090223-ufc-fight-night-gane-vs-spivac-EVENT-ART.jpg?h=d1cb525d&itok=YHidbELa"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-08/090223-ufc-fight-night-gane-vs-spivac-EVENT-ART.jpg?h=d1cb525d&itok=C7uaPSgC"
     },
     {
      "id": "ufc-fight-night-august-26-2023",
@@ -14837,7 +14837,7 @@
      "location": "Singapore Indoor Stadium, Singapore Singapore",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-26-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Max Holloway",
@@ -14984,8 +14984,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-august-26-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Holloway vs The Korean Zombie, Live From Singapore Indoor Stadium In Singapore On August 26, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-08/082623-ufc-fight-night-holloway-vs-the-korean-zombie-EVENT-ART.jpg?h=d1cb525d&itok=yCnfZcBU"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-08/082623-ufc-fight-night-holloway-vs-the-korean-zombie-EVENT-ART.jpg?h=d1cb525d&itok=4eTlTEqk"
     },
     {
      "id": "ufc-292",
@@ -14998,7 +14998,7 @@
      "location": "TD Garden, Boston United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-292",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Aljamain Sterling",
@@ -15134,8 +15134,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-292.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 292: Sterling vs O'Malley, Live From The TD Garden In Boston, Massachusetts On August 19, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-07/081923-ufc-292-omalley-vs-sterling-EVENT-ART.jpg?h=d1cb525d&itok=7qMEy3vz"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-07/081923-ufc-292-omalley-vs-sterling-EVENT-ART.jpg?h=d1cb525d&itok=TajetkMZ"
     },
     {
      "id": "ufc-fight-night-august-12-2023",
@@ -15148,7 +15148,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-12-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Vicente Luque",
@@ -15295,8 +15295,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-august-12-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Luque vs Dos Anjos, Live From The UFC APEX In Las Vegas, Nevada On August 12, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-08/081223-ufc-fight-night-luque-vs-dos-anjos-EVENT-ART.jpg?h=d1cb525d&itok=h060yPYQ"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-08/081223-ufc-fight-night-luque-vs-dos-anjos-EVENT-ART.jpg?h=d1cb525d&itok=N4tsAdwT"
     },
     {
      "id": "ufc-fight-night-august-05-2023",
@@ -15309,7 +15309,7 @@
      "location": "Bridgestone Arena, Nashville United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-05-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Cory Sandhagen",
@@ -15445,8 +15445,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-august-05-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Sandhagen vs Font, Live From Bridgestone Arena In Nashville, Tennessee On August 5, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-07/080523-ufc-fight-night-sandhagen-vs-font-EVENT-ART.jpg?h=d1cb525d&itok=CdQuNOUf"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-07/080523-ufc-fight-night-sandhagen-vs-font-EVENT-ART.jpg?h=d1cb525d&itok=XSlU74Ir"
     },
     {
      "id": "ufc-291",
@@ -15459,7 +15459,7 @@
      "location": "Delta Center, Salt Lake City United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-291",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Dustin Poirier",
@@ -15584,8 +15584,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-291.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 291: Poirier vs Gaethje 2, Live From The Delta Center In Salt Lake City, Utah On July 29, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-07/072923-ufc-291-poirier-vs-gaethje-2-EVENT-ART.jpg?h=d1cb525d&itok=EVkqKT0o"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-07/072923-ufc-291-poirier-vs-gaethje-2-EVENT-ART.jpg?h=d1cb525d&itok=mXH0hzuC"
     },
     {
      "id": "ufc-fight-night-july-22-2023",
@@ -15598,7 +15598,7 @@
      "location": "The O2, London United Kingdom",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-22-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Tom Aspinall",
@@ -15767,8 +15767,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-july-22-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Aspinall vs Tybura, Live From The O2 Arena In London On July 22, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-07/072223-ufc-fight-night-aspinall-vs-tybura-EVENT-ART.jpg?h=d1cb525d&itok=uIVFVrIT"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-07/072223-ufc-fight-night-aspinall-vs-tybura-EVENT-ART.jpg?h=d1cb525d&itok=pDHi7fL1"
     },
     {
      "id": "ufc-fight-night-july-15-2023",
@@ -15781,7 +15781,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-15-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Holly Holm",
@@ -15928,8 +15928,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-july-15-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Holm vs Bueno Silva, Live From The UFC APEX In Las Vegas On July 15, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-06/071523-ufc-fight-night-holm-vs-bueno-silva-EVENT-ART.jpg?h=d1cb525d&itok=YDIClJHE"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-06/071523-ufc-fight-night-holm-vs-bueno-silva-EVENT-ART.jpg?h=d1cb525d&itok=8MEBb1SD"
     },
     {
      "id": "ufc-290",
@@ -15942,7 +15942,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-290",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alexander Volkanovski",
@@ -16089,8 +16089,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-290.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 290: Volkanovski vs Rodriguez, Live From T-Mobile Arena In Las Vegas, Nevada On July 8, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-06/070823-ufc-290-volkanovski-vs-rodriguez-EVENT-ART.jpg?h=d1cb525d&itok=glVQk5wo"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-06/070823-ufc-290-volkanovski-vs-rodriguez-EVENT-ART.jpg?h=d1cb525d&itok=nIcfz-4d"
     },
     {
      "id": "ufc-fight-night-july-01-2023",
@@ -16103,7 +16103,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-01-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Sean Strickland",
@@ -16239,8 +16239,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-july-01-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Strickland vs Magomedov, Live From The UFC APEX In Las Vegas, On July 1, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-06/070123-ufc-fight-night-strickland-vs-magomedov-EVENT-ART.jpg?h=d1cb525d&itok=luuDnysz"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-06/070123-ufc-fight-night-strickland-vs-magomedov-EVENT-ART.jpg?h=d1cb525d&itok=gSjRDlxa"
     },
     {
      "id": "ufc-fight-night-june-24-2023",
@@ -16253,7 +16253,7 @@
      "location": "VyStar Veterans Memorial Arena, Jacksonville United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-24-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Josh Emmett",
@@ -16400,8 +16400,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-june-24-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Emmett vs Topuria, Live From The VyStar Veterans Memorial Arena In Jacksonville, Florida On June 24, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-06/062423-ufc-fight-night-emmett-vs-topuria-EVENT-ART.jpg?h=d1cb525d&itok=k9O38N2R"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-06/062423-ufc-fight-night-emmett-vs-topuria-EVENT-ART.jpg?h=d1cb525d&itok=YWelm4zr"
     },
     {
      "id": "ufc-fight-night-june-17-2023",
@@ -16414,7 +16414,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-17-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Marvin Vettori",
@@ -16550,8 +16550,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-june-17-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Vettori vs Cannonier, Live From The UFC APEX In Las Vegas, Nevada On June 17, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-05/061723-ufc-fight-night-vettori-vs-cannonier-EVENT-ART.jpg?h=d1cb525d&itok=mNcXgKLj"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-05/061723-ufc-fight-night-vettori-vs-cannonier-EVENT-ART.jpg?h=d1cb525d&itok=dcQ5zXLB"
     },
     {
      "id": "ufc-289",
@@ -16564,7 +16564,7 @@
      "location": "Rogers Arena, Vancouver Canada",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-289",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Amanda Nunes",
@@ -16689,8 +16689,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-289.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 289: Nunes vs Aldana, Live From Rogers Arena In Vancouver, Canada On June 10, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-05/061023-ufc-289-nunes-vs-aldana-EVENT-ART.jpg?h=d1cb525d&itok=MOg-2yNy"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-05/061023-ufc-289-nunes-vs-aldana-EVENT-ART.jpg?h=d1cb525d&itok=eC4F4NiF"
     },
     {
      "id": "ufc-fight-night-june-03-2023",
@@ -16703,7 +16703,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-03-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Kai Kara-France",
@@ -16850,8 +16850,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-june-03-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Kara-France vs Albazi, Live From The UFC APEX In Las Vegas, Nevada On June 3, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-05/060323-ufc-fight-night-kara-france-vs-albazi-EVENT-ART.jpg?h=d1cb525d&itok=ElpcnWHP"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-05/060323-ufc-fight-night-kara-france-vs-albazi-EVENT-ART.jpg?h=d1cb525d&itok=BAVvPpo6"
     },
     {
      "id": "ufc-fight-night-may-20-2023",
@@ -16864,7 +16864,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-20-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Mackenzie Dern",
@@ -17000,8 +17000,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-may-20-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Dern vs Hill, Live From The UFC APEX In Las Vegas, Nevada On May 20, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-05/052023-ufc-fight-night-dern-vs-hill-EVENT-ART.jpg?h=d1cb525d&itok=ua0uHVP7"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-05/052023-ufc-fight-night-dern-vs-hill-EVENT-ART.jpg?h=d1cb525d&itok=IF69zHzs"
     },
     {
      "id": "ufc-fight-night-may-13-2023",
@@ -17014,7 +17014,7 @@
      "location": "Spectrum Center, Charlotte United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-13-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jairzinho Rozenstruik",
@@ -17139,8 +17139,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-may-13-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Rozenstruik vs Almeida, Live From The Spectrum Center In Charlotte, North Carolina On May 13, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-04/051323-ufc-fight-night-rozenstruik-vs-almeida-EVENT-ART.jpg?h=d1cb525d&itok=jQmknXgj"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-04/051323-ufc-fight-night-rozenstruik-vs-almeida-EVENT-ART.jpg?h=d1cb525d&itok=KuV0244o"
     },
     {
      "id": "ufc-288",
@@ -17153,7 +17153,7 @@
      "location": "Prudential Center, Newark United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-288",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Aljamain Sterling",
@@ -17289,8 +17289,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-288.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 288: Sterling vs Cejudo, Live From The Prudential Center In Newark, New Jersey On May 6, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-04/050623-ufc-288-sterling-vs-cejudo-EVENT-ART_0.jpg?h=d1cb525d&itok=qFEZ6dvR"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-04/050623-ufc-288-sterling-vs-cejudo-EVENT-ART_0.jpg?h=d1cb525d&itok=cB2veK83"
     },
     {
      "id": "ufc-fight-night-april-29-2023",
@@ -17303,7 +17303,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-29-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Song Yadong",
@@ -17428,8 +17428,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-april-29-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Song vs Simon, Live From The UFC APEX On April 29, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-04/042923-ufc-fight-night-song-vs-simon-EVENT-ART.jpg?h=d1cb525d&itok=s9nYCcQS"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-04/042923-ufc-fight-night-song-vs-simon-EVENT-ART.jpg?h=d1cb525d&itok=QeG41Y8-"
     },
     {
      "id": "ufc-fight-night-april-22-2023",
@@ -17442,7 +17442,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-22-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Sergei Pavlovich",
@@ -17567,8 +17567,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-april-22-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Pavlovich vs Blaydes, Live From The UFC APEX In Las Vegas, Nevada On April 22, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-03/042223-ufc-fight-night-pavlovich-vs-blaydes-EVENT-ART.jpg?h=d1cb525d&itok=NIuBpNwV"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-03/042223-ufc-fight-night-pavlovich-vs-blaydes-EVENT-ART.jpg?h=d1cb525d&itok=T1u7Tuv_"
     },
     {
      "id": "ufc-fight-night-april-15-2023",
@@ -17581,7 +17581,7 @@
      "location": "T-Mobile Center, Kansas City United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-15-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Max Holloway",
@@ -17739,8 +17739,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-april-15-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Holloway vs Allen, Live From T-Mobile Center In Kansas City, Missouri, On April 15, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-03/041523-ufc-fight-night-holloway-vs-allen-EVENT-ART.jpg?h=d1cb525d&itok=jeFs8Dvp"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-03/041523-ufc-fight-night-holloway-vs-allen-EVENT-ART.jpg?h=d1cb525d&itok=q_qou84g"
     },
     {
      "id": "ufc-287",
@@ -17753,7 +17753,7 @@
      "location": "Kaseya Center, Miami United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-287",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alex Pereira",
@@ -17889,8 +17889,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-287.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 287: Pereira vs Adesanya 2, Live From Miami-Dade Arena In Miami, Florida On April 8, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-03/040823-ufc-287-pereira-vs-adesanya-2-EVENT-ART_0.jpg?h=d1cb525d&itok=JSiIHRWL"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-03/040823-ufc-287-pereira-vs-adesanya-2-EVENT-ART_0.jpg?h=d1cb525d&itok=05dWP1gG"
     },
     {
      "id": "ufc-fight-night-march-25-2023",
@@ -17903,7 +17903,7 @@
      "location": "Frost Bank Center, San Antonio United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-25-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Marlon Vera",
@@ -18017,8 +18017,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-march-25-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Vera vs Sandhagen, Live From The AT&T Center In San Antonio, Texas On March 25, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-02/032523-ufc-fight-night-vera-vs-sandhagen-EVENT-ART.jpg?h=d1cb525d&itok=lwvYsAMP"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-02/032523-ufc-fight-night-vera-vs-sandhagen-EVENT-ART.jpg?h=d1cb525d&itok=wQ261mFu"
     },
     {
      "id": "ufc-286",
@@ -18031,7 +18031,7 @@
      "location": "The O2, London United Kingdom",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-286",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Leon Edwards",
@@ -18200,8 +18200,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-286.jpg",
-     "posterAlt": "Don't Miss A Moment From UFC's Return To London For UFC 286: Edwards vs Usman 3, Live From The O2 Arena On March 18, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-02/031823-ufc-286-edwards-vs-usman-3-EVENT-ART.jpg?h=d1cb525d&itok=_MZF997P"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-02/031823-ufc-286-edwards-vs-usman-3-EVENT-ART.jpg?h=d1cb525d&itok=w0ODo7a9"
     },
     {
      "id": "ufc-fight-night-march-11-2023",
@@ -18214,7 +18214,7 @@
      "location": "The Theater at Virgin Hotels Las Vegas, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-11-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Petr Yan",
@@ -18361,8 +18361,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-march-11-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Yan vs Dvalishvili, Live From The Theater At Virgin Hotels Las Vegas On March 11, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-03/031123-ufc-fight-night-yan-vs-dvalishvili-EVENT-ART.jpg?h=d1cb525d&itok=Tpcu3fV9"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-03/031123-ufc-fight-night-yan-vs-dvalishvili-EVENT-ART.jpg?h=d1cb525d&itok=Z_-fmwGR"
     },
     {
      "id": "ufc-285",
@@ -18375,7 +18375,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-285",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jon Jones",
@@ -18533,8 +18533,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-285.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 285: Jones vs Gane, Live From T-Mobile Arena In Las Vegas On March 4, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-02/030423-ufc-285-jones-vs-gane-EVENT-ART.jpg?h=d1cb525d&itok=2nx5iVGU"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-02/030423-ufc-285-jones-vs-gane-EVENT-ART.jpg?h=d1cb525d&itok=jQ9D1gbI"
     },
     {
      "id": "ufc-fight-night-february-25-2023",
@@ -18547,7 +18547,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-25-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Andre Muniz",
@@ -18675,7 +18675,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-18-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jéssica Andrade",
@@ -18800,8 +18800,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-february-18-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Andrade vs Blanchfield, Live From The UFC APEX On February 18, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2023-02/021823-ufc-fight-night-andrade-vs-blanchfield-EVENT-ART.jpg?h=d1cb525d&itok=qoNJbPhc"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2023-02/021823-ufc-fight-night-andrade-vs-blanchfield-EVENT-ART.jpg?h=d1cb525d&itok=ugD6Gc8l"
     },
     {
      "id": "ufc-284",
@@ -18814,7 +18814,7 @@
      "location": "RAC Arena, Perth Australia",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-284",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Islam Makhachev",
@@ -18961,8 +18961,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-284.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 284: Makhachev vs Volkanovski, Live From The RAC Arena In Perth, Western Australia On February 11, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-01/021123-ufc-284-makhachev-vs-volkanovski-EVENT-ART_0.jpg?h=d1cb525d&itok=28j4DHT9"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-01/021123-ufc-284-makhachev-vs-volkanovski-EVENT-ART_0.jpg?h=d1cb525d&itok=lP3sUo6H"
     },
     {
      "id": "ufc-fight-night-february-04-2023",
@@ -18975,7 +18975,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-04-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Derrick Lewis",
@@ -19100,8 +19100,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-february-04-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Lewis vs Spivac, Live From The UFC APEX In Las Vegas On February 4, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-01/020423-ufc-fight-night-lewis-vs-spivac-EVENT-ART.jpg?h=d1cb525d&itok=wfWdiKkT"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-01/020423-ufc-fight-night-lewis-vs-spivac-EVENT-ART.jpg?h=d1cb525d&itok=GFWPrSR0"
     },
     {
      "id": "ufc-283",
@@ -19114,7 +19114,7 @@
      "location": "Farmasi Arena, Rio de Janeiro Brazil",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-283",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Glover Teixeira",
@@ -19283,8 +19283,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-283.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 283: Teixeira vs Hill, Live From Jeunesse Arena In Rio de Janeiro, Brazil On January 21, 2023",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2022-12/012123-ufc-283-teixeira-vs-hill-EVENT-ART.jpg?h=d1cb525d&itok=IFWhylwJ"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-12/012123-ufc-283-teixeira-vs-hill-EVENT-ART.jpg?h=d1cb525d&itok=g_usEY1l"
     },
     {
      "id": "ufc-fight-night-january-14-2023",
@@ -19297,7 +19297,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-january-14-2023",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Sean Strickland",
@@ -19422,8 +19422,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-january-14-2023.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Strickland vs Imavov, Live From The UFC APEX In Las Vegas, Nevada On January 14, 2023 ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2023-01/011423-ufc-fight-night-strickland-vs-imavov-EVENT-ART.jpg?h=d1cb525d&itok=AlFiNoCI"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2023-01/011423-ufc-fight-night-strickland-vs-imavov-EVENT-ART.jpg?h=d1cb525d&itok=klQl-OoU"
     }
    ]
   },
