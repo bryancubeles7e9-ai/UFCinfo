@@ -18,6 +18,7 @@ from urllib.request import Request, urlopen
 ROOT = Path(__file__).resolve().parents[1]
 STATE = ROOT / "assets/data/fighter-records.json"
 MAX_PROFILES = 40
+UPCOMING_DAYS = 10   # Cards this close have their fighters' records checked before the fight.
 # An official correction that UFC keeps publishing unchanged for this long is accepted.
 CONFIRM_HOURS = 72
 STAT_KEYS = ("strikesLanded", "strikesAbsorbed", "takedownAverage", "submissionAverage",
@@ -313,6 +314,23 @@ def sync(events, state, fighters, fetch=fetch_profile, now=None, full=False):
                         targets[fighter["id"]] = fighter
         if required:
             eligible[event["id"]] = required
+    # Fighters on a card of the next days are checked before the fight (at most once every 20 hours), so the card
+    # shows a current record even for those who have not fought since they joined the catalogue (debutants).
+    soon, stale = now + timedelta(days=UPCOMING_DAYS), now - timedelta(hours=20)
+    def checked_since(fighter):
+        try:
+            return datetime.fromisoformat(state["records"][fighter["id"]]["updatedAt"].replace("Z", "+00:00")) >= stale
+        except (KeyError, ValueError, TypeError):
+            return False
+    for event in events:
+        start = datetime.fromisoformat(event["date"].replace("Z", "+00:00"))
+        if event.get("status") == "completed" or not now <= start <= soon:
+            continue
+        for bout in event.get("bouts", []):
+            for side in ("red", "blue"):
+                fighter = by_name.get(normalize(bout[side]))
+                if fighter and not checked_since(fighter):
+                    targets[fighter["id"]] = fighter
     pending = set(state.get("pendingProfileIds", state.get("lastSync", {}).get("failedIds", [])))
     for fighter in fighters:
         if fighter["id"] in pending:

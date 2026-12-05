@@ -235,5 +235,25 @@ class OfficialRecordsTest(unittest.TestCase):
         self.assertEqual(used, 0)
 
 
+class UpcomingCardTest(unittest.TestCase):
+    def test_fighters_of_a_near_card_are_checked_once_a_day_before_the_fight(self):
+        now = datetime(2026, 12, 3, 12, tzinfo=timezone.utc)
+        people = [{'id': i, 'name': n, 'record': '1-0-0', 'source': f'https://www.ufc.com/athlete/{i}'}
+                  for i, n in (('deb', 'Debut Fighter'), ('rival', 'Rival Fighter'), ('far', 'Far Fighter'), ('fresh', 'Fresh Fighter'))]
+        soon = {'id': 'soon', 'date': '2026-12-05T18:00:00Z', 'status': 'scheduled',
+                'bouts': [{'red': 'Debut Fighter', 'blue': 'Rival Fighter'}, {'red': 'Fresh Fighter', 'blue': 'Rival Fighter'}]}
+        later = {'id': 'later', 'date': '2027-01-20T18:00:00Z', 'status': 'scheduled', 'bouts': [{'red': 'Far Fighter', 'blue': 'Rival Fighter'}]}
+        state = {'records': {'fresh': {'record': '9-1-0', 'updatedAt': (now - timedelta(hours=5)).isoformat()}},
+                 'processedEventIds': [], 'completedFighters': {}}
+        asked = []
+        def fetch(fighter):
+            asked.append(fighter['id'])
+            return {'record': '12-1-0', 'info': {'strikesLanded': 3, 'koWins': 2}}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(module, 'STATE', Path(tmp) / 'feed.json'):
+            module.sync([soon, later], state, people, fetch=fetch, now=now)
+        self.assertEqual(sorted(asked), ['deb', 'rival'])
+        self.assertEqual(state['records']['deb']['record'], '12-1-0')
+
+
 if __name__ == "__main__":
     unittest.main()
