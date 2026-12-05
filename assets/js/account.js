@@ -390,5 +390,20 @@ export function initializeAccount({store, onChange}) {
       note.textContent = error.message || "No se pudo preparar el robot.";
     }
   });
+  // «Copiar el robot»: the same program, copied to the clipboard to paste in Tampermonkey (from the installed app,
+  // links open inside its own window, where Tampermonkey cannot install).
+  $("#auth-robot-copy")?.addEventListener("click", async () => {
+    const note = $("#auth-robot-status");
+    note.textContent = "Preparando el robot…";
+    try {
+      const data = await accountRequest("robot/install", {method: "POST", csrf, body: {}});
+      const response = await fetch(data.url, {cache: "no-store"});
+      if (!response.ok) throw new Error("No se pudo descargar el robot.");
+      await navigator.clipboard.writeText(await response.text());
+      note.textContent = "Robot copiado. En Tampermonkey: «Crear un nuevo script», borra lo que aparece, pega (Ctrl+V) y guarda (Ctrl+S). No lo compartas: lleva tu clave.";
+    } catch (error) {
+      note.textContent = error.message || "No se pudo copiar el robot.";
+    }
+  });
   return {notifyLocalChange};
 }
