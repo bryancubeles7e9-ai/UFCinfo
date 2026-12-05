@@ -145,6 +145,14 @@ def main():
                 stamp = re.search(r'data-timestamp="(\d+)"', page)
                 when = datetime.fromtimestamp(int(stamp.group(1)), timezone.utc).date() if stamp else 'sin fecha'
                 print(f'  · Sin cartelera: {slug} ({when}; {len(page)} bytes)')
+                if str(when)[:4] in {str(y) for y in YEARS}:
+                    ids = sorted(set(re.findall(r'id="([a-z-]*(?:card|prelim)[a-z-]*)"', page)))
+                    names = re.findall(r'c-listing-fight__corner-name[^>]*>(.{0,160})', page, re.S)[:2]
+                    print(f'      secciones {ids}; c-listing-fight: {page.count("c-listing-fight")}; corner-name: {len(names)} {[re.sub(r"\s+", " ", n)[:120] for n in names]}')
+                    try:
+                        history.parse_event(page, slug, int(str(when)[:4]))
+                    except ValueError as error:
+                        print(f'      error: {error}')
             elif not page:
                 print(f'  · Sin página: {slug}')
     for year in YEARS:
