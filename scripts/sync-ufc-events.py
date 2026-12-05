@@ -235,6 +235,7 @@ class PosterParser(HTMLParser):
         self.hero_depth = 0
         self.strong = None
         self.weak = None
+        self.any = None   # First header image with any name: used only if it names the card (named_for_card).
     @property
     def poster(self):
         return self.strong or self.weak
@@ -256,6 +257,7 @@ class PosterParser(HTMLParser):
                 path = parsed.path.upper()
                 alt = attrs.get('alt') or 'Imagen promocional oficial de UFC'
                 # A generic background is not an event poster.
+                self.any = self.any or (url, alt)
                 if any(marker in path for marker in self.STRONG):
                     self.strong = self.strong or (url, alt)
                 elif 'HERO' in path or re.search(r'-VS-', path):
@@ -290,13 +292,28 @@ def poster_matches_card(url, event):
     return close(match.group(1)) or close(match.group(2))
 
 
+def named_for_card(url, event):
+    """Older art with no marker («tsarukyan-gamrot.jpg», «ufc-277_0.jpg»): it must carry the card's number or both
+    surnames of its main event, so a generic background never passes."""
+    path = urlparse(url).path.lower()
+    if event.get('number') and re.search(rf'ufc-{event["number"]}(?!\d)', path):
+        return True
+    bouts = event.get('bouts') or []
+    if not bouts:
+        return False
+    plain = lambda text: re.sub(r'[^a-z ]', '', unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower()).split()
+    surnames = [plain(bouts[0][side])[-1:] for side in ('red', 'blue')]
+    return all(name and name[0] in path for name in surnames)
+
+
 def save_event_poster(event, page, image_dir, read_public=public_bytes):
     """Update the poster from an already fetched UFC page, if it has event art."""
     parser = PosterParser()
     parser.feed(page)
-    if not parser.poster:
+    found = parser.poster or (parser.any if parser.any and named_for_card(parser.any[0], event) else None)
+    if not found:
         return
-    url, alt = parser.poster
+    url, alt = found
     if not poster_matches_card(url, event):
         # Art for a fight that fell through: show no poster rather than the wrong one.
         if event.get('posterSource') == url:

@@ -64,5 +64,15 @@ class OlderPosterTest(unittest.TestCase):
         self.assertFalse(posters.poster_matches_card('https://ufc.com/s3/2022-03/x-ufc-273-holloway-vs-ortega-sg-hero.jpg', card))
 
 
+    def test_art_without_marker_needs_the_card_number_or_both_headliners(self):
+        card = {'number': 277, 'bouts': [{'red': 'Julianna Peña', 'blue': 'Amanda Nunes'}]}
+        fn = {'number': None, 'bouts': [{'red': 'Arman Tsarukyan', 'blue': 'Mateusz Gamrot'}]}
+        self.assertTrue(posters.named_for_card('https://ufc.com/s3/2022-07/ufc-277_0.jpg', card))
+        self.assertFalse(posters.named_for_card('https://ufc.com/s3/2022-07/ufc-2770.jpg', card))
+        self.assertTrue(posters.named_for_card('https://ufc.com/s3/2022-06/tsarukyan-gamrot.jpg', fn))
+        self.assertFalse(posters.named_for_card('https://ufc.com/s3/2022-06/tsarukyan-octagon.jpg', fn))
+        self.assertFalse(posters.named_for_card('https://ufc.com/s3/generic-background.jpg', fn))
+
+
 if __name__ == '__main__':
     unittest.main()
