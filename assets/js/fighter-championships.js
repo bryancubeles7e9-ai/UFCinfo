@@ -38,6 +38,33 @@ export function synchronizeChampionships(categories, snapshot) {
   }
 }
 
+// A fighter ranked in a single division (champion or top 15) shows that division: the official rankings are more
+// recent than the division saved when the profile was imported (Usman ranked at welterweight after one middleweight
+// fight, Zhang moving back to strawweight…). Fighters ranked in two divisions keep theirs.
+export function synchronizeDivisions(categories) {
+  const ranked = new Map();
+  for (const category of categories) {
+    const division = divisions[category.id];
+    if (!division) continue;
+    for (const name of [category.champion, ...(category.names || [])].filter(Boolean)) {
+      const fighter = directoryFighterByName(name);
+      if (!fighter) continue;
+      if (!ranked.has(fighter)) ranked.set(fighter, new Set());
+      ranked.get(fighter).add(division);
+    }
+  }
+  const changed = [];
+  for (const [fighter, found] of ranked) {
+    if (found.size !== 1) continue;
+    const [division] = found;
+    if (fighter.division !== division) {
+      changed.push(`${fighter.id}: ${fighter.division} → ${division}`);
+      fighter.division = division;
+    }
+  }
+  return changed;
+}
+
 export function matchesChampionship(fighter, filter) {
   if (filter === "legend") return isLegend(fighter);
   const belts = fighter.championships || [];

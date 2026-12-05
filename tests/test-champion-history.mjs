@@ -20,3 +20,15 @@ for (const fighter of directoryFighters) {
 // Only undisputed titles, as the profiles say («No incluye cinturones interinos»).
 assert.ok(Object.values(championHistory).every(kinds => Object.keys(kinds).join() === 'undisputed'));
 console.log('PASS: historial de campeones: los excampeones del catálogo aparecen como tales y sin cinturones repetidos');
+
+// Ranked fighters show their ranking's division; fighters ranked in two divisions keep theirs.
+const { synchronizeDivisions } = await import('../assets/js/fighter-championships.js');
+const usman = directoryFighterByName('Kamaru Usman'), saved = usman.division;
+usman.division = 'Peso medio';
+assert.deepEqual(synchronizeDivisions([{id: 'welterweight', champion: null, names: ['Kamaru Usman']}]), [`${usman.id}: Peso medio → Peso wélter`]);
+assert.equal(usman.division, 'Peso wélter');
+usman.division = 'Peso medio';
+synchronizeDivisions([{id: 'welterweight', names: ['Kamaru Usman']}, {id: 'middleweight', names: ['Kamaru Usman']}, {id: 'p4p-men', names: ['Kamaru Usman']}]);
+assert.equal(usman.division, 'Peso medio', 'Ranked in two divisions: unchanged');
+usman.division = saved;
+console.log('PASS: división según el ranking oficial cuando el luchador está clasificado en una sola');

@@ -1,5 +1,5 @@
 import { enterRankings } from "./showcase-motion.js";
-import { synchronizeChampionships } from "./fighter-championships.js";
+import { synchronizeChampionships, synchronizeDivisions } from "./fighter-championships.js";
 import { getLocale } from "./i18n.js";
 import { directoryFighterByName, fighterNameLink } from "./fighter-directory.js";
 import { $, escapeHTML as esc } from "./utils.js";
@@ -562,6 +562,7 @@ export const rankingCategories = [
 
 let updatingRankings = false;
 synchronizeChampionships(rankingCategories, rankingSnapshot);
+synchronizeDivisions(rankingCategories);
 
 export async function refreshRankings() {
   if (updatingRankings) return false;
@@ -595,6 +596,7 @@ export async function refreshRankings() {
     rankingSnapshot.published = feed.published;
     rankingSnapshot.synchronizedAt = feed.synchronizedAt;
     synchronizeChampionships(rankingCategories, rankingSnapshot);
+    synchronizeDivisions(rankingCategories);
     document.dispatchEvent?.(new Event("octagon:rankings-updated"));
     return true;
   } catch {
