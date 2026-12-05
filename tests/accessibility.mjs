@@ -33,7 +33,8 @@ await audit('ordenador-leyendas', async p => { await p.goto(base+'/#luchadores')
 await audit('tema-claro-leyenda', async p => { await p.goto(base+'/'); await p.waitForLoadState('networkidle'); await p.evaluate(()=>document.getElementById('theme-button').click()); await p.goto(base+'/luchadores/royce-gracie'); await p.waitForLoadState('networkidle'); });
 const light = async (p, url) => { await p.goto(base+'/'); await p.waitForLoadState('networkidle'); await p.evaluate(()=>document.getElementById('theme-button').click()); await p.goto(base+url); await p.waitForLoadState('networkidle'); };
 await audit('tema-claro-portada', async p => { await light(p, '/'); }, {width:1440,height:900});
-await audit('tema-claro-pickem', async p => { await light(p, '/#pickem'); await p.waitForTimeout(500); await p.locator('[data-pick-method]').first().click(); });
+// On event day the picks close before the start: then the closed screen is audited (it is also what visitors see).
+await audit('tema-claro-pickem', async p => { await light(p, '/#pickem'); await p.waitForTimeout(500); const pick = p.locator('[data-pick-method]:not([disabled])').first(); if (await pick.count()) await pick.click(); });
 await audit('tema-claro-fightlab', async p => { await light(p, '/#laboratorio'); }, {width:1440,height:900});
 let total = 0;
 for (const [k, v] of Object.entries(results)) { total += v.length; for (const x of v) { console.error(`[${k}] ${x.impact} ${x.id} (${x.n}): ${x.help}`); x.targets.forEach(t=>console.error('      ', t.slice(0,180))); } }
