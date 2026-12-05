@@ -182,7 +182,7 @@ def write(history):
     HISTORY.write_text('{"schemaVersion":1,"source":"UFC","bouts":[\n' + ',\n'.join(json.dumps(b, ensure_ascii=False, separators=(',', ':')) for b in history['bouts']) + '\n]}\n')
 
 
-def archive_posters(cards, events):
+def archive_posters(cards, events, dry_run=False):
     """Official event art, saved like the current season's posters. A missing poster never blocks the import."""
     pages = {e['slug']: e['page'] for e in events}
     previous = {e['id']: e for season in read_archive().get('seasons', {}).values() for e in season.get('events', [])}
@@ -191,10 +191,15 @@ def archive_posters(cards, events):
         prior = previous.get(card['id'], {})
         card.update(poster=prior.get('poster'), posterAlt=prior.get('posterAlt'), posterSource=prior.get('posterSource'))
         try:
-            posters.save_event_poster(card, pages[card['id']], POSTERS)
+            posters.save_event_poster(card, pages[card['id']], POSTERS, read_public=(lambda url, size: b'\xff\xd8\xff') if dry_run else posters.public_bytes)
         except Exception as error:  # Optional image: keep the card.
             print(f"::warning::Sin póster para {card['id']}: {type(error).__name__}")
         saved += bool(card.get('poster'))
+        if not card.get('poster') and '--dry-run' in sys.argv:
+            # What the page header shows instead, to adapt the reader to older pages.
+            hero = re.search(r'class="[^"]*c-hero[^"]*".{0,4000}', pages[card['id']], re.S)
+            images = re.findall(r'(?:src|srcset|data-src)="([^"]+)"', hero.group(0)) if hero else []
+            print(f"  · Sin póster {card['id']}: {images[:3] or 'ninguna imagen en la cabecera'}")
     return saved
 
 
@@ -240,7 +245,8 @@ def main():
         write_archive(year, cards)
         print(f'{len(cards)} carteleras de {year} en el archivo ({saved} pósteres)')
     else:
-        print(f'{len(cards)} carteleras de {year} irían al archivo')
+        saved = archive_posters(cards, events, dry_run=True)
+        print(f'{len(cards)} carteleras de {year} irían al archivo ({saved} con póster)')
     return 0
 
 
