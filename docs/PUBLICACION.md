@@ -161,6 +161,15 @@ Medido con Lighthouse el 26 de noviembre de 2026 en la portada: en ordenador, 97
 
 **Miniaturas de luchadores (1 de diciembre de 2026).** Donde un luchador se ve pequeño (lista de Luchadores, bloques de Inicio, Mi esquina, Pick'em y Fight Lab) se usa una copia de 240 px (`assets/images/thumbs/`, unos 12 KB frente a 34 KB de la foto completa). `scripts/optimize-images.py` las crea junto a las copias WebP; el flujo «Publicar datos» lo ejecuta y las sube con las fotos nuevas. Si falta una miniatura, la página carga la foto completa (`data-full`). Medido en móvil: Luchadores pasó de 1,6 MB a 1,1 MB e Inicio de 1,5 MB a 1,1 MB.
 
+## Modo en directo (día de velada)
+
+Desde tres horas antes del primer bloque hasta que llegan los resultados (siete horas después de la cartelera principal como máximo):
+
+- **Barra en Inicio** (`assets/js/live-event.js`, `live-ui.js`): «HOY» con cuenta atrás antes de empezar y, durante la velada, «EN DIRECTO» con la pelea en curso, la siguiente y cuántas faltan para el estelar. La pelea en curso sale de los resultados que ya han llegado y de las franjas estimadas (`bout-schedule.js`), porque los resultados llegan con retraso. Nunca muestra un ganador.
+- **En la cartelera** de una velada próxima o en curso: hora de cada bloque en la hora local del visitante, la pelea en curso y la siguiente marcadas, y la cartelera se abre en la pelea en curso.
+- **Dónde verla** (`assets/js/watch-guide.js`): emisora oficial según el país (zona horaria del dispositivo). Solo servicios oficiales; los derechos cambian, así que la tabla se revisa a mano (`WATCH_CONSULTED` y fuentes en el archivo). Los países sin entrada o con fuentes contradictorias (Canadá) enlazan la página de la velada en UFC.com, que lista la emisora de cada país.
+- **Añadir al calendario** (`assets/js/calendar-links.js`): Google Calendar o archivo `.ics` (Apple Calendar, Outlook), del primer bloque a tres horas después de la cartelera principal.
+
 ## Accesibilidad
 
 `tests/accessibility.mjs` revisa con axe-core (el motor de accesibilidad de Lighthouse; reglas WCAG 2.1 A/AA y buenas prácticas) doce pantallas: portada, Salón de leyendas en móvil y ordenador, ficha de leyenda (también en tema claro), ficha de luchador, cartelera, ranking, rumores, privacidad, 404 y el modo sin conexión. Se ejecuta en la prueba de navegador de GitHub junto a la de recorrido, así que Render no publica una versión con problemas de accesibilidad. Resultado del 26 de noviembre de 2026: ningún problema.
