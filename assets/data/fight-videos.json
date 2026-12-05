@@ -28,7 +28,7 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-12-04T15:23:49.215600+00:00",
+ "synchronizedAt": "2026-12-05T16:00:27.054155+00:00",
  "videos": {
   "fight-night-atlantic-city-2018|merab dvalishvili|ricky simon": [
    {
@@ -92,6 +92,18 @@
     "language": "pt",
     "publishedAt": "2026-11-26T21:00:23Z",
     "title": "Charles \"do Bronxs\" Oliveira x Christos Giagos | LUTA COMPLETA"
+   }
+  ],
+  "the-ultimate-fighter-finale-july-6-2018|brad tavares|israel adesanya": [
+   {
+    "allowed": [
+     "BR"
+    ],
+    "channel": "@ufcbr",
+    "id": "nwhceC4cIj8",
+    "language": "pt",
+    "publishedAt": "2026-11-23T15:00:00Z",
+    "title": "Brad Tavares x Israel Adesanya | LUTA COMPLETA"
    }
   ],
   "ufc-221|israel adesanya|rob wilkinson": [
@@ -219,6 +231,18 @@
     "language": "en",
     "publishedAt": "2023-10-14T02:00:06Z",
     "title": "Khabib Nurmagomedov vs Conor McGregor | FULL FIGHT"
+   }
+  ],
+  "ufc-230|derek brunson|israel adesanya": [
+   {
+    "allowed": [
+     "BR"
+    ],
+    "channel": "@ufcbr",
+    "id": "3iL7b8etVqo",
+    "language": "pt",
+    "publishedAt": "2026-11-23T17:00:05Z",
+    "title": "Derek Brunson x Israel Adesanya | LUTA COMPLETA"
    }
   ],
   "ufc-231|brian ortega|max holloway": [
@@ -491,6 +515,19 @@
     "language": "ru",
     "publishedAt": "2026-09-03T14:00:38Z",
     "title": "Петр Ян vs Жозе Алдо | Полный бой"
+   }
+  ],
+  "ufc-252|marlon vera|sean omalley": [
+   {
+    "blocked": [
+     "BR",
+     "RU"
+    ],
+    "channel": "@UFCEspanol",
+    "id": "vgCrVNa3MQQ",
+    "language": "es",
+    "publishedAt": "2022-04-25T18:52:04Z",
+    "title": "#UFCVegas53 Pelea Gratis: Vera vs. O'malley"
    }
   ],
   "ufc-253|dominick reyes|jan bachowicz": [
@@ -5606,6 +5643,19 @@
     "language": "es",
     "publishedAt": "2026-08-09T15:22:55Z",
     "title": "MATEUSZ GAMROT VS QUILLAN SALKILLD | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC VEGAS 120 - ESTELAR"
+   }
+  ],
+  "ufc-fight-night-august-10-2019|mike perry|vicente luque": [
+   {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
+    "channel": "@UFCEspanol",
+    "id": "8MwUEqpq9Ms",
+    "language": "es",
+    "publishedAt": "2023-08-11T17:31:10Z",
+    "title": "#UFCVegas78 Pelea Gratis: Luque vs Perry"
    }
   ],
   "ufc-fight-night-august-22-2026|anthony hernandez|gregory rodrigues": [
