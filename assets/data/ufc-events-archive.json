@@ -19440,7 +19440,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-december-17-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jared Cannonier",
@@ -19586,9 +19586,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-december-17-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-11/121722-ufc-fight-night-cannonier-vs-strickland-SG-hero.jpg?h=d1cb525d&itok=5qexQmzn"
     },
     {
      "id": "ufc-282",
@@ -19601,7 +19601,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-282",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jan Błachowicz",
@@ -19737,8 +19737,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-282.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 282: Błachowicz vs Ankalaev, Live From T-Mobile Arena In Las Vegas, Nevada on December 10, 2022",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2022-11/121022-ufc-282-blachowicz-vs-ankalaeav-EVENT-ART.jpg?h=d1cb525d&itok=fp-btQO3"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-11/121022-ufc-282-blachowicz-vs-ankalaeav-EVENT-ART.jpg?h=d1cb525d&itok=0_pnOyrB"
     },
     {
      "id": "ufc-fight-night-december-03-2022",
@@ -19751,7 +19751,7 @@
      "location": "Kia Center, Orlando United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-december-03-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Stephen Thompson",
@@ -19908,9 +19908,9 @@
        "time": "4:06"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-december-03-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-11/120322-ufc-fight-night-thompson-vs-holland-SG-hero.jpg?h=d1cb525d&itok=HpB4t8DI"
     },
     {
      "id": "ufc-fight-night-november-19-2022",
@@ -19923,7 +19923,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-19-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Kennedy Nzechukwu",
@@ -20062,7 +20062,7 @@
      "location": "Madison Square Garden, New York United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-281",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Israel Adesanya",
@@ -20219,9 +20219,9 @@
        "time": "3:44"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-281.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-09/111222-ufc-281-adesanya-vs-pereira-SG-hero.jpg?h=d1cb525d&itok=37-KWBHx"
     },
     {
      "id": "ufc-fight-night-november-05-2022",
@@ -20234,7 +20234,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-05-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Marina Rodriguez",
@@ -20358,9 +20358,9 @@
        "time": "3:06"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-november-05-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-10/110522-ufc-fight-night-rodriguez-vs-lemos-SG-hero_0.jpg?h=d1cb525d&itok=BkbvXMSW"
     },
     {
      "id": "ufc-fight-night-october-29-2022",
@@ -20373,7 +20373,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-29-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Calvin Kattar",
@@ -20497,9 +20497,9 @@
        "time": "4:07"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-october-29-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-10/102922-ufc-fight-kattar-vs-allen-SG-hero.jpg?h=d1cb525d&itok=8m3gge4L"
     },
     {
      "id": "ufc-280",
@@ -20512,7 +20512,7 @@
      "location": "Etihad Arena, Yas Island/Yas West United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-280",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Charles Oliveira",
@@ -20647,9 +20647,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-280.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-08/102222-ufc-280-oliveira-vs-makhachev-SG-hero.jpg?h=d1cb525d&itok=J5VE0x5F"
     },
     {
      "id": "ufc-fight-night-october-15-2022",
@@ -20662,7 +20662,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-15-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alexa Grasso",
@@ -20786,9 +20786,9 @@
        "time": "1:33"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-october-15-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-09/101522-ufc-fight-night-grasso-araujo-SG-hero.jpg?h=d1cb525d&itok=sSUx9HsQ"
     },
     {
      "id": "ufc-fight-night-october-01-2022",
@@ -20801,7 +20801,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-01-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Mackenzie Dern",
@@ -20925,9 +20925,9 @@
        "time": "1:04"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-october-01-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-09/100122-ufc-fight-night-dern-vs-yan-SG-hero.jpg?h=d1cb525d&itok=SBjcsMV_"
     },
     {
      "id": "ufc-fight-night-september-17-2022",
@@ -20940,7 +20940,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-17-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Cory Sandhagen",
@@ -21086,9 +21086,9 @@
        "time": "3:49"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-september-17-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-08/091722-ufc-fight-night-sandhagen-vs-song-SG-hero.jpg?h=d1cb525d&itok=H07qXXOQ"
     },
     {
      "id": "ufc-279",
@@ -21101,7 +21101,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-279",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Nate Diaz",
@@ -21247,9 +21247,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-279.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-09/091022-ufc-279-UPDATED-diaz-vs-ferguson.jpg?h=d1cb525d&itok=UU1fHdN7"
     },
     {
      "id": "ufc-fight-night-september-03-2022",
@@ -21262,7 +21262,7 @@
      "location": "Accor Arena, Paris France",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-03-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Ciryl Gane",
@@ -21397,9 +21397,9 @@
        "time": "4:54"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-september-03-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-08/090322-ufc-fight-night-gane-vs-tuivasa-SG-hero.jpg?h=d1cb525d&itok=o9Weasy3"
     },
     {
      "id": "ufc-278",
@@ -21412,7 +21412,7 @@
      "location": "Delta Center, Salt Lake City United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-278",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Kamaru Usman",
@@ -21547,9 +21547,9 @@
        "time": "3:39"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-278.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-07/082022-ufc-278-usman-vs-edwards-SG-hero.jpg?h=d1cb525d&itok=3MasBOgR"
     },
     {
      "id": "ufc-fight-night-august-13-2022",
@@ -21562,7 +21562,7 @@
      "location": "Pechanga Arena, San Diego United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-13-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Marlon Vera",
@@ -21708,9 +21708,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-august-13-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-07/081322-ufc-fight-night-vera-vs-cruz-SG-hero.jpg?h=d1cb525d&itok=joY-sJ1a"
     },
     {
      "id": "ufc-fight-night-august-06-2022",
@@ -21723,7 +21723,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-06-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Thiago Santos",
@@ -21836,9 +21836,9 @@
        "time": "1:17"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-august-06-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-08/080622-ufc-fight-night-santos-vs-hill-SG-hero.jpg.jpg?h=d1cb525d&itok=mYaEYhpC"
     },
     {
      "id": "ufc-277",
@@ -21851,7 +21851,7 @@
      "location": "American Airlines Center, Dallas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-277",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Julianna Peña",
@@ -21997,9 +21997,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-277.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-07/ufc-277_0.jpg?h=d1cb525d&itok=FDSGJQHJ"
     },
     {
      "id": "ufc-fight-night-july-23-2022",
@@ -22012,7 +22012,7 @@
      "location": "The O2, London United Kingdom",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-23-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Curtis Blaydes",
@@ -22169,9 +22169,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-july-23-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-07/072322-hero-2.jpg?h=d1cb525d&itok=pI_SuoiS"
     },
     {
      "id": "ufc-fight-night-july-16-2022",
@@ -22184,7 +22184,7 @@
      "location": "UBS Arena, Elmont United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-16-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Brian Ortega",
@@ -22319,9 +22319,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-july-16-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-07/071622-UFC-FN-Ortega-vs-Yair-Hero.jpg?h=d1cb525d&itok=Kzxy0zb0"
     },
     {
      "id": "ufc-fight-night-july-09-2022",
@@ -22334,7 +22334,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-09-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Rafael Dos Anjos",
@@ -22458,9 +22458,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-july-09-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-06/070922-UFC-FN-DOS-ANJOS-VS-FIZIEV.jpg?h=d1cb525d&itok=9IRezy_K"
     },
     {
      "id": "ufc-276",
@@ -22473,7 +22473,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-276",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Israel Adesanya",
@@ -22608,9 +22608,9 @@
        "time": "0:42"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-276.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-06/070222-ufc-276-adesanya-vs-cannonier-SG-hero.jpg?h=d1cb525d&itok=XCTKdejv"
     },
     {
      "id": "ufc-fight-night-june-25-2022",
@@ -22623,7 +22623,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-25-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Arman Tsarukyan",
@@ -22758,9 +22758,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-june-25-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-06/tsarukyan-gamrot.jpg?h=d1cb525d&itok=EmHFDLDI"
     },
     {
      "id": "ufc-fight-night-june-18-2022",
@@ -22773,7 +22773,7 @@
      "location": "Moody Center, Austin United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-18-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Calvin Kattar",
@@ -22919,9 +22919,9 @@
        "time": "1:13"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-june-18-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-05/061822-ufc-fight-night-kattar-vs-emmett-SG-hero.jpg?h=d1cb525d&itok=w038OKk_"
     },
     {
      "id": "ufc-275",
@@ -22934,7 +22934,7 @@
      "location": "Singapore Indoor Stadium, Singapore Singapore",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-275",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Glover Teixeira",
@@ -23058,9 +23058,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-275.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-05/061122-ufc-275-teixeira-vs-prochazka-sg-hero.jpg?h=d1cb525d&itok=1VKg4Q84"
     },
     {
      "id": "ufc-fight-night-june-04-2022",
@@ -23073,7 +23073,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-04-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alexander Volkov",
@@ -23230,9 +23230,9 @@
        "time": "2:38"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-june-04-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-05/060422-ufc-fight-night-volkov-vs-rozenstruik-SG-hero.jpg?h=d1cb525d&itok=qtHP6ZMi"
     },
     {
      "id": "ufc-fight-night-may-21-2022",
@@ -23245,7 +23245,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-21-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Holly Holm",
@@ -23369,9 +23369,9 @@
        "time": "3:52"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-may-21-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-05/052122-ufc-fight-night-holm-vs-vieira-sg-hero.jpg?h=d1cb525d&itok=ac0X6fsA"
     },
     {
      "id": "ufc-fight-night-may-14-2022",
@@ -23384,7 +23384,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-14-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jan Błachowicz",
@@ -23508,9 +23508,9 @@
        "time": "1:16"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-may-14-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-05/051422-ufc-fight-night-blachowicz-vs-rakic-sg-hero.jpg?h=d1cb525d&itok=MAzxJc7j"
     },
     {
      "id": "ufc-274",
@@ -23523,7 +23523,7 @@
      "location": "Footprint Center, Phoenix United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-274",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Charles Oliveira",
@@ -23680,9 +23680,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-274.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-04/050722-ufc-274-oliveira-vs-gaethje-sg-hero.jpg?h=d1cb525d&itok=MHEb8dkU"
     },
     {
      "id": "ufc-fight-night-april-30-2022",
@@ -23695,7 +23695,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-30-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Rob Font",
@@ -23819,9 +23819,9 @@
        "time": "3:11"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-april-30-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-04/043022-ufc-fight-night-font-vs-vera-SG-hero-1200_0.jpg?h=10d202d3&itok=5zsNcZya"
     },
     {
      "id": "ufc-fight-night-april-23-2022",
@@ -23834,7 +23834,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-23-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Amanda Lemos",
@@ -23958,9 +23958,9 @@
        "time": "3:52"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-april-23-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-04/042322-Lemos-vs-Andrade-Fight-Hero_1.jpg?h=d1cb525d&itok=EiCPNgai"
     },
     {
      "id": "ufc-fight-night-april-16-2022",
@@ -23973,7 +23973,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-16-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Vicente Luque",
@@ -24130,9 +24130,9 @@
        "time": "0:47"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-april-16-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-04/041622-Luque-vs-Muhammad-2-Fight-Card-Hero.jpg?h=d1cb525d&itok=CcTMJwuL"
     },
     {
      "id": "ufc-273",
@@ -24145,7 +24145,7 @@
      "location": "VyStar Veterans Memorial Arena, Jacksonville United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-273",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alexander Volkanovski",
@@ -24280,9 +24280,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-273.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-03/040922-ufc-273-volk-vs-tkz.jpg?h=c7cd05a0&itok=A0EqaMjr"
     },
     {
      "id": "ufc-fight-night-march-26-2022",
@@ -24295,7 +24295,7 @@
      "location": "Nationwide Arena, Columbus United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-26-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Curtis Blaydes",
@@ -24430,9 +24430,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-march-26-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-03/032622-ufc-fight-night-blaydes-vs-daukaus-SG-hero.jpg?h=d1cb525d&itok=n15N_s78"
     },
     {
      "id": "ufc-fight-night-march-19-2022",
@@ -24445,7 +24445,7 @@
      "location": "The O2, London United Kingdom",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-19-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alexander Volkov",
@@ -24580,9 +24580,9 @@
        "time": "0:58"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-march-19-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-03/031922-UFC-LONDON-EVENT-HERO.jpg?h=d1cb525d&itok=GIUZv7b-"
     },
     {
      "id": "ufc-fight-night-march-12-2022",
@@ -24595,7 +24595,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-12-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Thiago Santos",
@@ -24752,9 +24752,9 @@
        "time": "0:44"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-march-12-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-02/031222-ufc-fight-night-santos-vs-ankalaev-sg-hero.jpg?h=d1cb525d&itok=tbeD2PAW"
     },
     {
      "id": "ufc-272",
@@ -24767,7 +24767,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-272",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Colby Covington",
@@ -24913,9 +24913,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-272.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-02/030522-ufc-272-covington-vs-masvidal-SG-hero.jpg?h=d1cb525d&itok=uL1NNzT9"
     },
     {
      "id": "ufc-fight-night-february-26-2022",
@@ -24928,7 +24928,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-26-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Islam Makhachev",
@@ -25052,9 +25052,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-february-26-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-02/022622-ufc-fight-night-makhachev-vs-green-sg-hero.jpg?h=d1cb525d&itok=Q_qMvDgA"
     },
     {
      "id": "ufc-fight-night-february-19-2022",
@@ -25067,7 +25067,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-19-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Johnny Walker",
@@ -25202,9 +25202,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-february-19-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-02/021922-UFC-FIGHT-NIGHT-WALKER-VS-HILL-HERO.jpg?h=d1cb525d&itok=KK8TmSAw"
     },
     {
      "id": "ufc-271",
@@ -25217,7 +25217,7 @@
      "location": "Toyota Center, Houston United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-271",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Israel Adesanya",
@@ -25374,9 +25374,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-271.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2022-01/021222-ufc-271-adesanya-vs-whittaker-2-sg-hero.jpg?h=d1cb525d&itok=zT6pHwkj"
     },
     {
      "id": "ufc-fight-night-february-05-2022",
@@ -25389,7 +25389,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-05-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jack Hermansson",
@@ -25535,9 +25535,9 @@
        "time": "1:22"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-february-05-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-01/020522-ufc-fight-night-hermansson-vs-strickland-sg-hero.jpg?h=d1cb525d&itok=wEg4Roes"
     },
     {
      "id": "ufc-270",
@@ -25550,7 +25550,7 @@
      "location": "Honda Center, Anaheim United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-270",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Francis Ngannou",
@@ -25674,9 +25674,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-270.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2022-01/012222-ufc-270-ngannou-vs-gane-sg-hero.jpeg?h=d1cb525d&itok=Sr9Gy5fY"
     },
     {
      "id": "ufc-fight-night-january-15-2022",
@@ -25689,7 +25689,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-january-15-2022",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Calvin Kattar",
@@ -25802,9 +25802,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-january-15-2022.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-12/0115220-ufc-fight-night-kattar-vs-chikadze-sg-hero.jpg?h=d1cb525d&itok=x2k78Us5"
     }
    ]
   },
