@@ -17,8 +17,19 @@ for (const fighter of additionalFighters) {
 // England, Scotland and Wales are translated even without a country source; flags, including two nationalities.
 assert.equal(countryLabel({country: 'England', code: 'EN'}, 'es-ES'), 'Inglaterra');
 assert.equal(countryLabel({country: 'England', code: 'EN'}, 'ca'), 'Anglaterra');
-assert.equal(countryFlag({code: 'ES'}), '🇪🇸');
-assert.equal(countryFlag({code: 'ES · GE'}), '🇪🇸🇬🇪');
-assert.equal(countryFlag({code: 'EN'}), '\u{1F3F4}\u{E0067}\u{E0062}\u{E0065}\u{E006E}\u{E0067}\u{E007F}');
+assert.match(countryFlag({code: 'ES'}), /src="assets\/images\/flags\/es\.webp"/);
+assert.equal((countryFlag({code: 'ES · GE'}).match(/<img/g) || []).length, 2, 'Two nationalities, two flags');
+assert.match(countryFlag({code: 'EN'}), /flags\/en\.webp/);
+assert.match(countryFlag({country: 'Scotland', code: 'SF'}), /flags\/sc\.webp/);
+assert.equal(countryLabel({country: 'Scotland', code: 'SF'}, 'es'), 'Escocia');
+assert.equal(countryFlag({code: 'XX'}), '', 'No image, no broken picture');
+// Every nationality of the catalogue has its flag image.
+const { existsSync } = await import('node:fs');
+const { flagCodes } = await import('../assets/js/fighter-country.js');
+for (const fighter of additionalFighters.filter(f => f.code)) {
+  const codes = String(fighter.code).split(/\s*·\s*/);
+  assert.equal(flagCodes(fighter).length, codes.length, `${fighter.id}: ${fighter.code}`);
+  for (const code of flagCodes(fighter)) assert.ok(existsSync(new URL(`../assets/images/flags/${code}.webp`, import.meta.url)), code);
+}
 assert.equal(countryFlag({}), '');
 console.log(`PASS: country labels, languages, missing data and ${additionalFighters.filter(f => f.code).length} verified sources`);
