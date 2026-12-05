@@ -88,5 +88,23 @@ class HistoryYearTests(unittest.TestCase):
         self.assertEqual(next(b for b in merged['bouts'] if b['red'] == 'A')['result'], 'nc')
 
 
+
+class LenientPagesTest(unittest.TestCase):
+    """Only for the older fights kept for their videos (import-video-bouts.py): the season importer stays strict."""
+    def test_fights_outside_sections_are_read_only_when_lenient(self):
+        stamp = int(datetime(2020, 7, 16, tzinfo=timezone.utc).timestamp())
+        html = f'<div class="c-hero__headline-suffix" data-timestamp="{stamp}"></div><div id="download-card-id">' + fight('Amir Albazi', 'Malcolm Gordon') + '</div>'
+        self.assertIsNone(m.parse_event(html, 'ufc-fight-night-july-15-2020', 2020)['event'])
+        event = m.parse_event(html, 'ufc-fight-night-july-15-2020', 2020, lenient=True)['event']
+        self.assertEqual([(b['red'], b['blue']) for b in event['bouts']], [('Amir Albazi', 'Malcolm Gordon')])
+
+    def test_a_bout_listed_twice_is_merged_only_when_lenient(self):
+        html = page((2018, 11, 4), [fight('Daniel Cormier', 'Derrick Lewis'), fight('Daniel Cormier', 'Derrick Lewis'), fight('Israel Adesanya', 'Derek Brunson')])
+        with self.assertRaises(ValueError):
+            m.parse_event(html, 'ufc-230', 2018)
+        event = m.parse_event(html, 'ufc-230', 2018, lenient=True)['event']
+        self.assertEqual([(b['red'], b['blue']) for b in event['bouts']], [('Daniel Cormier', 'Derrick Lewis'), ('Israel Adesanya', 'Derek Brunson')])
+
+
 if __name__ == '__main__':
     unittest.main()

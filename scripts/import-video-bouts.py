@@ -84,7 +84,7 @@ def parse(page, slug):
     """The card (any of the years), or None."""
     for year in YEARS:
         try:
-            event = history.parse_event(page, slug, year)
+            event = history.parse_event(page, slug, year, lenient=True)
         except ValueError:
             return None
         if event and event.get('event'):

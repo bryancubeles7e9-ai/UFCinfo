@@ -78,8 +78,10 @@ def candidates(year, numbers):
     return slugs
 
 
-def parse_event(page, slug, year):
-    """Completed bouts of one official card, or None if it is not a finished card of that year."""
+def parse_event(page, slug, year, lenient=False):
+    """Completed bouts of one official card, or None if it is not a finished card of that year. lenient (only for
+    the older fights kept for their videos): fights outside the card sections, which some 2020 pages lack, and a bout
+    listed twice merged into one instead of refusing the page."""
     parser = html.Parser()
     parser.feed(page)
     root = parser.root
@@ -94,41 +96,47 @@ def parse_event(page, slug, year):
         return None
     number = slug[4:] if slug[4:].isdigit() else None
     bouts, card_bouts, incomplete = [], [], 0
-    for card_id, section in (('main-card', 'main'), ('prelims-card', 'prelims'), ('early-prelims', 'early-prelims')):
-        for card in root.find(id=card_id):
-            for fight in card.find('c-listing-fight'):
-                red = html.first(fight, 'c-listing-fight__corner-name--red')
-                blue = html.first(fight, 'c-listing-fight__corner-name--blue')
-                corners = [fight.find('c-listing-fight__corner--' + c) for c in ('red', 'blue')]
-                wins = [bool(c and c[0].find('c-listing-fight__outcome--win')) for c in corners]
-                draw = bool(fight.find('c-listing-fight__outcome--draw'))
-                no_contest = bool(fight.find('c-listing-fight__outcome--nc'))
-                # UFC.com marks no winner in no contests; the method says it («Could Not Continue» after an
-                # accidental foul, «Overturned» when a result was later changed to a no contest).
-                if not (any(wins) or draw or no_contest) and NO_CONTEST.search(html.first(fight, 'method') or ''):
-                    no_contest = True
-                if not red or not blue or red == blue or sum(wins) > 1 or not (any(wins) or draw or no_contest):
-                    incomplete += 1
-                    # What the page shows for this bout, to adapt the reader if UFC marks it another way.
-                    marks = sorted({c for node in [fight, *fight.find('c-listing-fight__outcome')] for c in node.attrs.get('class', '').split() if 'outcome' in c or 'result' in c})
-                    texts = [n.text() for n in fight.find('c-listing-fight__outcome')] + [html.first(fight, k) for k in ('method', 'round', 'time')]
-                    NOTES.append(f'{slug}: sin resultado completo: {red} vs {blue} · marcas {marks} · textos {texts}')
-                    # The bout stays on the card (it may be the headliner), without a result: never guessed.
-                    if red and blue and red != blue:
-                        card_bouts.append({'red': red, 'blue': blue, 'section': section, 'division': html.first(fight, 'c-listing-fight__class-text'),
-                                           'winner': None, 'outcome': UNPUBLISHED, 'method': '', 'round': '', 'time': ''})
-                    continue
-                result = 'red' if wins[0] else 'blue' if wins[1] else 'draw' if draw else 'nc'
-                method, round_, time = (html.first(fight, k) for k in ('method', 'round', 'time'))
-                bouts.append({'date': start.isoformat(), 'event': slug, 'title': f'UFC {number}' if number else 'UFC Fight Night',
-                              'red': red, 'blue': blue, 'result': result, 'method': method or None, 'round': round_ or None})
-                # The same bout in the shape of the events feed, for the season archive.
-                card_bouts.append({'red': red, 'blue': blue, 'section': section, 'division': html.first(fight, 'c-listing-fight__class-text'),
-                             'winner': red if result == 'red' else blue if result == 'blue' else None,
-                             'outcome': 'Empate' if result == 'draw' else 'Sin resultado (No contest)' if result == 'nc' else None,
-                             'method': method, 'round': round_, 'time': time})
+    groups = [(section, [fight for card in root.find(id=card_id) for fight in card.find('c-listing-fight')])
+              for card_id, section in (('main-card', 'main'), ('prelims-card', 'prelims'), ('early-prelims', 'early-prelims'))]
+    if lenient and not any(fights for _, fights in groups):
+        groups = [('main', root.find('c-listing-fight'))]
+    for section, fights in groups:
+        for fight in fights:
+            red = html.first(fight, 'c-listing-fight__corner-name--red')
+            blue = html.first(fight, 'c-listing-fight__corner-name--blue')
+            corners = [fight.find('c-listing-fight__corner--' + c) for c in ('red', 'blue')]
+            wins = [bool(c and c[0].find('c-listing-fight__outcome--win')) for c in corners]
+            draw = bool(fight.find('c-listing-fight__outcome--draw'))
+            no_contest = bool(fight.find('c-listing-fight__outcome--nc'))
+            # UFC.com marks no winner in no contests; the method says it («Could Not Continue» after an
+            # accidental foul, «Overturned» when a result was later changed to a no contest).
+            if not (any(wins) or draw or no_contest) and NO_CONTEST.search(html.first(fight, 'method') or ''):
+                no_contest = True
+            if not red or not blue or red == blue or sum(wins) > 1 or not (any(wins) or draw or no_contest):
+                incomplete += 1
+                # What the page shows for this bout, to adapt the reader if UFC marks it another way.
+                marks = sorted({c for node in [fight, *fight.find('c-listing-fight__outcome')] for c in node.attrs.get('class', '').split() if 'outcome' in c or 'result' in c})
+                texts = [n.text() for n in fight.find('c-listing-fight__outcome')] + [html.first(fight, k) for k in ('method', 'round', 'time')]
+                NOTES.append(f'{slug}: sin resultado completo: {red} vs {blue} · marcas {marks} · textos {texts}')
+                # The bout stays on the card (it may be the headliner), without a result: never guessed.
+                if red and blue and red != blue:
+                    card_bouts.append({'red': red, 'blue': blue, 'section': section, 'division': html.first(fight, 'c-listing-fight__class-text'),
+                                       'winner': None, 'outcome': UNPUBLISHED, 'method': '', 'round': '', 'time': ''})
+                continue
+            result = 'red' if wins[0] else 'blue' if wins[1] else 'draw' if draw else 'nc'
+            method, round_, time = (html.first(fight, k) for k in ('method', 'round', 'time'))
+            bouts.append({'date': start.isoformat(), 'event': slug, 'title': f'UFC {number}' if number else 'UFC Fight Night',
+                          'red': red, 'blue': blue, 'result': result, 'method': method or None, 'round': round_ or None})
+            # The same bout in the shape of the events feed, for the season archive.
+            card_bouts.append({'red': red, 'blue': blue, 'section': section, 'division': html.first(fight, 'c-listing-fight__class-text'),
+                         'winner': red if result == 'red' else blue if result == 'blue' else None,
+                         'outcome': 'Empate' if result == 'draw' else 'Sin resultado (No contest)' if result == 'nc' else None,
+                         'method': method, 'round': round_, 'time': time})
     if len({frozenset((b['red'], b['blue'])) for b in bouts}) != len(bouts):
-        raise ValueError(f'{slug}: duplicate bouts')
+        if not lenient:
+            raise ValueError(f'{slug}: duplicate bouts')
+        unique = lambda items: list({frozenset((b['red'], b['blue'])): b for b in reversed(items)}.values())[::-1]
+        bouts, card_bouts = unique(bouts), unique(card_bouts)
     event = None
     if card_bouts:
         event = {'id': slug, 'number': int(number) if number else None, 'eventKind': 'numbered' if number else 'fight-night',
