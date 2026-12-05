@@ -17,7 +17,7 @@ jobs:
   sync:
     if: inputs.full_refresh == true
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: write
     steps:
@@ -47,13 +47,28 @@ jobs:
       - name: Actualizar todos los récords y estadísticas
         run: python3 scripts/run-data-sync.py records --all
       - name: Guardar fichas verificadas
+        id: publish
         if: always()
         run: |
           git add assets/data/fighter-records.json assets/data/sync-health.json
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Actualizar récords oficiales de luchadores UFC'
+            git commit -m 'Actualizar récords oficiales de luchadores UFC [skip render]'
             git pull --rebase origin main
             git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Actualizar Render
+        if: always() && steps.publish.outputs.changed == 'true'
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -n "$RENDER_DEPLOY_HOOK_URL" ]; then
+            # The commit carries [skip render], so this is its only deploy: retry before giving up.
+            for attempt in 1 2 3 4; do
+              curl --fail --silent --show-error --output /dev/null --request POST "$RENDER_DEPLOY_HOOK_URL" && exit 0
+              sleep $((attempt * 15))
+            done
+            echo "::warning::No se pudo avisar a Render; el siguiente despliegue incluirá los datos."
           fi
