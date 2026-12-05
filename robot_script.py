@@ -126,16 +126,17 @@ READ_JS = r"""() => {
 PC_TEMPLATE = r'''#!/usr/bin/env python3
 """Robot de resultados en directo de UFCinfo para tu PC (Windows).
 
-Lo enciendes tú cuando hay velada (doble clic en «Arrancar robot UFCinfo»): busca la velada del día en UFCinfo, abre su
-página de UFC.com en un navegador oculto, lee los resultados cada 30 segundos y los envía a UFCinfo con la clave de
-este robot. Si la velada aún no ha empezado, espera; al terminar, se para solo. Para pararlo antes, cierra la ventana.
+Arranca con Windows y trabaja en segundo plano, sin ventanas: cuando hay velada, abre su página de UFC.com en un
+navegador oculto, lee los resultados cada 30 segundos y los envía a UFCinfo con la clave de este robot; entre veladas
+solo espera. También se puede encender a mano con doble clic en «Arrancar robot UFCinfo» (sigue la velada de hoy).
 
 Uso (en una ventana de «Símbolo del sistema» o PowerShell, dentro de la carpeta de este archivo):
-  python ufcinfo_robot.py --instalar      instala lo necesario y crea «Arrancar robot UFCinfo» en esta carpeta
-  python ufcinfo_robot.py                 sigue la velada de hoy (lo mismo que el doble clic)
+  python ufcinfo_robot.py --instalar      instala lo necesario, lo deja arrancando con Windows y lo arranca ya
   python ufcinfo_robot.py --prueba URL    abre una página de velada de UFC.com y muestra lo que lee, sin enviar nada
   python ufcinfo_robot.py --estado        muestra las últimas líneas de su registro (ufcinfo_robot.log)
-  python ufcinfo_robot.py --siempre       para un servidor siempre encendido: sigue cada velada él solo
+  python ufcinfo_robot.py --desinstalar   deja de arrancar con Windows y lo para
+  python ufcinfo_robot.py --siempre       modo continuo (el que usa Windows; también para un servidor)
+  python ufcinfo_robot.py                 sigue solo la velada de hoy y se cierra (doble clic)
 
 Este archivo lleva dentro la clave del robot: no lo compartas. Si se filtra, descarga otro desde «Tu cuenta».
 """
@@ -162,9 +163,10 @@ log.setLevel(logging.INFO)
 _handler = RotatingFileHandler(HERE / "ufcinfo_robot.log", maxBytes=500_000, backupCount=2, encoding="utf-8")
 _handler.setFormatter(logging.Formatter("%(asctime)s  %(message)s", "%Y-%m-%d %H:%M:%S"))
 log.addHandler(_handler)
-_screen = logging.StreamHandler(sys.stdout)
-_screen.setFormatter(logging.Formatter("%(asctime)s  %(message)s", "%H:%M"))
-log.addHandler(_screen)
+if sys.stdout is not None:   # En segundo plano (pythonw) no hay pantalla: solo el registro.
+    _screen = logging.StreamHandler(sys.stdout)
+    _screen.setFormatter(logging.Formatter("%(asctime)s  %(message)s", "%H:%M"))
+    log.addHandler(_screen)
 
 
 def get_json(url):
@@ -311,15 +313,28 @@ def install():
     print("Instalando lo necesario (puede tardar unos minutos la primera vez)…")
     subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "playwright"])
     subprocess.check_call([sys.executable, "-m", "playwright", "install", "chromium"])
+    script = Path(__file__).resolve()
     if os.name == "nt":
-        # Versiones anteriores arrancaban con Windows: ya no, lo enciendes tú cuando hay velada.
-        subprocess.call(["schtasks", "/Delete", "/F", "/TN", TASK], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        launcher = HERE / "Arrancar robot UFCinfo.bat"
-        launcher.write_text(f'@echo off\r\ntitle Robot UFCinfo\r\ncd /d "{HERE}"\r\n"{sys.executable}" "{Path(__file__).resolve()}"\r\npause\r\n', encoding="utf-8")
-        print(f"Listo. Cuando haya velada, haz doble clic en «{launcher.name}» (en esta carpeta).")
+        pythonw = Path(sys.executable).with_name("pythonw.exe")
+        runner = str(pythonw if pythonw.exists() else sys.executable)
+        subprocess.check_call(["schtasks", "/Create", "/F", "/SC", "ONLOGON", "/RL", "LIMITED", "/TN", TASK,
+                               "/TR", f'"{runner}" "{script}" --siempre'])
+        (HERE / "Arrancar robot UFCinfo.bat").write_text(
+            f'@echo off\r\ntitle Robot UFCinfo\r\ncd /d "{HERE}"\r\n"{sys.executable}" "{script}"\r\npause\r\n', encoding="utf-8")
+        subprocess.Popen([runner, str(script), "--siempre"], cwd=HERE, creationflags=0x00000008 | 0x00000200)
+        print("Listo: el robot arranca con Windows y ya está en marcha en segundo plano.")
     else:
-        print("Listo. Cuando haya velada, ejecuta: python ufcinfo_robot.py")
-    print("Para ver qué hizo la última vez: python ufcinfo_robot.py --estado")
+        print("Instalado. Para dejarlo siempre en marcha en este equipo: python ufcinfo_robot.py --siempre")
+    print("Para ver qué hace: python ufcinfo_robot.py --estado")
+
+
+def uninstall():
+    if os.name == "nt":
+        subprocess.call(["schtasks", "/Delete", "/F", "/TN", TASK])
+        subprocess.call(["wmic", "process", "where",
+                         f"CommandLine like '%%{Path(__file__).name}%%' and not CommandLine like '%%--desinstalar%%'", "call", "terminate"],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("El robot ya no arranca con Windows y se ha parado.")
 
 
 def status():
@@ -332,6 +347,8 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if args[:1] == ["--instalar"]:
         install()
+    elif args[:1] == ["--desinstalar"]:
+        uninstall()
     elif args[:1] == ["--siempre"]:
         forever()
     elif args[:1] == ["--estado"]:
