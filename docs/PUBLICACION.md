@@ -174,6 +174,10 @@ Desde tres horas antes del primer bloque hasta que llegan los resultados (siete 
 
 UFC.com no pone los resultados en la página durante la velada, así que las cuentas de `LIVE_ADMINS` (variable de entorno de Render, nombres de usuario separados por comas) ven en la cartelera, el día de la velada, un panel para marcar cada combate al acabar: método, asalto y ganador (o empate, sin resultado, quitar). Se guarda en la base de datos (`live_marks`) y `/api/live-results` lo sirve a todos por delante de lo que publique UFC.com; las páginas lo piden cada 30 s, sin redesplegar. Un combate con resultado cierra los anteriores (se pelean en orden). Si nadie marca, la pelea «en curso» sigue con la estimación por horario. Estos resultados no cuentan para el Pick'em ni se guardan en el historial: lo oficial llega como siempre al terminar la velada.
 
+### Robot de resultados (Tampermonkey)
+
+Para no tener que marcar a mano: en «Tu cuenta», las cuentas de `LIVE_ADMINS` tienen «Instalar robot». Genera una clave propia del robot (en la base de datos solo se guarda su huella; instalarlo otra vez anula la anterior) y descarga `ufcinfo-robot.user.js` (`robot_script.py`) con la clave dentro, por un enlace de un solo uso que caduca en 10 minutos. Con Tampermonkey instalado, el robot actúa en las páginas de velada de UFC.com: cada 30 s lee los resultados que la propia página va mostrando y, tras pulsar «Activar envío» en su recuadro (empieza en modo prueba), los manda a `/api/robot/live-results`. Solo vale para veladas en su ventana del día y nunca sustituye un resultado marcado a mano en el panel.
+
 ## Accesibilidad
 
 `tests/accessibility.mjs` revisa con axe-core (el motor de accesibilidad de Lighthouse; reglas WCAG 2.1 A/AA y buenas prácticas) doce pantallas: portada, Salón de leyendas en móvil y ordenador, ficha de leyenda (también en tema claro), ficha de luchador, cartelera, ranking, rumores, privacidad, 404 y el modo sin conexión. Se ejecuta en la prueba de navegador de GitHub junto a la de recorrido, así que Render no publica una versión con problemas de accesibilidad. Resultado del 26 de noviembre de 2026: ningún problema.

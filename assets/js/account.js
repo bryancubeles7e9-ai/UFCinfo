@@ -116,6 +116,7 @@ export function initializeAccount({store, onChange}) {
     $("#auth-forgot-submit").disabled = $("#auth-reset-submit").disabled = $("#auth-email-submit").disabled = busy;
     // Email of the account: shown when confirmed; a form to add or change it.
     $("#auth-email-section").hidden = !user || expired || (!mailEnabled && !user?.email);
+    $("#auth-robot").hidden = !user?.liveAdmin || expired;
     $("#auth-email-current").hidden = !user?.email;
     $("#auth-email-value").textContent = user?.email || "";
     $("#auth-email-form").hidden = !mailEnabled;
@@ -376,5 +377,18 @@ export function initializeAccount({store, onChange}) {
   setInterval(refresh, 60000);
   render(); status("Comprobando si tienes una sesión abierta…");
   accountRequest("auth/session").then(data => { googleEnabled = Boolean(data.googleEnabled); mailEnabled = Boolean(data.mailEnabled); return data.user ? activate(data) : status("Modo invitado · Datos guardados en este navegador."); }).catch(error => {available=false; status(error.message);}).finally(() => {ready=true;render();afterGoogle();});
+  // «Instalar robot» (cuentas de LIVE_ADMINS): un enlace de un solo uso al robot con su clave dentro; Tampermonkey lo
+  // reconoce por terminar en .user.js y ofrece instalarlo. La clave nunca se muestra.
+  $("#auth-robot-install")?.addEventListener("click", async () => {
+    const note = $("#auth-robot-status");
+    note.textContent = "Preparando el robot…";
+    try {
+      const data = await accountRequest("robot/install", {method: "POST", csrf, body: {}});
+      window.open(data.url, "_blank", "noopener");
+      note.textContent = "Si Tampermonkey está instalado, te pedirá confirmar la instalación. Después abre la velada en UFC.com.";
+    } catch (error) {
+      note.textContent = error.message || "No se pudo preparar el robot.";
+    }
+  });
   return {notifyLocalChange};
 }

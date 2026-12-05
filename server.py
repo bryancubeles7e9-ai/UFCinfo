@@ -19,6 +19,7 @@ from html import escape
 from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from live_results import LiveResults
+from robot_script import robot_script
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
 from urllib.request import Request, urlopen
@@ -191,6 +192,12 @@ class Database:
                 event_id TEXT NOT NULL, pair TEXT NOT NULL, red TEXT NOT NULL, blue TEXT NOT NULL, winner TEXT,
                 outcome TEXT, method TEXT, round TEXT, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL,
                 PRIMARY KEY (event_id, pair))""")
+            # Live results robot (robot_script.py): one-time install codes and the robot keys they become; only
+            # hashes are stored.
+            db.execute("""CREATE TABLE IF NOT EXISTS robot_codes (
+                code_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), expires_at INTEGER NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS robot_tokens (
+                token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL REFERENCES users(id), created_at INTEGER NOT NULL)""")
             self.apply_renames(db, os.environ.get("ACCOUNT_RENAMES", ""))
         os.chmod(self.path, 0o600)
 
@@ -606,6 +613,68 @@ def make_handler(database, public_origin, fighter_ids):
                 raise APIError(400, "La lista de luchadores no es válida.")
             return ids
 
+        def robot_install(self, code):
+            """The robot program with a new key inside (the account's earlier robot keys stop working)."""
+            with database.connect() as db:
+                found = db.execute("SELECT user_id FROM robot_codes WHERE code_hash=? AND expires_at>?",
+                                   (hashlib.sha256(code.encode()).hexdigest(), int(time.time()))).fetchone()
+                db.execute("DELETE FROM robot_codes WHERE code_hash=?", (hashlib.sha256(code.encode()).hexdigest(),))
+                if not found:
+                    raise APIError(404, "El enlace del robot ha caducado. Vuelve a pulsar «Instalar robot».")
+                token = secrets.token_urlsafe(32)
+                db.execute("DELETE FROM robot_tokens WHERE user_id=?", (found["user_id"],))
+                db.execute("INSERT INTO robot_tokens VALUES (?,?,?)", (hashlib.sha256(token.encode()).hexdigest(), found["user_id"], int(time.time())))
+            payload = robot_script(public_origin, token).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/javascript; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def robot_results(self):
+            """Results the robot reads on UFC.com during a card. They never replace a result marked by hand."""
+            token = self.headers.get("X-UFCinfo-Robot", "")
+            with database.connect() as db:
+                owner = db.execute("""SELECT users.username FROM robot_tokens JOIN users ON users.id=robot_tokens.user_id
+                    WHERE token_hash=?""", (hashlib.sha256(token.encode()).hexdigest(),)).fetchone() if token else None
+            if not owner or owner["username"].lower() not in live_admins():
+                raise APIError(401, "Clave del robot no válida. Vuelve a instalarlo desde Tu cuenta.")
+            data = self.body()
+            event = live_results.live_event(str(data.get("event", "")))
+            if not event:
+                raise APIError(404, "Esta velada no está en directo.")
+            results = data.get("results")
+            if not isinstance(results, list) or len(results) > 40:
+                raise APIError(400, "Resultados no válidos.")
+            saved = 0
+            with database.connect() as db:
+                for item in results:
+                    if not isinstance(item, dict):
+                        continue
+                    bout = next((b for b in event.get("bouts", []) if bout_pair(b["red"], b["blue"]) == bout_pair(item.get("red", ""), item.get("blue", ""))), None)
+                    winner = item.get("winner")
+                    outcome = item.get("outcome")
+                    method = str(item.get("method") or "")[:60] or None
+                    round_ = str(item.get("round") or "") or None
+                    time_ = str(item.get("time") or "") or None
+                    if not bout or (round_ and round_ not in {"1", "2", "3", "4", "5"}) or (time_ and not re.fullmatch(r"\d{1,2}:\d{2}", time_)):
+                        continue
+                    if winner is not None and bout_pair(winner, winner) not in (bout_pair(bout["red"], bout["red"]), bout_pair(bout["blue"], bout["blue"])):
+                        continue
+                    if winner is None and outcome not in ("draw", "nc"):
+                        continue
+                    pair = bout_pair(bout["red"], bout["blue"])
+                    marked = db.execute("SELECT updated_by FROM live_marks WHERE event_id=? AND pair=?", (event["id"], pair)).fetchone()
+                    if marked and marked["updated_by"] != "robot":
+                        continue   # The administrator's own mark wins.
+                    db.execute("INSERT OR REPLACE INTO live_marks VALUES (?,?,?,?,?,?,?,?,?,?)", (
+                        event["id"], pair, bout["red"], bout["blue"],
+                        (bout["red"] if bout_pair(winner, winner) == bout_pair(bout["red"], bout["red"]) else bout["blue"]) if winner else None,
+                        LIVE_OUTCOMES.get(outcome) if not winner else None, method, round_, int(time.time()), "robot"))
+                    saved += 1
+            return self.json_response(200, {"saved": saved, **self.live_payload(event["id"])})
+
         def live_payload(self, event_id):
             """Results of a live card: hand-marked ones, then UFC.com's for the other bouts (never an error for
             visitors: if UFC.com does not answer, only the hand-marked ones are given)."""
@@ -662,6 +731,13 @@ def make_handler(database, public_origin, fighter_ids):
                     return self.wfile.write(payload)
                 if self.command == "GET" and path in {"/api/auth/google/start", "/api/auth/google/callback"}:
                     return self.google_route(path)
+                # The live results robot runs on UFC.com in the administrator's browser: it is authenticated by its
+                # own key (not the session), so these two routes come before the same-origin checks.
+                install = re.fullmatch(r"/api/robot/install/([\w-]{20,80})/ufcinfo-robot\.user\.js", path)
+                if self.command == "GET" and install:
+                    return self.robot_install(install[1])
+                if self.command == "POST" and path == "/api/robot/live-results":
+                    return self.robot_results()
                 self.verify_origin()
                 if self.command == "POST" and path == "/api/client-errors":
                     data = self.body()
@@ -682,6 +758,18 @@ def make_handler(database, public_origin, fighter_ids):
                     if not live_results.live_event(event_id):
                         raise APIError(404, "Esta velada no está en directo.")
                     return self.json_response(200, self.live_payload(event_id))
+                if self.command == "POST" and path == "/api/robot/install":
+                    # «Instalar robot» in Tu cuenta: a link, valid ten minutes and only once, to the robot with a new key.
+                    row = self.session(True)
+                    if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):
+                        raise APIError(403, "Sesión no válida. Vuelve a cargar la página.")
+                    if row["username"].lower() not in live_admins():
+                        raise APIError(403, "Tu cuenta no puede usar el robot.")
+                    code = secrets.token_urlsafe(32)
+                    with database.connect() as db:
+                        db.execute("DELETE FROM robot_codes WHERE expires_at<?", (int(time.time()),))
+                        db.execute("INSERT INTO robot_codes VALUES (?,?,?)", (hashlib.sha256(code.encode()).hexdigest(), row["id"], int(time.time()) + 600))
+                    return self.json_response(200, {"url": f"{public_origin}/api/robot/install/{code}/ufcinfo-robot.user.js"})
                 if self.command == "POST" and path == "/api/admin/live-result":
                     # Live panel: an administrator marks (or clears) the result of a bout as it ends.
                     row = self.session(True)

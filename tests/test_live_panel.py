@@ -3,6 +3,7 @@ from datetime import datetime, timedelta, timezone
 import http.client
 import json
 import os
+import re
 import tempfile
 import threading
 import unittest
@@ -29,7 +30,7 @@ class LivePanelTests(unittest.TestCase):
             return "<html></html>"
         cls.live = mock.patch.object(server, "LiveResults", lambda _: live_results.LiveResults(events, read=official))
         cls.live.start()
-        cls.env = mock.patch.dict(os.environ, {"LIVE_ADMINS": "Paco, otra"})
+        cls.env = mock.patch.dict(os.environ, {"LIVE_ADMINS": "Paco, otra, paco2"})
         cls.env.start()
         cls.database = Database(Path(cls.directory.name) / "accounts.sqlite3")
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(cls.database, "http://127.0.0.1:1", fighter_ids()))
@@ -105,6 +106,61 @@ class LivePanelTests(unittest.TestCase):
     def test_unknown_or_not_live_cards_are_not_served(self):
         self.assertEqual(self.request("GET", "/api/live-results?event=ufc-300")[0], 404)
         self.assertEqual(self.request("GET", "/api/live-results?event=../etc")[0], 400)
+
+
+    def raw_get(self, path):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        conn.request("GET", path)
+        response = conn.getresponse()
+        body = response.read().decode()
+        conn.close()
+        return response.status, body
+
+    def robot_send(self, key, results, event="ufc-335"):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        # The robot runs on UFC.com: another origin, authenticated by its own key.
+        conn.request("POST", "/api/robot/live-results", json.dumps({"event": event, "results": results}),
+                     {"Content-Type": "application/json", "Origin": "https://www.ufc.com", "Sec-Fetch-Site": "cross-site", "X-UFCinfo-Robot": key})
+        response = conn.getresponse()
+        body = json.loads(response.read() or b"null")
+        conn.close()
+        return response.status, body
+
+    def test_robot_install_once_and_send_without_overriding_hand_marks(self):
+        admin, cookie = self.account("Paco2")
+        status, data, _ = self.request("POST", "/api/robot/install", {}, cookie, admin["csrf"])
+        self.assertEqual(status, 200, data)
+        path = "/" + data["url"].split("/", 3)[3]
+        self.assertTrue(path.endswith("/ufcinfo-robot.user.js"))
+        status, script = self.raw_get(path)
+        self.assertEqual(status, 200)
+        key = re.search(r'const KEY = "([^"]+)"', script)[1]
+        self.assertIn("// ==UserScript==", script)
+        self.assertEqual(self.raw_get(path)[0], 404, "The install link works once")
+        # Start clean (other tests mark these bouts), then a hand mark; the robot cannot replace it, but adds the other bout.
+        for red, blue in (("Charles Oliveira", "Diego Lopes"), ("Roque Conceicao", "Nilson Rojas")):
+            self.mark({"red": red, "blue": blue, "result": "clear"}, cookie, admin["csrf"])
+        self.mark({"red": "Charles Oliveira", "blue": "Diego Lopes", "result": "red", "method": "Sumisión"}, cookie, admin["csrf"])
+        status, body = self.robot_send(key, [
+            {"red": "Diego Lopes", "blue": "Charles Oliveira", "winner": "Diego Lopes", "method": "KO/TKO", "round": "1", "time": "0:45"},
+            {"red": "Roque Conceicao", "blue": "Nilson Rojas", "winner": "Roque Conceicao", "method": "Decisión", "round": "3", "time": "5:00"},
+            {"red": "Nadie", "blue": "Nilson Rojas", "winner": "Nadie"},
+            {"red": "Roque Conceicao", "blue": "Nilson Rojas", "winner": "Otro"}])
+        self.assertEqual(status, 200, body)
+        self.assertEqual(body["saved"], 1)
+        winners = {r["blue"]: r["winner"] for r in self.request("GET", "/api/live-results?event=ufc-335")[1]["results"]}
+        self.assertEqual(winners["Diego Lopes"], "Charles Oliveira", "Hand mark kept")
+        self.assertEqual(winners["Nilson Rojas"], "Roque Conceicao")
+        self.assertEqual(self.robot_send("wrong-key", [])[0], 401)
+        # A new install replaces the key.
+        url = self.request("POST", "/api/robot/install", {}, cookie, admin["csrf"])[1]["url"]
+        self.raw_get("/" + url.split("/", 3)[3])
+        self.assertEqual(self.robot_send(key, [])[0], 401, "Old key revoked")
+
+    def test_only_live_admins_install_the_robot(self):
+        user, cookie = self.account("curioso")
+        self.assertEqual(self.request("POST", "/api/robot/install", {}, cookie, user["csrf"])[0], 403)
+        self.assertEqual(self.raw_get("/api/robot/install/" + "x" * 30 + "/ufcinfo-robot.user.js")[0], 404)
 
 
 if __name__ == "__main__":
