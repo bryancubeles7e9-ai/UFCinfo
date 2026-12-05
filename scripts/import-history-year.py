@@ -78,10 +78,11 @@ def candidates(year, numbers):
     return slugs
 
 
-def parse_event(page, slug, year, lenient=False):
+def parse_event(page, slug, year, lenient=False, live=False):
     """Completed bouts of one official card, or None if it is not a finished card of that year. lenient (only for
     the older fights kept for their videos): fights outside the card sections, which some 2020 pages lack, and a bout
-    listed twice merged into one instead of refusing the page."""
+    listed twice merged into one instead of refusing the page. live (only for the results during the event,
+    live_results.py): the card may not have started its main card yet."""
     parser = html.Parser()
     parser.feed(page)
     root = parser.root
@@ -92,7 +93,7 @@ def parse_event(page, slug, year, lenient=False):
             NOTES.append(f'{slug}: la página no indica la fecha del evento')
         return None
     start = datetime.fromtimestamp(int(stamp), timezone.utc)
-    if start.year != year or start > datetime.now(timezone.utc):
+    if start.year != year or (start > datetime.now(timezone.utc) and not live):
         return None
     number = slug[4:] if slug[4:].isdigit() else None
     bouts, card_bouts, incomplete = [], [], 0

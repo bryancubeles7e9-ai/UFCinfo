@@ -11,15 +11,15 @@ const words = {
   es: {live: 'EN DIRECTO', today: 'HOY', now: 'Ahora', next: 'Siguiente', startsIn: 'Empieza en', untilMain: n => n === 0 ? 'Combate estelar' : `${n} ${n === 1 ? 'pelea' : 'peleas'} para el estelar`,
     blocks: {'early-prelims': 'Preliminares previas', prelims: 'Preliminares', main: 'Cartelera principal'}, card: 'Ver cartelera', watch: 'Dónde verla', calendar: 'Añadir al calendario',
     google: 'Google Calendar', ics: 'Apple Calendar / Outlook (.ics)', official: 'Emisora de cada país en UFC.com', noTable: 'Consulta la emisora oficial de tu país en la página de la velada en UFC.com.',
-    reviewed: date => `Emisoras oficiales revisadas el ${date}. Pueden cambiar: confírmalo en la plataforma.`, inProgress: 'en curso', inTime: t => `en ${t}`},
+    reviewed: date => `Emisoras oficiales revisadas el ${date}. Pueden cambiar: confírmalo en la plataforma.`, tracker: 'Seguir en directo en UFC.com', inProgress: 'en curso', inTime: t => `en ${t}`},
   en: {live: 'LIVE', today: 'TODAY', now: 'Now', next: 'Next', startsIn: 'Starts in', untilMain: n => n === 0 ? 'Main event' : `${n} ${n === 1 ? 'fight' : 'fights'} to the main event`,
     blocks: {'early-prelims': 'Early prelims', prelims: 'Prelims', main: 'Main card'}, card: 'View card', watch: 'Where to watch', calendar: 'Add to calendar',
     google: 'Google Calendar', ics: 'Apple Calendar / Outlook (.ics)', official: 'Broadcaster by country on UFC.com', noTable: 'Check the official broadcaster in your country on the event page at UFC.com.',
-    reviewed: date => `Official broadcasters reviewed on ${date}. They may change: check the platform.`, inProgress: 'on now', inTime: t => `in ${t}`},
+    reviewed: date => `Official broadcasters reviewed on ${date}. They may change: check the platform.`, tracker: 'Follow live on UFC.com', inProgress: 'on now', inTime: t => `in ${t}`},
   ca: {live: 'EN DIRECTE', today: 'AVUI', now: 'Ara', next: 'Següent', startsIn: 'Comença en', untilMain: n => n === 0 ? 'Combat estel·lar' : `${n} ${n === 1 ? 'combat' : 'combats'} per a l’estel·lar`,
     blocks: {'early-prelims': 'Preliminars prèvies', prelims: 'Preliminars', main: 'Cartellera principal'}, card: 'Veure la cartellera', watch: 'On veure-la', calendar: 'Afegir al calendari',
     google: 'Google Calendar', ics: 'Apple Calendar / Outlook (.ics)', official: 'Emissora de cada país a UFC.com', noTable: 'Consulta l’emissora oficial del teu país a la pàgina de la vetllada a UFC.com.',
-    reviewed: date => `Emissores oficials revisades el ${date}. Poden canviar: confirma-ho a la plataforma.`, inProgress: 'en curs', inTime: t => `en ${t}`},
+    reviewed: date => `Emissores oficials revisades el ${date}. Poden canviar: confirma-ho a la plataforma.`, tracker: 'Seguir en directe a UFC.com', inProgress: 'en curs', inTime: t => `en ${t}`},
 };
 const t = () => words[getLanguage()] || words.es;
 const time = value => new Intl.DateTimeFormat(getLocale(), {hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).format(value);
@@ -38,7 +38,8 @@ export function liveBarHTML(event, state, now = Date.now()) {
     : `<p class="live-now"><span>${w.startsIn}</span> <strong>${esc(formatCountdown(state.startsIn))}</strong></p><p class="live-next"><span>${w.next}:</span> ${pair(state.next)}</p>`;
   return `<div class="live-bar-head">${head}<span class="live-event" translate="no">${esc(event.title)} · ${esc(event.subtitle)}</span></div>` +
     `<div class="live-bar-body">${main}</div>` +
-    `<div class="live-bar-actions"><button type="button" class="button small" data-official-event="${esc(event.id)}" data-live-focus="1">${w.card} ›</button></div>`;
+    `<div class="live-bar-actions"><button type="button" class="button small" data-official-event="${esc(event.id)}" data-live-focus="1">${w.card} ›</button>` +
+    (state.phase === 'live' ? `<a class="outline-button small" href="${esc(event.source)}" target="_blank" rel="noopener noreferrer">${w.tracker} ›</a>` : '') + '</div>';
 }
 
 // Start of each block in local time, with a countdown for the ones still to come.
@@ -54,7 +55,7 @@ export function blockScheduleHTML(event, now = Date.now()) {
 }
 
 // «Dónde verla» and «Añadir al calendario» for an upcoming or live card.
-export function eventToolsHTML(event, pageUrl) {
+export function eventToolsHTML(event, pageUrl, live = false) {
   const w = t(), lang = getLanguage();
   const list = broadcastersFor(visitorCountry());
   const watch = `<details class="event-tool"><summary>${w.watch}</summary><div class="event-tool-body">${list.length
@@ -63,5 +64,7 @@ export function eventToolsHTML(event, pageUrl) {
   const item = calendarEvent(event, blockStarts(event), pageUrl);
   const calendar = `<details class="event-tool"><summary>${w.calendar}</summary><div class="event-tool-body"><a class="text-link" href="${esc(googleCalendarUrl(item))}" target="_blank" rel="noopener noreferrer">${w.google} ›</a>` +
     `<button type="button" class="text-link" data-ics-event="${esc(event.id)}">${w.ics}</button></div></details>`;
-  return `<div class="event-tools">${watch}${calendar}</div>`;
+  // During the event, UFC's own live tracker (round, time, strikes) is one tap away.
+  const tracker = live ? `<a class="event-tool event-tool-link" href="${esc(event.source)}" target="_blank" rel="noopener noreferrer">${w.tracker} ›</a>` : '';
+  return `<div class="event-tools">${tracker}${watch}${calendar}</div>`;
 }

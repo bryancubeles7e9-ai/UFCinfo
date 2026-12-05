@@ -18,6 +18,7 @@ from contextlib import contextmanager
 from html import escape
 from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from live_results import LiveResults
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
 from urllib.request import Request, urlopen
@@ -336,6 +337,7 @@ def make_handler(database, public_origin, fighter_ids):
     allowed_hosts = {urlsplit(origin).netloc for origin in allowed_origins}
     password_slots = threading.BoundedSemaphore(2)
     competition = Competition(database, ROOT / "assets/data/ufc-events.json")
+    live_results = LiveResults(ROOT / "assets/data/ufc-events.json")
     client_errors = {"window": 0, "total": 0, "by_address": {}}
     client_errors_lock = threading.Lock()
 
@@ -637,6 +639,18 @@ def make_handler(database, public_origin, fighter_ids):
                         # One JSON line per error, without cookies, IP addresses or request bodies.
                         print("client_error " + json.dumps(fields, ensure_ascii=False), flush=True)
                     return self.json_response(202, {"ok": True})
+                if self.command == "GET" and path == "/api/live-results":
+                    # Results of a card while it is being fought (live_results.py); public, cached two minutes.
+                    event_id = parse_qs(urlsplit(self.path).query).get("event", [""])[0]
+                    if not re.fullmatch(r"[a-z0-9-]{3,120}", event_id):
+                        raise APIError(400, "Velada no válida.")
+                    try:
+                        payload = live_results.results(event_id)
+                    except (OSError, ValueError):
+                        raise APIError(503, "UFC.com no responde ahora mismo.")
+                    if payload is None:
+                        raise APIError(404, "Esta velada no está en directo.")
+                    return self.json_response(200, payload)
                 if self.command == "GET" and path == "/api/pickem/state":
                     row = self.session(False)
                     return self.json_response(200, competition.state(row["id"] if row else None))
