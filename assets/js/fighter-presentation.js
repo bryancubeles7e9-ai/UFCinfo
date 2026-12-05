@@ -4,7 +4,7 @@ import { escapeHTML as esc, formatDate, formatLocation } from './utils.js';
 import { countryLabel } from './fighter-country.js';
 import { getLocale } from './i18n.js';
 import { formatHeight, formatLength } from './units.js';
-import { recentFormSection } from './recent-form.js';
+import { recentFormSection, isUfcDebut, debutTag } from './recent-form.js';
 import { isLegend, legendBadge, renderLegacyDetails } from './fighter-legacy.js';
 import { hasCurrentBelt, championshipBadge, renderStanceDetails, renderChampionships } from './fighter-details.js';
 import { renderMartialDetails } from './fighter-martial.js';
@@ -31,7 +31,7 @@ export function compactFighterRow(fighter, follow) {
   return `<article class="fighter-row ${hasCurrentBelt(fighter) ? 'is-champion' : ''} ${isLegend(fighter) ? 'is-legend' : ''}">
     <button class="fighter-row-identity" data-profile="${esc(fighter.id)}" aria-label="Ver ficha de ${esc(fullName(fighter))}"><img ${thumbSrcAttributes(fighter.image || 'assets/images/fighter-placeholder.svg')} alt="" width="64" height="76" loading="lazy"><span><strong translate="no">${esc(fullName(fighter))}</strong><small>${esc(countryLabel(fighter, getLocale()) || 'País no documentado')}</small></span></button>
     <div class="fighter-row-division"><span>${esc(fighter.division)}</span><div class="fighter-row-badges">${legendBadge(fighter)}${championshipBadge(fighter)}</div></div>
-    <div class="fighter-row-record"><small>Récord · V-D-E</small><strong>${esc(fighter.record || '—')}</strong></div>
+    <div class="fighter-row-record"><small>Récord · V-D-E</small><strong>${esc(fighter.record || '—')}</strong>${isUfcDebut(fighter) ? debutTag() : ''}</div>
     <div class="fighter-row-follow">${follow}</div>
   </article>`;
 }
@@ -63,7 +63,7 @@ export function fighterProfile(fighter, { follow, events, videoEvents = events, 
   const metrics = [['Récord · V-D-E', fighter.record || '—'], ['Altura', formatHeight(fighter.heightCm)], ['Alcance', formatLength(fighter.reachCm)]];
   const tabs = [['summary','Resumen'], ['statistics','Estadísticas'], ['history','Historial'], ['videos','Vídeos']];
   return `<div class="fighter-profile ${hasCurrentBelt(fighter) ? 'is-champion' : ''} ${isLegend(fighter) ? 'is-legend' : ''}">
-    <header class="fighter-profile-hero"><div class="fighter-profile-photo${fighter.photoCredit === 'ESPN' ? ' is-headshot' : ''}"><img src="${esc(fighter.image || 'assets/images/fighter-placeholder.svg')}" alt="${esc(fullName(fighter))}" width="200" height="240"></div><div class="fighter-profile-intro"><p class="eyebrow">${esc(fighter.division)}</p><h2 translate="no">${esc(fullName(fighter))}</h2><div class="profile-status">${legendBadge(fighter)}${championshipBadge(fighter)}</div><div class="profile-actions">${follow}<a class="text-link" href="${esc(fighter.source)}" target="_blank" rel="noopener noreferrer">Perfil oficial UFC ›</a></div></div><dl class="profile-metrics">${metrics.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl></header>
+    <header class="fighter-profile-hero"><div class="fighter-profile-photo${fighter.photoCredit === 'ESPN' ? ' is-headshot' : ''}"><img src="${esc(fighter.image || 'assets/images/fighter-placeholder.svg')}" alt="${esc(fullName(fighter))}" width="200" height="240"></div><div class="fighter-profile-intro"><p class="eyebrow">${esc(fighter.division)}</p><h2 translate="no">${esc(fullName(fighter))}</h2><div class="profile-status">${legendBadge(fighter)}${championshipBadge(fighter)}</div><div class="profile-actions">${follow}<a class="text-link" href="${esc(fighter.source)}" target="_blank" rel="noopener noreferrer">Perfil oficial UFC ›</a></div></div><dl class="profile-metrics">${metrics.map(([label,value],i)=>`<div><dt>${label}</dt><dd>${esc(value)}${i === 0 && isUfcDebut(fighter) ? ` ${debutTag()}` : ''}</dd></div>`).join('')}</dl></header>
     ${renderFighterConsultation(fighter)}
     <div class="profile-section-switch" role="group" aria-label="Secciones del perfil">${tabs.map(([id,label])=>`<button type="button" data-profile-section="${id}" aria-controls="fighter-panel-${id}" aria-pressed="${active === id}">${label}</button>`).join('')}</div>
     <section class="profile-section" id="fighter-panel-summary" ${active !== 'summary' ? 'hidden' : ''}><h3 class="profile-section-title">Resumen</h3>${renderLegacyDetails(fighter)}${recentFormSection(fighter)}<section class="official-facts"><dl>${facts.map(([label,value])=>`<div><dt>${esc(label)}</dt><dd>${esc(value || 'No indicado')}</dd></div>`).join('')}</dl></section><div class="profile-combat-grid">${renderStanceDetails(fighter)}${renderMartialDetails(fighter)}</div>${renderChampionships(fighter)}<p class="data-note">Fotografía: ${esc(fighter.photoCredit || 'UFC')}. El lugar de nacimiento no implica nacionalidad deportiva.</p></section>

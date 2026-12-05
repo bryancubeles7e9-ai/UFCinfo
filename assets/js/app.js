@@ -30,7 +30,7 @@ import { initializeMobileFilters } from "./mobile-filters.js";
 import { getLocale, initializeLanguage, translate } from "./i18n.js";
 import { initializeUnits } from "./units.js";
 import { initializeHeaderFit } from "./header-fit.js";
-import { loadFightHistory, historyReady, recentForm, formChips } from "./recent-form.js";
+import { loadFightHistory, historyReady, recentForm, formChips, isUfcDebut, debutTag } from "./recent-form.js";
 import { boutVideoBlock, eventVideoFlag, loadFightVideos, fightVideosLoaded, playerHTML, videosFor, watchPlayerErrors, markVideoFailed, unavailableHTML } from "./fight-videos.js";
 import { spoilersEnabled, setSpoilersEnabled, revealResult, resultHidden, hiddenResult } from "./spoilers.js";
 import { initializeAccount } from "./account.js";
@@ -80,12 +80,18 @@ let eventFeedReady = false, pendingBoutLink = null, pendingSharedEvent = null;
 let firstPaint = false;
 // The address bar shows the shareable address of the open profile or card, and returns to / when it closes.
 // Each fighter's recent form going into this bout (results before the event only).
+// On upcoming cards, a fighter with no UFC bout yet shows «DEBUT UFC» in that place instead.
 function boutFormRow(event, bout) {
   if (!historyReady()) return "";
-  const form = name => recentForm(directoryFighterByName(name) || {id: "", first: name, last: ""}, {before: event.date});
-  const red = form(bout.red), blue = form(bout.blue);
-  if (!red.length && !blue.length) return "";
-  return `<div class="bout-form"><div>${formChips(red, {compact: true})}</div><div>${formChips(blue, {compact: true})}</div></div>`;
+  const upcoming = event.status !== "completed";
+  const side = name => {
+    const fighter = directoryFighterByName(name);
+    const form = recentForm(fighter || {id: "", first: name, last: ""}, {before: event.date});
+    return form.length ? formChips(form, {compact: true}) : upcoming && isUfcDebut(fighter, {before: event.date}) ? debutTag() : "";
+  };
+  const red = side(bout.red), blue = side(bout.blue);
+  if (!red && !blue) return "";
+  return `<div class="bout-form"><div>${red}</div><div>${blue}</div></div>`;
 }
 // While a profile or card is open the address is clean (no "#luchadores"); the view's hash returns on close.
 const viewHashPattern = /^#(inicio|eventos|luchadores|rankings|laboratorio|pickem|rumores|guardados)$/;

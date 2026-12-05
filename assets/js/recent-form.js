@@ -32,12 +32,36 @@ export function useHistory(bouts) {
 }
 export const historyReady = () => byFighter !== null;
 
+// Fighters seen in a UFC bout of 2018–2020 (assets/data/video-bouts.json): not debutants, even without later bouts.
+let earlier = new Set();
+const fighterKey = name => directoryFighterByName(name)?.id || `name:${normalizeFighterName(name)}`;
+export function useEarlierBouts(events) {
+  earlier = new Set((events || []).flatMap(e => (e.bouts || []).flatMap(b => [b.red, b.blue])).filter(Boolean).map(fighterKey));
+}
+const earlierBouts = () => fetch(new URL('../data/video-bouts.json', import.meta.url), { cache: 'no-cache' })
+  .then(response => (response.ok ? response.json() : null)).then(data => useEarlierBouts(data?.events)).catch(() => {});
 export function loadFightHistory() {
-  loading ??= fetch(new URL('../data/fight-history.json', import.meta.url), { cache: 'no-cache' })
-    .then(response => (response.ok ? response.json() : null))
-    .then(feed => { if (feed?.schemaVersion === 1 && Array.isArray(feed.bouts)) useHistory(feed.bouts); return historyReady(); })
+  loading ??= Promise.all([fetch(new URL('../data/fight-history.json', import.meta.url), { cache: 'no-cache' })
+    .then(response => (response.ok ? response.json() : null)), earlierBouts()])
+    .then(([feed]) => { if (feed?.schemaVersion === 1 && Array.isArray(feed.bouts)) useHistory(feed.bouts); return historyReady(); })
     .catch(() => false);
   return loading;
+}
+
+// No UFC bout recorded before this date (or ever): a debut. Legends and retired fighters never are; unknown until the
+// history has loaded.
+export function isUfcDebut(fighter, { before = null } = {}) {
+  if (!historyReady() || !fighter?.id || fighter.legend || fighter.careerStatus === 'retired') return false;
+  return recentForm(fighter, { before, limit: 1 }).length === 0 && !earlier.has(fighter.id);
+}
+const debutWords = {
+  es: ['DEBUT UFC', 'Primer combate en UFC: su récord es el de su carrera profesional antes de llegar.'],
+  en: ['UFC DEBUT', 'First UFC bout: the record is from their professional career before the UFC.'],
+  ca: ['DEBUT UFC', 'Primer combat a UFC: el seu rècord és el de la seva carrera professional abans d’arribar-hi.'],
+};
+export function debutTag() {
+  const [label, title] = debutWords[getLanguage()] || debutWords.es;
+  return `<span class="debut-tag" title="${esc(title)}" translate="no">${label}</span>`;
 }
 
 // Last results (most recent first). `before` leaves out that bout and later ones (form going into a fight).
