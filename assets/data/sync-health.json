@@ -38,13 +38,13 @@
       "exitCode": 0
     },
     "records": {
-      "attemptedAt": "2026-12-05T13:59:35.498542+00:00",
+      "attemptedAt": "2026-12-05T14:02:13.835850+00:00",
       "status": "partial",
-      "pending": 4,
+      "pending": 9,
       "consecutiveFailures": 0,
       "lastSuccessAt": "2026-12-05T13:34:45.774405+00:00",
       "pendingSince": "2026-12-05T13:58:40.887668+00:00",
-      "finishedAt": "2026-12-05T13:59:36.862304+00:00",
+      "finishedAt": "2026-12-05T14:02:33.111649+00:00",
       "exitCode": 0
     }
   }
