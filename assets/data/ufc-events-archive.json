@@ -25821,7 +25821,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-december-18-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Derrick Lewis",
@@ -25967,9 +25967,9 @@
        "time": "2:05"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-december-18-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-11/121821-ufc-fight-night-lewis-vs-daukaus-hero.jpg?h=d1cb525d&itok=SDl2KPrb"
     },
     {
      "id": "ufc-269",
@@ -25982,7 +25982,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-269",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Charles Oliveira",
@@ -26139,9 +26139,9 @@
        "time": "4:59"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-269.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-11/121121-ufc-269-oliveira-vs-poirier-sg-hero.jpg?h=d1cb525d&itok=7SkW14TA"
     },
     {
      "id": "ufc-fight-night-december-04-2021",
@@ -26154,7 +26154,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-december-04-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Rob Font",
@@ -26300,9 +26300,9 @@
        "time": "2:02"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-december-04-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-11/120421-ufc-fight-night-font-vs-aldo-ufc-vegas-44-hero.jpg?h=d1cb525d&itok=oZG5MnZc"
     },
     {
      "id": "ufc-fight-night-november-20-2021",
@@ -26315,7 +26315,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-20-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Ketlen Vieira",
@@ -26439,9 +26439,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-november-20-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-11/112021-ufc-fight-night-vieira-vs-tate-ufc-vegas-43-hero.jpg?h=d1cb525d&itok=IoxNr7x8"
     },
     {
      "id": "ufc-fight-night-november-13-2021",
@@ -26454,7 +26454,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-13-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Max Holloway",
@@ -26578,9 +26578,9 @@
        "time": "3:04"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-november-13-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-10/111321-ufc-fight-night-holloway-vs-rodriguez-sg-hero.jpg?h=d1cb525d&itok=spoZNR-b"
     },
     {
      "id": "ufc-268",
@@ -26593,7 +26593,7 @@
      "location": "Madison Square Garden, New York United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-268",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Kamaru Usman",
@@ -26750,9 +26750,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-268.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-10/110621-ufc-268-usman-vs-covington-2-hero_0.jpg?h=d1cb525d&itok=w0WxyU6S"
     },
     {
      "id": "ufc-267",
@@ -26765,7 +26765,7 @@
      "location": "Etihad Arena, Yas Island/Yas West United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-267",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jan Błachowicz",
@@ -26922,9 +26922,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-267.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-10/103021-UFC-267-EVENT-HERO.jpg?h=d1cb525d&itok=w9bWQPmA"
     },
     {
      "id": "ufc-fight-night-october-23-2021",
@@ -26937,7 +26937,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-23-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Paulo Costa",
@@ -27094,9 +27094,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-october-23-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-10/102421-ufc-fight-night-costa-vs-vettori-ufc-vegas-41-hero.jpg?h=d1cb525d&itok=p6TCVhLD"
     },
     {
      "id": "ufc-fight-night-october-16-2021",
@@ -27109,7 +27109,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-16-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Aspen Ladd",
@@ -27222,9 +27222,9 @@
        "time": "2:57"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-october-16-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-10/101621-LADD-VS-DUMONT-HERO_0.jpg?h=d1cb525d&itok=QIPwM7x3"
     },
     {
      "id": "ufc-fight-night-october-09-2021",
@@ -27237,7 +27237,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-09-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Mackenzie Dern",
@@ -27339,9 +27339,9 @@
        "time": "1:51"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-october-09-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-09/100921-UFC-FIGHT-NIGHT-DERN-VS-RODRIGUEZ-EVENT-HERO.jpg?h=d1cb525d&itok=JuUtBVSG"
     },
     {
      "id": "ufc-fight-night-october-02-2021",
@@ -27354,7 +27354,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-02-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Thiago Santos",
@@ -27489,9 +27489,9 @@
        "time": "4:13"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-october-02-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-09/10-2-21-UFC-FIGHT-NIGHT-SANTOS-VS-WALKER-EVENT-HERO-2.jpg?h=d1cb525d&itok=oiqLXUbk"
     },
     {
      "id": "ufc-266",
@@ -27504,7 +27504,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-266",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alexander Volkanovski",
@@ -27650,9 +27650,9 @@
        "time": "3:31"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-266.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-09/092521-UFC-266-HERO_0.jpg?h=f3e1135c&itok=4eRBK9kU"
     },
     {
      "id": "ufc-fight-night-september-18-2021",
@@ -27665,7 +27665,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-18-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Anthony Smith",
@@ -27822,9 +27822,9 @@
        "time": "4:17"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-september-18-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-08/091821-ufc-fight-night-smith-vs-spann-hero.jpg?h=d1cb525d&itok=tESQGNu_"
     },
     {
      "id": "ufc-fight-night-september-04-2021",
@@ -27837,7 +27837,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-04-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Derek Brunson",
@@ -27939,9 +27939,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-september-04-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-08/090421-ufc-fight-night-brunson-vs-till-hero_1.jpg?h=d1cb525d&itok=A03XHisD"
     },
     {
      "id": "ufc-fight-night-august-28-2021",
@@ -27954,7 +27954,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-28-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Edson Barboza",
@@ -28089,9 +28089,9 @@
        "time": ""
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-august-28-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-08/082821-UFC-FIGHT-NIGHT-BARBOZA-VS-CHIKADZE-HERO.jpg?h=d1cb525d&itok=XWUdqk09"
     },
     {
      "id": "ufc-fight-night-august-21-2021",
@@ -28104,7 +28104,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-21-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jared Cannonier",
@@ -28239,9 +28239,9 @@
        "time": "2:33"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-august-21-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-07/082121-UFC-FIGHT-NIGHT-CANNONIER-VS-GASTELUM-HERO.jpg?h=d1cb525d&itok=Jkg-e1h3"
     },
     {
      "id": "ufc-265",
@@ -28254,7 +28254,7 @@
      "location": "Toyota Center, Houston United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-265",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Derrick Lewis",
@@ -28400,9 +28400,9 @@
        "time": "2:35"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-265.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-07/080721-UFC-265-LEWIS-VS-GANE-REVISED.jpg?h=d1cb525d&itok=U9n3oOGd"
     },
     {
      "id": "ufc-fight-night-july-31-2021",
@@ -28415,7 +28415,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-31-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Uriah Hall",
@@ -28528,9 +28528,9 @@
        "time": "4:21"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-july-31-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-06/073121-UFC-FIGHT-NIGHT-HALL-VS-STRICKLAND-HERO_0.JPG?h=d1cb525d&itok=Mn2jZJvY"
     },
     {
      "id": "ufc-fight-night-july-24-2021",
@@ -28543,7 +28543,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-24-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Cory Sandhagen",
@@ -28667,9 +28667,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-july-24-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-06/072421-UFC-fight-night-sandhagen-dillashaw-ufc-vegas.jpg?h=d1cb525d&itok=uHex0Gq-"
     },
     {
      "id": "ufc-fight-night-july-17-2021",
@@ -28682,7 +28682,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-17-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Islam Makhachev",
@@ -28795,9 +28795,9 @@
        "time": "1:29"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-july-17-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-07/071021-UFC-FIGHT-NIGHT-MAKHACHEV-VS-MOISES-HERO.jpg?h=d1cb525d&itok=0PV871VD"
     },
     {
      "id": "ufc-264",
@@ -28810,7 +28810,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-264",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Dustin Poirier",
@@ -28945,9 +28945,9 @@
        "time": "2:02"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-264.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-05/UFC-264-Hero.jpg?h=d1cb525d&itok=jgkJlKGB"
     },
     {
      "id": "ufc-fight-night-june-26-2021",
@@ -28960,7 +28960,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-26-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Ciryl Gane",
@@ -29106,9 +29106,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-june-26-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-06/061921-UFC-Fight-Night-Gane-Volkov-Event-Hero.jpg?h=d1cb525d&itok=36gutrWq"
     },
     {
      "id": "ufc-fight-night-june-19-2021",
@@ -29121,7 +29121,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-19-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Chan Sung Jung",
@@ -29256,9 +29256,9 @@
        "time": "2:54"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-june-19-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-06/061921-UFC-Fight-Night-TKZ-Ige-Hero.jpg?h=d1cb525d&itok=AGSMm_jU"
     },
     {
      "id": "ufc-263",
@@ -29271,7 +29271,7 @@
      "location": "Desert Diamond Arena, Glendale United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-263",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Israel Adesanya",
@@ -29428,9 +29428,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-263.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-05/UFC-263-Hero.jpg?h=d1cb525d&itok=P7CFzCqe"
     },
     {
      "id": "ufc-fight-night-june-05-2021",
@@ -29443,7 +29443,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-05-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jairzinho Rozenstruik",
@@ -29589,9 +29589,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-june-05-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-05/060521_UFC-Fight-Night_Rozenstruik-vs-Sakai_HERO.jpg?h=d1cb525d&itok=jiAyhuGV"
     },
     {
      "id": "ufc-fight-night-may-22-2021",
@@ -29604,7 +29604,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-22-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Rob Font",
@@ -29739,9 +29739,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-may-22-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-05/UFC-Fight-Night-Font-vs-Garbrandt-Hero.jpg?h=d1cb525d&itok=lcMjW58N"
     },
     {
      "id": "ufc-262",
@@ -29754,7 +29754,7 @@
      "location": "Toyota Center, Houston United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-262",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Charles Oliveira",
@@ -29889,9 +29889,9 @@
        "time": "0:59"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-262.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-04/UFC%20262%20Oliveira%20vs%20Chandler%20Final%20Hero.jpg?h=d1cb525d&itok=bI7lljT-"
     },
     {
      "id": "ufc-fight-night-may-08-2021",
@@ -29904,7 +29904,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-08-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Marina Rodriguez",
@@ -30006,9 +30006,9 @@
        "time": "2:52"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-may-08-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-05/UFC-Fight-NIght-Rodriguez-vs-Waterson-Hero-050421.jpg?h=d1cb525d&itok=lyqMmZBj"
     },
     {
      "id": "ufc-fight-night-may-01-2021",
@@ -30021,7 +30021,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-01-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Dominick Reyes",
@@ -30145,9 +30145,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-may-01-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-04/UFC%20Fight%20Night%20Reyes%20vs%20Jiri%20Hero.jpg?h=d1cb525d&itok=o5J3xlV_"
     },
     {
      "id": "ufc-261",
@@ -30160,7 +30160,7 @@
      "location": "VyStar Veterans Memorial Arena, Jacksonville United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-261",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Kamaru Usman",
@@ -30306,9 +30306,9 @@
        "time": "1:28"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-261.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-04/UFC-261-Hero-2_1.jpg?h=d1cb525d&itok=olt6jrov"
     },
     {
      "id": "ufc-fight-night-april-17-2021",
@@ -30321,7 +30321,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-17-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Robert Whittaker",
@@ -30434,9 +30434,9 @@
        "time": "1:31"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-april-17-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/%5Bdate%3Acustom%3AY%5D-%5Bdate%3Acustom%3Am%5D/UFC-Fight-Night-Whittaker-vs-Gastelum-Hero_0.jpg?h=d1cb525d&itok=vDyyEHe0"
     },
     {
      "id": "ufc-fight-night-april-10-2021",
@@ -30449,7 +30449,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-10-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Marvin Vettori",
@@ -30595,9 +30595,9 @@
        "time": "0:26"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-april-10-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-04/April-10-Fight-Night-Vettori-vs-Holland-Stylized-Hero.jpg?h=d1cb525d&itok=6uvDX8eq"
     },
     {
      "id": "ufc-260",
@@ -30610,7 +30610,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-260",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Stipe Miocic",
@@ -30723,9 +30723,9 @@
        "time": "4:56"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-260.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-03/UFC-260-Hero_3.jpg?h=d1cb525d&itok=HO4UQnlC"
     },
     {
      "id": "ufc-fight-night-march-20-2021",
@@ -30738,7 +30738,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-20-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Derek Brunson",
@@ -30851,9 +30851,9 @@
        "time": "2:56"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-march-20-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2021-03/UFC-FN_Brunson-Holland-Hero_0.jpg?h=d1cb525d&itok=8RUyD3hu"
     },
     {
      "id": "ufc-fight-night-march-13-2021",
@@ -30866,7 +30866,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-13-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Leon Edwards",
@@ -31012,9 +31012,9 @@
        "time": "0:16"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-march-13-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-03/UFC-FIght-Night-Edwards-vs-Muhammad-Hero.jpg?h=d1cb525d&itok=sDI4gdmD"
     },
     {
      "id": "ufc-259",
@@ -31027,7 +31027,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-259",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jan Błachowicz",
@@ -31195,9 +31195,9 @@
        "time": "0:47"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-259.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-02/UFC%20259%20Hero.jpg?h=d1cb525d&itok=GVu8mb_X"
     },
     {
      "id": "ufc-fight-night-february-27-2021",
@@ -31210,7 +31210,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-27-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jairzinho Rozenstruik",
@@ -31312,9 +31312,9 @@
        "time": "5:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-february-27-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-02/UFC-Fight-Night-Rozenstruik-vs-Gane-Hero.jpg?h=d1cb525d&itok=--ivQdEt"
     },
     {
      "id": "ufc-fight-night-february-20-2021",
@@ -31327,7 +31327,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-20-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Curtis Blaydes",
@@ -31462,9 +31462,9 @@
        "time": "04:34"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-february-20-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-02/UFC-Fight-Night-Blayeds-vs-Lewis.jpg?h=d1cb525d&itok=TlkFg9sm"
     },
     {
      "id": "ufc-258",
@@ -31477,7 +31477,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-258",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Kamaru Usman",
@@ -31591,8 +31591,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-258.jpg",
-     "posterAlt": "Don't miss a single strike of UFC 258: Usman vs Burns, live from the UFC Apex in Las Vegas on February 13, 2021.",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2021-01/056365_257_SG_Endpages_1920x1080_Eng.jpg?h=d1cb525d&itok=XSp_3OUf"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-01/056365_257_SG_Endpages_1920x1080_Eng.jpg?h=d1cb525d&itok=2UBNZyYN"
     },
     {
      "id": "ufc-257",
@@ -31605,7 +31605,7 @@
      "location": "UFC Fight Island, Abu Dhabi United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-257",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Dustin Poirier",
@@ -31729,9 +31729,9 @@
        "time": "05:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-257.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2020-12/UFC-257-Hero.jpg?h=d1cb525d&itok=Jklert16"
     },
     {
      "id": "ufc-fight-night-january-20-2021",
@@ -31744,7 +31744,7 @@
      "location": "UFC Fight Island, Abu Dhabi United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-january-20-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Michael Chiesa",
@@ -31901,9 +31901,9 @@
        "time": "04:09"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-january-20-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2021-01/UFC-Fight-Night-Chiesa-vs-Magny-Hero_0.jpg?h=d1cb525d&itok=TqQAreon"
     },
     {
      "id": "ufc-fight-night-january-16-2021",
@@ -31916,7 +31916,7 @@
      "location": "UFC Fight Island, Abu Dhabi United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2021",
-     "checkedAt": "2026-12-01",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Max Holloway",
@@ -32029,9 +32029,9 @@
        "time": "05:00"
       }
      ],
-     "poster": null,
-     "posterAlt": null,
-     "posterSource": null
+     "poster": "assets/images/events/ufc-fight-night-january-16-2021.jpg",
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2020-12/UFC-Fight-Night-Holloway-vs-Kattar-Hero.jpg?h=d1cb525d&itok=WywcbH1j"
     }
    ]
   }
