@@ -3,7 +3,7 @@
   "year": 2026,
   "source": "UFC",
   "sourceUrl": "https://www.ufc.com",
-  "synchronizedAt": "2026-12-05T13:01:22.876920+00:00",
+  "synchronizedAt": "2026-12-05T13:31:22.851304+00:00",
   "events": [
     {
       "id": "ufc-337",
@@ -22,7 +22,7 @@
       "sectionSchedule": {
         "eventDate": "2027-02-20T22:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-337",
-        "checkedAt": "2026-12-05T13:01:22.876920+00:00",
+        "checkedAt": "2026-12-05T13:31:22.851304+00:00",
         "starts": {
           "prelims": "2027-02-20T20:00:00+00:00",
           "main": "2027-02-20T22:00:00+00:00"
@@ -48,7 +48,7 @@
       "sectionSchedule": {
         "eventDate": "2027-02-14T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
-        "checkedAt": "2026-12-05T13:01:22.876920+00:00",
+        "checkedAt": "2026-12-05T13:31:22.851304+00:00",
         "starts": {
           "prelims": "2027-02-13T22:00:00+00:00",
           "main": "2027-02-14T01:00:00+00:00"
@@ -94,8 +94,8 @@
         }
       ],
       "poster": "assets/images/events/ufc-fight-night-february-13-2027.jpg",
-      "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2026-11/021327-ufc-fight-night-pyfer-vs-nickal-TEMP-HERO.jpg?h=d1cb525d&itok=8HMZIZPY",
-      "posterAlt": "Joe Pyfer and Bo Nickal over a red and black background"
+      "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2026-11/021327-ufc-fight-night-pyfer-vs-nickal-TEMP-HERO.jpg?h=d1cb525d&itok=sycQNmp7",
+      "posterAlt": "Imagen promocional oficial de UFC"
     },
     {
       "id": "ufc-fight-night-february-06-2027",
@@ -169,13 +169,13 @@
       ],
       "dataSource": "UFC",
       "poster": "assets/images/events/ufc-fight-night-february-06-2027.jpg",
-      "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2026-11/020627-ufc-fight-night-salkilld-vs-saint-denis-TEMP-HERO.jpg?h=d1cb525d&itok=tsdmClYK",
-      "posterAlt": "UFC lightweights Quillan Salkilld and Benoit Saint Denis over a red and black background",
+      "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2026-11/020627-ufc-fight-night-salkilld-vs-saint-denis-TEMP-HERO.jpg?h=d1cb525d&itok=Vi8NEPaR",
+      "posterAlt": "Imagen promocional oficial de UFC",
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
       "sectionSchedule": {
         "eventDate": "2027-02-07T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
-        "checkedAt": "2026-12-05T13:01:22.876920+00:00",
+        "checkedAt": "2026-12-05T13:31:22.851304+00:00",
         "starts": {
           "prelims": "2027-02-06T22:00:00+00:00",
           "main": "2027-02-07T01:00:00+00:00"
@@ -398,7 +398,7 @@
       "sectionSchedule": {
         "eventDate": "2027-01-31T02:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-336",
-        "checkedAt": "2026-12-05T13:01:22.876920+00:00",
+        "checkedAt": "2026-12-05T13:31:22.851304+00:00",
         "starts": {
           "early-prelims": "2027-01-30T22:00:00+00:00",
           "prelims": "2027-01-31T00:00:00+00:00",
@@ -538,7 +538,7 @@
       "sectionSchedule": {
         "eventDate": "2027-01-24T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
-        "checkedAt": "2026-12-05T13:01:22.876920+00:00",
+        "checkedAt": "2026-12-05T13:31:22.851304+00:00",
         "starts": {
           "prelims": "2027-01-23T22:00:00+00:00",
           "main": "2027-01-24T01:00:00+00:00"
@@ -886,8 +886,8 @@
         }
       ],
       "poster": "assets/images/events/ufc-fight-night-january-23-2027.jpg",
-      "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2026-08/110726-ufc-fight-night-bonfim-vs-brady-TEMP-HERO.jpg?h=d1cb525d&itok=vmUARwy5",
-      "posterAlt": "UFC welterweights Gabriel Bonfim and Sean Brady side by side over a red and black background"
+      "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2026-08/110726-ufc-fight-night-bonfim-vs-brady-TEMP-HERO.jpg?h=d1cb525d&itok=FzHGb4W0",
+      "posterAlt": "Imagen promocional oficial de UFC"
     },
     {
       "id": "ufc-fight-night-january-16-2027",
@@ -1049,13 +1049,13 @@
       ],
       "dataSource": "UFC",
       "poster": "assets/images/events/ufc-fight-night-january-16-2027.jpg",
-      "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2026-11/101627-ufc-fight-night-rodriguez-vs-garcia-TEMP-HERO.jpg?h=d1cb525d&itok=BX8HaYqB",
-      "posterAlt": "Yair Rodriguez and Steve Garcia over a red and black background",
+      "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2026-11/101627-ufc-fight-night-rodriguez-vs-garcia-TEMP-HERO.jpg?h=d1cb525d&itok=lHSydt9T",
+      "posterAlt": "Imagen promocional oficial de UFC",
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
       "sectionSchedule": {
         "eventDate": "2027-01-17T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-        "checkedAt": "2026-12-05T13:01:22.876920+00:00",
+        "checkedAt": "2026-12-05T13:31:22.851304+00:00",
         "starts": {
           "prelims": "2027-01-16T22:00:00+00:00",
           "main": "2027-01-17T01:00:00+00:00"
@@ -1397,8 +1397,8 @@
         }
       ],
       "poster": "assets/images/events/ufc-335.jpg",
-      "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2026-11/121226-ufc-335-oliveira-vs-lopes-EVENT-ART.jpg?h=d1cb525d&itok=LbXfZbZO",
-      "posterAlt": "Charles Oliveira and Diego Lopes over a white, black and green background",
+      "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2026-11/121226-ufc-335-oliveira-vs-lopes-EVENT-ART.jpg?h=d1cb525d&itok=6yJNjLvm",
+      "posterAlt": "Imagen promocional oficial de UFC",
       "dataSource": "UFC",
       "citoSlug": "ufc-335",
       "eventKind": "numbered",
@@ -1406,7 +1406,7 @@
       "sectionSchedule": {
         "eventDate": "2026-12-13T02:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-335",
-        "checkedAt": "2026-12-05T13:01:22.876920+00:00",
+        "checkedAt": "2026-12-05T13:31:22.851304+00:00",
         "starts": {
           "main": "2026-12-13T02:00:00+00:00",
           "prelims": "2026-12-13T00:00:00+00:00",
@@ -1620,7 +1620,7 @@
       "sectionSchedule": {
         "eventDate": "2026-12-05T18:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",
-        "checkedAt": "2026-12-05T13:01:22.876920+00:00",
+        "checkedAt": "2026-12-05T13:31:22.851304+00:00",
         "starts": {
           "main": "2026-12-05T18:00:00+00:00",
           "prelims": "2026-12-05T15:00:00+00:00"
@@ -2314,7 +2314,7 @@
       ],
       "scheduleSource": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
       "resultsSource": "https://www.ufc.com/event/ufc-fight-night-november-21-2026",
-      "resultsCheckedAt": "2026-12-05T13:01:24.259613+00:00"
+      "resultsCheckedAt": "2026-12-05T13:31:26.086603+00:00"
     },
     {
       "id": "ufc-334",
@@ -9272,14 +9272,14 @@
     }
   ],
   "resultsVerification": {
-    "checkedAt": "2026-12-05T13:01:24.259613+00:00",
+    "checkedAt": "2026-12-05T13:31:26.086603+00:00",
     "verifiedIds": [
       "ufc-fight-night-november-21-2026"
     ],
     "failedIds": []
   },
   "scheduleVerification": {
-    "checkedAt": "2026-12-05T13:01:22.876920+00:00",
+    "checkedAt": "2026-12-05T13:31:22.851304+00:00",
     "verifiedIds": [
       "ufc-fight-night-december-05-2026",
       "ufc-335",
