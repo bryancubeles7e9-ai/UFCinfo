@@ -80,14 +80,14 @@ let eventFeedReady = false, pendingBoutLink = null, pendingSharedEvent = null;
 let firstPaint = false;
 // The address bar shows the shareable address of the open profile or card, and returns to / when it closes.
 // Each fighter's recent form going into this bout (results before the event only).
-// On upcoming cards, a fighter with no UFC bout yet shows «DEBUT UFC» in that place instead.
+// A fighter with no UFC bout before this card (2018–2020 included) shows «DEBUT UFC» in that place instead, on
+// upcoming and finished cards alike.
 function boutFormRow(event, bout) {
   if (!historyReady()) return "";
-  const upcoming = event.status !== "completed";
   const side = name => {
     const fighter = directoryFighterByName(name);
     const form = recentForm(fighter || {id: "", first: name, last: ""}, {before: event.date});
-    return form.length ? formChips(form, {compact: true}) : upcoming && isUfcDebut(fighter, {before: event.date}) ? debutTag() : "";
+    return form.length ? formChips(form, {compact: true}) : isUfcDebut(fighter, {before: event.date}) ? debutTag() : "";
   };
   const red = side(bout.red), blue = side(bout.blue);
   if (!red && !blue) return "";
