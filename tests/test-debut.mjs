@@ -13,4 +13,11 @@ assert.equal(form.isUfcDebut(usman), false, 'A 2018–2020 bout counts');
 assert.equal(form.isUfcDebut({id: 'x', legend: true}), false);
 assert.equal(form.isUfcDebut({id: 'new-fighter', first: 'New', last: 'Fighter'}), true);
 assert.match(form.debutTag(), /DEBUT UFC/);
-console.log('PASS: aviso de debut en UFC: sin combates previos en UFC, nunca leyendas');
+// Profile history: the oldest bout is the debut only when no earlier UFC bout is known.
+const { renderFighterHistory } = await import('../assets/js/fighter-presentation.js');
+const event = (id, date, red, blue) => ({id, title: id, date, status: 'completed', type: 'official', bouts: [{red, blue, winner: red}]});
+const topuriaHistory = renderFighterHistory(topuria, [event('ufc-317', '2025-06-28T00:00:00Z', 'Ilia Topuria', 'Charles Oliveira'), event('ufc-308', '2024-10-26T00:00:00Z', 'Ilia Topuria', 'Max Holloway')]);
+assert.equal((topuriaHistory.match(/debut-tag/g) || []).length, 1, 'Only the oldest bout');
+assert.ok(topuriaHistory.lastIndexOf('debut-tag') > topuriaHistory.indexOf('Max Holloway'), 'On the oldest one');
+assert.doesNotMatch(renderFighterHistory(usman, [event('ufc-286', '2023-03-18T00:00:00Z', 'Leon Edwards', 'Kamaru Usman')]), /debut-tag/, 'Usman fought in 2018–2020');
+console.log('PASS: aviso de debut en UFC: sin combates previos en UFC, nunca leyendas, y en la primera pelea del historial');
