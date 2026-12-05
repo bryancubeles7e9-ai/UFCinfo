@@ -1,4 +1,4 @@
-"""Live panel: only LIVE_ADMINS accounts mark results of a live card; everyone receives them, marked ones first."""
+"""Live results robot: only LIVE_ADMINS accounts install it; its key sends results of a live card; everyone receives them."""
 from datetime import datetime, timedelta, timezone
 import http.client
 import json
@@ -72,37 +72,6 @@ class LivePanelTests(unittest.TestCase):
         self.assertEqual(status, 201, data)
         return data, cookie
 
-    def mark(self, data, cookie, csrf):
-        return self.request("POST", "/api/admin/live-result", {"event": "ufc-335", **data}, cookie, csrf)
-
-    def test_admin_marks_and_everyone_sees_it(self):
-        admin, cookie = self.account("paco")
-        self.assertTrue(admin["user"]["liveAdmin"])
-        status, body, _ = self.mark({"red": "Roque Conceicao", "blue": "Nilson Rojas", "result": "blue", "method": "KO/TKO", "round": 2}, cookie, admin["csrf"])
-        self.assertEqual(status, 200, body)
-        status, public, _ = self.request("GET", "/api/live-results?event=ufc-335")
-        self.assertEqual(status, 200)
-        self.assertEqual(public["results"], [{"red": "Roque Conceicao", "blue": "Nilson Rojas", "winner": "Nilson Rojas", "outcome": None,
-                                              "method": "KO/TKO", "round": "2", "time": None, "source": "manual"}])
-        # Names in the other order, a draw, then cleared.
-        self.assertEqual(self.mark({"red": "Diego Lopes", "blue": "Charles Oliveira", "result": "draw"}, cookie, admin["csrf"])[0], 200)
-        self.assertEqual(self.mark({"red": "Charles Oliveira", "blue": "Diego Lopes", "result": "clear"}, cookie, admin["csrf"])[0], 200)
-        results = self.request("GET", "/api/live-results?event=ufc-335")[1]["results"]
-        self.assertEqual([r["blue"] for r in results], ["Nilson Rojas"])
-
-    def test_other_accounts_and_bad_requests_are_refused(self):
-        user, cookie = self.account("visitante")
-        self.assertFalse(user["user"]["liveAdmin"])
-        self.assertEqual(self.mark({"red": "Roque Conceicao", "blue": "Nilson Rojas", "result": "red"}, cookie, user["csrf"])[0], 403)
-        admin, admin_cookie = self.account("otra")
-        self.assertEqual(self.mark({"red": "Roque Conceicao", "blue": "Nilson Rojas", "result": "red"}, admin_cookie, "wrong")[0], 403)
-        self.assertEqual(self.mark({"red": "Roque Conceicao", "blue": "Nilson Rojas", "result": "red"}, None, None)[0], 401)
-        for bad in ({"red": "Nadie", "blue": "Nilson Rojas", "result": "red"}, {"red": "Roque Conceicao", "blue": "Nilson Rojas", "result": "winner"},
-                    {"red": "Roque Conceicao", "blue": "Nilson Rojas", "result": "red", "method": "Patada"},
-                    {"red": "Roque Conceicao", "blue": "Nilson Rojas", "result": "red", "round": 9}):
-            self.assertEqual(self.mark(bad, admin_cookie, admin["csrf"])[0], 400, bad)
-        self.assertEqual(self.request("POST", "/api/admin/live-result", {"event": "ufc-300", "red": "A", "blue": "B", "result": "red"}, admin_cookie, admin["csrf"])[0], 404)
-
     def test_unknown_or_not_live_cards_are_not_served(self):
         self.assertEqual(self.request("GET", "/api/live-results?event=ufc-300")[0], 404)
         self.assertEqual(self.request("GET", "/api/live-results?event=../etc")[0], 400)
@@ -126,7 +95,7 @@ class LivePanelTests(unittest.TestCase):
         conn.close()
         return response.status, body
 
-    def test_robot_install_once_and_send_without_overriding_hand_marks(self):
+    def test_robot_install_once_send_and_correct(self):
         admin, cookie = self.account("Paco2")
         status, data, _ = self.request("POST", "/api/robot/install", {}, cookie, admin["csrf"])
         self.assertEqual(status, 200, data)
@@ -137,20 +106,21 @@ class LivePanelTests(unittest.TestCase):
         key = re.search(r'const KEY = "([^"]+)"', script)[1]
         self.assertIn("// ==UserScript==", script)
         self.assertEqual(self.raw_get(path)[0], 404, "The install link works once")
-        # Start clean (other tests mark these bouts), then a hand mark; the robot cannot replace it, but adds the other bout.
-        for red, blue in (("Charles Oliveira", "Diego Lopes"), ("Roque Conceicao", "Nilson Rojas")):
-            self.mark({"red": red, "blue": blue, "result": "clear"}, cookie, admin["csrf"])
-        self.mark({"red": "Charles Oliveira", "blue": "Diego Lopes", "result": "red", "method": "Sumisión"}, cookie, admin["csrf"])
         status, body = self.robot_send(key, [
             {"red": "Diego Lopes", "blue": "Charles Oliveira", "winner": "Diego Lopes", "method": "KO/TKO", "round": "1", "time": "0:45"},
             {"red": "Roque Conceicao", "blue": "Nilson Rojas", "winner": "Roque Conceicao", "method": "Decisión", "round": "3", "time": "5:00"},
             {"red": "Nadie", "blue": "Nilson Rojas", "winner": "Nadie"},
-            {"red": "Roque Conceicao", "blue": "Nilson Rojas", "winner": "Otro"}])
+            {"red": "Roque Conceicao", "blue": "Nilson Rojas", "winner": "Otro"},
+            {"red": "Roque Conceicao", "blue": "Nilson Rojas", "winner": "Roque Conceicao", "round": "9"}])
         self.assertEqual(status, 200, body)
-        self.assertEqual(body["saved"], 1)
-        winners = {r["blue"]: r["winner"] for r in self.request("GET", "/api/live-results?event=ufc-335")[1]["results"]}
-        self.assertEqual(winners["Diego Lopes"], "Charles Oliveira", "Hand mark kept")
-        self.assertEqual(winners["Nilson Rojas"], "Roque Conceicao")
+        self.assertEqual(body["saved"], 2, "Only valid bouts of the card are saved")
+        results = self.request("GET", "/api/live-results?event=ufc-335")[1]["results"]
+        self.assertEqual({r["blue"]: r["winner"] for r in results}, {"Diego Lopes": "Diego Lopes", "Nilson Rojas": "Roque Conceicao"}, "Stored in the card's corners")
+        # A correction from UFC.com replaces the earlier result.
+        self.robot_send(key, [{"red": "Charles Oliveira", "blue": "Diego Lopes", "outcome": "nc", "winner": None}])
+        results = self.request("GET", "/api/live-results?event=ufc-335")[1]["results"]
+        self.assertEqual(next(r for r in results if r["red"] == "Charles Oliveira")["outcome"], "Sin resultado (No contest)")
+        self.assertEqual(self.robot_send(key, [], event="ufc-300")[0], 404, "Only cards in their event window")
         self.assertEqual(self.robot_send("wrong-key", [])[0], 401)
         # A new install replaces the key.
         url = self.request("POST", "/api/robot/install", {}, cookie, admin["csrf"])[1]["url"]

@@ -17,7 +17,7 @@ import { renderBoutTime, scheduleExplanation } from './bout-schedule.js';
 import { compactFighterRow, fighterProfile, renderFighterHistory, renderFighterVideos, videoEventLink } from './fighter-presentation.js';
 import { loadVideoBouts, videoBoutsLoaded, videoOnlyEvents, videoOnlyEvent } from './video-bouts.js';
 import { redrawKeepingImages } from './keep-images.js';
-import { liveState, liveEvent, blockStarts, inLiveWindow } from './live-event.js';
+import { liveState, liveEvent, blockStarts } from './live-event.js';
 import { liveBarHTML, blockScheduleHTML, eventToolsHTML } from './live-ui.js';
 import { calendarEvent, icsText } from './calendar-links.js';
 import { isAwaitingResults, visibleOfficialEvents } from './event-visibility.js';
@@ -276,8 +276,6 @@ function showOfficialEvent(id, focusBoutKey = undefined) {
   // Upcoming or live card: block start times, where to watch it and add it to a calendar.
   if (upcoming) detail.querySelector('.share-page-row')?.insertAdjacentHTML('afterend', blockScheduleHTML(event) + eventToolsHTML(event, shareUrl(eventPath(event)), liveState(event)?.phase === 'live'));
   const live = markLiveBouts(event);
-  renderLiveAdmin(event);
-  if (liveAdmin === null && inLiveWindow(event)) loadLiveAdmin();
   if (!$("#event-dialog").open) $("#event-dialog").showModal();
   syncSharePath(eventPath(event), `${event.title}: ${event.subtitle}`);
   if (entering) enterEventBouts(detail, Boolean(focusBoutKey));
@@ -319,14 +317,14 @@ function applyLiveResults(event) {
   if (!results || event.status === "completed") return event;
   const byPair = new Map(results.map(r => [pairKey(r.red, r.blue), r]));
   for (const bout of event.bouts) {
-    // A result laid on earlier is replaced (a correction) or removed (cleared in the live panel).
+    // A result laid on earlier is replaced (a correction) or removed (no longer in the answer).
     if (bout.liveResult) Object.assign(bout, {winner: null, outcome: null, method: "", round: "", time: "", liveResult: false, liveSource: null});
     const result = byPair.get(pairKey(bout.red, bout.blue));
     if (result && !bout.winner && !bout.outcome) Object.assign(bout, {winner: result.winner, outcome: result.outcome, method: result.method || "", round: result.round || "", time: result.time || "", liveResult: true, liveSource: result.source});
   }
   return event;
 }
-// New live results (from the regular check or from the live panel): lay them on and redraw what shows them.
+// New live results (from the regular check): lay them on and redraw what shows them.
 function useLiveResults(event, results) {
   const previous = JSON.stringify(liveResults.get(event.id) || []);
   liveResults.set(event.id, results);
@@ -340,7 +338,6 @@ function useLiveResults(event, results) {
       if (paragraph) paragraph.innerHTML = bout.liveResult ? officialResult(bout, boutPinKey(event, bout)) : "Combate anunciado · Sin resultado";
     });
     markLiveBouts(event);
-    renderLiveAdmin(event);
   }
 }
 let livePolling = false;
@@ -356,62 +353,6 @@ async function pollLiveResults() {
   } catch { /* Next try in half a minute. */ } finally { livePolling = false; }
 }
 setInterval(pollLiveResults, 30000);
-// Live panel (accounts in LIVE_ADMINS, set in Render): mark each bout's result as it ends; every visitor gets it
-// with their next check (half a minute at most).
-let liveAdmin = null;
-async function loadLiveAdmin() {
-  try {
-    const response = await fetch("/api/auth/session", {cache: "no-store", credentials: "same-origin"});
-    const data = response.ok ? await response.json() : null;
-    liveAdmin = data?.user?.liveAdmin ? {csrf: data.csrf} : false;   // false: checked, not an administrator.
-  } catch { liveAdmin = null; }
-  const id = $("#event-detail").dataset.officialEventId;
-  const event = id && findOfficialEvent(id);
-  if ($("#event-dialog").open && event) renderLiveAdmin(event);
-}
-document.addEventListener("ufcinfo:account-changed", loadLiveAdmin);
-const ADMIN_METHODS = ["KO/TKO", "Sumisión", "Decisión unánime", "Decisión dividida", "Decisión mayoritaria", "Descalificación", "Otro"];
-function renderLiveAdmin(event) {
-  document.querySelectorAll("#event-detail .live-admin").forEach(el => el.remove());
-  if (!liveAdmin || !inLiveWindow(event)) return;
-  event.bouts.forEach((bout, index) => {
-    const article = document.getElementById(`event-bout-${index}`);
-    if (!article) return;
-    const marked = bout.liveResult && bout.liveSource === "manual";
-    const options = (values, chosen, empty) => `<option value="">${empty}</option>` + values.map(v => `<option${String(v) === String(chosen) ? " selected" : ""}>${esc(v)}</option>`).join("");
-    article.querySelector(".official-result")?.insertAdjacentHTML("afterend", `<div class="live-admin" data-admin-bout="${index}" translate="no">` +
-      `<p class="live-admin-title">Panel en directo${marked ? ` · <strong>marcado</strong>` : ""}</p>` +
-      `<div class="live-admin-row"><select data-admin-method aria-label="Método">${options(ADMIN_METHODS, marked ? bout.method : "", "Método")}</select>` +
-      `<select data-admin-round aria-label="Asalto">${options([1, 2, 3, 4, 5], marked ? bout.round : "", "Asalto")}</select></div>` +
-      `<div class="live-admin-row"><button type="button" data-admin-result="red">Gana ${esc(bout.red)}</button><button type="button" data-admin-result="blue">Gana ${esc(bout.blue)}</button></div>` +
-      `<div class="live-admin-row"><button type="button" data-admin-result="draw">Empate</button><button type="button" data-admin-result="nc">Sin resultado</button>` +
-      `${marked ? `<button type="button" class="text-link" data-admin-result="clear">Quitar</button>` : ""}</div><p class="live-admin-status" role="status"></p></div>`);
-  });
-}
-document.addEventListener("click", async event => {
-  const button = event.target.closest("[data-admin-result]");
-  if (!button || !liveAdmin) return;
-  const panel = button.closest(".live-admin"), card = findOfficialEvent($("#event-detail").dataset.officialEventId);
-  const bout = card?.bouts[Number(panel.dataset.adminBout)];
-  if (!bout) return;
-  const status = panel.querySelector(".live-admin-status");
-  status.textContent = "Guardando…";
-  panel.querySelectorAll("button").forEach(b => { b.disabled = true; });
-  try {
-    const response = await fetch("/api/admin/live-result", {method: "POST", credentials: "same-origin",
-      headers: {"Content-Type": "application/json", "X-Octagon-CSRF": liveAdmin.csrf},
-      body: JSON.stringify({event: card.id, red: bout.red, blue: bout.blue, result: button.dataset.adminResult,
-        method: panel.querySelector("[data-admin-method]").value || null, round: panel.querySelector("[data-admin-round]").value || null})});
-    const data = await response.json().catch(() => null);
-    if (!response.ok) throw new Error(data?.error || "No se pudo guardar.");
-    useLiveResults(card, data.results);
-    toast(button.dataset.adminResult === "clear" ? "Resultado quitado." : "Resultado guardado: ya lo ven todos.");
-  } catch (error) {
-    status.textContent = error.message;
-    panel.querySelectorAll("button").forEach(b => { b.disabled = false; });
-  }
-});
-document.addEventListener("visibilitychange", () => { if (!document.hidden) pollLiveResults(); });
 // The bar on Inicio during event day; refreshed every half minute, only when its text changes.
 let liveBarHtml = '';
 function renderLiveBar() {

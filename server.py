@@ -143,7 +143,6 @@ def live_admins():
 
 
 LIVE_OUTCOMES = {"draw": "Empate", "nc": "Sin resultado (No contest)"}
-LIVE_METHODS = {"KO/TKO", "Sumisión", "Decisión unánime", "Decisión dividida", "Decisión mayoritaria", "Descalificación", "Otro"}
 
 
 def bout_pair(red, blue):
@@ -187,7 +186,7 @@ class Database:
             # One-time states of the Google sign-in (login, link, pending sign-up); only their hash is stored.
             db.execute("""CREATE TABLE IF NOT EXISTS oauth_states (
                 state_hash TEXT PRIMARY KEY, purpose TEXT NOT NULL, user_id TEXT, payload TEXT, expires_at INTEGER NOT NULL)""")
-            # Results marked by hand during a card (live panel of the LIVE_ADMINS accounts), one row per bout.
+            # Results sent by the live results robot during a card (robot_script.py), one row per bout.
             db.execute("""CREATE TABLE IF NOT EXISTS live_marks (
                 event_id TEXT NOT NULL, pair TEXT NOT NULL, red TEXT NOT NULL, blue TEXT NOT NULL, winner TEXT,
                 outcome TEXT, method TEXT, round TEXT, updated_at INTEGER NOT NULL, updated_by TEXT NOT NULL,
@@ -633,7 +632,7 @@ def make_handler(database, public_origin, fighter_ids):
             self.wfile.write(payload)
 
         def robot_results(self):
-            """Results the robot reads on UFC.com during a card. They never replace a result marked by hand."""
+            """Results the robot reads on UFC.com during a card (one row per bout, replaced as it changes)."""
             token = self.headers.get("X-UFCinfo-Robot", "")
             with database.connect() as db:
                 owner = db.execute("""SELECT users.username FROM robot_tokens JOIN users ON users.id=robot_tokens.user_id
@@ -665,9 +664,6 @@ def make_handler(database, public_origin, fighter_ids):
                     if winner is None and outcome not in ("draw", "nc"):
                         continue
                     pair = bout_pair(bout["red"], bout["blue"])
-                    marked = db.execute("SELECT updated_by FROM live_marks WHERE event_id=? AND pair=?", (event["id"], pair)).fetchone()
-                    if marked and marked["updated_by"] != "robot":
-                        continue   # The administrator's own mark wins.
                     db.execute("INSERT OR REPLACE INTO live_marks VALUES (?,?,?,?,?,?,?,?,?,?)", (
                         event["id"], pair, bout["red"], bout["blue"],
                         (bout["red"] if bout_pair(winner, winner) == bout_pair(bout["red"], bout["red"]) else bout["blue"]) if winner else None,
@@ -676,8 +672,8 @@ def make_handler(database, public_origin, fighter_ids):
             return self.json_response(200, {"saved": saved, **self.live_payload(event["id"])})
 
         def live_payload(self, event_id):
-            """Results of a live card: hand-marked ones, then UFC.com's for the other bouts (never an error for
-            visitors: if UFC.com does not answer, only the hand-marked ones are given)."""
+            """Results of a live card: the robot's, then UFC.com's for the other bouts (never an error for
+            visitors: if UFC.com does not answer, only the robot's are given)."""
             with database.connect() as db:
                 marks = [dict(r) for r in db.execute("SELECT * FROM live_marks WHERE event_id=?", (event_id,))]
             try:
@@ -750,8 +746,8 @@ def make_handler(database, public_origin, fighter_ids):
                         print("client_error " + json.dumps(fields, ensure_ascii=False), flush=True)
                     return self.json_response(202, {"ok": True})
                 if self.command == "GET" and path == "/api/live-results":
-                    # Results of a card while it is being fought: those marked by hand in the live panel first, then
-                    # those UFC.com already shows (live_results.py, read at most every two minutes). Public.
+                    # Results of a card while it is being fought: those sent by the robot first, then those UFC.com
+                    # already shows to the server (live_results.py, read at most every two minutes). Public.
                     event_id = parse_qs(urlsplit(self.path).query).get("event", [""])[0]
                     if not re.fullmatch(r"[a-z0-9-]{3,120}", event_id):
                         raise APIError(400, "Velada no válida.")
@@ -770,34 +766,6 @@ def make_handler(database, public_origin, fighter_ids):
                         db.execute("DELETE FROM robot_codes WHERE expires_at<?", (int(time.time()),))
                         db.execute("INSERT INTO robot_codes VALUES (?,?,?)", (hashlib.sha256(code.encode()).hexdigest(), row["id"], int(time.time()) + 600))
                     return self.json_response(200, {"url": f"{public_origin}/api/robot/install/{code}/ufcinfo-robot.user.js"})
-                if self.command == "POST" and path == "/api/admin/live-result":
-                    # Live panel: an administrator marks (or clears) the result of a bout as it ends.
-                    row = self.session(True)
-                    if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):
-                        raise APIError(403, "Sesión no válida. Vuelve a cargar la página.")
-                    if row["username"].lower() not in live_admins():
-                        raise APIError(403, "Tu cuenta no puede marcar resultados.")
-                    data = self.body()
-                    event = live_results.live_event(str(data.get("event", "")))
-                    if not event:
-                        raise APIError(404, "Esta velada no está en directo.")
-                    bout = next((b for b in event.get("bouts", []) if bout_pair(b["red"], b["blue"]) == bout_pair(data.get("red", ""), data.get("blue", ""))), None)
-                    if not bout:
-                        raise APIError(400, "Ese combate no está en la cartelera.")
-                    result = data.get("result")
-                    method = data.get("method") or None
-                    round_ = str(data.get("round") or "") or None
-                    if result not in ("red", "blue", "draw", "nc", "clear") or (method and method not in LIVE_METHODS) or (round_ and round_ not in {"1", "2", "3", "4", "5"}):
-                        raise APIError(400, "Resultado no válido.")
-                    with database.connect() as db:
-                        if result == "clear":
-                            db.execute("DELETE FROM live_marks WHERE event_id=? AND pair=?", (event["id"], bout_pair(bout["red"], bout["blue"])))
-                        else:
-                            db.execute("""INSERT OR REPLACE INTO live_marks VALUES (?,?,?,?,?,?,?,?,?,?)""", (
-                                event["id"], bout_pair(bout["red"], bout["blue"]), bout["red"], bout["blue"],
-                                bout[result] if result in ("red", "blue") else None, LIVE_OUTCOMES.get(result), method, round_,
-                                int(time.time()), row["username"]))
-                    return self.json_response(200, self.live_payload(event["id"]))
                 if self.command == "GET" and path == "/api/pickem/state":
                     row = self.session(False)
                     return self.json_response(200, competition.state(row["id"] if row else None))

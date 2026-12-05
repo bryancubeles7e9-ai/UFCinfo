@@ -55,14 +55,6 @@ export function liveState(event, now = Date.now()) {
     untilHeadliner: Math.max(0, order.indexOf(headliner) - order.indexOf(current))};
 }
 
-// Event day for a card not yet completed (from three hours before its first block to seven after the main card):
-// the live panel stays open over this whole window, also once the last result is in, to correct it.
-export function inLiveWindow(event, now = Date.now()) {
-  if (!event || event.type !== 'official' || ['completed', 'cancelled', 'postponed'].includes(event.status)) return false;
-  const first = Math.min(...Object.values(blockStarts(event))), main = Date.parse(event.date);
-  return Number.isFinite(first) && now >= first - 3 * hour && now <= main + 7 * hour;
-}
-
 // The event the live bar follows: the official card whose live window contains now (the earliest if two overlap).
 export function liveEvent(events, now = Date.now()) {
   return events.filter(e => liveState(e, now)).sort((a, b) => Date.parse(a.date) - Date.parse(b.date))[0] || null;
