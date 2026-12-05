@@ -15,7 +15,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-december-13-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Brandon Royval",
@@ -151,8 +151,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-december-13-2025.jpg",
-     "posterAlt": "UFC flyweights Brandon Royval and Manel Kape stand side-by-side over a yellow and orange background",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-11/121325-ufc-fight-night-royval-vs-kape-EVENT-ART.jpg?h=d1cb525d&itok=3ebJnALf"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-11/121325-ufc-fight-night-royval-vs-kape-EVENT-ART.jpg?h=d1cb525d&itok=Ha5mhJ69"
     },
     {
      "id": "ufc-323",
@@ -165,7 +165,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-323",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Merab Dvalishvili",
@@ -323,8 +323,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-323.jpg",
-     "posterAlt": "UFC bantamweight champion Merab Dvalishvili and Petr Yan",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-11/120625-ufc-323-dvalishvili-vs-yan-2-EVENT-ART.jpg?h=d1cb525d&itok=VfnIbbxL"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-11/120625-ufc-323-dvalishvili-vs-yan-2-EVENT-ART.jpg?h=d1cb525d&itok=64MnfHFD"
     },
     {
      "id": "ufc-fight-night-november-22-2025",
@@ -337,7 +337,7 @@
      "location": "ABHA Arena, Doha Qatar",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-22-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Arman Tsarukyan",
@@ -495,8 +495,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-november-22-2025.jpg",
-     "posterAlt": "UFC lightweights Arman Tsarukyan and Dan Hooker standing side-by-side over a red and white background",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-10/112225-ufc-fight-night-tsarukyan-vs-hooker-EVENT-ART.jpg?h=d1cb525d&itok=hkmzRnom"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-10/112225-ufc-fight-night-tsarukyan-vs-hooker-EVENT-ART.jpg?h=d1cb525d&itok=_AzLu0Kw"
     },
     {
      "id": "ufc-322",
@@ -509,7 +509,7 @@
      "location": "Madison Square Garden, New York United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-322",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jack Della Maddalena",
@@ -667,8 +667,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-322.jpg",
-     "posterAlt": "UFC welterweight champion Jack Della Maddalena side-by-side with Islam Makhachev",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-10/111525-ufc-322-della-maddalena-vs-makhachev-EVENT-ART.jpg?h=d1cb525d&itok=G4cq1bMB"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-10/111525-ufc-322-della-maddalena-vs-makhachev-EVENT-ART.jpg?h=d1cb525d&itok=VB51K2wW"
     },
     {
      "id": "ufc-fight-night-november-08-2025",
@@ -681,7 +681,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-08-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Gabriel Bonfim",
@@ -817,8 +817,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-november-08-2025.jpg",
-     "posterAlt": "UFC welterweights Gabriel Bonfim and Randy Brown standing side-by-side on a pink background",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-10/110825-ufc-fight-night-bonfim-vs-brown-EVENT-ART.jpg?h=d1cb525d&itok=WChsRPG3"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-10/110825-ufc-fight-night-bonfim-vs-brown-EVENT-ART.jpg?h=d1cb525d&itok=XAXO5qdA"
     },
     {
      "id": "ufc-fight-night-november-01-2025",
@@ -831,7 +831,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-november-01-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Steve Garcia",
@@ -978,8 +978,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-november-01-2025.jpg",
-     "posterAlt": "UFC featherweights Steve Garcia and David Onama side-by-side over a multicolored background ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-10/110125-ufc-fight-night-garcia-vs-onana-EVENT-ART.jpg?h=d1cb525d&itok=S9wtVDfI"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-10/110125-ufc-fight-night-garcia-vs-onana-EVENT-ART.jpg?h=d1cb525d&itok=y2aUH22T"
     },
     {
      "id": "ufc-321",
@@ -992,7 +992,7 @@
      "location": "Etihad Arena, Yas Island/Yas West United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-321",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Tom Aspinall",
@@ -1139,8 +1139,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-321.jpg",
-     "posterAlt": "UFC heavyweights Tom Aspinall and Ciryl Gane stand in front of a blue and orange skyline of Abu Dhabi",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-09/102525-ufc-321-aspinall-vs-gane-EVENT-ART.jpg?h=d1cb525d&itok=UhJuV_9A"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-09/102525-ufc-321-aspinall-vs-gane-EVENT-ART.jpg?h=d1cb525d&itok=ad6n178O"
     },
     {
      "id": "ufc-fight-night-october-18-2025",
@@ -1153,7 +1153,7 @@
      "location": "Rogers Arena, Vancouver Canada",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-18-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Reinier de Ridder",
@@ -1300,8 +1300,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-october-18-2025.jpg",
-     "posterAlt": "UFC middleweights Reinier de Ridder and Brendan Allen on a black background",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-09/101825-ufc-fight-night-de-ridder-vs-allen-EVENT-ART.jpg?h=d1cb525d&itok=EauVQ7B5"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-09/101825-ufc-fight-night-de-ridder-vs-allen-EVENT-ART.jpg?h=d1cb525d&itok=6uSLeSUR"
     },
     {
      "id": "ufc-fight-night-october-11-2025",
@@ -1314,7 +1314,7 @@
      "location": "Farmasi Arena, Rio de Janeiro Brazil",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-october-11-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Charles Oliveira",
@@ -1450,8 +1450,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-october-11-2025.jpg",
-     "posterAlt": "UFC lightweights Charles Oliveira and Mateusz Gamrot stand in front of a green and yellow background",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-09/101125-ufc-fight-night-oliveira-vs-gamrot-EVENT-ART.jpg?h=d1cb525d&itok=FL_q90w9"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-09/101125-ufc-fight-night-oliveira-vs-gamrot-EVENT-ART.jpg?h=d1cb525d&itok=5lkndmhP"
     },
     {
      "id": "ufc-320",
@@ -1464,7 +1464,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-320",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Magomed Ankalaev",
@@ -1622,8 +1622,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-320.jpg",
-     "posterAlt": "UFC 320 promotional graphic featuring Magomed Ankalaev holding the championship belt alongside Alex Pereira, with a city skyline and gradient background",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-08/100425-ufc-320-ankalaev-vs-pereira-2-EVENT-ART.jpg?h=d1cb525d&itok=ECSmruWb"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-08/100425-ufc-320-ankalaev-vs-pereira-2-EVENT-ART.jpg?h=d1cb525d&itok=lIHg1dvh"
     },
     {
      "id": "ufc-fight-night-september-27-2025",
@@ -1636,7 +1636,7 @@
      "location": "RAC Arena, Perth Australia",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-27-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Carlos Ulberg",
@@ -1772,8 +1772,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-september-27-2025.jpg",
-     "posterAlt": "Headshots of UFC light heavyweights Carlos Ulberg and Dominick Reyes on a green background",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-08/092725-ufc-fight-night-ulberg-vs-reyes-EVENT-ART.jpg?h=d1cb525d&itok=CQaDCHLz"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-08/092725-ufc-fight-night-ulberg-vs-reyes-EVENT-ART.jpg?h=d1cb525d&itok=9LcNOOnQ"
     },
     {
      "id": "ufc-fight-night-september-13-2025",
@@ -1786,7 +1786,7 @@
      "location": "Frost Bank Center, San Antonio United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-13-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Diego Lopes",
@@ -1944,8 +1944,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-september-13-2025.jpg",
-     "posterAlt": "UFC featherweights Diego Lopes and Jean Silva stand in front of a green and orange Mexico Independence Day themed background for Noche UFC",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-08/091325-ufc-fight-night-lopes-vs-silva-EVENT-ART.jpg?h=d1cb525d&itok=SmYnHsU3"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-08/091325-ufc-fight-night-lopes-vs-silva-EVENT-ART.jpg?h=d1cb525d&itok=M3ry_wBp"
     },
     {
      "id": "ufc-fight-night-september-06-2025",
@@ -1958,7 +1958,7 @@
      "location": "Accor Arena, Paris France",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-september-06-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Nassourdine Imavov",
@@ -2105,8 +2105,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-september-06-2025.jpg",
-     "posterAlt": "A blue textured background with UFC middleweight fighters Nassourdine Imavov on the left and Caio Borralho on the right. ",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-07/090625-ufc-fight-night-imavov-vs-borralho-EVENT-ART.jpg?h=d1cb525d&itok=gm7BnMot"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-07/090625-ufc-fight-night-imavov-vs-borralho-EVENT-ART.jpg?h=d1cb525d&itok=m3_jRf4E"
     },
     {
      "id": "ufc-fight-night-august-23-2025",
@@ -2119,7 +2119,7 @@
      "location": "Shanghai Indoor Stadium, Xuhui District China",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-23-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Johnny Walker",
@@ -2255,8 +2255,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-august-23-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Walker vs Zhang, Live From Shanghai Indoor Stadium In Shanghai, China On August 23, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-07/082325-ufc-fight-night-walker-vs-zhang-EVENT-ART.jpg?h=d1cb525d&itok=L_RvUwiK"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-07/082325-ufc-fight-night-walker-vs-zhang-EVENT-ART.jpg?h=d1cb525d&itok=y8c1C-Cp"
     },
     {
      "id": "ufc-319",
@@ -2269,7 +2269,7 @@
      "location": "United Center, Chicago United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-319",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Dricus Du Plessis",
@@ -2405,8 +2405,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-319.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 319: Du Plessis vs Chimaev, Live From United Center In Chicago, Illinois on August 16, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-07/081625-ufc-319-du-plessis-vs-chimaev-EVENT-ART.jpg?h=d1cb525d&itok=Y53NPymj"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-07/081625-ufc-319-du-plessis-vs-chimaev-EVENT-ART.jpg?h=d1cb525d&itok=OVuqKkoo"
     },
     {
      "id": "ufc-fight-night-august-09-2025",
@@ -2419,7 +2419,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-09-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Roman Dolidze",
@@ -2555,8 +2555,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-august-09-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Dolidze vs Hernandez, Live From UFC APEX In Las Vegas, Nevada On August 9, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-07/080925-ufc-fight-night-dolidze-vs-hernandez-EVENT-ART.jpg?h=d1cb525d&itok=jn7ZTfJS"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-07/080925-ufc-fight-night-dolidze-vs-hernandez-EVENT-ART.jpg?h=d1cb525d&itok=hesgL0PG"
     },
     {
      "id": "ufc-fight-night-august-02-2025",
@@ -2569,7 +2569,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-august-02-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Tatsuro Taira",
@@ -2705,8 +2705,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-august-02-2025.jpg",
-     "posterAlt": "UFC flyweights Tatsuro Taira and HyunSung Park stand in front of an orange background",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-07/080225-ufc-fight-night-taira-vs-park-EVENT-ART.jpg?h=d1cb525d&itok=kEgtF56A"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-07/080225-ufc-fight-night-taira-vs-park-EVENT-ART.jpg?h=d1cb525d&itok=q082ujWx"
     },
     {
      "id": "ufc-fight-night-july-26-2025",
@@ -2719,7 +2719,7 @@
      "location": "Etihad Arena, Yas Island/Yas West United Arab Emirates",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-26-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Robert Whittaker",
@@ -2855,8 +2855,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-july-26-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Whittaker vs de Ridder, Live From Etihad Arena In Abu Dhabi On July 26, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-06/072625-ufc-fight-night-whittaker-vs-de-ridder-EVENT-ART.jpg?h=d1cb525d&itok=tqsjWZc6"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-06/072625-ufc-fight-night-whittaker-vs-de-ridder-EVENT-ART.jpg?h=d1cb525d&itok=R2zBPHx4"
     },
     {
      "id": "ufc-318",
@@ -2869,7 +2869,7 @@
      "location": "Smoothie King Center, New Orleans United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-318",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Max Holloway",
@@ -3027,8 +3027,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-318.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 318: Holloway vs Poirier 3, Live From Smoothie King Center In New Orleans, Louisiana On July 19, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2025-06/071925-ufc-318-holloway-vs-poirier-3-EVENT-ART.jpg?h=d1cb525d&itok=YvcgCED2"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2025-06/071925-ufc-318-holloway-vs-poirier-3-EVENT-ART.jpg?h=d1cb525d&itok=2y86srVa"
     },
     {
      "id": "ufc-fight-night-july-12-2025",
@@ -3041,7 +3041,7 @@
      "location": "Bridgestone Arena, Nashville United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-july-12-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Derrick Lewis",
@@ -3177,8 +3177,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-july-12-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Lewis vs Teixeira, Live From Bridgestone Arena In Nashville, Tennessee On July 12, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-06/071225-ufc-fight-night-lewis-vs-teixeira-EVENT-ART.jpg?h=d1cb525d&itok=r_Wv41Nz"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-06/071225-ufc-fight-night-lewis-vs-teixeira-EVENT-ART.jpg?h=d1cb525d&itok=Q4Zcv9bs"
     },
     {
      "id": "ufc-317",
@@ -3191,7 +3191,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-317",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Ilia Topuria",
@@ -3316,8 +3316,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-317.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 317: Topuria vs Oliveira, Live From T-Mobile Arena In Las Vegas, Nevada On June 28, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-06/062825-ufc-317-topuria-vs-oliveira-EVENT-ART.jpg?h=d1cb525d&itok=6Sr3xeS9"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-06/062825-ufc-317-topuria-vs-oliveira-EVENT-ART.jpg?h=d1cb525d&itok=URPA-Co1"
     },
     {
      "id": "ufc-fight-night-june-21-2025",
@@ -3330,7 +3330,7 @@
      "location": "Baku Crystal Hall, Baku Azerbaijan",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-21-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jamahal Hill",
@@ -3466,8 +3466,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-june-21-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Hill vs Rountree Jr., Live From Baku Crystal Hall In Baku, Azerbaijan On June 21, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2026-04/062125-ufc-fight-night-hill-vs-rountree-jr-EVENT-ART.jpg?h=d1cb525d&itok=squn_BkF"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2026-04/062125-ufc-fight-night-hill-vs-rountree-jr-EVENT-ART.jpg?h=d1cb525d&itok=6oYDVOnF"
     },
     {
      "id": "ufc-fight-night-june-14-2025",
@@ -3480,7 +3480,7 @@
      "location": "State Farm Arena, Atlanta United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-june-14-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Kamaru Usman",
@@ -3627,8 +3627,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-june-14-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Usman vs Buckley, Live From State Farm Arena In Atlanta, Georgia On June 14, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-05/061425-ufc-fight-night-usman-vs-buckley-EVENT-ART.jpg?h=d1cb525d&itok=fkLPp0tk"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-05/061425-ufc-fight-night-usman-vs-buckley-EVENT-ART.jpg?h=d1cb525d&itok=Q6IHIDl3"
     },
     {
      "id": "ufc-316",
@@ -3641,7 +3641,7 @@
      "location": "Prudential Center, Newark United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-316",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Merab Dvalishvili",
@@ -3788,8 +3788,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-316.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 316: Dvalishvili vs O'Malley 2, Live From Prudential Center In Newark, New Jersey On June 7, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-05/060725-ufc-316-dvalishvili-vs-omalley-2-EVENT-ART.jpg?h=d1cb525d&itok=HACkRAbg"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-05/060725-ufc-316-dvalishvili-vs-omalley-2-EVENT-ART.jpg?h=d1cb525d&itok=zug9b_g_"
     },
     {
      "id": "ufc-fight-night-may-31-2025",
@@ -3802,7 +3802,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-31-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Mateusz Gamrot",
@@ -3919,7 +3919,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-17-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Gilbert Burns",
@@ -4044,8 +4044,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-may-17-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Burns vs Morales, Live From UFC APEX In Las Vegas, Nevada On May 17, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-05/051725-ufc-fight-night-burns-vs-morales-EVENT-ART.jpg?h=d1cb525d&itok=U8PRmSll"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-05/051725-ufc-fight-night-burns-vs-morales-EVENT-ART.jpg?h=d1cb525d&itok=A3hVwLnD"
     },
     {
      "id": "ufc-315",
@@ -4058,7 +4058,7 @@
      "location": "Bell Centre, Montréal Canada",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-315",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Belal Muhammad",
@@ -4194,8 +4194,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-315.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 315: Muhammad vs Della Maddalena, Live From Bell Centre In Montréal, Québec, Canada On May 10, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-04/051025-ufc-315-muhammad-vs-della-maddalena-EVENT-ART.jpg?h=d1cb525d&itok=4F0yq3jR"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-04/051025-ufc-315-muhammad-vs-della-maddalena-EVENT-ART.jpg?h=d1cb525d&itok=5HbvUocx"
     },
     {
      "id": "ufc-fight-night-may-03-2025",
@@ -4208,7 +4208,7 @@
      "location": "Wells Fargo Arena, Des Moines United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-may-03-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Cory Sandhagen",
@@ -4344,8 +4344,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-may-03-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Sandhagen vs Figueiredo, Live From Wells Fargo Arena In Des Moines, Iowa On May 3, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-04/050325-ufc-fight-night-sandhagen-vs-figueiredo-EVENT-ART.jpg?h=d1cb525d&itok=a7V26MZc"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-04/050325-ufc-fight-night-sandhagen-vs-figueiredo-EVENT-ART.jpg?h=d1cb525d&itok=MrMXTsYr"
     },
     {
      "id": "ufc-fight-night-april-26-2025",
@@ -4358,7 +4358,7 @@
      "location": "T-Mobile Center, Kansas City United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-26-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Ian Machado Garry",
@@ -4516,8 +4516,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-april-26-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Machado Garry vs Prates, Live From T-Mobile Center In Kansas City, Missouri On April 26, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-04/042625-ufc-fight-night-machado-garry-vs-prates-EVENT-ART.jpg?h=d1cb525d&itok=bh30_McS"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-04/042625-ufc-fight-night-machado-garry-vs-prates-EVENT-ART.jpg?h=d1cb525d&itok=duOXIz8j"
     },
     {
      "id": "ufc-314",
@@ -4530,7 +4530,7 @@
      "location": "Kaseya Center, Miami United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-314",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alexander Volkanovski",
@@ -4677,8 +4677,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-314.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 314: Volkanovski vs Lopes, Live From Kaseya Center In Miami, Florida On April 12, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-03/041225-ufc-314-volkanovski-vs-lopes-EVENT-ART.jpg?h=d1cb525d&itok=34F1s9iY"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-03/041225-ufc-314-volkanovski-vs-lopes-EVENT-ART.jpg?h=d1cb525d&itok=BYUVSHsQ"
     },
     {
      "id": "ufc-fight-night-april-05-2025",
@@ -4691,7 +4691,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-april-05-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Josh Emmett",
@@ -4827,8 +4827,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-april-05-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Emmett vs Murphy, Live From UFC APEX In Las Vegas, Nevada On April 5, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-03/040525-ufc-fight-night-emmett-vs-murphy-EVENT-ART.jpg?h=d1cb525d&itok=2CmdS1cV"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-03/040525-ufc-fight-night-emmett-vs-murphy-EVENT-ART.jpg?h=d1cb525d&itok=RdbofwJ3"
     },
     {
      "id": "ufc-fight-night-march-29-2025",
@@ -4841,7 +4841,7 @@
      "location": "Arena CDMX, México D.F. Mexico",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-29-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Brandon Moreno",
@@ -4977,8 +4977,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-march-29-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Moreno vs Erceg, Live From Arena CDMX In Mexico City On March 29, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-02/032925-ufc-fight-night-moreno-vs-erceg-EVENT-ART.jpg?h=d1cb525d&itok=h-CnseQx"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-02/032925-ufc-fight-night-moreno-vs-erceg-EVENT-ART.jpg?h=d1cb525d&itok=sbkSuIPu"
     },
     {
      "id": "ufc-fight-night-march-22-2025",
@@ -4991,7 +4991,7 @@
      "location": "The O2, London United Kingdom",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-22-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Leon Edwards",
@@ -5138,8 +5138,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-march-22-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Edwards vs Brady, Live From O2 Arena In London, England On March 22, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-03/032225-ufc-fight-night-edwards-vs-brady-EVENT-ART.jpg?h=d1cb525d&itok=wTBFzR3c"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-03/032225-ufc-fight-night-edwards-vs-brady-EVENT-ART.jpg?h=d1cb525d&itok=ogHBuMSC"
     },
     {
      "id": "ufc-fight-night-march-15-2025",
@@ -5152,7 +5152,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-15-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Marvin Vettori",
@@ -5299,8 +5299,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-march-15-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Vettori vs Dolidze 2, Live From UFC APEX In Las Vegas, Nevada On March 15, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-02/031525-ufc-fight-night-vettori-vs-dolidze-2-EVENT-ART.jpg?h=d1cb525d&itok=_zVtLfzX"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-02/031525-ufc-fight-night-vettori-vs-dolidze-2-EVENT-ART.jpg?h=d1cb525d&itok=QcRqWO2K"
     },
     {
      "id": "ufc-313",
@@ -5313,7 +5313,7 @@
      "location": "T-Mobile Arena, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-313",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Alex Pereira",
@@ -5427,8 +5427,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-313.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 313: Pereira vs Ankalaev, Live From T-Mobile Arena In Las Vegas, Nevada On March 8, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2025-02/030825-ufc-313-pereira-vs-ankalaev-EVENT-ART.jpg?h=d1cb525d&itok=SDTvM494"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2025-02/030825-ufc-313-pereira-vs-ankalaev-EVENT-ART.jpg?h=d1cb525d&itok=Y1Luedtz"
     },
     {
      "id": "ufc-fight-night-march-01-2025",
@@ -5441,7 +5441,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-march-01-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Manel Kape",
@@ -5555,8 +5555,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-march-01-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Kape vs Almabayev, Live From UFC APEX In Las Vegas, Nevada On March 1, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-02/030125-ufc-fight-night-kape-vs-almabayev-EVENT-ART.jpg?h=d1cb525d&itok=23qqxzyC"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-02/030125-ufc-fight-night-kape-vs-almabayev-EVENT-ART.jpg?h=d1cb525d&itok=Uso_XJ23"
     },
     {
      "id": "ufc-fight-night-february-22-2025",
@@ -5569,7 +5569,7 @@
      "location": "Climate Pledge Arena, Seattle United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-22-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Henry Cejudo",
@@ -5705,8 +5705,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-february-22-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Cejudo vs Song, Live From Climate Pledge Arena In Seattle, Washington On February 22, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-02/022225-ufc-fight-night-cejudo-vs-song-EVENT-ART.jpg?h=d1cb525d&itok=9cYYdSwH"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-02/022225-ufc-fight-night-cejudo-vs-song-EVENT-ART.jpg?h=d1cb525d&itok=NPf6CMXQ"
     },
     {
      "id": "ufc-fight-night-february-15-2025",
@@ -5719,7 +5719,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-15-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Jared Cannonier",
@@ -5855,8 +5855,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-february-15-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Cannonier vs Rodrigues, Live From UFC APEX In Las Vegas, Nevada On February 15, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-01/021525-ufc-fight-night-cannonier-vs-rodrigues-EVENT-ART.jpg?h=d1cb525d&itok=Wr52nbQl"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-01/021525-ufc-fight-night-cannonier-vs-rodrigues-EVENT-ART.jpg?h=d1cb525d&itok=K2jZDePf"
     },
     {
      "id": "ufc-312",
@@ -5869,7 +5869,7 @@
      "location": "Afterpay Arena, Sydney Olympic Park Australia",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-312",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Dricus Du Plessis",
@@ -6005,8 +6005,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-312.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC 312: Du Plessis vs Strickland 2, Live From Qudos Bank Arena In Sydney Olympic Park, New South Wales, Australia On February 8, 2024",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-01/020825-ufc-312-du-plessis-vs-strickland-2-EVENT-ART.jpg?h=d1cb525d&itok=nw-6o_AB"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-01/020825-ufc-312-du-plessis-vs-strickland-2-EVENT-ART.jpg?h=d1cb525d&itok=fZi9Akid"
     },
     {
      "id": "ufc-fight-night-february-01-2025",
@@ -6019,7 +6019,7 @@
      "location": "anb Arena, Riyadh Saudi Arabia",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-february-01-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Israel Adesanya",
@@ -6144,8 +6144,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-february-01-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Adesanya vs Imavov, Live From The Venue In The Kingdom Of Saudi Arabia On February 1, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2025-01/020125-ufc-fight-night-adesanya-vs-imavov-EVENT-ART_0.jpg?h=d1cb525d&itok=KqC8oIAP"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2025-01/020125-ufc-fight-night-adesanya-vs-imavov-EVENT-ART_0.jpg?h=d1cb525d&itok=kkdv02TX"
     },
     {
      "id": "ufc-311",
@@ -6158,7 +6158,7 @@
      "location": "Intuit Dome, Inglewood United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-311",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Islam Makhachev",
@@ -6305,8 +6305,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-311.jpg",
-     "posterAlt": "Don't miss a moment of UFC 311 Makhachev vs Moicano, live from Intuit Dome in Inglewood, California on January 18, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/image/2025-01/011825-ufc-311-makhachev-vs-moicano-EVENT-ART_0.jpg?h=d1cb525d&itok=PCbHJDb5"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/image/2025-01/011825-ufc-311-makhachev-vs-moicano-EVENT-ART_0.jpg?h=d1cb525d&itok=KqooryAN"
     },
     {
      "id": "ufc-fight-night-january-11-2025",
@@ -6319,7 +6319,7 @@
      "location": "Meta APEX, Las Vegas United States",
      "type": "official",
      "source": "https://www.ufc.com/event/ufc-fight-night-january-11-2025",
-     "checkedAt": "2026-11-28",
+     "checkedAt": "2026-12-05",
      "bouts": [
       {
        "red": "Mackenzie Dern",
@@ -6477,8 +6477,8 @@
       }
      ],
      "poster": "assets/images/events/ufc-fight-night-january-11-2025.jpg",
-     "posterAlt": "Don't Miss A Moment Of UFC Fight Night: Dern vs Ribas 2, Live From UFC APEX In Las Vegas, Nevada On January 11, 2025",
-     "posterSource": "https://ufc.com/images/styles/background_image_sm/s3/2024-12/011125-ufc-fight-night-dern-vs-ribas-2-EVENT-ART.jpg?h=d1cb525d&itok=CXNfQ9PT"
+     "posterAlt": "Imagen promocional oficial de UFC",
+     "posterSource": "https://ufc.com/images/styles/background_image_xl_2x/s3/2024-12/011125-ufc-fight-night-dern-vs-ribas-2-EVENT-ART.jpg?h=d1cb525d&itok=K2yDRYSr"
     }
    ]
   },
