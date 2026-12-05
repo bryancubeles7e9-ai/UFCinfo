@@ -36,5 +36,33 @@ class CardIdentityTests(unittest.TestCase):
         self.assertIsNone(event['poster'])
 
 
+class OlderPosterTest(unittest.TestCase):
+    """2021–2022 pages: the art is a <source srcset> named …-sg-hero, …-EVENT-HERO or just «a-vs-b»."""
+    def parse(self, html):
+        parser = posters.PosterParser()
+        parser.feed(html)
+        return parser.poster
+
+    def test_source_srcset_in_the_header_is_read_and_the_larger_size_kept(self):
+        html = ('<div class="c-hero__image"><picture><source srcset="https://ufc.com/images/styles/background_image_xl/s3/2022-01/'
+                '012222-ufc-270-ngannou-vs-gane-sg-hero.jpeg?itok=a 1x, https://ufc.com/images/styles/background_image_xl_2x/s3/2022-01/'
+                '012222-ufc-270-ngannou-vs-gane-sg-hero.jpeg?itok=b 2x"><img src="/themes/placeholder.png"></picture></div>')
+        self.assertIn('background_image_xl_2x', self.parse(html)[0])
+
+    def test_current_names_win_over_older_ones(self):
+        html = ('<div class="c-hero__image"><source srcset="https://ufc.com/a/x-vs-y-sg-hero.jpg 1x">'
+                '<img src="https://ufc.com/a/120626-x-vs-y-EVENT-ART.jpg"></div>')
+        self.assertTrue(self.parse(html)[0].endswith('EVENT-ART.jpg'))
+
+    def test_images_outside_the_header_or_generic_are_ignored(self):
+        self.assertIsNone(self.parse('<img src="https://ufc.com/a/x-vs-y-sg-hero.jpg"><div class="c-hero__image"><img src="https://ufc.com/a/generic-octagon.jpg"></div>'))
+
+    def test_older_names_still_check_the_headliners(self):
+        card = {'bouts': [{'red': 'Alexander Volkanovski', 'blue': 'Chan Sung Jung'}, {'red': 'Aljamain Sterling', 'blue': 'Petr Yan'}]}
+        self.assertTrue(posters.poster_matches_card('https://ufc.com/s3/2022-03/040922-ufc-273-volk-vs-tkz.jpg', card))
+        self.assertTrue(posters.poster_matches_card('https://ufc.com/s3/2022-03/x-ufc-273-sterling-vs-yan-2-sg-hero.jpg', card))
+        self.assertFalse(posters.poster_matches_card('https://ufc.com/s3/2022-03/x-ufc-273-holloway-vs-ortega-sg-hero.jpg', card))
+
+
 if __name__ == '__main__':
     unittest.main()

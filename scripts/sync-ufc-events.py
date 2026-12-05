@@ -226,10 +226,18 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse, urljoin
 
 class PosterParser(HTMLParser):
+    """Event art in the page header. Current pages name it …-EVENT-ART / TEMP-HERO / ENDPAGE in an <img>; older ones
+    (2021–2022) put it in a <picture> <source srcset> as …-sg-hero, …-EVENT-HERO, …-Fight-Card-Hero or just
+    «…-volk-vs-tkz.jpg». Those older names are only used when the header has none of the current ones."""
+    STRONG = ('EVENT-ART', 'TEMP-HERO', 'ENDPAGE')
     def __init__(self):
         super().__init__()
         self.hero_depth = 0
-        self.poster = None
+        self.strong = None
+        self.weak = None
+    @property
+    def poster(self):
+        return self.strong or self.weak
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == 'div':
@@ -237,12 +245,21 @@ class PosterParser(HTMLParser):
                 self.hero_depth += 1
             elif 'c-hero__image' in attrs.get('class', '').split():
                 self.hero_depth = 1
-        if tag == 'img' and self.hero_depth and not self.poster:
-            url = urljoin('https://www.ufc.com', attrs.get('src', ''))
-            parsed = urlparse(url)
-            # A generic background is not an event poster.
-            if parsed.scheme == 'https' and parsed.hostname in ('ufc.com', 'www.ufc.com') and any(marker in parsed.path.upper() for marker in ('EVENT-ART', 'TEMP-HERO', 'ENDPAGE')):
-                self.poster = (url, attrs.get('alt') or 'Imagen promocional oficial de UFC')
+        if tag in ('img', 'source') and self.hero_depth:
+            # srcset lists «url 1x, url 2x»: the larger one is last.
+            sources = [attrs.get('src', '')] + [part.strip().split(' ')[0] for part in attrs.get('srcset', '').split(',')][::-1]
+            for source in filter(None, sources):
+                url = urljoin('https://www.ufc.com', source)
+                parsed = urlparse(url)
+                if parsed.scheme != 'https' or parsed.hostname not in ('ufc.com', 'www.ufc.com'):
+                    continue
+                path = parsed.path.upper()
+                alt = attrs.get('alt') or 'Imagen promocional oficial de UFC'
+                # A generic background is not an event poster.
+                if any(marker in path for marker in self.STRONG):
+                    self.strong = self.strong or (url, alt)
+                elif 'HERO' in path or re.search(r'-VS-', path):
+                    self.weak = self.weak or (url, alt)
     def handle_endtag(self, tag):
         if tag == 'div' and self.hero_depth:
             self.hero_depth -= 1
@@ -257,14 +274,19 @@ def public_bytes(url, max_bytes):
 def poster_matches_card(url, event):
     """Promotional art names its headliners in the file (…-bonfim-vs-brady-TEMP-HERO.jpg). When the bout
     fell through, that art shows a fight that never happened: skip it."""
-    match = re.search(r'-([a-z]+)-vs-([a-z]+)-(?:event-art|temp-hero|endpage)', urlparse(url).path.lower())
+    path = urlparse(url).path.lower()
+    match = (re.search(r'-([a-z]+)-vs-([a-z]+)-(?:event-art|temp-hero|endpage)', path)
+             or re.search(r'-([a-z]+)-vs-([a-z]+)(?:-\d)?(?:-sg|-fight|-fight-card|-event)?-hero', path)
+             or re.search(r'-([a-z]+)-vs-([a-z]+)(?:-\d)?\.(?:jpe?g|png|webp)$', path))
     bouts = event.get('bouts') or []
     if not match or not bouts:
         return True
     plain = lambda text: re.sub(r'[^a-z ]', '', unicodedata.normalize('NFKD', text).encode('ascii', 'ignore').decode().lower())
     names = {part for bout in bouts for side in ('red', 'blue') for part in plain(bout[side]).replace('-', ' ').split()}
     # UFC filenames have typos («onana», «buckey»): one recognisable name is enough; neither means another fight.
-    close = lambda word: any(word == name or (len(word) > 3 and len(name) > 3 and difflib.SequenceMatcher(None, word, name).ratio() >= 0.8) for name in names)
+    # Older art also shortens them («volk-vs-tkz»): a 4-letter start of a surname counts too.
+    close = lambda word: any(word == name or (len(word) > 3 and len(name) > 3 and difflib.SequenceMatcher(None, word, name).ratio() >= 0.8)
+                             or (len(word) >= 4 and name.startswith(word)) for name in names)
     return close(match.group(1)) or close(match.group(2))
 
 
