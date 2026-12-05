@@ -138,6 +138,15 @@ def main():
     with ThreadPoolExecutor(max_workers=4) as pool:
         pages = list(pool.map(lambda s: read(history.UFC + s), todo))
     cards = [card for slug, page in zip(todo, pages) if page and (card := parse(page, slug))]
+    if '--dry-run' in sys.argv:
+        # Addresses that gave no card: to see why some events of those years are missing.
+        for slug, page in zip(todo, pages):
+            if page and not parse(page, slug):
+                stamp = re.search(r'data-timestamp="(\d+)"', page)
+                when = datetime.fromtimestamp(int(stamp.group(1)), timezone.utc).date() if stamp else 'sin fecha'
+                print(f'  · Sin cartelera: {slug} ({when}; {len(page)} bytes)')
+            elif not page:
+                print(f'  · Sin página: {slug}')
     for year in YEARS:
         year_cards = [c for c in cards if c['date'][:4] == str(year)]
         print(f'{year}: {len(year_cards)} veladas, {sum(len(c["bouts"]) for c in year_cards)} combates')
