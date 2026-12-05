@@ -17,15 +17,15 @@
   "alex-pereira": {
    "id": "pereira",
    "title": "Alex Pereira «Poatan» — UFCinfo",
-   "description": "Alex Pereira: Peso pesado · récord 13-4-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "description": "Alex Pereira: Peso semipesado · récord 13-4-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
    "image": "assets/images/fighters/alex-pereira.png",
    "en": {
     "title": "Alex Pereira «Poatan» — UFCinfo",
-    "description": "Alex Pereira: Heavyweight · record 13-4-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+    "description": "Alex Pereira: Light heavyweight · record 13-4-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
    },
    "ca": {
     "title": "Alex Pereira «Poatan» — UFCinfo",
-    "description": "Alex Pereira: Pes pesant · rècord 13-4-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+    "description": "Alex Pereira: Pes semipesant · rècord 13-4-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
    }
   },
   "islam-makhachev": {
@@ -59,15 +59,15 @@
   "weili-zhang": {
    "id": "zhang",
    "title": "Weili Zhang «Magnum» — UFCinfo",
-   "description": "Weili Zhang: Peso mosca femenino · récord 26-4-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "description": "Weili Zhang: Peso paja femenino · récord 26-4-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
    "image": "assets/images/fighters/zhang-weili.png",
    "en": {
     "title": "Weili Zhang «Magnum» — UFCinfo",
-    "description": "Weili Zhang: Women's Flyweight · record 26-4-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+    "description": "Weili Zhang: Women's Strawweight · record 26-4-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
    },
    "ca": {
     "title": "Weili Zhang «Magnum» — UFCinfo",
-    "description": "Weili Zhang: Pes mosca femení · rècord 26-4-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+    "description": "Weili Zhang: Pes palla femení · rècord 26-4-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
    }
   },
   "alexander-volkanovski": {
@@ -619,15 +619,15 @@
   "diego-lopes": {
    "id": "ufc-diego-lopes",
    "title": "Diego Lopes — UFCinfo",
-   "description": "Diego Lopes: Peso ligero · récord 28-8-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "description": "Diego Lopes: Peso pluma · récord 28-8-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
    "image": "assets/images/fighters/ufc-diego-lopes.png",
    "en": {
     "title": "Diego Lopes — UFCinfo",
-    "description": "Diego Lopes: Lightweight · record 28-8-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+    "description": "Diego Lopes: Featherweight · record 28-8-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
    },
    "ca": {
     "title": "Diego Lopes — UFCinfo",
-    "description": "Diego Lopes: Pes lleuger · rècord 28-8-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+    "description": "Diego Lopes: Pes ploma · rècord 28-8-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
    }
   },
   "lerone-murphy": {
@@ -913,15 +913,15 @@
   "kamaru-usman": {
    "id": "ufc-kamaru-usman",
    "title": "Kamaru Usman «Nigerian Nightmare» — UFCinfo",
-   "description": "Kamaru Usman: Peso medio · récord 21-5-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "description": "Kamaru Usman: Peso wélter · récord 21-5-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
    "image": "assets/images/fighters/ufc-kamaru-usman.png",
    "en": {
     "title": "Kamaru Usman «Nigerian Nightmare» — UFCinfo",
-    "description": "Kamaru Usman: Middleweight · record 21-5-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+    "description": "Kamaru Usman: Welterweight · record 21-5-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
    },
    "ca": {
     "title": "Kamaru Usman «Nigerian Nightmare» — UFCinfo",
-    "description": "Kamaru Usman: Pes mitjà · rècord 21-5-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+    "description": "Kamaru Usman: Pes wèlter · rècord 21-5-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
    }
   },
   "joaquin-buckley": {
@@ -2663,15 +2663,15 @@
   "marcus-mcghee": {
    "id": "ufc-marcus-mcghee",
    "title": "Marcus McGhee «The Maniac» — UFCinfo",
-   "description": "Marcus McGhee: Peso pluma · récord 12-2-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "description": "Marcus McGhee: Peso gallo · récord 12-2-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
    "image": "assets/images/fighters/ufc-marcus-mcghee.webp",
    "en": {
     "title": "Marcus McGhee «The Maniac» — UFCinfo",
-    "description": "Marcus McGhee: Featherweight · record 12-2-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+    "description": "Marcus McGhee: Bantamweight · record 12-2-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
    },
    "ca": {
     "title": "Marcus McGhee «The Maniac» — UFCinfo",
-    "description": "Marcus McGhee: Pes ploma · rècord 12-2-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+    "description": "Marcus McGhee: Pes gall · rècord 12-2-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
    }
   },
   "anthony-romero": {
@@ -8949,15 +8949,15 @@
   "brian-ortega": {
    "id": "ufc-brian-ortega",
    "title": "Brian Ortega «T-City» — UFCinfo",
-   "description": "Brian Ortega: Peso ligero · récord 16-5-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "description": "Brian Ortega: Peso pluma · récord 16-5-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
    "image": "assets/images/fighters/ufc-brian-ortega.webp",
    "en": {
     "title": "Brian Ortega «T-City» — UFCinfo",
-    "description": "Brian Ortega: Lightweight · record 16-5-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+    "description": "Brian Ortega: Featherweight · record 16-5-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
    },
    "ca": {
     "title": "Brian Ortega «T-City» — UFCinfo",
-    "description": "Brian Ortega: Pes lleuger · rècord 16-5-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+    "description": "Brian Ortega: Pes ploma · rècord 16-5-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
    }
   },
   "aleksandre-topuria": {
