@@ -2,6 +2,10 @@
 
 Only complete, identity-checked official cards replace results. Failures preserve
 all saved data and remain visible in verification metadata for the next run.
+
+UFC.com fills in results with its own scripts, and the static HTML can take days to catch up (the 21 November
+2026 card took three). When the static page is still incomplete, the same official page is opened in a headless
+browser (Playwright, when installed) and read with the same checks.
 """
 from datetime import datetime, timedelta, timezone
 import importlib.util
@@ -91,13 +95,47 @@ def fetch(event):
     return data.decode('utf-8')
 
 
-def reconcile(feed, fetch_page=fetch, now=None):
+def fetch_rendered(event, base='https://www.ufc.com/event/'):
+    """The official page after UFC.com's own scripts have run, or None when no browser is installed."""
+    url = base + event['id']
+    if base == 'https://www.ufc.com/event/' and event.get('source') != url:
+        raise ValueError('Unexpected event source')
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return None
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch()
+        try:
+            page = browser.new_page()
+            page.goto(url, wait_until='domcontentloaded', timeout=90_000)
+            try:   # Results appear a few seconds after the page loads.
+                page.wait_for_selector('.c-listing-fight__outcome--win, .c-listing-fight__outcome--draw, .c-listing-fight__outcome--nc', timeout=30_000)
+            except Exception:
+                pass
+            page.wait_for_timeout(3000)
+            content = page.content()
+        finally:
+            browser.close()
+    if len(content) > 6_000_000:
+        raise ValueError('Official card too large')
+    return content
+
+
+def reconcile(feed, fetch_page=fetch, now=None, render_page=None):
     now = now or datetime.now(timezone.utc)
     targets = [e for e in feed['events'] if e.get('status') not in ('cancelled', 'postponed') and now - timedelta(days=14) <= datetime.fromisoformat(e['date'].replace('Z', '+00:00')) <= now]
     failed, updated = [], []
     for event in sorted(targets, key=lambda e: e['date'], reverse=True)[:3]:
         try:
-            bouts = completed_card(fetch_page(event), event, now)
+            try:
+                bouts = completed_card(fetch_page(event), event, now)
+            except ValueError as error:
+                rendered = render_page(event) if render_page and 'not complete yet' in str(error) else None
+                if rendered is None:
+                    raise
+                bouts = completed_card(rendered, event, now)
+                print(f"Official results for {event['id']} read from the UFC page in a browser (static HTML still incomplete)")
             removed = [b for b in event.get('bouts', []) if pair(b) not in {pair(current) for current in bouts}]
             if removed:
                 event['cardChanges'] = (event.get('cardChanges', []) + [
@@ -119,7 +157,7 @@ def reconcile(feed, fetch_page=fetch, now=None):
 
 def main():
     path = ROOT / 'assets/data/ufc-events.json'
-    feed = reconcile(json.loads(path.read_text()))
+    feed = reconcile(json.loads(path.read_text()), render_page=fetch_rendered)
     with tempfile.NamedTemporaryFile('w', dir=path.parent, delete=False) as f:
         json.dump(feed, f, ensure_ascii=False, indent=2)
         f.write('\n')

@@ -29,6 +29,22 @@ class OfficialResultsTests(unittest.TestCase):
         self.assertEqual(e,event())
         self.assertEqual(feed['resultsVerification']['failedIds'],['test'])
         with self.assertRaises(ValueError):m.completed_card(page().replace('Alpha','Unrelated'),e,NOW)
+    def test_static_page_without_results_is_read_in_a_browser(self):
+        # UFC.com's static HTML can lag days behind; the same page rendered in a browser already has the results.
+        static = page().replace('c-listing-fight__outcome--win','not-finished')
+        e=event();feed={'events':[e]};rendered=[]
+        m.reconcile(feed,lambda _:static,NOW,render_page=lambda ev:rendered.append(ev['id']) or page())
+        self.assertEqual(rendered,['test'])
+        self.assertEqual((e['status'],e['bouts'][0]['winner']),('completed','Alpha'))
+        self.assertEqual(feed['resultsVerification']['verifiedIds'],['test'])
+        # No browser available, or the rendered page incomplete too: nothing changes.
+        for render in (lambda _:None, lambda _:static):
+            e=event();feed={'events':[e]}
+            m.reconcile(feed,lambda _:static,NOW,render_page=render)
+            self.assertEqual(e,event())
+        # A complete static page never opens the browser; other errors (wrong date) are not retried in it.
+        m.reconcile({'events':[event()]},lambda _:page(),NOW,render_page=lambda _:self.fail('Browser opened'))
+        m.reconcile({'events':[event()]},lambda _:page().replace('1792281600','1700000000'),NOW,render_page=lambda _:self.fail('Browser opened'))
     def test_date_mismatch_rejected(self):
         with self.assertRaises(ValueError):m.completed_card(page().replace('1792281600','1700000000'),event(),NOW)
 

@@ -65,6 +65,18 @@ jobs:
         id: official_cards
         continue-on-error: true
         run: python3 scripts/run-data-sync.py events
+      # UFC.com's static page can take days to show results; with a recent card still pending, the results check
+      # also reads the official page in a headless browser (scripts/reconcile-official-results.py).
+      - name: Navegador para leer resultados de UFC (solo con una velada pendiente)
+        id: results_browser
+        continue-on-error: true
+        run: |
+          if python3 -c "import json, sys; from datetime import datetime, timedelta, timezone; now = datetime.now(timezone.utc); sys.exit(0 if any(e.get('type') == 'official' and e.get('status') not in ('completed', 'cancelled', 'postponed') and now - timedelta(days=14) <= datetime.fromisoformat(e['date'].replace('Z', '+00:00')) <= now for e in json.load(open('assets/data/ufc-events.json'))['events']) else 1)"; then
+            python3 -m pip install --quiet playwright==1.63.0
+            python3 -m playwright install --with-deps chromium
+          else
+            echo "Ninguna velada reciente pendiente de resultados: no hace falta navegador."
+          fi
       - name: Verificar resultados recientes con UFC
         id: results
         continue-on-error: true
