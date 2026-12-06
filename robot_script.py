@@ -124,7 +124,7 @@ READ_JS = r"""() => {
 }"""
 
 # Version of the PC robot: a running robot whose number is lower downloads the new one (with its own key) and restarts.
-ROBOT_PC_VERSION = 2
+ROBOT_PC_VERSION = 3
 
 PC_TEMPLATE = r'''#!/usr/bin/env python3
 """Robot de resultados en directo de UFCinfo para tu PC (Windows) o un servidor.
@@ -167,6 +167,7 @@ ORIGIN = __ORIGIN_JSON__
 KEY = __KEY_JSON__
 UFC = "https://www.ufc.com/event/"
 TASK = "UFCinfo Robot"
+RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 FILE = Path(__file__).resolve()
 HERE = FILE.parent
 READ_JS = __READ_JS__
@@ -458,8 +459,11 @@ def install():
     runner = str(pythonw if pythonw.exists() else sys.executable)
     if os.name == "nt":
         stop_others()   # Si ya estaba en marcha (por ejemplo, una versión anterior), se para antes de arrancar este.
-        subprocess.check_call(["schtasks", "/Create", "/F", "/SC", "ONLOGON", "/RL", "LIMITED", "/TN", TASK,
-                               "/TR", f'"{runner}" "{FILE}"'])
+        # Arranque con Windows en «Inicio» del propio usuario (como Spotify o Discord): no pide administrador.
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
+            winreg.SetValueEx(key, TASK, 0, winreg.REG_SZ, f'"{runner}" "{FILE}"')
+        subprocess.call(["schtasks", "/Delete", "/F", "/TN", TASK], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         subprocess.Popen([runner, str(FILE)], cwd=HERE, creationflags=0x00000008 | 0x00000200)
         print(f"Listo: el robot «{NAME}» arranca con Windows y ya está en marcha en segundo plano.")
     else:
@@ -469,7 +473,13 @@ def install():
 
 def uninstall():
     if os.name == "nt":
-        subprocess.call(["schtasks", "/Delete", "/F", "/TN", TASK])
+        import winreg
+        try:
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, RUN_KEY, 0, winreg.KEY_SET_VALUE) as key:
+                winreg.DeleteValue(key, TASK)
+        except OSError:
+            pass
+        subprocess.call(["schtasks", "/Delete", "/F", "/TN", TASK], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         stop_others()
     print("El robot ya no arranca con Windows y se ha parado.")
 

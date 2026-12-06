@@ -176,7 +176,7 @@ UFC.com no pone los resultados en el HTML de la página durante la velada (los r
 
 ### Robot para PC (arranca con Windows)
 
-«Descargar robot para PC» en «Tu cuenta» descarga `ufcinfo_robot.py` (`robot_pc_script` en `robot_script.py`) con una clave propia (la del robot del navegador sigue valiendo; cada tipo tiene la suya). Necesita Python. `python ufcinfo_robot.py --instalar` instala Playwright y Chromium, crea la tarea programada «UFCinfo Robot» (al iniciar sesión en Windows, sin ventana) y lo arranca. En un servidor se arranca con `python ufcinfo_robot.py` (por ejemplo, como servicio de systemd).
+«Descargar robot para PC» en «Tu cuenta» descarga `ufcinfo_robot.py` (`robot_pc_script` en `robot_script.py`) con una clave propia (la del robot del navegador sigue valiendo; cada tipo tiene la suya). Necesita Python. `python ufcinfo_robot.py --instalar` instala Playwright y Chromium, lo apunta en el inicio automático del usuario (`HKCU\...\Run`, valor «UFCinfo Robot»: no pide administrador; arranca sin ventana al iniciar sesión) y lo arranca. En un servidor se arranca con `python ufcinfo_robot.py` (por ejemplo, como servicio de systemd).
 
 - **Varios equipos:** el mismo archivo puede ir en varios PC o servidores. Todos envían; la web guarda un resultado por combate y nunca borra lo que envió otro, así que si uno se cae siguen los demás. Una descarga nueva sustituye la clave en todos.
 - **Avisos y panel «Tus robots»:** cada robot avisa cada 5 minutos (cada minuto durante la velada) en `POST /api/robot/heartbeat` con su nombre (el del equipo, o el de `ufcinfo_robot_nombre.txt`), versión, estado (`esperando`, `siguiendo`, `problema`, `error`) y detalle. «Tu cuenta» los muestra (`GET /api/robot/status`, solo `LIVE_ADMINS`) cada 20 s: encendido o sin conexión, último envío, comprobación previa, versión y si su clave sigue valiendo. Los robots sin señales en 30 días se olvidan.
@@ -184,7 +184,7 @@ UFC.com no pone los resultados en el HTML de la página durante la velada (los r
 - **Clave sustituida:** si UFCinfo rechaza la clave, lo escribe claramente en el registro (como mucho una vez por hora) y el panel marca ese equipo con «Clave antigua».
 - **Lectura:** cada 15 segundos (también el robot del navegador), con la misma lógica (`READ_JS`); envía solo los cambios y recarga la página cada 10 minutos.
 - **Actualización automática:** el aviso devuelve `ROBOT_PC_VERSION`. Si es mayor que la suya y no hay velada en curso, descarga `GET /api/robot/update` (el robot nuevo con su misma clave), comprueba que compila y arranca (`--comprobar-version`), guarda el anterior como `ufcinfo_robot.anterior`, se sustituye y se reinicia. Si algo falla, sigue con la versión que tenía. **Al cambiar el robot de PC, sube `ROBOT_PC_VERSION`.** `UFCINFO_ROBOT_NO_UPDATE=1` la desactiva en un equipo.
-- `--estado` muestra el registro (`ufcinfo_robot.log`), `--prueba URL` lo que lee sin enviar y `--desinstalar` quita la tarea y lo para.
+- `--estado` muestra el registro (`ufcinfo_robot.log`), `--prueba URL` lo que lee sin enviar y `--desinstalar` lo quita del inicio automático y lo para.
 
 ## Accesibilidad
 
