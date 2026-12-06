@@ -710,11 +710,38 @@ def make_handler(database, public_origin, fighter_ids):
                 db.execute("DELETE FROM robot_status WHERE user_id=? AND last_seen<?", (row["id"], now - 30 * 86400))
                 current = {r["token_hash"] for r in db.execute("SELECT token_hash FROM robot_tokens WHERE user_id=?", (row["id"],))}
                 robots = [dict(r) for r in db.execute("SELECT * FROM robot_status WHERE user_id=? ORDER BY last_seen DESC", (row["id"],))]
-            return {"now": now, "latestVersion": ROBOT_PC_VERSION, "robots": [{
+            return {"now": now, "latestVersion": ROBOT_PC_VERSION, "comparisons": self.robot_comparisons(), "robots": [{
                 "name": r["name"], "kind": r["kind"], "version": r["version"], "state": r["state"], "detail": r["detail"],
                 "event": r["event_id"], "lastSeen": r["last_seen"], "lastSent": r["last_sent"], "keyCurrent": r["token_hash"] in current,
                 "check": None if r["check_at"] is None else {"ok": bool(r["check_ok"]), "at": r["check_at"], "detail": r["check_detail"]},
             } for r in robots]}
+
+        def robot_comparisons(self):
+            """For each card completed in the last 14 days with robot results: how many agree with the official ones
+            (winner or outcome, and round when both have it) and which do not."""
+            comparisons = []
+            for event in sorted(live_results.recent_completed(), key=lambda e: e["date"], reverse=True):
+                with database.connect() as db:
+                    marks = [dict(r) for r in db.execute("SELECT * FROM live_marks WHERE event_id=?", (event["id"],))]
+                if not marks:
+                    continue
+                official = {bout_pair(b["red"], b["blue"]): b for b in event.get("bouts", [])}
+                differences, matched = [], 0
+                for mark in marks:
+                    bout = official.get(mark["pair"])
+                    robot = mark["winner"] or mark["outcome"] or "—"
+                    truth = (bout.get("winner") or bout.get("outcome") or "—") if bout else "No está en la cartelera oficial"
+                    same = bool(bout) and bout_pair(robot, robot) == bout_pair(truth, truth) and (
+                        not mark["round"] or not bout.get("round") or str(mark["round"]) == str(bout.get("round")))
+                    if same:
+                        matched += 1
+                    else:
+                        differences.append({"red": mark["red"], "blue": mark["blue"],
+                            "robot": robot + (f" (R{mark['round']})" if mark["round"] else ""),
+                            "official": truth + (f" (R{bout['round']})" if bout and bout.get("round") else "")})
+                comparisons.append({"event": event["id"], "title": event.get("title"), "subtitle": event.get("subtitle"),
+                                    "total": len(marks), "matched": matched, "differences": differences})
+            return comparisons
 
         def robot_results(self):
             """Results the robot reads on UFC.com during a card (one row per bout, replaced as it changes)."""
@@ -755,13 +782,13 @@ def make_handler(database, public_origin, fighter_ids):
             self.robot_seen(owner, data, **fields)
             return self.json_response(200, {"saved": saved, **self.live_payload(event["id"])})
 
-        def live_payload(self, event_id):
+        def live_payload(self, event_id, official=True):
             """Results of a live card: the robot's, then UFC.com's for the other bouts (never an error for
             visitors: if UFC.com does not answer, only the robot's are given)."""
             with database.connect() as db:
                 marks = [dict(r) for r in db.execute("SELECT * FROM live_marks WHERE event_id=?", (event_id,))]
             try:
-                official = (live_results.results(event_id) or {}).get("results", [])
+                official = (live_results.results(event_id) or {}).get("results", []) if official else []
             except (OSError, ValueError):
                 official = []
             marked = {m["pair"] for m in marks}
@@ -839,9 +866,12 @@ def make_handler(database, public_origin, fighter_ids):
                     event_id = parse_qs(urlsplit(self.path).query).get("event", [""])[0]
                     if not re.fullmatch(r"[a-z0-9-]{3,120}", event_id):
                         raise APIError(400, "Velada no válida.")
-                    if not live_results.live_event(event_id):
-                        raise APIError(404, "Esta velada no está en directo.")
-                    return self.json_response(200, self.live_payload(event_id))
+                    if live_results.live_event(event_id):
+                        return self.json_response(200, self.live_payload(event_id))
+                    # The card's day is over but the official results have not arrived: the robot's, as provisional.
+                    if live_results.provisional_event(event_id):
+                        return self.json_response(200, {**self.live_payload(event_id, official=False), "provisional": True})
+                    raise APIError(404, "Esta velada no está en directo.")
                 if self.command == "GET" and path == "/api/robot/status":
                     # «Tus robots» in Tu cuenta (LIVE_ADMINS accounts only).
                     row = self.session(True)

@@ -6,6 +6,7 @@ import os
 import re
 import tempfile
 import threading
+import time
 import unittest
 from http.server import ThreadingHTTPServer
 from pathlib import Path
@@ -21,9 +22,14 @@ class LivePanelTests(unittest.TestCase):
     def setUpClass(cls):
         cls.directory = tempfile.TemporaryDirectory()
         events = Path(cls.directory.name) / "events.json"
+        cls.events_file = events
         start = datetime.now(timezone.utc) + timedelta(hours=1)
+        past = datetime.now(timezone.utc) - timedelta(days=2)
         events.write_text(json.dumps({"events": [{"id": "ufc-335", "type": "official", "status": "scheduled", "date": start.isoformat(),
-            "bouts": [{"red": "Charles Oliveira", "blue": "Diego Lopes"}, {"red": "Roque Conceicao", "blue": "Nilson Rojas"}]}]}))
+            "bouts": [{"red": "Charles Oliveira", "blue": "Diego Lopes"}, {"red": "Roque Conceicao", "blue": "Nilson Rojas"}]},
+            # Two days ago, official results still to come.
+            {"id": "ufc-fn-past", "type": "official", "status": "scheduled", "date": past.isoformat(),
+             "bouts": [{"red": "Israel Adesanya", "blue": "Roman Kopylov"}]}]}))
         cls.reads = []
         def official(slug):   # UFC.com shows nothing yet (as during a real card).
             cls.reads.append(slug)
@@ -217,6 +223,36 @@ class LivePanelTests(unittest.TestCase):
         status, data, _ = self.request("POST", "/api/me/delete", {"password": "first-password-123"}, cookie, admin["csrf"])
         self.assertEqual(status, 200, data)
         self.assertEqual(self.robot_call(key, "/api/robot/heartbeat", {"state": "esperando"})[0], 401)
+
+
+    def test_robot_results_stay_provisional_until_official_and_are_compared(self):
+        admin, cookie = self.account("paco3")
+        with mock.patch.dict(os.environ, {"LIVE_ADMINS": "Paco, otra, paco2, otra2, otra3, paco3"}):
+            key = self.pc_key(cookie, admin["csrf"])
+            # Saved during the card (as the robot did then).
+            server_db = self.database
+            with server_db.connect() as db:
+                db.execute("INSERT INTO live_marks VALUES (?,?,?,?,?,?,?,?,?,?)", ("ufc-fn-past", server.bout_pair("Israel Adesanya", "Roman Kopylov"),
+                           "Israel Adesanya", "Roman Kopylov", "Roman Kopylov", None, "Decision - Unanimous", "5", 0, "robot"))
+            status, data, _ = self.request("GET", "/api/live-results?event=ufc-fn-past")
+            self.assertEqual(status, 200, data)
+            self.assertTrue(data["provisional"])
+            self.assertEqual([(r["red"], r["winner"]) for r in data["results"]], [("Israel Adesanya", "Roman Kopylov")])
+            self.assertEqual(self.robot_send(key, [], event="ufc-fn-past")[0], 404, "The robot cannot send once the day is over")
+            # The official results arrive and agree, except for the round.
+            feed = json.loads(self.events_file.read_text())
+            past = feed["events"][1]
+            past.update(status="completed", bouts=[{"red": "Israel Adesanya", "blue": "Roman Kopylov", "winner": "Roman Kopylov", "method": "Decision - Unanimous", "round": "5"}])
+            self.events_file.write_text(json.dumps(feed))
+            os.utime(self.events_file, (time.time() + 5, time.time() + 5))
+            self.assertEqual(self.request("GET", "/api/live-results?event=ufc-fn-past")[0], 404, "Official results replace the provisional ones")
+            comparison = next(c for c in self.request("GET", "/api/robot/status", cookie=cookie)[1]["comparisons"] if c["event"] == "ufc-fn-past")
+            self.assertEqual((comparison["matched"], comparison["total"], comparison["differences"]), (1, 1, []))
+            past["bouts"][0]["round"] = "3"
+            self.events_file.write_text(json.dumps(feed))
+            os.utime(self.events_file, (time.time() + 10, time.time() + 10))
+            comparison = next(c for c in self.request("GET", "/api/robot/status", cookie=cookie)[1]["comparisons"] if c["event"] == "ufc-fn-past")
+            self.assertEqual(comparison["differences"], [{"red": "Israel Adesanya", "blue": "Roman Kopylov", "robot": "Roman Kopylov (R5)", "official": "Roman Kopylov (R3)"}])
 
 
 if __name__ == "__main__":

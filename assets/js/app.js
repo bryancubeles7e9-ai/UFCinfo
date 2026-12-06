@@ -243,8 +243,10 @@ function winnerSide(event, bout) {
 function officialResult(bout, key) {
   if (resultHidden(key)) return hiddenResult(key);
   const details = [bout.method, bout.round ? `R${bout.round}` : "", bout.time].filter(Boolean).map(esc).join(" · ");
-  if (bout.winner) return `Ganador: <strong>${esc(bout.winner)}</strong>${details ? ` · ${details}` : ""}`;
-  if (bout.outcome) return `${esc(bout.outcome)}${details ? ` · ${details}` : ""}`;
+  // After the card's day, the robot's results stay on as provisional until the official ones arrive.
+  const provisional = bout.liveProvisional ? ' <span class="provisional-tag">Provisional · pendiente de confirmación oficial</span>' : "";
+  if (bout.winner) return `Ganador: <strong>${esc(bout.winner)}</strong>${details ? ` · ${details}` : ""}${provisional}`;
+  if (bout.outcome) return `${esc(bout.outcome)}${details ? ` · ${details}` : ""}${provisional}`;
   return "Resultado aún no disponible. Consulta el evento oficial.";
 }
 function officialEventCard(event, featured = false) {
@@ -311,6 +313,7 @@ function markLiveBouts(event) {
 // Results while the card is being fought (/api/live-results, read from UFC.com by the server every two minutes):
 // kept here and laid onto the card's bouts each time it is drawn, since the feed refresh replaces those objects.
 const liveResults = new Map();
+const provisionalEvents = new Set();   // Cards whose day is over: their robot results are provisional.
 const pairKey = (red, blue) => [red, blue].map(name => directoryFighterByName(name)?.id || String(name).toLowerCase()).sort().join('|');
 function applyLiveResults(event) {
   const results = event && liveResults.get(event.id);
@@ -318,38 +321,48 @@ function applyLiveResults(event) {
   const byPair = new Map(results.map(r => [pairKey(r.red, r.blue), r]));
   for (const bout of event.bouts) {
     // A result laid on earlier is replaced (a correction) or removed (no longer in the answer).
-    if (bout.liveResult) Object.assign(bout, {winner: null, outcome: null, method: "", round: "", time: "", liveResult: false, liveSource: null});
+    if (bout.liveResult) Object.assign(bout, {winner: null, outcome: null, method: "", round: "", time: "", liveResult: false, liveSource: null, liveProvisional: false});
     const result = byPair.get(pairKey(bout.red, bout.blue));
-    if (result && !bout.winner && !bout.outcome) Object.assign(bout, {winner: result.winner, outcome: result.outcome, method: result.method || "", round: result.round || "", time: result.time || "", liveResult: true, liveSource: result.source});
+    if (result && !bout.winner && !bout.outcome) Object.assign(bout, {winner: result.winner, outcome: result.outcome, method: result.method || "", round: result.round || "", time: result.time || "", liveResult: true, liveSource: result.source, liveProvisional: provisionalEvents.has(event.id)});
   }
   return event;
 }
 // New live results (from the regular check): lay them on and redraw what shows them.
-function useLiveResults(event, results) {
-  const previous = JSON.stringify(liveResults.get(event.id) || []);
+function useLiveResults(event, results, provisional = false) {
+  const previous = JSON.stringify([liveResults.get(event.id) || [], provisionalEvents.has(event.id)]);
   liveResults.set(event.id, results);
-  if (JSON.stringify(results) === previous) return;
+  if (provisional) provisionalEvents.add(event.id); else provisionalEvents.delete(event.id);
+  if (JSON.stringify([results, provisional]) === previous) return;
   applyLiveResults(event);
   liveBarHtml = null;   // Redraw (or hide) the bar whatever it showed.
   renderLiveBar();
   if ($("#event-dialog").open && $("#event-detail").dataset.officialEventId === event.id) {
     event.bouts.forEach((bout, index) => {
       const paragraph = document.querySelector(`#event-bout-${index} .official-result`);
-      if (paragraph) paragraph.innerHTML = bout.liveResult ? officialResult(bout, boutPinKey(event, bout)) : "Combate anunciado · Sin resultado";
+      if (paragraph) paragraph.innerHTML = bout.liveResult ? officialResult(bout, boutPinKey(event, bout)) : isAwaitingResults(event) ? "Resultados pendientes de actualización" : "Combate anunciado · Sin resultado";
     });
     markLiveBouts(event);
   }
 }
 let livePolling = false;
+const provisionalChecked = new Map();   // card id → last check (cards awaiting results are asked every 5 minutes)
 async function pollLiveResults() {
-  const event = liveEvent(availableOfficialEvents());
-  if (!event || livePolling || document.hidden) return;
+  if (livePolling || document.hidden) return;
+  const official = availableOfficialEvents();
+  const live = liveEvent(official);
+  // Cards of the last week whose day is over and whose official results have not arrived yet.
+  const awaiting = official.filter(e => e !== live && isAwaitingResults(e) && Date.now() - Date.parse(e.date) < 7 * 86400000 &&
+    Date.now() - (provisionalChecked.get(e.id) || 0) > 300000);
+  if (!live && !awaiting.length) return;
   livePolling = true;
   try {
-    const response = await fetch(`/api/live-results?event=${encodeURIComponent(event.id)}`, {cache: "no-store"});
-    if (!response.ok) return;
-    const data = await response.json();
-    if (data?.event === event.id && Array.isArray(data.results)) useLiveResults(event, data.results);
+    for (const event of [live, ...awaiting].filter(Boolean)) {
+      if (event !== live) provisionalChecked.set(event.id, Date.now());
+      const response = await fetch(`/api/live-results?event=${encodeURIComponent(event.id)}`, {cache: "no-store"});
+      if (!response.ok) continue;
+      const data = await response.json();
+      if (data?.event === event.id && Array.isArray(data.results)) useLiveResults(event, data.results, data.provisional === true);
+    }
   } catch { /* Next try in half a minute. */ } finally { livePolling = false; }
 }
 setInterval(pollLiveResults, 30000);

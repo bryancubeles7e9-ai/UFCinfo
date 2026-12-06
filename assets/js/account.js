@@ -442,7 +442,19 @@ export function initializeAccount({store, onChange}) {
       summary.classList.add("robot-summary");
       const list = Object.assign(document.createElement("ul"), {className: "robot-cards"});
       list.append(...data.robots.map(robot => robotCard(robot, data)));
-      box.replaceChildren(summary, ...(data.robots.length ? [list] : []));
+      // Robot results against the official ones, for the cards of the last two weeks.
+      const compared = (data.comparisons || []).map(c => {
+        const item = document.createElement("li");
+        item.className = "robot-card";
+        item.append(Object.assign(document.createElement("p"), {className: "robot-name", textContent: `${c.title} · ${c.subtitle}`}),
+          line(c.differences.length ? `${c.matched} de ${c.total} coinciden con los oficiales · ${c.differences.length} ${c.differences.length === 1 ? "diferencia" : "diferencias"}` : `${c.matched} de ${c.total} coinciden con los oficiales ✓`, c.differences.length ? "bad" : "good"));
+        for (const d of c.differences) item.append(line(`${d.red} vs ${d.blue}: robot «${d.robot}», oficial «${d.official}»`, "bad"));
+        return item;
+      });
+      const comparison = compared.length ? [Object.assign(document.createElement("p"), {className: "eyebrow robot-list-title", textContent: "ROBOT FRENTE A RESULTADOS OFICIALES"}),
+        Object.assign(document.createElement("ul"), {className: "robot-cards"})] : [];
+      if (compared.length) comparison[1].append(...compared);
+      box.replaceChildren(summary, ...(data.robots.length ? [list] : []), ...comparison);
     } catch (error) {
       box.replaceChildren(line(error.message || "No se pudo consultar el estado de los robots.", "bad"));
     }

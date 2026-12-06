@@ -42,18 +42,38 @@ class LiveResults:
         self.events_file, self.read, self.clock, self.ttl, self.retry = Path(events_file), read, clock, ttl, retry
         self.cache, self.lock, self.events, self.events_mtime = {}, threading.Lock(), {}, None
 
-    def live_event(self, event_id):
-        """The card if it is in the current feed, not completed and within its event window."""
+    def feed(self):
+        """The current feed's cards by id (read again when the file changes)."""
         mtime = self.events_file.stat().st_mtime
         if mtime != self.events_mtime:
             self.events = {e['id']: e for e in json.loads(self.events_file.read_text())['events']}
             self.events_mtime = mtime
-        event = self.events.get(event_id)
+        return self.events
+
+    def _pending(self, event_id, after, until):
+        """The official card if it is not completed and now is between «after» and «until» from its main card."""
+        event = self.feed().get(event_id)
         if not event or event.get('type') != 'official' or event.get('status') in ('completed', 'cancelled', 'postponed'):
             return None
         start = datetime.fromisoformat(event['date'].replace('Z', '+00:00'))
         now = datetime.fromtimestamp(self.clock(), timezone.utc)
-        return event if start - timedelta(hours=12) <= now <= start + timedelta(hours=8) else None
+        return event if start + after <= now <= start + until else None
+
+    def live_event(self, event_id):
+        """The card if it is in the current feed, not completed and within its event window."""
+        return self._pending(event_id, timedelta(hours=-12), timedelta(hours=8))
+
+    def provisional_event(self, event_id):
+        """A card whose day is over but whose official results have not arrived yet (up to a week): the robot's
+        results are shown as provisional meanwhile."""
+        event = self._pending(event_id, timedelta(hours=8), timedelta(days=7))
+        return event if event and not self.live_event(event_id) else None
+
+    def recent_completed(self, days=14):
+        """Official cards completed in the last «days» days (to compare the robot's results with them)."""
+        now = datetime.fromtimestamp(self.clock(), timezone.utc)
+        return [e for e in self.feed().values() if e.get('type') == 'official' and e.get('status') == 'completed'
+                and now - timedelta(days=days) <= datetime.fromisoformat(e['date'].replace('Z', '+00:00')) <= now]
 
     def results(self, event_id):
         """{'event', 'checkedAt', 'results'}; None if the card cannot be asked for now. Raises OSError/ValueError
