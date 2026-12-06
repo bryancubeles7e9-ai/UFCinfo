@@ -28,7 +28,7 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-12-05T16:00:27.054155+00:00",
+ "synchronizedAt": "2026-12-06T16:01:37.871955+00:00",
  "videos": {
   "fight-night-atlantic-city-2018|merab dvalishvili|ricky simon": [
    {
@@ -1992,17 +1992,6 @@
      "BR",
      "KR"
     ],
-    "channel": "@UFCEurasia",
-    "id": "0ZWqh8kTUwo",
-    "language": "ru",
-    "publishedAt": "2024-01-07T09:44:41Z",
-    "title": "Дрикус Дю Плесси vs Роберт Уиттакер: Полный бой"
-   },
-   {
-    "blocked": [
-     "BR",
-     "KR"
-    ],
     "channel": "@UFCEspanol",
     "id": "AU9_XdqjTkc",
     "language": "es",
@@ -2134,17 +2123,6 @@
      "BR",
      "KR"
     ],
-    "channel": "@UFCEurasia",
-    "id": "o_7h3nXHAm8",
-    "language": "ru",
-    "publishedAt": "2024-01-02T10:27:55Z",
-    "title": "Шон Стриклэнд vs Исраэль Адесанья: Полный бой"
-   },
-   {
-    "blocked": [
-     "BR",
-     "KR"
-    ],
     "channel": "@UFCEspanol",
     "id": "EtBzF4qSrnc",
     "language": "es",
@@ -2199,17 +2177,6 @@
    }
   ],
   "ufc-294|kamaru usman|khamzat chimaev": [
-   {
-    "blocked": [
-     "BR",
-     "KR"
-    ],
-    "channel": "@UFCEurasia",
-    "id": "4wfriSQAmaA",
-    "language": "ru",
-    "publishedAt": "2024-01-09T07:33:30Z",
-    "title": "Хамзат Чимаев vs Камару Усман: Полный бой"
-   },
    {
     "channel": "@ufc",
     "id": "-Ai-Qdew9wQ",
@@ -6067,6 +6034,19 @@
     "language": "es",
     "publishedAt": "2025-09-05T04:59:30Z",
     "title": "#UFCParis Pelea Gratis Nassourdine Imavov vs Israel Adesanya"
+   }
+  ],
+  "ufc-fight-night-february-01-2025|jairzinho rozenstruik|sergei pavlovich": [
+   {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
+    "channel": "@UFCEurasia",
+    "id": "MrighKk2zA8",
+    "language": "ru",
+    "publishedAt": "2026-12-06T10:00:25Z",
+    "title": "Сергей Павлович vs Жаирзиньо Розенстрайк | Полный бой"
    }
   ],
   "ufc-fight-night-february-01-2025|said nurmagomedov|vinicius oliveira": [
