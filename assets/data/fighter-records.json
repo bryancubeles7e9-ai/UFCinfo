@@ -7362,7 +7362,7 @@
       "record": "7-1-0",
       "source": "UFC",
       "sourceUrl": "https://www.ufc.com/athlete/ivan-gnizditskiy",
-      "updatedAt": "2026-12-06T16:03:46.656718+00:00"
+      "updatedAt": "2026-12-06T20:46:05.878608+00:00"
     },
     "ufc-abdul-hussein": {
       "record": "17-2-0",
@@ -7600,7 +7600,7 @@
       "record": "15-1-0",
       "source": "UFC",
       "sourceUrl": "https://www.ufc.com/athlete/anvarbek-daniyalbekov",
-      "updatedAt": "2026-12-06T16:03:46.656718+00:00"
+      "updatedAt": "2026-12-06T20:46:05.878608+00:00"
     },
     "ufc-robert-bryczek": {
       "record": "18-9-0",
@@ -10365,7 +10365,7 @@
       "record": "7-1-0",
       "source": "UFC",
       "sourceUrl": "https://www.ufc.com/athlete/jose-montanha-da-silva",
-      "updatedAt": "2026-12-06T16:03:46.656718+00:00"
+      "updatedAt": "2026-12-06T20:46:05.878608+00:00"
     },
     "ufc-manoel-sousa": {
       "record": "15-1-0",
@@ -11249,7 +11249,7 @@
       "record": "12-4-0",
       "source": "UFC",
       "sourceUrl": "https://www.ufc.com/athlete/maiku-teihisu",
-      "updatedAt": "2026-12-06T16:03:46.656718+00:00"
+      "updatedAt": "2026-12-06T20:46:05.878608+00:00"
     },
     "ufc-cody-gibson": {
       "record": "22-13-0",
@@ -14436,7 +14436,7 @@
     }
   },
   "lastSync": {
-    "checkedAt": "2026-12-06T16:03:46.656718+00:00",
+    "checkedAt": "2026-12-06T20:46:05.878608+00:00",
     "mode": "events",
     "attempted": 9,
     "succeeded": 0,
@@ -14473,7 +14473,7 @@
   "unmatchedEventFighters": {},
   "profileReview": {
     "ufc-israel-adesanya": {
-      "checkedAt": "2026-12-06T16:03:46.656718+00:00",
+      "checkedAt": "2026-12-06T20:46:05.878608+00:00",
       "reason": "Career statistic regression: firstRoundFinishes",
       "sourceUrl": "https://www.ufc.com/athlete/israel-adesanya",
       "receivedRecord": "24-7-0",
@@ -14483,7 +14483,7 @@
       "firstSeenAt": "2026-12-05T23:01:38.162761+00:00"
     },
     "ufc-josiah-harrell": {
-      "checkedAt": "2026-12-06T16:03:46.656718+00:00",
+      "checkedAt": "2026-12-06T20:46:05.878608+00:00",
       "reason": "Career statistic regression: koWins",
       "sourceUrl": "https://www.ufc.com/athlete/josiah-harrell",
       "receivedRecord": "12-5-0",
@@ -14493,7 +14493,7 @@
       "firstSeenAt": "2026-12-05T14:02:13.963954+00:00"
     },
     "ufc-alibi-idiris": {
-      "checkedAt": "2026-12-06T16:03:46.656718+00:00",
+      "checkedAt": "2026-12-06T20:46:05.878608+00:00",
       "reason": "Career record regression: 11-1-0 -> 10-1-0",
       "sourceUrl": "https://www.ufc.com/athlete/alibi-idiris",
       "receivedRecord": "10-1-0",
