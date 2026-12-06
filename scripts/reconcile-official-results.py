@@ -38,7 +38,7 @@ def completed_card(page, event, now):
     prior_start = datetime.fromisoformat(event['date'].replace('Z', '+00:00'))
     if abs((start - prior_start).total_seconds()) > 12 * 3600 or start > now:
         raise ValueError('Official event date mismatch or future event')
-    bouts = []
+    bouts, incomplete = [], []
     for card_id, section in [('main-card', 'main'), ('prelims-card', 'prelims'), ('early-prelims', 'early-prelims')]:
         cards = parser.root.find(id=card_id)
         if len(cards) > 1:
@@ -52,13 +52,16 @@ def completed_card(page, event, now):
                 outcome = 'Empate' if fight.find('c-listing-fight__outcome--draw') else 'Sin resultado (No contest)' if fight.find('c-listing-fight__outcome--nc') else None
                 method, round_, time = (html.first(fight, k) for k in ('method', 'round', 'time'))
                 if not red or not blue or red == blue or sum(wins) > 1 or (not any(wins) and not outcome) or not method or not round_ or not time:
-                    # Name the bout and what is missing, so a stuck card can be diagnosed from the workflow log.
+                    # Name every incomplete bout and what it lacks, so a stuck card can be diagnosed from the log.
                     missing = [name for name, value in (('winner', any(wins) or outcome), ('method', method), ('round', round_), ('time', time)) if not value]
-                    raise ValueError(f'Official results not complete yet: {red or "?"} vs {blue or "?"} ({section}) missing {", ".join(missing) or "valid corners"}')
+                    incomplete.append(f'{red or "?"} vs {blue or "?"} ({section}) missing {", ".join(missing) or "valid corners"}')
+                    continue
                 bouts.append(dict(red=red, blue=blue, section=section,
                                   division=html.first(fight, 'c-listing-fight__class-text'),
                                   winner=red if wins[0] else blue if wins[1] else None,
                                   outcome=outcome, method=method, round=round_, time=time))
+    if incomplete:
+        raise ValueError(f'Official results not complete yet ({len(incomplete)} of {len(bouts) + len(incomplete)} bouts): ' + '; '.join(incomplete))
     pairs = {pair(b) for b in bouts}
     if not bouts or len(bouts) > 30 or len(pairs) != len(bouts):
         raise ValueError('Invalid official bout count')
