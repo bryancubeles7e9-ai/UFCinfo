@@ -12209,7 +12209,7 @@ export const additionalFighters = [
       "Sumudaerji",
       "Su Mudaerji"
     ],
-    "source": "https://www.ufc.com/athlete/sumudaerji",
+    "source": "https://www.ufc.com/athlete/su-mudaerji",
     "code": "CN",
     "country": "China",
     "countrySource": "https://www.ufc.com/event/ufc-fight-night-august-29-2026",
@@ -12245,7 +12245,7 @@ export const additionalFighters = [
       "koWins": 13.0,
       "submissionWins": null,
       "firstRoundFinishes": 10.0,
-      "source": "https://www.ufc.com/athlete/sumudaerji",
+      "source": "https://www.ufc.com/athlete/su-mudaerji",
       "consulted": "2026-10-13",
       "statisticsSource": "https://www.ufc.com/athlete/sumudaerji",
       "statisticsConsulted": "2026-10-13"
