@@ -3,7 +3,7 @@
   "year": 2026,
   "source": "UFC",
   "sourceUrl": "https://www.ufc.com",
-  "synchronizedAt": "2026-12-06T01:40:18.820776+00:00",
+  "synchronizedAt": "2026-12-06T07:01:37.013832+00:00",
   "events": [
     {
       "id": "ufc-337",
@@ -22,7 +22,7 @@
       "sectionSchedule": {
         "eventDate": "2027-02-20T22:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-337",
-        "checkedAt": "2026-12-06T01:40:18.820776+00:00",
+        "checkedAt": "2026-12-06T07:01:37.013832+00:00",
         "starts": {
           "prelims": "2027-02-20T20:00:00+00:00",
           "main": "2027-02-20T22:00:00+00:00"
@@ -48,7 +48,7 @@
       "sectionSchedule": {
         "eventDate": "2027-02-14T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
-        "checkedAt": "2026-12-06T01:40:18.820776+00:00",
+        "checkedAt": "2026-12-06T07:01:37.013832+00:00",
         "starts": {
           "prelims": "2027-02-13T22:00:00+00:00",
           "main": "2027-02-14T01:00:00+00:00"
@@ -175,7 +175,7 @@
       "sectionSchedule": {
         "eventDate": "2027-02-07T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-february-06-2027",
-        "checkedAt": "2026-12-06T01:40:18.820776+00:00",
+        "checkedAt": "2026-12-06T07:01:37.013832+00:00",
         "starts": {
           "prelims": "2027-02-06T22:00:00+00:00",
           "main": "2027-02-07T01:00:00+00:00"
@@ -347,17 +347,6 @@
         },
         {
           "section": null,
-          "red": "Gable Steveson",
-          "blue": "Terrance Chatman",
-          "division": "Heavyweight Bout",
-          "winner": null,
-          "outcome": null,
-          "method": "",
-          "round": "",
-          "time": ""
-        },
-        {
-          "section": null,
           "red": "Serhiy Sidey",
           "blue": "Louis Lee Scott",
           "division": "Bantamweight Bout",
@@ -388,6 +377,17 @@
           "method": "",
           "round": "",
           "time": ""
+        },
+        {
+          "section": null,
+          "red": "Gable Steveson",
+          "blue": "Terrance Chatman",
+          "division": "Heavyweight Bout",
+          "winner": null,
+          "outcome": null,
+          "method": "",
+          "round": "",
+          "time": ""
         }
       ],
       "poster": null,
@@ -398,14 +398,41 @@
       "sectionSchedule": {
         "eventDate": "2027-01-31T02:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-336",
-        "checkedAt": "2026-12-06T01:40:18.820776+00:00",
+        "checkedAt": "2026-12-06T07:01:37.013832+00:00",
         "starts": {
           "early-prelims": "2027-01-30T22:00:00+00:00",
           "prelims": "2027-01-31T00:00:00+00:00",
           "main": "2027-01-31T02:00:00+00:00"
         }
       },
-      "pendingBoutRemovals": {},
+      "pendingBoutRemovals": {
+        "gablesteveson|terrancechatman": {
+          "firstSeenAt": "2026-12-06T07:01:37.013832+00:00",
+          "comparable": true,
+          "snapshot": [
+            "camnelson|seanclancyjr",
+            "carlosprates|michaelmorales",
+            "josemontanha|tannerboser",
+            "joshuavan|manelkape",
+            "julienleblanc|vlastocepo",
+            "lancegibsonjr|michaeljohnson",
+            "louisleescott|serhiysidey",
+            "marcandrebarriault|treseangore"
+          ],
+          "bout": {
+            "section": null,
+            "red": "Gable Steveson",
+            "blue": "Terrance Chatman",
+            "division": "Heavyweight Bout",
+            "winner": null,
+            "outcome": null,
+            "method": "",
+            "round": "",
+            "time": ""
+          },
+          "source": "UFC"
+        }
+      },
       "cardChanges": [
         {
           "kind": "added",
@@ -538,7 +565,7 @@
       "sectionSchedule": {
         "eventDate": "2027-01-24T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-january-23-2027",
-        "checkedAt": "2026-12-06T01:40:18.820776+00:00",
+        "checkedAt": "2026-12-06T07:01:37.013832+00:00",
         "starts": {
           "prelims": "2027-01-23T22:00:00+00:00",
           "main": "2027-01-24T01:00:00+00:00"
@@ -1055,7 +1082,7 @@
       "sectionSchedule": {
         "eventDate": "2027-01-17T01:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-fight-night-january-16-2027",
-        "checkedAt": "2026-12-06T01:40:18.820776+00:00",
+        "checkedAt": "2026-12-06T07:01:37.013832+00:00",
         "starts": {
           "prelims": "2027-01-16T22:00:00+00:00",
           "main": "2027-01-17T01:00:00+00:00"
@@ -1406,7 +1433,7 @@
       "sectionSchedule": {
         "eventDate": "2026-12-13T02:00:00+00:00",
         "source": "https://www.ufc.com/event/ufc-335",
-        "checkedAt": "2026-12-06T01:40:18.820776+00:00",
+        "checkedAt": "2026-12-06T07:01:37.013832+00:00",
         "starts": {
           "main": "2026-12-13T02:00:00+00:00",
           "prelims": "2026-12-13T00:00:00+00:00",
@@ -9272,14 +9299,14 @@
     }
   ],
   "resultsVerification": {
-    "checkedAt": "2026-12-06T01:40:19.836850+00:00",
+    "checkedAt": "2026-12-06T07:01:38.250010+00:00",
     "verifiedIds": [],
     "failedIds": [
       "ufc-fight-night-december-05-2026"
     ]
   },
   "scheduleVerification": {
-    "checkedAt": "2026-12-06T01:40:18.820776+00:00",
+    "checkedAt": "2026-12-06T07:01:37.013832+00:00",
     "verifiedIds": [
       "ufc-335",
       "ufc-fight-night-january-16-2027",
