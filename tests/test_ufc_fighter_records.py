@@ -116,6 +116,24 @@ class OfficialRecordsTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             module.parse_profile(page + '<title>Striking accuracy 101%</title>', {"name": "A Fighter"})
 
+    def test_moved_profile_is_found_at_the_address_written_like_the_name(self):
+        page = '<h1 class="hero-profile__name">JunYong Park</h1><p class="hero-profile__division-body">20-7-0 (W-L-D)</p>'
+        for label, value in [("Sig. Str. Landed", 4.2), ("Sig. Str. Absorbed", 2.3), ("Takedown avg", 0), ("Submission avg", 0.5)]:
+            page += f'<div class="c-stat-compare__number">{value}<div class="c-stat-compare__label">{label}</div></div>'
+        fighter = {"id": "ufc-jun-yong-park", "name": "JunYong Park", "aliases": [], "source": "https://www.ufc.com/athlete/jun-yong-park"}
+        read = []
+        pages = {"https://www.ufc.com/athlete/jun-yong-park": "<title>Loading…</title>", "https://www.ufc.com/athlete/junyong-park": page}
+        profile = module.fetch_profile(fighter, read=lambda url: read.append(url) or pages[url])
+        self.assertEqual(profile["record"], "20-7-0")
+        self.assertEqual(read, list(pages))
+        # The other address is only accepted when it names this very fighter.
+        pages["https://www.ufc.com/athlete/junyong-park"] = page.replace("JunYong Park", "Someone Else")
+        with self.assertRaisesRegex(ValueError, "identity"):
+            module.fetch_profile(fighter, read=lambda url: pages[url])
+        # A profile that already shows its name is never looked up elsewhere.
+        pages["https://www.ufc.com/athlete/jun-yong-park"] = page
+        self.assertEqual(module.fetch_profile(fighter, read=lambda url: pages[url] if url.endswith("jun-yong-park") else self.fail(url))["record"], "20-7-0")
+
     def test_ufc_stats_completes_missing_core_statistics(self):
         fighter = {"id": "ufc-a-fighter", "name": "A Fighter", "aliases": []}
         url = "http://ufcstats.com/fighter-details/0123456789abcdef"

@@ -45,6 +45,14 @@ class OfficialResultsTests(unittest.TestCase):
         # A complete static page never opens the browser; other errors (wrong date) are not retried in it.
         m.reconcile({'events':[event()]},lambda _:page(),NOW,render_page=lambda _:self.fail('Browser opened'))
         m.reconcile({'events':[event()]},lambda _:page().replace('1792281600','1700000000'),NOW,render_page=lambda _:self.fail('Browser opened'))
+    def test_verified_card_is_kept_while_the_static_page_catches_up(self):
+        static = page().replace('c-listing-fight__outcome--win','not-finished')
+        e=event();feed={'events':[e]}
+        m.reconcile(feed,lambda _:page(),NOW)
+        verified=dict(e)
+        m.reconcile(feed,lambda _:static,NOW)
+        self.assertEqual(e,verified)
+        self.assertEqual(feed['resultsVerification']['failedIds'],[],'Not a failure')
     def test_date_mismatch_rejected(self):
         with self.assertRaises(ValueError):m.completed_card(page().replace('1792281600','1700000000'),event(),NOW)
 

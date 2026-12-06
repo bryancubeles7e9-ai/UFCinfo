@@ -131,7 +131,12 @@ def reconcile(feed, fetch_page=fetch, now=None, render_page=None):
             try:
                 bouts = completed_card(fetch_page(event), event, now)
             except ValueError as error:
-                rendered = render_page(event) if render_page and 'not complete yet' in str(error) else None
+                lagging = 'not complete yet' in str(error)
+                rendered = render_page(event) if render_page and lagging else None
+                if rendered is None and lagging and event.get('status') == 'completed':
+                    # Already verified (in a browser): a static page still catching up is no news, not a failure.
+                    print(f"Official results of {event['id']} kept: the static UFC page is still catching up")
+                    continue
                 if rendered is None:
                     raise
                 bouts = completed_card(rendered, event, now)

@@ -63,6 +63,15 @@ class ProfileParser(HTMLParser):
                 self.active.pop(index)
 
 
+def identity_problem(html, fighter):
+    """The identity error of a profile page, or an empty string when it names this fighter."""
+    try:
+        parse_record(html, fighter)
+    except ValueError as error:
+        return str(error) if "identity" in str(error) else ""
+    return ""
+
+
 def parse_record(html, fighter):
     parser = ProfileParser()
     parser.feed(html)
@@ -171,12 +180,32 @@ def complete_from_ufc_stats(fighter, record, page, read=read_page):
             "statisticsSource": url}
 
 
-def fetch_profile(fighter):
+def name_slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()).strip("-")
+
+
+def fetch_profile(fighter, read=None):
+    read = read or read_page
     url = fighter["source"]
     parsed = urlparse(url)
     if parsed.scheme != "https" or parsed.netloc != "www.ufc.com" or not parsed.path.startswith("/athlete/"):
         raise ValueError("Unexpected profile source")
-    page = read_page(url)
+    page = read(url)
+    if "(0 names on the page" in identity_problem(page, fighter):
+        # The saved address shows no athlete (UFC moved the profile, e.g. «jun-yong-park» -> «junyong-park»): try the
+        # address written like the name. It is used only if that page names exactly this fighter.
+        for name in [fighter["name"], *fighter.get("aliases", [])]:
+            moved = "https://www.ufc.com/athlete/" + name_slug(name)
+            if moved == url:
+                continue
+            try:
+                candidate = read(moved)
+            except OSError:
+                continue
+            if not identity_problem(candidate, fighter):
+                print(f"::notice::Profile of {fighter['id']} found at {moved}; update its source in the directory", file=sys.stderr)
+                page = candidate
+                break
     try:
         return parse_profile(page, fighter)
     except ValueError as error:
