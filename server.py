@@ -19,7 +19,7 @@ from html import escape
 from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from live_results import LiveResults
-from robot_script import robot_script, robot_pc_script
+from robot_script import robot_script, robot_pc_script, ROBOT_PC_VERSION
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
 from urllib.request import Request, urlopen
@@ -201,6 +201,12 @@ class Database:
             for table in ("robot_codes", "robot_tokens"):
                 if "kind" not in {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}:
                     db.execute(f"ALTER TABLE {table} ADD COLUMN kind TEXT NOT NULL DEFAULT 'browser'")
+            # What each running robot last reported (one row per robot name: a PC, a server, the browser), shown in
+            # «Tu cuenta» so the administrator sees which of them are working.
+            db.execute("""CREATE TABLE IF NOT EXISTS robot_status (
+                user_id TEXT NOT NULL REFERENCES users(id), name TEXT NOT NULL, kind TEXT NOT NULL, token_hash TEXT NOT NULL,
+                version INTEGER, state TEXT, detail TEXT, event_id TEXT, last_seen INTEGER NOT NULL, last_sent INTEGER,
+                check_ok INTEGER, check_at INTEGER, check_detail TEXT, PRIMARY KEY (user_id, name))""")
             self.apply_renames(db, os.environ.get("ACCOUNT_RENAMES", ""))
         os.chmod(self.path, 0o600)
 
@@ -641,14 +647,78 @@ def make_handler(database, public_origin, fighter_ids):
             self.end_headers()
             self.wfile.write(payload)
 
-        def robot_results(self):
-            """Results the robot reads on UFC.com during a card (one row per bout, replaced as it changes)."""
+        def robot_owner(self):
+            """The account and kind of the robot key in the request, or a 401 (unknown or replaced key)."""
             token = self.headers.get("X-UFCinfo-Robot", "")
+            token_hash = hashlib.sha256(token.encode()).hexdigest()
             with database.connect() as db:
-                owner = db.execute("""SELECT users.username FROM robot_tokens JOIN users ON users.id=robot_tokens.user_id
-                    WHERE token_hash=?""", (hashlib.sha256(token.encode()).hexdigest(),)).fetchone() if token else None
+                owner = db.execute("""SELECT users.id, users.username, robot_tokens.kind FROM robot_tokens JOIN users
+                    ON users.id=robot_tokens.user_id WHERE token_hash=?""", (token_hash,)).fetchone() if token else None
             if not owner or owner["username"].lower() not in live_admins():
                 raise APIError(401, "Clave del robot no válida. Vuelve a instalarlo desde Tu cuenta.")
+            return {"token": token, "token_hash": token_hash, "user_id": owner["id"], "kind": owner["kind"]}
+
+        @staticmethod
+        def robot_name(owner, data):
+            """The name the robot gives itself (its computer's), or its kind."""
+            name = re.sub(r"[^\w .@()-]", "", str(data.get("robot") or "")).strip()[:40]
+            return name or ("Navegador" if owner["kind"] == "browser" else "PC")
+
+        def robot_seen(self, owner, data, **fields):
+            """Records that a robot is alive (and what it says it is doing)."""
+            name = self.robot_name(owner, data)
+            with database.connect() as db:
+                db.execute("""INSERT INTO robot_status (user_id, name, kind, token_hash, last_seen) VALUES (?,?,?,?,?)
+                    ON CONFLICT(user_id, name) DO UPDATE SET kind=excluded.kind, token_hash=excluded.token_hash,
+                    last_seen=excluded.last_seen""", (owner["user_id"], name, owner["kind"], owner["token_hash"], int(time.time())))
+                for column, value in fields.items():   # Fixed column names from this file only.
+                    db.execute(f"UPDATE robot_status SET {column}=? WHERE user_id=? AND name=?", (value, owner["user_id"], name))
+
+        def robot_heartbeat(self):
+            """A robot says it is alive, what it is doing and how its check of the next card went; the answer carries
+            the latest PC robot version, so it knows when to update itself."""
+            owner = self.robot_owner()
+            data = self.body()
+            fields = {"state": str(data.get("state") or "")[:20] or None, "detail": str(data.get("detail") or "")[:200] or None,
+                      "event_id": str(data.get("event") or "")[:120] or None}
+            if isinstance(data.get("version"), int) and 0 < data["version"] < 10_000:
+                fields["version"] = data["version"]
+            check = data.get("check")
+            if isinstance(check, dict):
+                fields.update(check_ok=1 if check.get("ok") else 0, check_at=int(time.time()), check_detail=str(check.get("detail") or "")[:200] or None)
+            self.robot_seen(owner, data, **fields)
+            return self.json_response(200, {"ok": True, "version": ROBOT_PC_VERSION})
+
+        def robot_update(self):
+            """The latest PC robot, with the same key inside (the robot downloads it to update itself)."""
+            owner = self.robot_owner()
+            if owner["kind"] != "pc":
+                raise APIError(404, "Solo el robot de PC se actualiza solo.")
+            payload = robot_pc_script(public_origin, owner["token"]).encode()
+            self.send_response(200)
+            self.send_header("Content-Type", "text/x-python; charset=utf-8")
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+
+        def robot_status(self, row):
+            """The account's robots for «Tu cuenta»: last contact, what they do, their check and whether their key
+            is still the current one. Robots silent for 30 days are forgotten."""
+            now = int(time.time())
+            with database.connect() as db:
+                db.execute("DELETE FROM robot_status WHERE user_id=? AND last_seen<?", (row["id"], now - 30 * 86400))
+                current = {r["token_hash"] for r in db.execute("SELECT token_hash FROM robot_tokens WHERE user_id=?", (row["id"],))}
+                robots = [dict(r) for r in db.execute("SELECT * FROM robot_status WHERE user_id=? ORDER BY last_seen DESC", (row["id"],))]
+            return {"now": now, "latestVersion": ROBOT_PC_VERSION, "robots": [{
+                "name": r["name"], "kind": r["kind"], "version": r["version"], "state": r["state"], "detail": r["detail"],
+                "event": r["event_id"], "lastSeen": r["last_seen"], "lastSent": r["last_sent"], "keyCurrent": r["token_hash"] in current,
+                "check": None if r["check_at"] is None else {"ok": bool(r["check_ok"]), "at": r["check_at"], "detail": r["check_detail"]},
+            } for r in robots]}
+
+        def robot_results(self):
+            """Results the robot reads on UFC.com during a card (one row per bout, replaced as it changes)."""
+            owner = self.robot_owner()
             data = self.body()
             event = live_results.live_event(str(data.get("event", "")))
             if not event:
@@ -679,6 +749,10 @@ def make_handler(database, public_origin, fighter_ids):
                         (bout["red"] if bout_pair(winner, winner) == bout_pair(bout["red"], bout["red"]) else bout["blue"]) if winner else None,
                         LIVE_OUTCOMES.get(outcome) if not winner else None, method, round_, int(time.time()), "robot"))
                     saved += 1
+            fields = {"last_sent": int(time.time()), "event_id": event["id"]}
+            if owner["kind"] == "browser":
+                fields.update(state="siguiendo", detail=None)
+            self.robot_seen(owner, data, **fields)
             return self.json_response(200, {"saved": saved, **self.live_payload(event["id"])})
 
         def live_payload(self, event_id):
@@ -744,6 +818,10 @@ def make_handler(database, public_origin, fighter_ids):
                     return self.robot_install(install[1], "pc" if install[2].endswith(".py") else "browser")
                 if self.command == "POST" and path == "/api/robot/live-results":
                     return self.robot_results()
+                if self.command == "POST" and path == "/api/robot/heartbeat":
+                    return self.robot_heartbeat()
+                if self.command == "GET" and path == "/api/robot/update":
+                    return self.robot_update()
                 self.verify_origin()
                 if self.command == "POST" and path == "/api/client-errors":
                     data = self.body()
@@ -764,6 +842,12 @@ def make_handler(database, public_origin, fighter_ids):
                     if not live_results.live_event(event_id):
                         raise APIError(404, "Esta velada no está en directo.")
                     return self.json_response(200, self.live_payload(event_id))
+                if self.command == "GET" and path == "/api/robot/status":
+                    # «Tus robots» in Tu cuenta (LIVE_ADMINS accounts only).
+                    row = self.session(True)
+                    if row["username"].lower() not in live_admins():
+                        raise APIError(403, "Tu cuenta no puede usar el robot.")
+                    return self.json_response(200, self.robot_status(row))
                 if self.command == "POST" and path == "/api/robot/install":
                     # «Instalar robot» in Tu cuenta: a link, valid ten minutes and only once, to the robot with a new key.
                     row = self.session(True)
@@ -997,7 +1081,7 @@ def make_handler(database, public_origin, fighter_ids):
                             password_slots.release()
                     with database.connect() as db:
                         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-                        for table in ("pickem_entries", "pickem_profiles"):
+                        for table in ("pickem_entries", "pickem_profiles", "robot_status", "robot_tokens", "robot_codes"):
                             if table in tables:
                                 db.execute(f"DELETE FROM {table} WHERE user_id=?", (row["id"],))
                         db.execute("DELETE FROM sessions WHERE user_id=?", (row["id"],))

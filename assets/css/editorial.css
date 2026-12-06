@@ -664,3 +664,13 @@ body.light .bout.is-live-next .bout-live-badge{color:var(--accent)}
 .event-tool-link{display:inline-flex;align-items:center;padding:8px 12px;font-size:13px;font-weight:600;border-color:var(--accent);color:var(--accent);text-decoration:none}
 .live-bar .outline-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:40px;padding:9px 16px;border:1px solid var(--line)}
 @media(max-width:700px){.live-bar-actions .outline-button{width:100%}}
+.robot-list-title{margin-top:16px}
+.robot-list{margin:6px 0 12px}
+.robot-cards{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.robot-card{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface-2)}
+#auth-robot-list .robot-line,#auth-robot-list .robot-name{margin:0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.robot-line{color:var(--muted)}
+.robot-summary{font-weight:600;color:var(--ink)}
+.robot-line.is-good{color:#3aa866}
+.robot-line.is-bad{color:var(--accent)}
+body.light .robot-line.is-good{color:#1d7a43}

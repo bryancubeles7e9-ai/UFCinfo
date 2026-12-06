@@ -210,7 +210,7 @@ export function initializeAccount({store, onChange}) {
       status(error.message);
     }
   }
-  function open() { $("#auth-error").textContent = available ? "" : "El acceso a cuentas no está disponible en esta versión. Puedes seguir usando Mi esquina como invitado."; render(); $("#auth-dialog").showModal(); }
+  function open() { $("#auth-error").textContent = available ? "" : "El acceso a cuentas no está disponible en esta versión. Puedes seguir usando Mi esquina como invitado."; render(); $("#auth-dialog").showModal(); loadRobots(); }
   $("#account-open").addEventListener("click", open);
   $("#account-enter").addEventListener("click", open);
   $("#account-retry").addEventListener("click", sync);
@@ -405,6 +405,49 @@ export function initializeAccount({store, onChange}) {
       note.textContent = error.message || "No se pudo copiar el robot.";
     }
   });
+  // «Tus robots»: what each running robot last reported (refreshed every 20 s while Tu cuenta is open). Built with
+  // textContent: names come from the robots.
+  const ago = seconds => seconds < 90 ? `hace ${Math.max(1, Math.round(seconds))} s` : seconds < 5400 ? `hace ${Math.round(seconds / 60)} min`
+    : seconds < 172800 ? `hace ${Math.round(seconds / 3600)} h` : `hace ${Math.round(seconds / 86400)} días`;
+  const line = (text, tone) => Object.assign(document.createElement("p"), {className: `robot-line${tone ? ` is-${tone}` : ""}`, textContent: text});
+  function robotCard(robot, data) {
+    const age = data.now - robot.lastSeen, pc = robot.kind === "pc";
+    const offline = pc && age > 400;   // A PC robot reports every 5 minutes (every minute during a card).
+    const states = {siguiendo: ["Siguiendo la velada", "good"], esperando: ["Encendido", "good"], problema: ["Problema", "bad"], error: ["Error", "bad"]};
+    const [label, tone] = !robot.keyCurrent ? ["Clave antigua: pon en este equipo el archivo nuevo y ejecuta --instalar", "bad"]
+      : offline ? [`Sin conexión · último aviso ${ago(age)}`, "bad"]
+      : pc ? (states[robot.state] || ["Encendido", "good"]) : [`Último envío ${ago(age)}`, ""];
+    const card = document.createElement("li");
+    card.className = "robot-card";
+    const head = document.createElement("p");
+    head.className = "robot-name";
+    head.append(Object.assign(document.createElement("strong"), {textContent: robot.name}),
+      ` · ${pc ? "PC" : "Navegador"}${robot.version ? ` · versión ${robot.version}` : ""}`);
+    card.append(head, line(`${label}${robot.detail && robot.keyCurrent && !offline && pc ? ` · ${robot.detail}` : ""}`, tone));
+    if (pc && !offline) card.append(line(`Último aviso ${ago(age)}`));
+    if (robot.lastSent) card.append(line(`Último envío de resultados ${ago(data.now - robot.lastSent)}`));
+    if (robot.check) card.append(line(`Comprobación previa ${ago(data.now - robot.check.at)}: ${robot.check.ok ? "✓" : "✗"} ${robot.check.detail || ""}`, robot.check.ok ? "good" : "bad"));
+    if (pc && robot.keyCurrent && (robot.version || 0) < data.latestVersion)
+      card.append(line(robot.version ? `Hay una versión nueva (${data.latestVersion}): se actualizará sola en unos minutos.` : "Versión antigua: no se actualiza sola. Pon en este equipo el archivo nuevo y ejecuta --instalar.", "bad"));
+    return card;
+  }
+  async function loadRobots() {
+    const box = $("#auth-robot-list");
+    if (!box || $("#auth-robot").hidden || !$("#auth-dialog").open) return;
+    try {
+      const data = await accountRequest("robot/status", {}, []);
+      const pcs = data.robots.filter(r => r.kind === "pc");
+      const working = pcs.filter(r => r.keyCurrent && data.now - r.lastSeen <= 400 && !["problema", "error"].includes(r.state)).length;
+      const summary = line(data.robots.length ? `Robots de PC funcionando: ${working} de ${pcs.length}` : "Ningún robot ha dado señales todavía. Al arrancar, cada uno aparece aquí en unos minutos.", pcs.length && !working ? "bad" : "");
+      summary.classList.add("robot-summary");
+      const list = Object.assign(document.createElement("ul"), {className: "robot-cards"});
+      list.append(...data.robots.map(robot => robotCard(robot, data)));
+      box.replaceChildren(summary, ...(data.robots.length ? [list] : []));
+    } catch (error) {
+      box.replaceChildren(line(error.message || "No se pudo consultar el estado de los robots.", "bad"));
+    }
+  }
+  setInterval(loadRobots, 20000);
   // «Descargar robot para PC»: ufcinfo_robot.py with its own key (the browser robot keeps working).
   $("#auth-robot-pc")?.addEventListener("click", async () => {
     const note = $("#auth-robot-status");
@@ -413,7 +456,7 @@ export function initializeAccount({store, onChange}) {
       const data = await accountRequest("robot/install", {method: "POST", csrf, body: {kind: "pc"}});
       const link = Object.assign(document.createElement("a"), {href: data.url, download: "ufcinfo_robot.py"});
       document.body.append(link); link.click(); link.remove();
-      note.textContent = "Descargado ufcinfo_robot.py. Muévelo a una carpeta y ejecuta en ella: python ufcinfo_robot.py --instalar. No lo compartas: lleva tu clave.";
+      note.textContent = "Descargado ufcinfo_robot.py. Muévelo a una carpeta y ejecuta en ella: python ufcinfo_robot.py --instalar. Si tienes el robot en otros equipos, su clave anterior deja de valer: copia este mismo archivo a todos. No lo compartas: lleva tu clave.";
     } catch (error) {
       note.textContent = error.message || "No se pudo preparar el robot.";
     }

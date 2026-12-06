@@ -2,7 +2,7 @@
 robot key inside (server.py, «Instalar robot» in Tu cuenta).
 
 On UFC.com, during the card, the results are filled in by the page's own scripts; the robot reads them there every
-30 seconds, with the same marks the importer uses on finished pages (winner corner «outcome--win», draw, no contest,
+15 seconds, with the same marks the importer uses on finished pages (winner corner «outcome--win», draw, no contest,
 method, round and time), and sends what changed to UFCinfo. It starts in test mode: it only shows what it reads in a
 small box, until «Activar envío» is pressed there.
 """
@@ -11,7 +11,7 @@ import json
 TEMPLATE = r"""// ==UserScript==
 // @name         UFCinfo · Robot de resultados en directo
 // @namespace    __ORIGIN__
-// @version      1.0
+// @version      1.1
 // @description  Lee los resultados de la velada en UFC.com y los envía a UFCinfo mientras tienes la pestaña abierta.
 // @match        https://www.ufc.com/event/*
 // @grant        GM_xmlhttpRequest
@@ -92,7 +92,7 @@ TEMPLATE = r"""// ==UserScript==
       onerror: () => draw(results, 'No se pudo conectar con UFCinfo; se reintenta.')});
   }
   tick();
-  setInterval(tick, 30000);
+  setInterval(tick, 15000);
 })();
 """
 
@@ -123,38 +123,58 @@ READ_JS = r"""() => {
   return results;
 }"""
 
-PC_TEMPLATE = r'''#!/usr/bin/env python3
-"""Robot de resultados en directo de UFCinfo para tu PC (Windows).
+# Version of the PC robot: a running robot whose number is lower downloads the new one (with its own key) and restarts.
+ROBOT_PC_VERSION = 2
 
-Trabaja en segundo plano, sin ventanas: cada pocos minutos mira en UFCinfo si hay una velada en curso; si la hay, abre
-su página de UFC.com en un navegador oculto, lee los resultados cada 30 segundos y los envía a UFCinfo con la clave de
-este robot. Se para solo al terminar la velada.
+PC_TEMPLATE = r'''#!/usr/bin/env python3
+"""Robot de resultados en directo de UFCinfo para tu PC (Windows) o un servidor.
+
+Trabaja en segundo plano, sin ventanas. Cada 5 minutos avisa a UFCinfo de que está encendido y mira si hay velada.
+Unas horas antes de una velada comprueba que puede leer su página de UFC.com. Durante la velada la abre en un navegador
+oculto, lee los resultados cada 15 segundos y envía los cambios. Se actualiza solo cuando hay una versión nueva (nunca
+durante una velada). En «Tu cuenta» de UFCinfo ves cada robot: si está encendido, qué hace y cómo fue su comprobación.
 
 Uso (en una ventana de «Símbolo del sistema» o PowerShell, dentro de la carpeta de este archivo):
   python ufcinfo_robot.py --instalar      instala lo necesario y lo deja arrancando con Windows (y lo arranca ya)
   python ufcinfo_robot.py --prueba URL    abre una página de velada de UFC.com y muestra lo que lee, sin enviar nada
   python ufcinfo_robot.py --estado        muestra las últimas líneas de su registro (ufcinfo_robot.log)
   python ufcinfo_robot.py --desinstalar   deja de arrancar con Windows y lo para
+  python ufcinfo_robot.py                 lo arranca sin instalar nada (por ejemplo, en un servidor)
 
-Este archivo lleva dentro la clave del robot: no lo compartas. Si se filtra, descarga otro desde «Tu cuenta».
+En «Tu cuenta» cada robot aparece con el nombre de su equipo. Para otro nombre, crea junto a este archivo
+«ufcinfo_robot_nombre.txt» con el nombre dentro.
+
+Puedes copiar este mismo archivo a varios equipos: todos envían a la vez y, si uno se cae, siguen los demás.
+Lleva dentro la clave del robot: no lo compartas con quien no te fíes. Si se filtra, descarga otro desde «Tu cuenta»
+(la clave anterior deja de valer en todos los equipos).
 """
 import json
 import logging
 from logging.handlers import RotatingFileHandler
 import os
 from pathlib import Path
+import shutil
+import socket
 import subprocess
 import sys
 import time
 from datetime import datetime, timedelta, timezone
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+VERSION = __VERSION__
 ORIGIN = __ORIGIN_JSON__
 KEY = __KEY_JSON__
 UFC = "https://www.ufc.com/event/"
 TASK = "UFCinfo Robot"
-HERE = Path(__file__).resolve().parent
+FILE = Path(__file__).resolve()
+HERE = FILE.parent
 READ_JS = __READ_JS__
+# Combates de la cartelera que se ven en la página (con los dos nombres): la comprobación previa.
+CARD_JS = r"""() => [...document.querySelectorAll('.c-listing-fight')].filter(fight =>
+  fight.querySelector('.c-listing-fight__corner-name--red') && fight.querySelector('.c-listing-fight__corner-name--blue')).length"""
+READ_EVERY = 15          # segundos entre lecturas durante la velada
+CHECK_AHEAD = 8          # horas antes de la velada en que empieza a comprobar su página (cada 2 horas)
 
 log = logging.getLogger("ufcinfo-robot")
 log.setLevel(logging.INFO)
@@ -163,33 +183,101 @@ _handler.setFormatter(logging.Formatter("%(asctime)s  %(message)s", "%Y-%m-%d %H
 log.addHandler(_handler)
 
 
+def robot_name():
+    try:
+        custom = (HERE / "ufcinfo_robot_nombre.txt").read_text(encoding="utf-8").strip()
+    except OSError:
+        custom = ""
+    return (custom or socket.gethostname() or "PC")[:40]
+
+
+NAME = robot_name()
+
+
+class KeyRejected(Exception):
+    """UFCinfo no acepta la clave de este robot (se ha descargado otro robot para PC después)."""
+
+
+_key_warned = 0.0
+
+
+def key_rejected():
+    global _key_warned
+    if time.time() - _key_warned > 3600:   # Como mucho una vez por hora en el registro.
+        _key_warned = time.time()
+        log.info("LA CLAVE DE ESTE ROBOT YA NO VALE: se ha descargado otro robot para PC desde «Tu cuenta». "
+                 "Pon aquí ese archivo nuevo (el mismo en todos tus equipos) y ejecuta: python ufcinfo_robot.py --instalar")
+
+
+def call(path, body=None):
+    data = json.dumps({**body, "robot": NAME}).encode() if body is not None else None
+    request = Request(ORIGIN + path, data=data, method="POST" if data else "GET",
+                      headers={"Content-Type": "application/json", "X-UFCinfo-Robot": KEY, "User-Agent": "UFCinfo robot"})
+    try:
+        with urlopen(request, timeout=30) as response:
+            return response.read()
+    except HTTPError as error:
+        if error.code == 401:
+            raise KeyRejected() from None
+        raise
+
+
 def get_json(url):
     with urlopen(Request(url, headers={"User-Agent": "UFCinfo robot"}), timeout=30) as response:
         return json.load(response)
 
 
-def live_event(now=None):
-    """La velada de UFCinfo en su ventana del día: desde 3 h antes del primer bloque hasta 7 h después del principal."""
-    now = now or datetime.now(timezone.utc)
-    feed = get_json(ORIGIN + "/assets/data/ufc-events.json")
-    for event in sorted(feed.get("events", []), key=lambda e: e["date"]):
-        if event.get("type") != "official" or event.get("status") in ("completed", "cancelled", "postponed"):
-            continue
-        main = datetime.fromisoformat(event["date"].replace("Z", "+00:00"))
-        schedule = event.get("sectionSchedule") or {}
-        starts = [datetime.fromisoformat(v.replace("Z", "+00:00")) for v in (schedule.get("starts") or {}).values()
-                  if schedule.get("eventDate") == event["date"]] or [main - timedelta(hours=4)]
-        if min(starts) - timedelta(hours=3) <= now <= main + timedelta(hours=7):
-            return event
+def heartbeat(state, detail=None, event=None, check=None):
+    """Avisa a UFCinfo de que este robot está encendido y de lo que hace. Devuelve la última versión del robot."""
+    body = {"version": VERSION, "state": state, "detail": detail, "event": event}
+    if check is not None:
+        body["check"] = check
+    try:
+        return json.loads(call("/api/robot/heartbeat", body)).get("version")
+    except KeyRejected:
+        key_rejected()
+    except Exception as error:
+        log.info("No se pudo avisar a UFCinfo (%s).", error)
     return None
 
 
 def send(event_id, results):
-    data = json.dumps({"event": event_id, "results": results}).encode()
-    request = Request(ORIGIN + "/api/robot/live-results", data=data, method="POST",
-                      headers={"Content-Type": "application/json", "X-UFCinfo-Robot": KEY, "User-Agent": "UFCinfo robot"})
-    with urlopen(request, timeout=30) as response:
-        return json.load(response)
+    return json.loads(call("/api/robot/live-results", {"event": event_id, "results": results}))
+
+
+def window(event):
+    """Ventana del día de una velada: desde 3 h antes de su primer bloque hasta 7 h después de la cartelera principal."""
+    main = datetime.fromisoformat(event["date"].replace("Z", "+00:00"))
+    schedule = event.get("sectionSchedule") or {}
+    starts = [datetime.fromisoformat(v.replace("Z", "+00:00")) for v in (schedule.get("starts") or {}).values()
+              if schedule.get("eventDate") == event["date"]] or [main - timedelta(hours=4)]
+    return min(starts) - timedelta(hours=3), main + timedelta(hours=7)
+
+
+def upcoming_events():
+    """Las veladas oficiales que aún no han terminado su día (una pasada sin marcar como terminada no cuenta)."""
+    feed = get_json(ORIGIN + "/assets/data/ufc-events.json")
+    now = datetime.now(timezone.utc)
+    return [e for e in sorted(feed.get("events", []), key=lambda e: e["date"])
+            if e.get("type") == "official" and e.get("status") not in ("completed", "cancelled", "postponed") and window(e)[1] >= now]
+
+
+def live_event(events=None, now=None):
+    """La velada que está ahora en su ventana del día, o None."""
+    now = now or datetime.now(timezone.utc)
+    events = upcoming_events() if events is None else events
+    return next((e for e in events if window(e)[0] <= now <= window(e)[1]), None)
+
+
+def coming_soon(events, now=None):
+    """La próxima velada si su ventana empieza en las próximas CHECK_AHEAD horas (para comprobar su página)."""
+    now = now or datetime.now(timezone.utc)
+    return next((e for e in events if now < window(e)[0] <= now + timedelta(hours=CHECK_AHEAD)), None)
+
+
+def describe(event):
+    when = datetime.fromisoformat(event["date"].replace("Z", "+00:00")).astimezone()
+    return f"{event.get('title', '')} · {event.get('subtitle', '')} ({when:%d/%m %H:%M})"
 
 
 def browser():
@@ -197,15 +285,40 @@ def browser():
     return sync_playwright().start()
 
 
+def check_card(event):
+    """Unas horas antes: abre la página de la velada en UFC.com y comprueba que se ven sus combates."""
+    try:
+        playwright = browser()
+        try:
+            chromium = playwright.chromium.launch(headless=True)
+            try:
+                page = chromium.new_page()
+                page.goto(UFC + event["id"], wait_until="domcontentloaded", timeout=90_000)
+                page.wait_for_timeout(8000)
+                count = page.evaluate(CARD_JS)
+            finally:
+                chromium.close()
+        finally:
+            playwright.stop()
+    except Exception as error:
+        result = {"ok": False, "detail": f"No se pudo abrir UFC.com ({(str(error).splitlines() or [type(error).__name__])[0][:120]})"}
+    else:
+        expected = len(event.get("bouts") or [])
+        result = ({"ok": True, "detail": f"Página de UFC.com leída: {count} de {expected} combates"} if count else
+                  {"ok": False, "detail": "La página de UFC.com no muestra combates (puede haber cambiado o bloquear este equipo)"})
+    log.info("Comprobación previa de %s: %s", event["id"], result["detail"])
+    return result
+
+
 def follow(event):
-    """Sigue una velada hasta que termina (o sale de su ventana): lee y envía los cambios cada 30 s."""
+    """Sigue una velada hasta que termina (o sale de su ventana): lee cada 15 s y envía los cambios."""
     playwright = browser()
     chromium = playwright.chromium.launch(headless=True)
     page = chromium.new_page()
     url = UFC + event["id"]
-    log.info("Velada en curso: %s · %s. Abriendo %s", event.get("title"), event.get("subtitle"), url)
+    log.info("Velada en curso: %s. Abriendo %s", describe(event), url)
     page.goto(url, wait_until="domcontentloaded", timeout=90_000)
-    last, opened, checked = None, time.time(), time.time()
+    last, opened, checked, beat = None, time.time(), time.time(), 0.0
     total = len(event.get("bouts") or [])
     try:
         while True:
@@ -219,8 +332,16 @@ def follow(event):
                     answer = send(event["id"], results)
                     last = payload
                     log.info("Enviados %d resultados (%d guardados).", len(results), answer.get("saved", 0))
+                except KeyRejected:
+                    key_rejected()
                 except Exception as error:
                     log.info("No se pudo enviar (%s); se reintenta.", error)
+            if time.time() - beat > 60:   # Cada minuto, «sigo aquí» con lo que ve.
+                beat = time.time()
+                shown = page.evaluate(CARD_JS)
+                heartbeat("siguiendo" if shown else "problema",
+                          f"{len(results)} de {total} resultados leídos" if shown else "La página de UFC.com no muestra combates",
+                          event["id"])
             if total and len(results) >= total:
                 log.info("Todos los combates tienen resultado: fin de la velada.")
                 return
@@ -230,22 +351,76 @@ def follow(event):
                 if not current or current["id"] != event["id"]:
                     log.info("La velada ha salido de su ventana del día.")
                     return
-            time.sleep(30)
+            time.sleep(READ_EVERY)
     finally:
         chromium.close()
         playwright.stop()
 
 
+def update(latest):
+    """Si UFCinfo tiene una versión más nueva, la descarga (con la misma clave), comprueba que arranca y sustituye este
+    archivo; guarda el anterior como ufcinfo_robot.anterior. Devuelve True si hay que reiniciar."""
+    if not isinstance(latest, int) or latest <= VERSION or os.environ.get("UFCINFO_ROBOT_NO_UPDATE"):
+        return False
+    log.info("Hay una versión nueva del robot (%d → %d). Actualizando…", VERSION, latest)
+    fresh = FILE.with_suffix(".nuevo")
+    try:
+        code = call("/api/robot/update").decode("utf-8")
+        compile(code, str(FILE), "exec")
+        fresh.write_text(code, encoding="utf-8")
+        check = subprocess.run([sys.executable, str(fresh), "--comprobar-version", str(latest)], cwd=HERE, timeout=120,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        if check.returncode != 0:
+            raise RuntimeError("la versión nueva no arranca bien")
+        shutil.copy2(FILE, FILE.with_suffix(".anterior"))
+        os.replace(fresh, FILE)
+    except KeyRejected:
+        key_rejected()
+        return False
+    except Exception as error:
+        log.info("No se pudo actualizar (%s). Sigue funcionando la versión %d.", error, VERSION)
+        fresh.unlink(missing_ok=True)
+        return False
+    log.info("Actualizado a la versión %d. Reiniciando el robot…", latest)
+    return True
+
+
+def restart():
+    args = [sys.executable, str(FILE)] + sys.argv[1:]
+    if os.name == "nt":
+        subprocess.Popen(args, cwd=HERE, creationflags=0x00000008 | 0x00000200)
+        sys.exit(0)
+    os.execv(sys.executable, args)
+
+
 def run():
-    log.info("Robot en marcha (PC).")
+    log.info("Robot en marcha · %s · versión %d.", NAME, VERSION)
+    checked = {}   # velada → hora de su última comprobación previa
     while True:
+        pause = 300
         try:
-            event = live_event()
+            events = upcoming_events()
+            event = live_event(events)
             if event:
                 follow(event)
+                pause = 60
+            else:
+                soon = coming_soon(events)
+                check = None
+                if soon and time.time() - checked.get(soon["id"], 0) > 2 * 3600:
+                    checked[soon["id"]] = time.time()
+                    check = check_card(soon)
+                following = soon or (events[0] if events else None)
+                latest = heartbeat("esperando", "Próxima velada: " + describe(following) if following else "No hay veladas anunciadas",
+                                   following["id"] if following else None, check)
+                if update(latest):
+                    restart()
         except Exception as error:
-            log.info("Error: %s. Nuevo intento en 5 minutos.", error)
-        time.sleep(300)
+            reason = (str(error).splitlines() or [type(error).__name__])[0][:150]
+            log.info("Error: %s. Nuevo intento en 1 minuto.", reason)
+            heartbeat("error", reason)
+            pause = 60
+        time.sleep(pause)
 
 
 def test(url):
@@ -255,15 +430,24 @@ def test(url):
     print("Abriendo", url, "…")
     page.goto(url, wait_until="domcontentloaded", timeout=90_000)
     page.wait_for_timeout(8000)
+    shown = page.evaluate(CARD_JS)
     results = page.evaluate(READ_JS)
     chromium.close()
     playwright.stop()
+    print(f"Combates que se ven en la página: {shown}.")
     if not results:
         print("Aún no hay resultados en la página (o no se han podido leer).")
     for r in results:
         who = "Gana " + r["winner"] if r["winner"] else ("Empate" if r["outcome"] == "draw" else "Sin resultado")
         print(f"- {who} · {r['red']} vs {r['blue']} · {r['method']} R{r['round']} {r['time']}")
     print(f"{len(results)} combate(s) con resultado. Modo prueba: no se ha enviado nada.")
+
+
+def stop_others():
+    """Para los robots de este archivo que estén en marcha en este equipo (menos este mismo proceso)."""
+    script = (f"Get-CimInstance Win32_Process | Where-Object {{ $_.Name -like 'python*' -and $_.ProcessId -ne {os.getpid()} "
+              f"-and $_.CommandLine -like '*{FILE.name}*' }} | Invoke-CimMethod -MethodName Terminate")
+    subprocess.call(["powershell", "-NoProfile", "-Command", script], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def install():
@@ -273,21 +457,20 @@ def install():
     pythonw = Path(sys.executable).with_name("pythonw.exe")
     runner = str(pythonw if pythonw.exists() else sys.executable)
     if os.name == "nt":
+        stop_others()   # Si ya estaba en marcha (por ejemplo, una versión anterior), se para antes de arrancar este.
         subprocess.check_call(["schtasks", "/Create", "/F", "/SC", "ONLOGON", "/RL", "LIMITED", "/TN", TASK,
-                               "/TR", f'"{runner}" "{Path(__file__).resolve()}"'])
-        subprocess.Popen([runner, str(Path(__file__).resolve())], cwd=HERE, creationflags=0x00000008 | 0x00000200)
-        print("Listo: el robot arranca con Windows y ya está en marcha en segundo plano.")
+                               "/TR", f'"{runner}" "{FILE}"'])
+        subprocess.Popen([runner, str(FILE)], cwd=HERE, creationflags=0x00000008 | 0x00000200)
+        print(f"Listo: el robot «{NAME}» arranca con Windows y ya está en marcha en segundo plano.")
     else:
-        print("Instalado. En este sistema arráncalo con: python ufcinfo_robot.py &")
-    print("Para ver qué hace: python ufcinfo_robot.py --estado")
+        print(f"Instalado. En este sistema arráncalo con: python ufcinfo_robot.py & (aparecerá como «{NAME}»)")
+    print("Para ver qué hace: python ufcinfo_robot.py --estado, o en «Tu cuenta» de UFCinfo.")
 
 
 def uninstall():
     if os.name == "nt":
         subprocess.call(["schtasks", "/Delete", "/F", "/TN", TASK])
-        subprocess.call(["taskkill", "/F", "/FI", "WINDOWTITLE eq " + TASK], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        subprocess.call(["wmic", "process", "where", f"CommandLine like '%%{Path(__file__).name}%%' and not CommandLine like '%%--desinstalar%%'", "call", "terminate"],
-                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        stop_others()
     print("El robot ya no arranca con Windows y se ha parado.")
 
 
@@ -307,6 +490,10 @@ if __name__ == "__main__":
         status()
     elif args[:1] == ["--prueba"]:
         test(args[1] if len(args) > 1 else "https://www.ufc.com/events")
+    elif args[:1] == ["--version"]:
+        print(VERSION)
+    elif args[:1] == ["--comprobar-version"]:   # Lo usa la actualización: la versión nueva arranca y es la esperada.
+        sys.exit(0 if args[1:2] == [str(VERSION)] else 3)
     else:
         run()
 '''
@@ -314,4 +501,4 @@ if __name__ == "__main__":
 
 def robot_pc_script(origin, key):
     return (PC_TEMPLATE.replace("__ORIGIN_JSON__", json.dumps(origin)).replace("__KEY_JSON__", json.dumps(key))
-            .replace("__READ_JS__", "r'''" + READ_JS + "'''"))
+            .replace("__VERSION__", str(ROBOT_PC_VERSION)).replace("__READ_JS__", "r'''" + READ_JS + "'''"))

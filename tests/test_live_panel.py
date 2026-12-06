@@ -30,7 +30,7 @@ class LivePanelTests(unittest.TestCase):
             return "<html></html>"
         cls.live = mock.patch.object(server, "LiveResults", lambda _: live_results.LiveResults(events, read=official))
         cls.live.start()
-        cls.env = mock.patch.dict(os.environ, {"LIVE_ADMINS": "Paco, otra, paco2"})
+        cls.env = mock.patch.dict(os.environ, {"LIVE_ADMINS": "Paco, otra, paco2, otra2, otra3"})
         cls.env.start()
         cls.database = Database(Path(cls.directory.name) / "accounts.sqlite3")
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(cls.database, "http://127.0.0.1:1", fighter_ids()))
@@ -150,6 +150,73 @@ class LivePanelTests(unittest.TestCase):
         # A .user.js link cannot download the PC program (and the other way round).
         url = self.request("POST", "/api/robot/install", {"kind": "pc"}, cookie, admin["csrf"])[1]["url"]
         self.assertEqual(self.raw_get("/" + url.split("/", 3)[3].replace("ufcinfo_robot.py", "ufcinfo-robot.user.js"))[0], 404)
+
+
+    def robot_call(self, key, path, data=None):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        conn.request("POST" if data is not None else "GET", path, json.dumps(data) if data is not None else None,
+                     {"Content-Type": "application/json", "X-UFCinfo-Robot": key})
+        response = conn.getresponse()
+        body = response.read()
+        conn.close()
+        return response.status, body
+
+    def pc_key(self, cookie, csrf):
+        url = self.request("POST", "/api/robot/install", {"kind": "pc"}, cookie, csrf)[1]["url"]
+        return re.search(r'^KEY = "([^"]+)"', self.raw_get("/" + url.split("/", 3)[3])[1], re.M)[1]
+
+    def test_robots_report_and_appear_in_the_panel(self):
+        admin, cookie = self.account("Paco")
+        key = self.pc_key(cookie, admin["csrf"])
+        status, body = self.robot_call(key, "/api/robot/heartbeat", {"robot": "Casa <PC>", "version": 1, "state": "esperando",
+            "detail": "Próxima velada: UFC 335", "event": "ufc-335", "check": {"ok": True, "detail": "Página de UFC.com leída: 2 de 2 combates"}})
+        self.assertEqual(status, 200, body)
+        self.assertEqual(json.loads(body)["version"], server.ROBOT_PC_VERSION, "The answer says the latest version")
+        self.robot_call(key, "/api/robot/heartbeat", {"robot": "Servidor", "version": server.ROBOT_PC_VERSION, "state": "error", "detail": "x" * 500})
+        self.robot_send(key, [{"red": "Charles Oliveira", "blue": "Diego Lopes", "winner": "Diego Lopes"}])   # No name: «PC».
+        status, data, _ = self.request("GET", "/api/robot/status", cookie=cookie)
+        self.assertEqual(status, 200, data)
+        robots = {r["name"]: r for r in data["robots"]}
+        self.assertEqual(set(robots), {"Casa PC", "Servidor", "PC"}, "One row per robot name, without markup")
+        casa = robots["Casa PC"]
+        self.assertEqual((casa["kind"], casa["version"], casa["state"], casa["event"], casa["keyCurrent"]), ("pc", 1, "esperando", "ufc-335", True))
+        self.assertEqual(casa["check"]["ok"], True)
+        self.assertEqual(len(robots["Servidor"]["detail"]), 200, "Details are cut")
+        self.assertIsNotNone(robots["PC"]["lastSent"])
+        self.assertEqual(data["latestVersion"], server.ROBOT_PC_VERSION)
+        # A new PC download: the robots with the old key are marked, and their key no longer works.
+        new_key = self.pc_key(cookie, admin["csrf"])
+        robots = {r["name"]: r for r in self.request("GET", "/api/robot/status", cookie=cookie)[1]["robots"]}
+        self.assertFalse(robots["Casa PC"]["keyCurrent"])
+        self.assertEqual(self.robot_call(key, "/api/robot/heartbeat", {"state": "esperando"})[0], 401)
+        self.robot_call(new_key, "/api/robot/heartbeat", {"robot": "Casa PC", "state": "esperando"})
+        robots = {r["name"]: r for r in self.request("GET", "/api/robot/status", cookie=cookie)[1]["robots"]}
+        self.assertTrue(robots["Casa PC"]["keyCurrent"], "Once updated, the robot is current again")
+
+    def test_pc_robot_downloads_its_update_with_the_same_key(self):
+        admin, cookie = self.account("otra2")
+        key = self.pc_key(cookie, admin["csrf"])
+        status, program = self.robot_call(key, "/api/robot/update")
+        self.assertEqual(status, 200)
+        program = program.decode()
+        self.assertEqual(re.search(r'^KEY = "([^"]+)"', program, re.M)[1], key)
+        self.assertIn(f"VERSION = {server.ROBOT_PC_VERSION}", program)
+        compile(program, "ufcinfo_robot.py", "exec")
+        self.assertEqual(self.robot_call("wrong-key", "/api/robot/update")[0], 401)
+        url = self.request("POST", "/api/robot/install", {}, cookie, admin["csrf"])[1]["url"]
+        browser_key = re.search(r'const KEY = "([^"]+)"', self.raw_get("/" + url.split("/", 3)[3])[1])[1]
+        self.assertEqual(self.robot_call(browser_key, "/api/robot/update")[0], 404, "Only the PC robot updates itself")
+
+    def test_robot_panel_is_for_live_admins_and_accounts_with_robots_can_be_deleted(self):
+        user, cookie = self.account("mirona")
+        self.assertEqual(self.request("GET", "/api/robot/status", cookie=cookie)[0], 403)
+        self.assertEqual(self.request("GET", "/api/robot/status")[0], 401)
+        admin, cookie = self.account("otra3")
+        key = self.pc_key(cookie, admin["csrf"])
+        self.robot_call(key, "/api/robot/heartbeat", {"robot": "Casa", "state": "esperando"})
+        status, data, _ = self.request("POST", "/api/me/delete", {"password": "first-password-123"}, cookie, admin["csrf"])
+        self.assertEqual(status, 200, data)
+        self.assertEqual(self.robot_call(key, "/api/robot/heartbeat", {"state": "esperando"})[0], 401)
 
 
 if __name__ == "__main__":
