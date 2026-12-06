@@ -69,7 +69,9 @@ def parse_record(html, fighter):
     names = parser.fields["hero-profile__name"]
     allowed = {normalize(n) for n in [fighter["name"], *fighter.get("aliases", [])]}
     if len(names) != 1 or normalize(names[0]) not in allowed:
-        raise ValueError("Official profile identity missing or ambiguous")
+        # Say what the page showed, so a renamed or moved profile can be fixed from the workflow log.
+        shown = ", ".join(repr(n[:60]) for n in names[:3]) or "no name"
+        raise ValueError(f"Official profile identity missing or ambiguous ({len(names)} names on the page: {shown})")
     records = set()
     for text in parser.fields["hero-profile__division-body"]:
         match = re.fullmatch(r"(\d{1,3})\s*-\s*(\d{1,3})\s*-\s*(\d{1,3})(?:\s*\(W-L-D\))?", text)
@@ -281,6 +283,14 @@ def acceptable_correction(reason, fighter, previous, profile):
     return len(totals) == 2 and abs(totals[0] - totals[1]) <= 2
 
 
+def explained_by_results(saved, incoming, tally):
+    """True when the record went from «saved» to «incoming» by exactly the given new wins, losses and draws."""
+    parts = [tuple(map(int, r.split("-"))) for r in (saved, incoming) if isinstance(r, str) and re.fullmatch(r"\d{1,3}-\d{1,3}-\d{1,3}", r)]
+    if len(parts) != 2 or not tally or not any(tally):
+        return False
+    return tuple(new - old for new, old in zip(parts[1], parts[0])) == tuple(tally)
+
+
 def sync(events, state, fighters, fetch=fetch_profile, now=None, full=False):
     now = now or datetime.now(timezone.utc)
     by_name = {}
@@ -293,6 +303,7 @@ def sync(events, state, fighters, fetch=fetch_profile, now=None, full=False):
     targets = {}
     eligible = {}
     unmatched = {}
+    fresh = {}   # fighter id → [wins, losses, draws] of verified results not yet applied to their record
     for event in sorted(events, key=lambda e: e["date"], reverse=True):
         start = datetime.fromisoformat(event["date"].replace("Z", "+00:00"))
         if event.get("status") != "completed" or start > now:
@@ -312,6 +323,12 @@ def sync(events, state, fighters, fetch=fetch_profile, now=None, full=False):
                     required.add(fighter["id"])
                     if recent or fighter["id"] not in state["completedFighters"].get(event["id"], []):
                         targets[fighter["id"]] = fighter
+                    if recent and fighter["id"] not in state["completedFighters"].get(event["id"], []):
+                        tally = fresh.setdefault(fighter["id"], [0, 0, 0])
+                        if bout.get("winner"):
+                            tally[0 if normalize(bout["winner"]) == normalize(bout[side]) else 1] += 1
+                        elif bout.get("outcome") in ("draw", "Empate"):
+                            tally[2] += 1
         if required:
             eligible[event["id"]] = required
     # Fighters on a card of the next days are checked before the fight (at most once every 20 hours), so the card
@@ -373,6 +390,16 @@ def sync(events, state, fighters, fetch=fetch_profile, now=None, full=False):
                     print(f"::notice::Official correction accepted for {fighter['id']} after {CONFIRM_HOURS} h unchanged: {error}", file=sys.stderr)
                 else:
                     failures.append(fighter['id'])
+                    # Only a career statistic went down (UFC recounts them) and the record moved by exactly the
+                    # verified results not yet applied (a loss: +1 loss): the record is published now, the
+                    # statistics keep waiting for the 72-hour confirmation.
+                    if str(error).startswith('Career statistic regression') and explained_by_results(
+                            previous.get('record') or fighter.get('record'), profile.get('record'), fresh.get(fighter['id'])):
+                        try:
+                            store_profile(state, fighter, {**profile, 'info': None}, now)
+                            print(f"::notice::Record updated for {fighter['id']} with the verified result; its statistics wait {CONFIRM_HOURS} h: {error}", file=sys.stderr)
+                        except ValueError:
+                            pass
                     state.setdefault('profileReview', {})[fighter['id']] = {
                         'checkedAt': now.isoformat(), 'reason': str(error),
                         'sourceUrl': fighter['source'], 'receivedRecord': profile.get('record'),

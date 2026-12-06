@@ -40,6 +40,22 @@ class OfficialRecordsTest(unittest.TestCase):
         self.assertEqual(state['profileReview'], {})
         self.assertIn('card', state['processedEventIds'])
 
+    def test_record_explained_by_the_new_result_is_published_while_statistics_wait(self):
+        # UFC recounted a finish (6 -> 5) on the same page that adds the loss just verified: the record goes out now.
+        fighter = {'id': 'izzy', 'name': 'Izzy', 'record': '24-6-0', 'source': 'https://www.ufc.com/athlete/izzy'}
+        saved = {'record': '24-6-0', 'updatedAt': '2026-12-01', 'info': {'strikesLanded': 4, 'firstRoundFinishes': 6}}
+        event = {'id': 'card', 'date': '2026-12-05T18:00:00Z', 'status': 'completed',
+                 'bouts': [{'red': 'Izzy', 'blue': 'Kop', 'winner': 'Kop'}]}
+        now = datetime(2026, 12, 6, 20, tzinfo=timezone.utc)
+        for incoming, published in (('24-7-0', '24-7-0'), ('25-6-0', '24-6-0'), ('24-8-0', '24-6-0')):
+            state = {'records': {'izzy': copy.deepcopy(saved)}, 'processedEventIds': [], 'completedFighters': {}}
+            with tempfile.TemporaryDirectory() as tmp, patch.object(module, 'STATE', Path(tmp) / 'feed.json'):
+                module.sync([event], state, [fighter], fetch=lambda f: {'record': incoming, 'info': {'strikesLanded': 3, 'firstRoundFinishes': 5}}, now=now)
+            self.assertEqual(state['records']['izzy']['record'], published, incoming)
+            self.assertEqual(state['records']['izzy']['info']['firstRoundFinishes'], 6, 'Statistics wait for confirmation')
+            self.assertIn('izzy', state['profileReview'])
+            self.assertEqual(state['pendingProfileIds'], ['izzy'])
+
     def test_official_correction_is_accepted_after_72_unchanged_hours(self):
         fighter = {'id': 'm', 'name': 'M', 'record': '23-8-0', 'source': 'https://www.ufc.com/athlete/m',
                    'info': {'koWins': 6, 'submissionWins': 8}}
