@@ -126,16 +126,15 @@ READ_JS = r"""() => {
 PC_TEMPLATE = r'''#!/usr/bin/env python3
 """Robot de resultados en directo de UFCinfo para tu PC (Windows).
 
-Lo enciendes tú cuando hay velada (doble clic en «Arrancar robot UFCinfo»): busca la velada del día en UFCinfo, abre su
-página de UFC.com en un navegador oculto, lee los resultados cada 30 segundos y los envía a UFCinfo con la clave de
-este robot. Si la velada aún no ha empezado, espera; al terminar, se para solo. Para pararlo antes, cierra la ventana.
+Trabaja en segundo plano, sin ventanas: cada pocos minutos mira en UFCinfo si hay una velada en curso; si la hay, abre
+su página de UFC.com en un navegador oculto, lee los resultados cada 30 segundos y los envía a UFCinfo con la clave de
+este robot. Se para solo al terminar la velada.
 
 Uso (en una ventana de «Símbolo del sistema» o PowerShell, dentro de la carpeta de este archivo):
-  python ufcinfo_robot.py --instalar      instala lo necesario y crea «Arrancar robot UFCinfo» en esta carpeta
-  python ufcinfo_robot.py                 sigue la velada de hoy (lo mismo que el doble clic)
+  python ufcinfo_robot.py --instalar      instala lo necesario y lo deja arrancando con Windows (y lo arranca ya)
   python ufcinfo_robot.py --prueba URL    abre una página de velada de UFC.com y muestra lo que lee, sin enviar nada
   python ufcinfo_robot.py --estado        muestra las últimas líneas de su registro (ufcinfo_robot.log)
-  python ufcinfo_robot.py --siempre       para un servidor siempre encendido: sigue cada velada él solo
+  python ufcinfo_robot.py --desinstalar   deja de arrancar con Windows y lo para
 
 Este archivo lleva dentro la clave del robot: no lo compartas. Si se filtra, descarga otro desde «Tu cuenta».
 """
@@ -162,9 +161,6 @@ log.setLevel(logging.INFO)
 _handler = RotatingFileHandler(HERE / "ufcinfo_robot.log", maxBytes=500_000, backupCount=2, encoding="utf-8")
 _handler.setFormatter(logging.Formatter("%(asctime)s  %(message)s", "%Y-%m-%d %H:%M:%S"))
 log.addHandler(_handler)
-_screen = logging.StreamHandler(sys.stdout)
-_screen.setFormatter(logging.Formatter("%(asctime)s  %(message)s", "%H:%M"))
-log.addHandler(_screen)
 
 
 def get_json(url):
@@ -172,31 +168,20 @@ def get_json(url):
         return json.load(response)
 
 
-def window(event):
-    """Ventana del día de una velada: desde 3 h antes de su primer bloque hasta 7 h después de la cartelera principal."""
-    main = datetime.fromisoformat(event["date"].replace("Z", "+00:00"))
-    schedule = event.get("sectionSchedule") or {}
-    starts = [datetime.fromisoformat(v.replace("Z", "+00:00")) for v in (schedule.get("starts") or {}).values()
-              if schedule.get("eventDate") == event["date"]] or [main - timedelta(hours=4)]
-    return min(starts) - timedelta(hours=3), main + timedelta(hours=7)
-
-
-def upcoming_events():
-    feed = get_json(ORIGIN + "/assets/data/ufc-events.json")
-    return [e for e in sorted(feed.get("events", []), key=lambda e: e["date"])
-            if e.get("type") == "official" and e.get("status") not in ("completed", "cancelled", "postponed")]
-
-
 def live_event(now=None):
-    """La velada que está en su ventana del día ahora mismo, o None."""
+    """La velada de UFCinfo en su ventana del día: desde 3 h antes del primer bloque hasta 7 h después del principal."""
     now = now or datetime.now(timezone.utc)
-    return next((e for e in upcoming_events() if window(e)[0] <= now <= window(e)[1]), None)
-
-
-def next_today(now=None):
-    """La próxima velada si su ventana empieza en las próximas 12 horas (para esperarla), o None."""
-    now = now or datetime.now(timezone.utc)
-    return next((e for e in upcoming_events() if now < window(e)[0] <= now + timedelta(hours=12)), None)
+    feed = get_json(ORIGIN + "/assets/data/ufc-events.json")
+    for event in sorted(feed.get("events", []), key=lambda e: e["date"]):
+        if event.get("type") != "official" or event.get("status") in ("completed", "cancelled", "postponed"):
+            continue
+        main = datetime.fromisoformat(event["date"].replace("Z", "+00:00"))
+        schedule = event.get("sectionSchedule") or {}
+        starts = [datetime.fromisoformat(v.replace("Z", "+00:00")) for v in (schedule.get("starts") or {}).values()
+                  if schedule.get("eventDate") == event["date"]] or [main - timedelta(hours=4)]
+        if min(starts) - timedelta(hours=3) <= now <= main + timedelta(hours=7):
+            return event
+    return None
 
 
 def send(event_id, results):
@@ -252,41 +237,15 @@ def follow(event):
 
 
 def run():
-    """Lo que hace el doble clic: sigue la velada de hoy y termina."""
-    log.info("Robot de UFCinfo encendido. Buscando la velada de hoy…")
+    log.info("Robot en marcha (PC).")
     while True:
         try:
             event = live_event()
             if event:
                 follow(event)
-                log.info("Velada terminada. Ya puedes cerrar esta ventana.")
-                return
-            upcoming = next_today()
-            if not upcoming:
-                log.info("No hay ninguna velada hoy (ni en las próximas 12 horas). El robot se cierra.")
-                return
-            starts = window(upcoming)[0]
-            wait = max(60, int((starts - datetime.now(timezone.utc)).total_seconds()))
-            log.info("Próxima: %s · %s. El robot empezará a las %s (hora de tu PC); espera con la ventana abierta.",
-                     upcoming.get("title"), upcoming.get("subtitle"), starts.astimezone().strftime("%H:%M"))
-            time.sleep(min(wait, 600))
-        except KeyboardInterrupt:
-            log.info("Robot parado.")
-            return
         except Exception as error:
-            log.info("Error: %s. Nuevo intento en 2 minutos.", error)
-            time.sleep(120)
-
-
-def forever():
-    """Para un servidor siempre encendido: sigue cada velada él solo y entre veladas espera."""
-    log.info("Robot en modo continuo (servidor).")
-    while True:
-        try:
-            run()
-        except Exception as error:
-            log.info("Error: %s", error)
-        time.sleep(1800)
+            log.info("Error: %s. Nuevo intento en 5 minutos.", error)
+        time.sleep(300)
 
 
 def test(url):
@@ -311,15 +270,25 @@ def install():
     print("Instalando lo necesario (puede tardar unos minutos la primera vez)…")
     subprocess.check_call([sys.executable, "-m", "pip", "install", "--quiet", "--upgrade", "playwright"])
     subprocess.check_call([sys.executable, "-m", "playwright", "install", "chromium"])
+    pythonw = Path(sys.executable).with_name("pythonw.exe")
+    runner = str(pythonw if pythonw.exists() else sys.executable)
     if os.name == "nt":
-        # Versiones anteriores arrancaban con Windows: ya no, lo enciendes tú cuando hay velada.
-        subprocess.call(["schtasks", "/Delete", "/F", "/TN", TASK], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        launcher = HERE / "Arrancar robot UFCinfo.bat"
-        launcher.write_text(f'@echo off\r\ntitle Robot UFCinfo\r\ncd /d "{HERE}"\r\n"{sys.executable}" "{Path(__file__).resolve()}"\r\npause\r\n', encoding="utf-8")
-        print(f"Listo. Cuando haya velada, haz doble clic en «{launcher.name}» (en esta carpeta).")
+        subprocess.check_call(["schtasks", "/Create", "/F", "/SC", "ONLOGON", "/RL", "LIMITED", "/TN", TASK,
+                               "/TR", f'"{runner}" "{Path(__file__).resolve()}"'])
+        subprocess.Popen([runner, str(Path(__file__).resolve())], cwd=HERE, creationflags=0x00000008 | 0x00000200)
+        print("Listo: el robot arranca con Windows y ya está en marcha en segundo plano.")
     else:
-        print("Listo. Cuando haya velada, ejecuta: python ufcinfo_robot.py")
-    print("Para ver qué hizo la última vez: python ufcinfo_robot.py --estado")
+        print("Instalado. En este sistema arráncalo con: python ufcinfo_robot.py &")
+    print("Para ver qué hace: python ufcinfo_robot.py --estado")
+
+
+def uninstall():
+    if os.name == "nt":
+        subprocess.call(["schtasks", "/Delete", "/F", "/TN", TASK])
+        subprocess.call(["taskkill", "/F", "/FI", "WINDOWTITLE eq " + TASK], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.call(["wmic", "process", "where", f"CommandLine like '%%{Path(__file__).name}%%' and not CommandLine like '%%--desinstalar%%'", "call", "terminate"],
+                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    print("El robot ya no arranca con Windows y se ha parado.")
 
 
 def status():
@@ -332,8 +301,8 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if args[:1] == ["--instalar"]:
         install()
-    elif args[:1] == ["--siempre"]:
-        forever()
+    elif args[:1] == ["--desinstalar"]:
+        uninstall()
     elif args[:1] == ["--estado"]:
         status()
     elif args[:1] == ["--prueba"]:
