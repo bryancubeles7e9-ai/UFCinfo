@@ -3103,7 +3103,8 @@
     "id": "ufc-sumudaerji",
     "name": "Sumudaerji",
     "aliases": [
-      "Sumudaerji"
+      "Sumudaerji",
+      "Su Mudaerji"
     ],
     "source": "https://www.ufc.com/athlete/sumudaerji",
     "code": "CN",
@@ -7815,7 +7816,7 @@
     "aliases": [
       "JunYong Park"
     ],
-    "source": "https://www.ufc.com/athlete/jun-yong-park",
+    "source": "https://www.ufc.com/athlete/junyong-park",
     "code": "KR",
     "country": "South Korea",
     "countrySource": "https://www.ufc.com/event/ufc-fight-night-december-05-2026",

@@ -12206,7 +12206,8 @@ export const additionalFighters = [
     "id": "ufc-sumudaerji",
     "name": "Sumudaerji",
     "aliases": [
-      "Sumudaerji"
+      "Sumudaerji",
+      "Su Mudaerji"
     ],
     "source": "https://www.ufc.com/athlete/sumudaerji",
     "code": "CN",
@@ -30871,7 +30872,7 @@ export const additionalFighters = [
     "aliases": [
       "JunYong Park"
     ],
-    "source": "https://www.ufc.com/athlete/jun-yong-park",
+    "source": "https://www.ufc.com/athlete/junyong-park",
     "code": "KR",
     "country": "South Korea",
     "countrySource": "https://www.ufc.com/event/ufc-fight-night-june-21-2025",
@@ -30907,7 +30908,7 @@ export const additionalFighters = [
       "koWins": 5.0,
       "submissionWins": 6.0,
       "firstRoundFinishes": 5.0,
-      "source": "https://www.ufc.com/athlete/jun-yong-park",
+      "source": "https://www.ufc.com/athlete/junyong-park",
       "consulted": "2026-11-18",
       "statisticsSource": "https://www.ufc.com/athlete/jun-yong-park",
       "statisticsConsulted": "2026-11-18"
