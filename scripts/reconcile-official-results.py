@@ -52,7 +52,9 @@ def completed_card(page, event, now):
                 outcome = 'Empate' if fight.find('c-listing-fight__outcome--draw') else 'Sin resultado (No contest)' if fight.find('c-listing-fight__outcome--nc') else None
                 method, round_, time = (html.first(fight, k) for k in ('method', 'round', 'time'))
                 if not red or not blue or red == blue or sum(wins) > 1 or (not any(wins) and not outcome) or not method or not round_ or not time:
-                    raise ValueError('Official results not complete yet')
+                    # Name the bout and what is missing, so a stuck card can be diagnosed from the workflow log.
+                    missing = [name for name, value in (('winner', any(wins) or outcome), ('method', method), ('round', round_), ('time', time)) if not value]
+                    raise ValueError(f'Official results not complete yet: {red or "?"} vs {blue or "?"} ({section}) missing {", ".join(missing) or "valid corners"}')
                 bouts.append(dict(red=red, blue=blue, section=section,
                                   division=html.first(fight, 'c-listing-fight__class-text'),
                                   winner=red if wins[0] else blue if wins[1] else None,
