@@ -10124,6 +10124,20 @@
   }
  },
  "events": {
+  "ufc-fight-night-february-27-2027": {
+   "id": "ufc-fight-night-february-27-2027",
+   "title": "UFC Fight Night: TBD vs TBD — UFCinfo",
+   "description": "UFC Fight Night · 28 feb 2027 · Meta APEX, Las Vegas, Estados Unidos. Cartelera y horarios en UFCinfo.",
+   "image": null,
+   "en": {
+    "title": "UFC Fight Night: TBD vs TBD — UFCinfo",
+    "description": "UFC Fight Night · Feb 28, 2027 · Meta APEX, Las Vegas, United States. Fight card and times on UFCinfo."
+   },
+   "ca": {
+    "title": "UFC Fight Night: TBD vs TBD — UFCinfo",
+    "description": "UFC Fight Night · 28 de febr. del 2027 · Meta APEX, Las Vegas, Estats Units. Cartellera i horaris a UFCinfo."
+   }
+  },
   "ufc-337": {
    "id": "ufc-337",
    "title": "UFC 337: TBD vs TBD — UFCinfo",
