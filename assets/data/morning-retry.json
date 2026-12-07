@@ -1,37 +1,10 @@
 {
-  "date": "2026-12-06",
-  "checkedAt": "2026-12-06T09:10:35.988900+00:00",
-  "eventIds": [
-    "ufc-fight-night-december-05-2026"
-  ],
+  "date": "2026-12-07",
+  "checkedAt": "2026-12-07T09:10:48.952342+00:00",
+  "eventIds": [],
   "profileIds": [
-    "garry",
-    "ufc-abdul-hussein",
-    "ufc-akbar-abdullaev",
     "ufc-anvarbek-daniyalbekov",
-    "ufc-bruno-silva",
-    "ufc-elves-brener",
-    "ufc-gabriel-santos",
-    "ufc-hecher-sosa",
-    "ufc-ion-cutelaba",
-    "ufc-islam-dulatov",
     "ufc-israel-adesanya",
-    "ufc-ivan-gnizditskiy",
-    "ufc-jafel-filho",
-    "ufc-jun-yong-park",
-    "ufc-levan-chokheli",
-    "ufc-luke-riley",
-    "ufc-magomed-tuchalov",
-    "ufc-mahammadali-osmanli",
-    "ufc-mairon-santos-alves",
-    "ufc-marco-tulio",
-    "ufc-mateusz-rebecki",
-    "ufc-matthieu-letho-duclos",
-    "ufc-modestino-rodrigues",
-    "ufc-pavel-andrusca",
-    "ufc-robert-bryczek",
-    "ufc-roman-kopylov",
-    "ufc-uran-satybaldiev",
-    "ufc-yaroslav-amosov"
+    "ufc-ivan-gnizditskiy"
   ]
 }

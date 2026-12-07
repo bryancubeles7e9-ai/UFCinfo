@@ -7389,7 +7389,7 @@
       "record": "7-1-0",
       "source": "UFC",
       "sourceUrl": "https://www.ufc.com/athlete/ivan-gnizditskiy",
-      "updatedAt": "2026-12-07T07:01:39.805996+00:00"
+      "updatedAt": "2026-12-07T09:10:48.952342+00:00"
     },
     "ufc-abdul-hussein": {
       "record": "17-2-0",
@@ -7627,7 +7627,7 @@
       "record": "15-1-0",
       "source": "UFC",
       "sourceUrl": "https://www.ufc.com/athlete/anvarbek-daniyalbekov",
-      "updatedAt": "2026-12-07T07:01:39.805996+00:00"
+      "updatedAt": "2026-12-07T09:10:48.952342+00:00"
     },
     "ufc-robert-bryczek": {
       "record": "18-9-0",
@@ -14506,24 +14506,18 @@
     }
   },
   "lastSync": {
-    "checkedAt": "2026-12-07T07:01:39.805996+00:00",
+    "checkedAt": "2026-12-07T09:10:48.952342+00:00",
     "mode": "events",
-    "attempted": 34,
-    "succeeded": 27,
+    "attempted": 3,
+    "succeeded": 0,
     "failedIds": [
-      "ufc-josiah-harrell",
-      "ufc-alibi-idiris",
       "ufc-israel-adesanya",
       "ufc-ivan-gnizditskiy",
-      "ufc-anvarbek-daniyalbekov",
-      "ufc-jose-montanha-da-silva",
-      "ufc-maiku-teihisu"
+      "ufc-anvarbek-daniyalbekov"
     ],
     "recordOnlyIds": [
       "ufc-ivan-gnizditskiy",
-      "ufc-anvarbek-daniyalbekov",
-      "ufc-jose-montanha-da-silva",
-      "ufc-maiku-teihisu"
+      "ufc-anvarbek-daniyalbekov"
     ]
   },
   "fullRefreshAttemptedAt": "2026-12-05T14:02:13.963954+00:00",
@@ -14539,7 +14533,7 @@
   "unmatchedEventFighters": {},
   "profileReview": {
     "ufc-israel-adesanya": {
-      "checkedAt": "2026-12-07T07:01:39.805996+00:00",
+      "checkedAt": "2026-12-07T09:10:48.952342+00:00",
       "reason": "Career statistic regression: firstRoundFinishes",
       "sourceUrl": "https://www.ufc.com/athlete/israel-adesanya",
       "receivedRecord": "24-7-0",
