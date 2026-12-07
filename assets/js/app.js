@@ -372,7 +372,9 @@ function renderLiveBar() {
   const bar = $("#live-bar");
   if (!bar) return;
   const event = applyLiveResults(liveEvent(availableOfficialEvents()));
-  const html = event ? liveBarHTML(event, liveState(event)) : '';
+  // The robot's results can finish the card: then there is no live state and no bar.
+  const state = event && liveState(event);
+  const html = state ? liveBarHTML(event, state) : '';
   if (html === liveBarHtml) return;
   liveBarHtml = html;
   bar.innerHTML = html;

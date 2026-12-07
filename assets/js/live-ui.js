@@ -29,6 +29,7 @@ const pair = bout => `<strong translate="no">${esc(bout.red)} <span class="muted
 
 // The bar on Inicio during event day: what is on now and what comes next (never a result).
 export function liveBarHTML(event, state, now = Date.now()) {
+  if (!event || !state) return '';
   const w = t();
   const head = state.phase === 'live'
     ? `<span class="live-pill"><span class="live-dot" aria-hidden="true"></span>${w.live}</span>`
