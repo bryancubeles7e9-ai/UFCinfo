@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "source": "https://www.ufc.com/rankings",
-  "synchronizedAt": "2026-12-08T13:01:43.189514+00:00",
-  "published": "Tuesday, Nov. 24",
+  "synchronizedAt": "2026-12-08T19:14:32.730401+00:00",
+  "published": "Tuesday, Dec. 08",
   "categories": [
     {
       "id": "p4p-men",
@@ -46,8 +46,8 @@
       "id": "flyweight",
       "champion": "Joshua Van",
       "names": [
-        "Manel Kape",
         "Alexandre Pantoja",
+        "Manel Kape",
         "Brandon Royval",
         "Tatsuro Taira",
         "Kyoji Horiguchi",
@@ -57,8 +57,8 @@
         "Amir Albazi",
         "Ramazan Temirov",
         "Tim Elliott",
-        "Sumudaerji",
         "Steve Erceg",
+        "Sumudaerji",
         "Charles Johnson",
         "Tagir Ulanbekov"
       ],
@@ -244,13 +244,13 @@
         "Joe Pyfer",
         "Gregory Rodrigues",
         "Anthony Hernandez",
-        "Israel Adesanya",
         "Christian Leroy Duncan",
+        "Roman Kopylov",
         "Ikram Aliskerov",
         "Abus Magomedov",
+        "Israel Adesanya",
         "Bo Nickal",
-        "Shara Magomedov",
-        "Jared Cannonier"
+        "Shara Magomedov"
       ],
       "ranks": [
         1,
@@ -465,8 +465,8 @@
       "champion": "Kayla Harrison",
       "names": [
         "Amanda Nunes",
-        "Joselyne Edwards",
         "Julianna Peña",
+        "Joselyne Edwards",
         "Ailin Perez",
         "Luana Santos",
         "Yana Santos",
@@ -475,10 +475,10 @@
         "Jacqueline Cavalcanti",
         "Karol Rosa",
         "Michelle Montague",
-        "Macy Chiasson",
         "Nora Cornolle",
         "Alice Pereira",
-        "Chelsea Chandler"
+        "Chelsea Chandler",
+        "Melissa Croden"
       ],
       "ranks": [
         1,
