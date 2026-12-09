@@ -54,6 +54,9 @@ assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
 assert.match(ics, /DTSTART:20261212T220000Z\r\nDTEND:20261213T050000Z/);
 assert.match(ics, /UID:ufc-335@ufcinfo/);
 assert.ok(icsText({...item, title: 'A, B; C'}).includes('SUMMARY:A\\, B\\; C\r\n'), 'Commas and semicolons escaped');
+// A card without announced bouts (no blocks yet) still gives valid times instead of breaking the card.
+const empty = calendarEvent({...card, bouts: []}, live.blockStarts({...card, bouts: []}), 'https://x');
+assert.equal(new URL(googleCalendarUrl(empty)).searchParams.get('dates'), '20261212T220000Z/20261213T050000Z');
 
 // Official broadcasters: Spain, the USA, Latin America; unknown or unclear countries get UFC.com's page instead.
 assert.deepEqual(broadcastersFor('ES').map(b => b.name), ['HBO Max', 'Eurosport 2']);

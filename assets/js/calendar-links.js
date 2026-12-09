@@ -4,8 +4,11 @@ const hour = 3600000;
 const stamp = time => new Date(time).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
 
 export function calendarEvent(event, starts, pageUrl) {
-  const begin = Math.min(...Object.values(starts));
-  const end = Date.parse(event.date) + 3 * hour;
+  // A card without announced bouts has no block times: from four hours before the main card.
+  const main = Date.parse(event.date);
+  const times = Object.values(starts || {}).filter(Number.isFinite);
+  const begin = times.length ? Math.min(...times) : main - 4 * hour;
+  const end = main + 3 * hour;
   return {title: `${event.title}: ${event.subtitle}`, begin, end, location: event.location || '',
     details: `Cartelera, horarios y resultados: ${pageUrl}`, url: pageUrl, id: event.id};
 }
