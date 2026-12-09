@@ -33,6 +33,20 @@ class PickemTests(unittest.TestCase):
         with self.db.connect() as db:
             for user in ['one','two']:
                 db.execute('INSERT INTO users (id,username,salt,password,updated_at) VALUES (?,?,?,?,?)',(user,user,b's',b'p',NOW))
+    def test_card_dropped_from_the_feed_is_no_longer_the_next_event(self):
+        # A wrong entry (a UFC 176 dated before the real next card, without bouts) was saved and later left the feed.
+        wrong = {**fixture('ufc-176', NOW + 3600), 'bouts': []}
+        self.write(wrong, self.event)
+        self.assertEqual(self.game.state('one')['nextEventId'], 'ufc-176')
+        self.write(self.event)
+        state = self.game.state('one')
+        self.assertEqual(state['nextEventId'], 'event', 'The real next card is offered again')
+        self.assertEqual([item['event']['id'] for item in state['events']], ['event'])
+        with self.db.connect() as db:
+            self.assertIsNone(db.execute("SELECT 1 FROM pickem_events WHERE id='ufc-176'").fetchone(), 'Forgotten: nobody picked it')
+        bout = self.event['bouts'][0]
+        self.assertEqual(self.game.save('one', {'eventId': 'event', 'revision': 0, 'picks': {key(bout): bout['red']}})['events'][0]['joined'], True)
+
     def test_method_scoring_shared_cases(self):
         cases=json.loads((Path(__file__).parent/'fixtures/pickem-methods.json').read_text())
         for case in cases:

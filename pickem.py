@@ -108,6 +108,7 @@ def public_name(username, previous_alias, user_id):
 class Competition:
     def __init__(self, database, feed_path):
         self.database, self.feed_path = database, feed_path
+        self.feed_ids = None   # Official cards of the feed, as read by the last sync.
         with database.connect() as db:
             db.executescript('''
               CREATE TABLE IF NOT EXISTS pickem_profiles (
@@ -159,11 +160,17 @@ class Competition:
                     event['bouts'] = [{**b, '_void': True} for b in event['bouts']]
             db.execute('INSERT INTO pickem_events VALUES (?,?,?,?) ON CONFLICT(id) DO UPDATE SET snapshot=excluded.snapshot, closes_at=excluded.closes_at, locked=excluded.locked',
                        (event['id'], json.dumps(event), close, int(locked)))
+        # A card the feed dropped (a wrong entry, a renamed card, or last year's after the annual rollover) is never
+        # offered again: without picks it is forgotten; with picks it is kept for its players and the ranking.
+        self.feed_ids = {e.get('id') for e in feed['events'] if e.get('type') == 'official'}
+        for row in db.execute('SELECT id FROM pickem_events').fetchall():
+            if row['id'] not in self.feed_ids:
+                db.execute('DELETE FROM pickem_events WHERE id=? AND NOT EXISTS (SELECT 1 FROM pickem_entries WHERE event_id=?)', (row['id'], row['id']))
 
     def next_event_id(self, db, now):
         candidates = [json.loads(row['snapshot']) for row in db.execute('SELECT snapshot FROM pickem_events')]
         candidates = [e for e in candidates if e.get('status') in {'announced', 'scheduled', 'live'}
-                      and timestamp(e.get('date')) + 43200 > now]
+                      and timestamp(e.get('date')) + 43200 > now and (self.feed_ids is None or e.get('id') in self.feed_ids)]
         return min(candidates, key=lambda e: (timestamp(e['date']), e['id']))['id'] if candidates else None
 
     def state(self, user_id=None):
