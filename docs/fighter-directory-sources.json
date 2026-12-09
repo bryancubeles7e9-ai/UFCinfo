@@ -9592,5 +9592,53 @@
     "country": "Chile",
     "countrySource": "https://www.ufc.com/event/ufc-335",
     "countryConsulted": "2026-12-04"
+  },
+  {
+    "id": "ufc-carlos-vera",
+    "name": "Carlos Vera",
+    "aliases": [
+      "Carlos Vera"
+    ],
+    "source": "https://www.ufc.com/athlete/carlos-vera",
+    "code": "EC",
+    "country": "Ecuador",
+    "countrySource": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+    "countryConsulted": "2026-12-09"
+  },
+  {
+    "id": "ufc-taner-trembley",
+    "name": "Taner Trembley",
+    "aliases": [
+      "Taner Trembley"
+    ],
+    "source": "https://www.ufc.com/athlete/taner-trembley",
+    "code": "US",
+    "country": "United States",
+    "countrySource": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+    "countryConsulted": "2026-12-09"
+  },
+  {
+    "id": "ufc-cezary-oleksiejczuk",
+    "name": "Cezary Oleksiejczuk",
+    "aliases": [
+      "Cezary Oleksiejczuk"
+    ],
+    "source": "https://www.ufc.com/athlete/cezary-oleksiejczuk",
+    "code": "PL",
+    "country": "Poland",
+    "countrySource": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+    "countryConsulted": "2026-12-09"
+  },
+  {
+    "id": "ufc-ryan-loder",
+    "name": "Ryan Loder",
+    "aliases": [
+      "Ryan Loder"
+    ],
+    "source": "https://www.ufc.com/athlete/ryan-loder",
+    "code": "US",
+    "country": "United States",
+    "countrySource": "https://www.ufc.com/event/ufc-fight-night-february-13-2027",
+    "countryConsulted": "2026-12-09"
   }
 ]

@@ -10121,6 +10121,62 @@
     "title": "Chris Ewert «El Tanke» — UFCinfo",
     "description": "Chris Ewert: Pes semipesant · rècord 7-1-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
    }
+  },
+  "carlos-vera": {
+   "id": "ufc-carlos-vera",
+   "title": "Carlos Vera «Pequeno» — UFCinfo",
+   "description": "Carlos Vera: Peso gallo · récord 12-4-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "image": "assets/images/fighters/ufc-carlos-vera.webp",
+   "en": {
+    "title": "Carlos Vera «Pequeno» — UFCinfo",
+    "description": "Carlos Vera: Bantamweight · record 12-4-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+   },
+   "ca": {
+    "title": "Carlos Vera «Pequeno» — UFCinfo",
+    "description": "Carlos Vera: Pes gall · rècord 12-4-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+   }
+  },
+  "taner-trembley": {
+   "id": "ufc-taner-trembley",
+   "title": "Taner Trembley — UFCinfo",
+   "description": "Taner Trembley: Peso pluma · récord 0-1-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "image": "assets/images/fighters/ufc-taner-trembley.webp",
+   "en": {
+    "title": "Taner Trembley — UFCinfo",
+    "description": "Taner Trembley: Featherweight · record 0-1-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+   },
+   "ca": {
+    "title": "Taner Trembley — UFCinfo",
+    "description": "Taner Trembley: Pes ploma · rècord 0-1-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+   }
+  },
+  "cezary-oleksiejczuk": {
+   "id": "ufc-cezary-oleksiejczuk",
+   "title": "Cezary Oleksiejczuk — UFCinfo",
+   "description": "Cezary Oleksiejczuk: Peso medio · récord 17-3-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "image": "assets/images/fighters/ufc-cezary-oleksiejczuk.webp",
+   "en": {
+    "title": "Cezary Oleksiejczuk — UFCinfo",
+    "description": "Cezary Oleksiejczuk: Middleweight · record 17-3-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+   },
+   "ca": {
+    "title": "Cezary Oleksiejczuk — UFCinfo",
+    "description": "Cezary Oleksiejczuk: Pes mitjà · rècord 17-3-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+   }
+  },
+  "ryan-loder": {
+   "id": "ufc-ryan-loder",
+   "title": "Ryan Loder «Man of Steel» — UFCinfo",
+   "description": "Ryan Loder: Peso medio · récord 8-3-0. Ficha, estadísticas, historial y próximos combates en UFCinfo.",
+   "image": "assets/images/fighters/ufc-ryan-loder.webp",
+   "en": {
+    "title": "Ryan Loder «Man of Steel» — UFCinfo",
+    "description": "Ryan Loder: Middleweight · record 8-3-0. Profile, stats, fight history and upcoming bouts on UFCinfo."
+   },
+   "ca": {
+    "title": "Ryan Loder «Man of Steel» — UFCinfo",
+    "description": "Ryan Loder: Pes mitjà · rècord 8-3-0. Fitxa, estadístiques, historial i propers combats a UFCinfo."
+   }
   }
  },
  "events": {
@@ -10224,16 +10280,16 @@
   },
   "ufc-335": {
    "id": "ufc-335",
-   "title": "UFC 335: Alex Pereira vs Sergei Pavlovich — UFCinfo",
-   "description": "UFC 335 · 13 dic 2026 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Alex Pereira vs Sergei Pavlovich (peso pesado). Cartelera y horarios en UFCinfo.",
+   "title": "UFC 335: Charles Oliveira vs Diego Lopes — UFCinfo",
+   "description": "UFC 335 · 13 dic 2026 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Charles Oliveira vs Diego Lopes (peso ligero). Cartelera y horarios en UFCinfo.",
    "image": "assets/images/events/ufc-335.jpg",
    "en": {
-    "title": "UFC 335: Alex Pereira vs Sergei Pavlovich — UFCinfo",
-    "description": "UFC 335 · Dec 13, 2026 · T-Mobile Arena, Las Vegas, United States. Main event: Alex Pereira vs Sergei Pavlovich (heavyweight). Fight card and times on UFCinfo."
+    "title": "UFC 335: Charles Oliveira vs Diego Lopes — UFCinfo",
+    "description": "UFC 335 · Dec 13, 2026 · T-Mobile Arena, Las Vegas, United States. Main event: Charles Oliveira vs Diego Lopes (lightweight). Fight card and times on UFCinfo."
    },
    "ca": {
-    "title": "UFC 335: Alex Pereira vs Sergei Pavlovich — UFCinfo",
-    "description": "UFC 335 · 13 de des. del 2026 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Alex Pereira vs Sergei Pavlovich (pes pesant). Cartellera i horaris a UFCinfo."
+    "title": "UFC 335: Charles Oliveira vs Diego Lopes — UFCinfo",
+    "description": "UFC 335 · 13 de des. del 2026 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Charles Oliveira vs Diego Lopes (pes lleuger). Cartellera i horaris a UFCinfo."
    }
   },
   "ufc-fight-night-december-05-2026": {
