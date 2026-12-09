@@ -17,10 +17,27 @@ export const boutVideoKey = (eventId, red, blue) => `${eventId}|${[plain(red), p
 export function useFightVideos(data) {
   videos = data && data.schemaVersion === 1 && data.videos && typeof data.videos === 'object' ? data.videos : {};
 }
+// Eurosport summaries the server found since the daily search (/api/recent-videos, recent_summaries.py): added to
+// their bouts until fight-videos.json has them too. Without the server (or on error) nothing is added.
+export function addRecentVideos(data) {
+  if (!videos || !data || data.schemaVersion !== 1 || !data.videos || typeof data.videos !== 'object') return 0;
+  let added = 0;
+  for (const [key, list] of Object.entries(data.videos)) {
+    if (!Array.isArray(list)) continue;
+    const known = videos[key] || [];
+    const fresh = list.filter(v => v && validId(v.id) && !known.some(k => k.id === v.id));
+    if (fresh.length) { videos[key] = [...known, ...fresh]; added += fresh.length; }
+  }
+  return added;
+}
+const recentVideos = () => fetch('/api/recent-videos', { cache: 'no-store' })
+  .then(response => (response.ok ? response.json() : null)).catch(() => null);
 export function loadFightVideos() {
-  loading ??= fetch(new URL('../data/fight-videos.json', import.meta.url), { cache: 'no-cache' })
-    .then(response => (response.ok ? response.json() : null))
-    .then(data => { useFightVideos(data); return true; })
+  loading ??= Promise.all([
+    fetch(new URL('../data/fight-videos.json', import.meta.url), { cache: 'no-cache' }).then(response => (response.ok ? response.json() : null)),
+    recentVideos(),
+  ])
+    .then(([data, recent]) => { useFightVideos(data); addRecentVideos(recent); return true; })
     .catch(() => { loading = null; return false; });
   return loading;
 }

@@ -19,6 +19,7 @@ from html import escape
 from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from live_results import LiveResults
+from recent_summaries import RecentSummaries
 from robot_script import robot_script, robot_pc_script, ROBOT_PC_VERSION
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
@@ -372,6 +373,7 @@ def make_handler(database, public_origin, fighter_ids):
     password_slots = threading.BoundedSemaphore(2)
     competition = Competition(database, ROOT / "assets/data/ufc-events.json")
     live_results = LiveResults(ROOT / "assets/data/ufc-events.json")
+    recent_summaries = RecentSummaries(ROOT / "assets/data/ufc-events.json", database)
     client_errors = {"window": 0, "total": 0, "by_address": {}}
     client_errors_lock = threading.Lock()
 
@@ -872,6 +874,9 @@ def make_handler(database, public_origin, fighter_ids):
                     if live_results.provisional_event(event_id):
                         return self.json_response(200, {**self.live_payload(event_id, official=False), "provisional": True})
                     raise APIError(404, "Esta velada no está en directo.")
+                if self.command == "GET" and path == "/api/recent-videos":
+                    # Eurosport summaries of the last card found by the server since the daily video search (public).
+                    return self.json_response(200, {"schemaVersion": 1, "videos": recent_summaries.videos()})
                 if self.command == "GET" and path == "/api/robot/status":
                     # «Tus robots» in Tu cuenta (LIVE_ADMINS accounts only).
                     row = self.session(True)
@@ -1339,6 +1344,7 @@ def make_handler(database, public_origin, fighter_ids):
         def do_PUT(self):
             self.handle_api()
 
+    Handler.recent_summaries = recent_summaries
     return Handler
 
 
@@ -1363,7 +1369,10 @@ def main():
         parser.error("Public accounts require an HTTPS origin.")
     if args.host not in {"127.0.0.1", "localhost", "::1"} and not args.public_origin:
         parser.error("A public listener requires --public-origin; use HTTPS through a reverse proxy.")
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(Database(args.database), origin, fighter_ids()))
+    handler = make_handler(Database(args.database), origin, fighter_ids())
+    if not os.environ.get("UFCINFO_NO_SUMMARIES"):
+        handler.recent_summaries.start()   # Eurosport summaries in the days after a card (recent_summaries.py).
+    server = ThreadingHTTPServer((args.host, args.port), handler)
     print(f"Octagon: {origin} — database: {args.database}", flush=True)
     try:
         server.serve_forever()

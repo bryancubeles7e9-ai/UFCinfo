@@ -57,4 +57,10 @@ assert.match(fullPlayer, />Español</); assert.match(fullPlayer, />English</); a
 videos.useFightVideos({ schemaVersion: 1, videos: { [key]: [{ id: 'EUROSPORTXX', language: 'es', channel: '@EurosportEspaña', kind: 'summary', publishedAt: '2025-01-01T00:00:00Z' }] } });
 assert.match(videos.boutVideoBlock('ufc-308', bout, 0), />Ver resumen</);
 assert.doesNotMatch(videos.boutVideoBlock('ufc-308', bout, 0), /Ver pelea completa/);
+// Summaries the server found since the daily search join their bout, once (never a repeated or broken id).
+videos.useFightVideos({ schemaVersion: 1, videos: {} });
+assert.equal(videos.addRecentVideos({ schemaVersion: 1, videos: { [key]: [{ id: 'EUROSPORTNW', language: 'es', channel: '@EurosportEspaña', kind: 'summary', publishedAt: '2026-12-06T12:34:00Z' }, { id: 'bad' }] } }), 1);
+assert.equal(videos.addRecentVideos({ schemaVersion: 1, videos: { [key]: [{ id: 'EUROSPORTNW', kind: 'summary' }] } }), 0);
+assert.equal(videos.addRecentVideos(null), 0);
+assert.match(videos.boutVideoBlock('ufc-308', bout, 0), /data-video-id="EUROSPORTNW"[\s\S]*Ver resumen/);
 console.log('PASS: vídeos de peleas enlazados con la misma clave que el detector y en el idioma del visitante');

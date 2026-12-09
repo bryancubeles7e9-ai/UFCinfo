@@ -20,8 +20,9 @@ import os
 from pathlib import Path
 import re
 import sys
+import time
 import unicodedata
-from urllib.error import HTTPError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -94,6 +95,21 @@ def load_bouts():
         for bout in event.get('bouts', []):
             bouts.append({'event': event['id'], 'number': event.get('number'), 'date': event['date'], 'red': bout['red'], 'blue': bout['blue'],
                           'round': bout.get('round'), 'time': bout.get('time')})
+    return bouts
+
+
+def held_bouts():
+    """Bouts of official cards already held whose results are not confirmed yet: Eurosport (a reliable source)
+    can link its summaries to them at once."""
+    now = datetime.now(timezone.utc)
+    bouts = []
+    for event in json.loads((ROOT / 'assets/data/ufc-events.json').read_text())['events']:
+        if event.get('type') != 'official' or event.get('status') in ('completed', 'cancelled', 'postponed'):
+            continue
+        if datetime.fromisoformat(event['date'].replace('Z', '+00:00')) > now:
+            continue
+        bouts += [{'event': event['id'], 'number': event.get('number'), 'date': event['date'], 'red': b['red'], 'blue': b['blue'],
+                   'round': b.get('round'), 'time': b.get('time')} for b in event.get('bouts', []) if b.get('red') and b.get('blue')]
     return bouts
 
 
@@ -267,14 +283,23 @@ def settle_rematches(guesses):
     return {video for video, bout, number in guesses if number < highest[(bout['event'], pair(bout))]}
 
 
-def api(path, key, **params):
+def api(path, key, attempts=4, wait=5, **params):
+    """One YouTube API call. Its passing errors (HTTP 5xx, timeouts) are retried a few times before giving up."""
     url = API + path + '?' + urlencode({**params, 'key': key})
-    try:
-        with urlopen(Request(url, headers={'Accept': 'application/json'}), timeout=30) as response:
-            return json.load(response)
-    except HTTPError as error:
-        # Never print the URL: it carries the key.
-        raise RuntimeError(f'YouTube API {path}: HTTP {error.code}') from None
+    for attempt in range(1, attempts + 1):
+        try:
+            with urlopen(Request(url, headers={'Accept': 'application/json'}), timeout=30) as response:
+                return json.load(response)
+        except HTTPError as error:
+            # Never print the URL: it carries the key.
+            if error.code < 500 or attempt == attempts:
+                raise RuntimeError(f'YouTube API {path}: HTTP {error.code}') from None
+            print(f'::notice::YouTube API {path}: HTTP {error.code}; nuevo intento en {wait * attempt} s')
+        except (TimeoutError, URLError) as error:
+            if attempt == attempts:
+                raise RuntimeError(f'YouTube API {path}: {type(error).__name__}') from None
+            print(f'::notice::YouTube API {path}: {type(error).__name__}; nuevo intento en {wait * attempt} s')
+        time.sleep(wait * attempt)
 
 
 def channel(handle, key):
@@ -444,6 +469,7 @@ def main():
         return 0
     state = read_state()
     bouts = load_bouts()
+    summary_bouts = bouts + held_bouts()
     channels, found, scanned, possible, guesses, truncated = {}, {}, 0, [], [], {}
     for handle, language in CHANNELS.items():
         info = channel(handle, key)
@@ -504,7 +530,7 @@ def main():
         if video['id'] not in lengths:
             continue
         if handle in SUMMARY_CHANNELS:
-            bout, guessed = match_summary(video['title'], video['publishedAt'], bouts, lengths[video['id']]), None
+            bout, guessed = match_summary(video['title'], video['publishedAt'], summary_bouts, lengths[video['id']]), None
         else:
             bout, guessed = match_details(video['title'], video['publishedAt'], bouts, lengths[video['id']])
         if guessed:

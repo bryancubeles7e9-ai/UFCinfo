@@ -9,6 +9,7 @@ on:
       - 'pickem.py'
       - 'robot_script.py'
       - 'live_results.py'
+      - 'recent_summaries.py'
       - 'assets/js/**'
       - 'assets/css/**'
       - 'assets/*.html'
