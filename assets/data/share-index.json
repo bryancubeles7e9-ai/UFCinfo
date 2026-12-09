@@ -10224,16 +10224,16 @@
   },
   "ufc-335": {
    "id": "ufc-335",
-   "title": "UFC 335: Charles Oliveira vs Diego Lopes — UFCinfo",
-   "description": "UFC 335 · 13 dic 2026 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Charles Oliveira vs Diego Lopes (peso ligero). Cartelera y horarios en UFCinfo.",
+   "title": "UFC 335: Alex Pereira vs Sergei Pavlovich — UFCinfo",
+   "description": "UFC 335 · 13 dic 2026 · T-Mobile Arena, Las Vegas, Estados Unidos. Combate estelar: Alex Pereira vs Sergei Pavlovich (peso pesado). Cartelera y horarios en UFCinfo.",
    "image": "assets/images/events/ufc-335.jpg",
    "en": {
-    "title": "UFC 335: Charles Oliveira vs Diego Lopes — UFCinfo",
-    "description": "UFC 335 · Dec 13, 2026 · T-Mobile Arena, Las Vegas, United States. Main event: Charles Oliveira vs Diego Lopes (lightweight). Fight card and times on UFCinfo."
+    "title": "UFC 335: Alex Pereira vs Sergei Pavlovich — UFCinfo",
+    "description": "UFC 335 · Dec 13, 2026 · T-Mobile Arena, Las Vegas, United States. Main event: Alex Pereira vs Sergei Pavlovich (heavyweight). Fight card and times on UFCinfo."
    },
    "ca": {
-    "title": "UFC 335: Charles Oliveira vs Diego Lopes — UFCinfo",
-    "description": "UFC 335 · 13 de des. del 2026 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Charles Oliveira vs Diego Lopes (pes lleuger). Cartellera i horaris a UFCinfo."
+    "title": "UFC 335: Alex Pereira vs Sergei Pavlovich — UFCinfo",
+    "description": "UFC 335 · 13 de des. del 2026 · T-Mobile Arena, Las Vegas, Estats Units. Combat estel·lar: Alex Pereira vs Sergei Pavlovich (pes pesant). Cartellera i horaris a UFCinfo."
    }
   },
   "ufc-fight-night-december-05-2026": {
@@ -13951,15 +13951,15 @@
   "peso-gallo-femenino": {
    "id": "bantamweight-women",
    "title": "Ranking UFC · Peso gallo · Femenino — UFCinfo",
-   "description": "Top 15 oficial de UFC: peso gallo, femenino. Campeona: Kayla Harrison. 1. Amanda Nunes, 2. Julianna Peña, 2. Joselyne Edwards. Consulta el ranking completo en UFCinfo.",
+   "description": "Top 15 oficial de UFC: peso gallo, femenino. Campeona: Kayla Harrison. 1. Amanda Nunes, 2. Joselyne Edwards, 2. Julianna Peña. Consulta el ranking completo en UFCinfo.",
    "image": "assets/images/fighters/kayla-harrison.png",
    "en": {
     "title": "UFC rankings · Bantamweight · Women — UFCinfo",
-    "description": "Official UFC top 15: bantamweight, women. Champion: Kayla Harrison. 1. Amanda Nunes, 2. Julianna Peña, 2. Joselyne Edwards. See the full ranking on UFCinfo."
+    "description": "Official UFC top 15: bantamweight, women. Champion: Kayla Harrison. 1. Amanda Nunes, 2. Joselyne Edwards, 2. Julianna Peña. See the full ranking on UFCinfo."
    },
    "ca": {
     "title": "Rànquing UFC · Pes gall · Femení — UFCinfo",
-    "description": "Top 15 oficial d’UFC: pes gall, femení. Campiona: Kayla Harrison. 1. Amanda Nunes, 2. Julianna Peña, 2. Joselyne Edwards. Consulta el rànquing complet a UFCinfo."
+    "description": "Top 15 oficial d’UFC: pes gall, femení. Campiona: Kayla Harrison. 1. Amanda Nunes, 2. Joselyne Edwards, 2. Julianna Peña. Consulta el rànquing complet a UFCinfo."
    }
   }
  }
