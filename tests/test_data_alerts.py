@@ -39,6 +39,32 @@ class AlertTests(unittest.TestCase):
         self.feeds['records']['pendingProfileIds'] = []
         self.assertEqual(self.check(), [])
 
+    def test_official_correction_waiting_72_hours_warns_without_alert(self):
+        self.state['jobs']['records']['pendingSince'] = (self.now - timedelta(hours=60)).isoformat()
+        feed = self.feeds['records']
+        feed['pendingProfileIds'] = ['ufc-israel-adesanya']
+        feed['lastSync'] = {'checkedAt': self.stamp}
+        review = {'reason': 'Career statistic regression: firstRoundFinishes', 'checkedAt': self.stamp,
+                  'firstSeenAt': (self.now - timedelta(hours=50)).isoformat(),
+                  'savedRecord': '24-7-0', 'receivedRecord': '24-7-0'}
+        feed['profileReview'] = {'ufc-israel-adesanya': review}
+        warnings = []
+        self.assertEqual(m.assess(self.state, self.feeds, self.rumors, self.now, warnings), [])
+        self.assertTrue(any('ufc-israel-adesanya' in w and '72 h' in w for w in warnings), warnings)
+        # Still waiting long after the 72 hours: something is stuck, so it alerts again.
+        review['firstSeenAt'] = (self.now - timedelta(hours=100)).isoformat()
+        self.assertEqual(len(self.check()), 1)
+        # A big record drop or invalid data always needs a person.
+        review['firstSeenAt'] = (self.now - timedelta(hours=50)).isoformat()
+        review.update(reason='Career record regression', receivedRecord='10-2-0')
+        self.assertEqual(len(self.check()), 1)
+        review.update(reason='Invalid statistics', receivedRecord='24-7-0')
+        self.assertEqual(len(self.check()), 1)
+        # Another pending profile without a review keeps the alert.
+        review.update(reason='Career statistic regression: koWins')
+        feed['pendingProfileIds'].append('otro')
+        self.assertEqual(len(self.check()), 1)
+
     def test_repeated_failures_and_newer_retry(self):
         self.state['jobs']['records'].update(consecutiveFailures=2, attemptedAt=(self.now-timedelta(hours=2)).isoformat())
         self.assertEqual(len(self.check()), 1)

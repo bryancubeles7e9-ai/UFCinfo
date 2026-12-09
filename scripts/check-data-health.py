@@ -36,6 +36,42 @@ def source_statistics_pending(feed, now):
             and not any(feed.get('unmatchedEventFighters', {}).values()))
 
 
+CONFIRM_HOURS = 72   # Same wait as scripts/sync-ufc-fighter-records.py before an official correction is accepted.
+
+
+def small_record_change(review):
+    totals = []
+    for record in (review.get('savedRecord') or review.get('directoryRecord'), review.get('receivedRecord')):
+        try:
+            totals.append(sum(int(part) for part in record.split('-')))
+        except (AttributeError, ValueError):
+            return False
+    return abs(totals[0] - totals[1]) <= 2
+
+
+def awaiting_correction(feed, now):
+    """Pending profiles that only wait for the 72-hour confirmation of an official UFC correction.
+
+    The sync accepts these by itself once UFC shows the same data for 72 hours, so they are not stuck: the alert
+    starts only if one is still waiting well after that (a sync run missed, or the data kept changing)."""
+    pending = set(feed.get('pendingProfileIds', []))
+    reviews = feed.get('profileReview', {})
+    if not pending or not pending <= set(reviews):
+        return None
+    ready = []
+    for profile_id in sorted(pending):
+        review = reviews[profile_id]
+        reason = str(review.get('reason', ''))
+        waited, checked = hours(review.get('firstSeenAt'), now), hours(review.get('checkedAt'), now)
+        if not (reason.startswith('Career statistic regression') or
+                (reason.startswith('Career record regression') and small_record_change(review))):
+            return None
+        if waited is None or checked is None or not 0 <= checked <= 30 or not 0 <= waited <= CONFIRM_HOURS + 24:
+            return None
+        ready.append((profile_id, datetime.fromisoformat(review['firstSeenAt'].replace('Z', '+00:00')) + timedelta(hours=CONFIRM_HOURS)))
+    return ready
+
+
 def assess(state, feeds, rumors, now, warnings=None):
     alerts = []
     warnings = warnings if warnings is not None else []
@@ -79,6 +115,10 @@ def assess(state, feeds, rumors, now, warnings=None):
             ids = ', '.join(sorted(feed['pendingProfileIds']))
             warnings.append(f'records: UFC sigue sin publicar estadísticas completas para {ids}. '
                             'Récord consultado recientemente; estadísticas previas conservadas y reintento pendiente.')
+        elif kind == 'records' and (waiting := awaiting_correction(feed, now)):
+            names = ', '.join(f"{profile_id} (hacia el {when.astimezone(ZoneInfo('Europe/Madrid')):%d/%m %H:%M})" for profile_id, when in waiting)
+            warnings.append(f'records: corrección oficial de UFC en espera de confirmar; se acepta sola tras {CONFIRM_HOURS} h '
+                            f'sin cambios: {names}. Se conserva la ficha anterior.')
         elif pending_age is not None and pending_age > 48:
             alerts.append(f'{kind}: hay datos pendientes de forma continua desde hace más de 48 horas.')
         else:

@@ -691,8 +691,16 @@ def make_handler(database, public_origin, fighter_ids):
             check = data.get("check")
             if isinstance(check, dict):
                 fields.update(check_ok=1 if check.get("ok") else 0, check_at=int(time.time()), check_detail=str(check.get("detail") or "")[:200] or None)
-            self.robot_seen(owner, data, **fields)
             name = self.robot_name(owner, data)
+            with database.connect() as db:
+                before = db.execute("SELECT version FROM robot_status WHERE user_id=? AND name=?", (owner["user_id"], name)).fetchone()
+            self.robot_seen(owner, data, **fields)
+            # In Render's logs, without keys or accounts: a robot that starts or updates, and each check it reports.
+            if "version" in fields and (before is None or before["version"] != fields["version"]):
+                print("robot_version " + json.dumps({"kind": owner["kind"], "version": fields["version"],
+                                                     "previous": before["version"] if before else None}), flush=True)
+            if isinstance(check, dict):
+                print("robot_check " + json.dumps({"kind": owner["kind"], "ok": bool(check.get("ok"))}), flush=True)
             with database.connect() as db:
                 row = db.execute("SELECT check_requested, check_at FROM robot_status WHERE user_id=? AND name=?", (owner["user_id"], name)).fetchone()
             # A check asked for in Tus robots and not done since: the answer tells the robot to do it now.
