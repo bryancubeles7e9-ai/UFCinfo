@@ -51,7 +51,7 @@ const languageNames = { eurosport: 'Eurosport', en: 'English', es: 'Español', p
 const isSummary = video => video.kind === 'summary';
 // One version per source: Eurosport, and each UFC channel by its commentary language.
 const sourceOf = video => (video.channel === SUMMARY_CHANNEL ? 'eurosport' : video.language);
-const validId = id => /^[A-Za-z0-9_-]{11}$/.test(id);
+export const validId = id => /^[A-Za-z0-9_-]{11}$/.test(id);
 // Whether YouTube plays a video in a country (fight-videos.json keeps its «blocked» or «allowed» list). With no
 // country known only the videos that play nowhere are left out.
 export function playsIn(video, country) {
@@ -66,7 +66,8 @@ export function videosFor(eventId, bout) {
   // before rematches; a version blocked there gives way to another one, or the bout shows no video).
   const country = visitorCountry();
   const bySource = new Map();
-  for (const video of (videos[boutVideoKey(eventId, bout.red, bout.blue)] || []).filter(v => validId(v.id) && playsIn(v, country) && !failed.has(v.id))) {
+  const stored = videos[boutVideoKey(eventId, bout.red, bout.blue)];
+  for (const video of (Array.isArray(stored) ? stored : []).filter(v => v && validId(v.id) && playsIn(v, country) && !failed.has(v.id))) {
     const kept = bySource.get(sourceOf(video));
     if (!kept || String(video.publishedAt) > String(kept.publishedAt)) bySource.set(sourceOf(video), video);
   }

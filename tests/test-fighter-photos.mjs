@@ -22,10 +22,14 @@ applyFighterPhotos();
 const before = natalia.image;
 for (const url of ['https://evil.test/photo.png','javascript:alert(1)']) {
  const invalid=structuredClone(photos); invalid.photos.silva.champion.url=url;
+ invalid.photos.shevchenko.regular.consultedAt='2026-12-01T00:00:00Z';   // Another fighter changes in the same file.
  globalThis.fetch = async () => ({ok:true,text:async()=>JSON.stringify(invalid)});
- assert.equal(await refreshFighterPhotos(),false);
- assert.equal(natalia.image,before);
+ assert.equal(await refreshFighterPhotos(),true);
+ assert.equal(natalia.image,before);   // The bad entry keeps the previous photo…
+ assert.equal(valentina.photoConsultedAt,'2026-12-01T00:00:00Z');   // …and the rest of the file still applies.
 }
+globalThis.fetch = async () => ({ok:true,text:async()=>JSON.stringify(photos)});
+assert.equal(await refreshFighterPhotos(),true);
 globalThis.fetch = async () => {throw Error('offline');};
 assert.equal(await refreshFighterPhotos(),false);
 assert.equal(natalia.image,before);
@@ -45,5 +49,8 @@ assert.match(max.image,/HOLLOWAY.png/);
 const invalidPath=structuredClone(photos);
 invalidPath.photos.silva.champion.image='assets/images/../../private.png';
 globalThis.fetch = async () => ({ok:true,text:async()=>JSON.stringify(invalidPath)});
-assert.equal(await refreshFighterPhotos(),false);
+const silvaBefore = directoryFighterByName('Natalia Silva').image;
+await refreshFighterPhotos();
+assert.ok(!directoryFighterByName('Natalia Silva').image.includes('private'));
+assert.equal(directoryFighterByName('Natalia Silva').image, silvaBefore);
 console.log('PASS: BMF independent selection, neutral fallback, local path validation');

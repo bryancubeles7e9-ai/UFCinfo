@@ -33,6 +33,14 @@ export function validateGroupFeed(feed,sources) {
     ids.add(group.id); return true;
   });
 }
+// For the page: keep every group that passes on its own, so one bad group hides only itself.
+export function usableGroupFeed(feed,sources) {
+  if (validateGroupFeed(feed,sources)) return feed;
+  if (!validateGroupFeed({...feed,groups:[]},sources)) return null;
+  const groups = [];
+  for (const group of feed.groups) if (validateGroupFeed({...feed,groups:[...groups,group]},sources)) groups.push(group);
+  return {...feed,groups};
+}
 export function candidateImport(payload,sources) {
   if (!sources.length) throw Error('Todavía no se han cargado las fuentes. Recarga la página e inténtalo de nuevo.');
   if (!payload || !Array.isArray(payload.candidates) || payload.candidates.length > 500 ||

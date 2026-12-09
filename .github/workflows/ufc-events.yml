@@ -169,6 +169,12 @@ jobs:
             done
             echo "::warning::No se pudo avisar a Render; el siguiente despliegue incluirá los datos."
           fi
+      - name: Comprobar que la web acepta todos los datos publicados
+        # The page leaves out only the bad entry, but it still shows old data for it: fail the run so GitHub alerts.
+        id: site_data
+        if: steps.revision.outcome == 'success'
+        continue-on-error: true
+        run: node tests/check-site-data.mjs
       - name: Señalar fallos de sincronización tras publicar los datos disponibles
         if: steps.revision.outcome == 'success'
         env:
@@ -181,9 +187,10 @@ jobs:
           VALIDACION_FOTOGRAFIAS: ${{ steps.photo_check.outcome }}
           FOTOGRAFIAS: ${{ steps.photos.outcome }}
           RECORDS: ${{ steps.records.outcome }}
+          DATOS_WEB: ${{ steps.site_data.outcome }}
         run: |
           failed=0
-          for stage in CARTELERAS RESULTADOS RANKINGS PERFILES_PROXIMOS PERFILES_RECIENTES PERFILES_CLASIFICADOS VALIDACION_FOTOGRAFIAS FOTOGRAFIAS RECORDS; do
+          for stage in CARTELERAS RESULTADOS RANKINGS PERFILES_PROXIMOS PERFILES_RECIENTES PERFILES_CLASIFICADOS VALIDACION_FOTOGRAFIAS FOTOGRAFIAS RECORDS DATOS_WEB; do
             if [ "${!stage}" = failure ]; then
               echo "::error::Falló ${stage}; consulta su paso para más detalles."
               failed=1

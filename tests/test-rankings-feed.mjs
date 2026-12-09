@@ -7,9 +7,10 @@ import { directoryFighters, directoryFighterByName, fighterNameLink } from '../a
 import { escapeHTML } from '../assets/js/utils.js';
 globalThis.rankingDirectory = { directoryFighterByName, fighterNameLink };
 globalThis.rankingPath = (await import('../assets/js/share-paths.js')).rankingPath;
+globalThis.validRankingCategory = (await import('../assets/js/ranking-validation.js')).validRankingCategory;
 let code = await readFile(new URL('../assets/js/rankings.js', import.meta.url), 'utf8');
 code = code.replace(/^import .*;\n/gm, '').replace("new URL('../data/ufc-rankings.json', import.meta.url)", "new URL('https://example.test/rankings.json')");
-code = "const synchronizeChampionships = globalThis.synchronizeChampionships; const synchronizeDivisions = globalThis.synchronizeDivisions; const {directoryFighterByName, fighterNameLink} = globalThis.rankingDirectory; const getLocale = () => 'es-ES'; const fighters = []; const esc = s => s; const $ = s => globalThis.rankingElements.get(s); const document = {addEventListener() {}}; const setInterval = () => {}; const enterRankings = () => {}; const rankingPath = globalThis.rankingPath;\n" + code;
+code = "const synchronizeChampionships = globalThis.synchronizeChampionships; const synchronizeDivisions = globalThis.synchronizeDivisions; const {directoryFighterByName, fighterNameLink} = globalThis.rankingDirectory; const getLocale = () => 'es-ES'; const fighters = []; const esc = s => s; const $ = s => globalThis.rankingElements.get(s); const document = {addEventListener() {}}; const setInterval = () => {}; const enterRankings = () => {}; const rankingPath = globalThis.rankingPath; const validRankingCategory = globalThis.validRankingCategory;\n" + code;
 const { refreshRankings, rankingCategories, rankingSnapshot, initializeRankings } = await import('data:text/javascript;base64,' + Buffer.from(code).toString('base64'));
 const feed = JSON.parse(await readFile(new URL('../assets/data/ufc-rankings.json', import.meta.url)));
 for (const category of feed.categories) {
@@ -23,12 +24,32 @@ assert.equal(options.cache, 'no-cache');
 assert.equal(rankingSnapshot.synchronizedAt, feed.synchronizedAt);
 const previous = JSON.stringify(rankingCategories);
 const previousBelts = JSON.stringify(directoryFighters.map(f => f.championships));
-for (const mutate of [f => f.categories.pop(), f => { f.categories[0].names = f.categories[0].names.slice(0, 10); f.categories[0].ranks = f.categories[0].ranks.slice(0, 10); }, f => f.categories[0].names[0] = '', f => f.categories[0].ranks[0] = 99, f => f.categories[0].ranks[1] = 5, f => f.source = 'https://example.test', f => f.synchronizedAt = 'invalid']) {
+// A whole-file problem: nothing changes.
+for (const mutate of [f => f.source = 'https://example.test', f => f.synchronizedAt = 'invalid', f => f.categories = {}, f => f.categories.forEach(c => c.ranks[0] = 99)]) {
   const invalid = structuredClone(feed); mutate(invalid);
   globalThis.fetch = async () => ({ok: true, json: async () => invalid});
   assert.equal(await refreshRankings(), false);
   assert.equal(JSON.stringify(rankingCategories), previous);
   assert.equal(JSON.stringify(directoryFighters.map(f => f.championships)), previousBelts);
+}
+// One bad category keeps its previous list; it never blocks the others.
+for (const mutate of [f => f.categories.pop(), f => { f.categories[0].names = f.categories[0].names.slice(0, 10); f.categories[0].ranks = f.categories[0].ranks.slice(0, 10); }, f => f.categories[0].names[0] = '', f => f.categories[0].ranks[0] = 99, f => f.categories[0].ranks[1] = 5]) {
+  const invalid = structuredClone(feed); mutate(invalid);
+  globalThis.fetch = async () => ({ok: true, json: async () => invalid});
+  assert.equal(await refreshRankings(), true);
+  assert.equal(JSON.stringify(rankingCategories), previous);
+}
+{
+  const mixed = structuredClone(feed);
+  mixed.categories[0].names[0] = '';
+  mixed.categories[1].names[0] = 'Otro líder';
+  globalThis.fetch = async () => ({ok: true, json: async () => mixed});
+  assert.equal(await refreshRankings(), true);
+  assert.equal(JSON.stringify(rankingCategories[0]), JSON.stringify(JSON.parse(previous)[0]));
+  assert.equal(rankingCategories.find(c => c.id === mixed.categories[1].id).names[0], 'Otro líder');
+  globalThis.fetch = async () => ({ok: true, json: async () => feed});
+  assert.equal(await refreshRankings(), true);
+  assert.equal(JSON.stringify(rankingCategories), previous);
 }
 globalThis.fetch = async () => { throw Error('Unavailable'); };
 assert.equal(await refreshRankings(), false);

@@ -7,6 +7,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/check-data-health.py'
+      - 'tests/check-site-data.mjs'
       - '.github/workflows/data-health.yml'
 permissions:
   contents: read
@@ -22,7 +23,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
       - name: Revisar fuentes e historial sin consumir APIs deportivas
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/check-data-health.py
+      # Runs the page's own checks over every published data file: an entry the page would leave out (a fighter
+      # with old record or photo, a card, a ranking category, a rumor) fails this run, so GitHub sends the alert.
+      - name: Comprobar que la web acepta todos los datos publicados
+        if: always()
+        run: node tests/check-site-data.mjs

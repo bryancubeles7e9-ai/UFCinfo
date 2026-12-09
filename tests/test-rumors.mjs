@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {validateRumorFeed, filterRumors, rumorCard} from '../assets/js/rumors.js';
+import {validateRumorFeed, usableRumorFeed, filterRumors, rumorCard} from '../assets/js/rumors.js';
 import {setSpoilersEnabled,revealResult} from '../assets/js/spoilers.js';
 import {setLanguage} from '../assets/js/i18n.js';
 const feed=JSON.parse(await readFile(new URL('../assets/data/ufc-rumors.json',import.meta.url)));
@@ -14,6 +14,13 @@ for(const mutate of [r=>r.sourceId='unknown',r=>r.postUrl='https://x.com/other/s
  const bad=structuredClone(populated);mutate(bad.rumors[0]);assert.equal(validateRumorFeed(bad),false);
 }
 assert.equal(validateRumorFeed({...populated,rumors:[r,r]}),false);
+// On the page a bad or repeated rumor hides only itself.
+{
+ const other={...r,id:'2000000000000000001',postUrl:'https://x.com/CCLegaspi/status/2000000000000000001'};
+ const broken={...r,id:'2000000000000000002',postUrl:'https://x.com/CCLegaspi/status/2000000000000000002',summary:{es:'',en:''}};
+ assert.deepEqual(usableRumorFeed({...feed,rumors:[broken,r,r,other]}).rumors.map(x=>x.id),[r.id,other.id]);
+ assert.equal(usableRumorFeed({...feed,updatedAt:'invalid'}),null);
+}
 assert.equal(filterRumors(populated,{source:'mike-heck'}).length,0);
 assert.equal(filterRumors(populated,{query:'legaspi',language:'es',status:'pending'}).length,1);
 assert.equal(filterRumors(populated,{query:'Resumen de prueba'}).length,0);

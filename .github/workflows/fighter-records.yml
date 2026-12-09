@@ -72,3 +72,7 @@ jobs:
             done
             echo "::warning::No se pudo avisar a Render; el siguiente despliegue incluirá los datos."
           fi
+      - name: Comprobar que la web acepta todos los datos publicados
+        # The page leaves out only a bad profile, but it would show that fighter's old record: fail so GitHub alerts.
+        if: always() && steps.publish.outcome == 'success'
+        run: node tests/check-site-data.mjs

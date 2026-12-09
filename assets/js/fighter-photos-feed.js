@@ -36,6 +36,11 @@ export function applyFighterPhotos() {
   }
   return true;
 }
+export function validPhotoEntry(id, variants) {
+  return byId.has(id) && Boolean(variants) && typeof variants === 'object' && !Array.isArray(variants) &&
+    (variants.pendingNeutral === undefined || typeof variants.pendingNeutral === 'boolean') &&
+    ['champion', 'regular', 'bmf'].every(key => variants[key] === undefined || validPhoto(variants[key]));
+}
 export async function refreshFighterPhotos() {
   try {
     const response = await fetch(new URL('../data/fighter-photos.json', import.meta.url), {cache:'no-cache'});
@@ -44,9 +49,9 @@ export async function refreshFighterPhotos() {
     if (text === lastText) return false;   // Unchanged since the last check: nothing to redraw.
     const feed = JSON.parse(text);
     if (feed.schemaVersion !== 1 || !feed.photos || typeof feed.photos !== 'object' || Array.isArray(feed.photos)) return false;
-    if (Object.entries(feed.photos).some(([id, variants]) => !byId.has(id) || !variants || (variants.pendingNeutral !== undefined && typeof variants.pendingNeutral !== 'boolean') ||
-        typeof variants !== 'object' || Array.isArray(variants) ||
-        ['champion', 'regular', 'bmf'].some(key => variants[key] !== undefined && !validPhoto(variants[key])))) return false;
+    // Check each fighter on its own: a bad entry keeps that fighter's previous photos, never blocks the whole file.
+    feed.photos = Object.fromEntries(Object.entries(feed.photos).flatMap(([id, variants]) =>
+      validPhotoEntry(id, variants) ? [[id, variants]] : snapshot?.photos[id] ? [[id, snapshot.photos[id]]] : []));
     snapshot = feed;
     lastText = text;
     return applyFighterPhotos();

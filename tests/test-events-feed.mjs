@@ -26,10 +26,24 @@ assert.equal(eventsFeed.automatic,true);
 const previous=eventsFeed.events;
 globalThis.fetch = async () => {throw Error('Network unavailable');};
 assert.equal(await refreshEvents(),false); assert.equal(eventsFeed.events,previous); assert.equal(eventsFeed.unavailable,true);
-for (const mutate of [f=>f.events[0].source='javascript:alert(1)',f=>f.events[0].bouts[0].winner='Not a participant',f=>f.synchronizedAt='invalid',f=>f.events.push(f.events[0])]) {
+for (const mutate of [f=>f.synchronizedAt='invalid',f=>f.events='roto',f=>f.events.forEach(e=>e.source='javascript:alert(1)')]) {
  const invalid=structuredClone(live); mutate(invalid);
  globalThis.fetch=async()=>({ok:true,text:async()=>JSON.stringify(invalid)});
  assert.equal(await refreshEvents(),false); assert.equal(eventsFeed.events,previous);
+}
+// One bad or repeated card leaves out only that card; the rest of the calendar still updates.
+for (const mutate of [f=>f.events[0].source='javascript:alert(1)',f=>f.events[0].bouts[0].winner='Not a participant']) {
+ const invalid=structuredClone(live); mutate(invalid);
+ globalThis.fetch=async()=>({ok:true,text:async()=>JSON.stringify(invalid)});
+ assert.equal(await refreshEvents(),true); assert.equal(eventsFeed.unavailable,false);
+ assert.ok(!eventsFeed.events.some(e=>e.id===live.events[0].id && (e.source!==`https://www.ufc.com/event/${e.id}` || e.bouts[0]?.winner==='Not a participant')));
+ assert.equal(eventsFeed.events.length,live.events.filter(e=>!['cancelled','postponed'].includes(e.status)).length-(['cancelled','postponed'].includes(live.events[0].status)?0:1));
+}
+{
+ const repeated=structuredClone(live); repeated.events.push(structuredClone(live.events[0]));
+ globalThis.fetch=async()=>({ok:true,text:async()=>JSON.stringify(repeated)});
+ assert.equal(await refreshEvents(),true);
+ assert.equal(new Set(eventsFeed.events.map(e=>e.id)).size,eventsFeed.events.length);
 }
 globalThis.fetch=async()=>({ok:true,text:async()=>JSON.stringify(live)});
 assert.equal(await refreshEvents(),true); assert.equal(eventsFeed.unavailable,false);

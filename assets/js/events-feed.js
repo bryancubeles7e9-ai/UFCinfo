@@ -13,7 +13,7 @@ export const eventsFeed = {
 };
 let updating = false, lastText = null;
 
-function validEvent(event, year) {
+export function validEvent(event, year) {
   return event && event.type === 'official' && ((Number.isInteger(event.number) && event.id === `ufc-${event.number}` && (!event.eventKind || event.eventKind === 'numbered')) || (event.number === null && event.eventKind === 'fight-night' && /^ufc-fight-night-[a-z]+-\d{2}-\d{4}$/.test(event.id)) || (event.number === null && event.eventKind === 'special' && event.id === 'ufc-freedom-250')) &&
     event.source === `https://www.ufc.com/event/${event.id}` &&
     ['title', 'subtitle', 'location', 'date', 'checkedAt'].every(k => typeof event[k] === 'string') &&
@@ -46,8 +46,11 @@ export async function refreshEvents() {
         !['UFC', 'UFCalendar', 'Cito', 'Cito + UFCalendar'].includes(feed.source) ||
         feed.sourceUrl !== (feed.source.startsWith('Cito') ? 'https://citoapi.com/ufc-api/' : feed.source === 'UFCalendar' ? 'https://www.ufcalendar.com' : 'https://www.ufc.com') ||
         (feed.synchronizedAt !== null && (typeof feed.synchronizedAt !== 'string' || !Number.isFinite(Date.parse(feed.synchronizedAt)))) ||
-        (feed.source !== 'UFC' && !feed.synchronizedAt) ||
-        !feed.events.every(e => validEvent(e, feed.year)) || new Set(feed.events.map(e => e.id)).size !== feed.events.length) throw new Error('Invalid feed');
+        (feed.source !== 'UFC' && !feed.synchronizedAt)) throw new Error('Invalid feed');
+    // Check each card on its own: one bad card is left out, never the whole calendar.
+    const seen = new Set(), published = feed.events.length;
+    feed.events = feed.events.filter(e => validEvent(e, feed.year) && !seen.has(e.id) && seen.add(e.id));
+    if (published && !feed.events.length) throw new Error('No valid card');   // Every card bad: keep what was shown.
     // Keep inactive cards in the source archive, out of upcoming cards/Fight Lab.
     eventsFeed.events = feed.events.filter(e => !['cancelled', 'postponed'].includes(e.status));
     eventsFeed.year = feed.year;

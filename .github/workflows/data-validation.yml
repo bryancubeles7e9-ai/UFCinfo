@@ -6,6 +6,7 @@ on:
       - 'scripts/**'
       - 'tests/**'
       - 'assets/js/**'
+      - 'assets/data/**'
       - '.github/workflows/**'
   pull_request:
     paths:
@@ -48,6 +49,14 @@ jobs:
           node tests/test-live-event.mjs
           node tests/test-rumor-search-time.mjs
           node tests/test-rumor-candidate-groups.mjs
+      - name: Comprobar que la web acepta todos los datos publicados
+        run: |
+          node tests/check-site-data.mjs
+          node tests/test-site-data-check.mjs
+          node tests/test-fighter-photos.mjs
+          node tests/test-fighter-records-feed.mjs
+          node tests/test-rankings-feed.mjs
+          node tests/test-rumors.mjs
       - name: Probar datos publicados y estado visible
         run: |
           node tests/test-adsense.mjs

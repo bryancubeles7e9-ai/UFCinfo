@@ -17,6 +17,7 @@ on:
       - 'assets/sw.js'
       - 'tests/browser-smoke.mjs'
       - 'tests/accessibility.mjs'
+      - 'tests/check-site-data.mjs'
       - 'assets/data/share-index.json'
       - '.github/workflows/web-check.yml'
   workflow_dispatch:
@@ -37,6 +38,8 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
+      - name: Comprobar que la web acepta todos los datos publicados
+        run: node tests/check-site-data.mjs
       - name: Instalar Chromium
         run: |
           npm install --no-save --no-package-lock playwright@1.63.0 axe-core@4.10.3

@@ -3,7 +3,7 @@ import { getLanguage } from './i18n.js';
 import { directoryFighterById, fighterNameLink } from './fighter-directory.js';
 import { fullName } from './data.js';
 import { resultHidden } from './spoilers.js';
-import {validateGroupFeed,filterGroups,groupCard} from './rumor-groups.js';
+import {usableGroupFeed,filterGroups,groupCard} from './rumor-groups.js';
 import {initializeRumorReview} from './rumor-review.js';
 import {createRumorFreshness} from './rumor-freshness.js';
 import {enterNewRumors} from './showcase-motion.js';
@@ -40,6 +40,17 @@ export function validateRumorFeed(feed) {
         (r.eventId !== null && r.eventId !== r.official.eventId))) return false;
     ids.add(r.id); posts.add(r.postUrl); return true;
   });
+}
+
+// For the page: keep every source and rumor that passes on its own, so one bad entry
+// hides only itself. Publishing scripts still use the strict check above.
+export function usableRumorFeed(feed) {
+  if (validateRumorFeed(feed)) return feed;
+  if (!validateRumorFeed({...feed, sources: [], rumors: []})) return null;
+  const sources = [], rumors = [];
+  for (const source of feed.sources) if (validateRumorFeed({...feed, sources: [...sources, source], rumors: []})) sources.push(source);
+  for (const rumor of feed.rumors) if (validateRumorFeed({...feed, sources, rumors: [...rumors, rumor]})) rumors.push(rumor);
+  return {...feed, sources, rumors};
 }
 
 export function filterRumors(feed, {query = '', language = 'all', source = 'all', status = 'all'} = {}) {
@@ -117,9 +128,11 @@ export function initializeRumors() {
     try {
       const responses = await Promise.all([fetch(new URL('../data/ufc-rumors.json',import.meta.url), {cache:'no-cache',signal:controller.signal}),fetch(new URL('../data/ufc-rumor-groups.json',import.meta.url), {cache:'no-cache',signal:controller.signal})]);
       if (responses.some(response=>!response.ok)) throw Error('Unavailable');
-      const [next,nextGroups] = await Promise.all(responses.map(response=>response.json()));
-      if (!validateRumorFeed(next)) throw Error('Invalid feed');
-      if (!validateGroupFeed(nextGroups,next.sources)) throw Error('Invalid group feed');
+      const [rawRumors,rawGroups] = await Promise.all(responses.map(response=>response.json()));
+      const next = usableRumorFeed(rawRumors);
+      if (!next) throw Error('Invalid feed');
+      const nextGroups = usableGroupFeed(rawGroups,next.sources);
+      if (!nextGroups) throw Error('Invalid group feed');
       feed = next; groupFeed=nextGroups; unavailable = false;
       freshness.observe([...feed.rumors.map(r=>`rumor:${r.id}`),...groupFeed.groups.map(group=>`group:${group.id}`)]);
       const selected = $('#rumor-source').value;

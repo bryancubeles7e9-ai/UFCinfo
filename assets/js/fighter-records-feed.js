@@ -18,6 +18,8 @@ function validStats(entry, fighter) {
 }
 
 const byId = new Map(directoryFighters.map(fighter => [fighter.id, fighter]));
+export const validRecordEntry = (id, entry) => byId.has(id) && entry?.source === 'UFC' &&
+  /^\d{1,3}-\d{1,3}-\d{1,3}$/.test(entry.record) && validStats(entry, byId.get(id)) && Number.isFinite(Date.parse(entry.updatedAt));
 let lastText = null;
 export async function refreshFighterRecords() {
   try {
@@ -30,8 +32,7 @@ export async function refreshFighterRecords() {
         !feed.records || typeof feed.records !== 'object' || Array.isArray(feed.records)) return false;
     // Each profile is checked on its own: one invalid entry is left out, never the whole file (a single profile with
     // an outdated statistics address once kept every official record off the site).
-    const updates = Object.entries(feed.records).filter(([id, entry]) => byId.has(id) && entry?.source === 'UFC' &&
-        /^\d{1,3}-\d{1,3}-\d{1,3}$/.test(entry.record) && validStats(entry, byId.get(id)) && Number.isFinite(Date.parse(entry.updatedAt)));
+    const updates = Object.entries(feed.records).filter(([id, entry]) => validRecordEntry(id, entry));
     for (const [id, entry] of updates) {
       byId.get(id).record = entry.record;
       byId.get(id).recordSource = 'UFC.com';

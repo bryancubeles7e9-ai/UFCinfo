@@ -17,6 +17,7 @@ export function publishedLabel(snapshot) {
   return new Date(Date.UTC(year, month, Number(match[2]), 12)).toLocaleDateString(getLocale(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 }
 import { rankingPath } from "./share-paths.js";
+import { validRankingCategory } from "./ranking-validation.js";
 
 // Respaldo del top 15 de «All Rankings», no de «All Meta Rankings».
 export const rankingSnapshot = {
@@ -574,21 +575,16 @@ export async function refreshRankings() {
     if (!response.ok) throw new Error('Rankings unavailable');
     const feed = await response.json();
     const ids = rankingCategories.map(c => c.id);
-    const nameValid = n => typeof n === 'string' && n.trim().length > 0 && n.length <= 150;
     if (feed.schemaVersion !== 1 || feed.source !== rankingSnapshot.source ||
         typeof feed.synchronizedAt !== 'string' || !Number.isFinite(Date.parse(feed.synchronizedAt)) ||
         !(feed.published === null || typeof feed.published === 'string') ||
-        !Array.isArray(feed.categories) || feed.categories.length !== ids.length ||
-        new Set(feed.categories.map(c => c?.id)).size !== ids.length ||
-        !feed.categories.every(c => c && ids.includes(c.id) &&
-          (c.id.startsWith('p4p-') ? c.champion === null : nameValid(c.champion)) &&
-          Array.isArray(c.names) && c.names.length >= 15 && c.names.length <= 20 &&
-          c.names.every(nameValid) && new Set(c.names).size === c.names.length &&
-          Array.isArray(c.ranks) && c.ranks.length === c.names.length &&
-          c.ranks.every((r, i) => Number.isInteger(r) && r >= 1 && r <= 15 && r <= i + 1 && (!i || r >= c.ranks[i - 1])) &&
-          Math.max(...c.ranks) === 15)) throw new Error('Invalid rankings');
+        !Array.isArray(feed.categories)) throw new Error('Invalid rankings');
+    // Check each category on its own: a bad one keeps its previous list, the rest still update.
+    const valid = feed.categories.filter(c => validRankingCategory(c, ids));
+    if (!valid.length) throw new Error('Invalid rankings');
     for (const category of rankingCategories) {
-      const next = feed.categories.find(c => c.id === category.id);
+      const next = valid.find(c => c.id === category.id);
+      if (!next) continue;
       category.champion = next.champion;
       category.names = next.names;
       category.ranks = next.ranks;
