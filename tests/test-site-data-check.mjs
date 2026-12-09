@@ -22,10 +22,10 @@ try {
   edit('fighter-records.json', feed => { recordId = Object.keys(feed.records)[0]; feed.records[recordId].info = { statisticsSource: 'https://www.ufc.com/athlete/otro' }; });
   edit('fighter-photos.json', feed => { photoId = Object.keys(feed.photos)[0]; feed.photos[photoId].regular = { image: '../x.png' }; });
   edit('ufc-events.json', feed => { eventId = feed.events[0].id; feed.events[0].source = 'https://example.test'; });
-  edit('ufc-rankings.json', feed => { feed.categories[0].names[0] = ''; });
+  edit('ufc-rankings.json', feed => { feed.categories[0].names[0] = ''; feed.changes = [{published: null, detectedAt: '2026-12-08T00:00:00Z', categories: [{id: 'middleweight', moves: [{name: 'X', from: 1, to: 99}], entered: [], left: []}]}]; });
   let output = '';
   try { execFileSync('node', [script, folder], { stdio: 'pipe' }); } catch (error) { output = String(error.stderr); assert.equal(error.status, 1); }
-  for (const expected of [`récord descartado: ${recordId}`, `fotos descartadas: ${photoId}`, `cartelera descartada: ${eventId}`, 'categoría descartada o ausente: p4p-men']) {
+  for (const expected of [`récord descartado: ${recordId}`, `fotos descartadas: ${photoId}`, `cartelera descartada: ${eventId}`, 'categoría descartada o ausente: p4p-men', 'algún cambio de posición se descartaría']) {
     assert.ok(output.includes(expected), `falta «${expected}» en:\n${output}`);
   }
 } finally { rmSync(folder, { recursive: true, force: true }); }

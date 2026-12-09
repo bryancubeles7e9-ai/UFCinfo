@@ -498,5 +498,396 @@
         15
       ]
     }
+  ],
+  "changes": [
+    {
+      "published": "Tuesday, Dec. 08",
+      "detectedAt": "2026-12-08T19:14:41+00:00",
+      "categories": [
+        {
+          "id": "middleweight",
+          "moves": [
+            {
+              "name": "Christian Leroy Duncan",
+              "from": 10,
+              "to": 9
+            },
+            {
+              "name": "Israel Adesanya",
+              "from": 9,
+              "to": 13
+            },
+            {
+              "name": "Bo Nickal",
+              "from": 13,
+              "to": 14
+            },
+            {
+              "name": "Shara Magomedov",
+              "from": 14,
+              "to": 15
+            }
+          ],
+          "entered": [
+            {
+              "name": "Roman Kopylov",
+              "to": 10
+            }
+          ],
+          "left": [
+            {
+              "name": "Jared Cannonier",
+              "from": 15
+            }
+          ]
+        },
+        {
+          "id": "bantamweight-women",
+          "moves": [
+            {
+              "name": "Nora Cornolle",
+              "from": 13,
+              "to": 12
+            },
+            {
+              "name": "Alice Pereira",
+              "from": 14,
+              "to": 13
+            },
+            {
+              "name": "Chelsea Chandler",
+              "from": 15,
+              "to": 14
+            }
+          ],
+          "entered": [
+            {
+              "name": "Melissa Croden",
+              "to": 15
+            }
+          ],
+          "left": [
+            {
+              "name": "Macy Chiasson",
+              "from": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "published": "Tuesday, Nov. 24",
+      "detectedAt": "2026-11-25T10:47:09+00:00",
+      "categories": [
+        {
+          "id": "flyweight",
+          "moves": [
+            {
+              "name": "Manel Kape",
+              "from": 2,
+              "to": 1
+            }
+          ],
+          "entered": [],
+          "left": []
+        },
+        {
+          "id": "bantamweight",
+          "moves": [
+            {
+              "name": "Marcus McGhee",
+              "from": 13,
+              "to": 12
+            }
+          ],
+          "entered": [],
+          "left": []
+        },
+        {
+          "id": "featherweight",
+          "moves": [
+            {
+              "name": "Diego Lopes",
+              "from": 2,
+              "to": 1
+            },
+            {
+              "name": "Jean Silva",
+              "from": 5,
+              "to": 4
+            },
+            {
+              "name": "Kevin Vallejos",
+              "from": 9,
+              "to": 5
+            },
+            {
+              "name": "Aljamain Sterling",
+              "from": 4,
+              "to": 6
+            },
+            {
+              "name": "Arnold Allen",
+              "from": 6,
+              "to": 7
+            },
+            {
+              "name": "Yair Rodriguez",
+              "from": 7,
+              "to": 8
+            },
+            {
+              "name": "Youssef Zalal",
+              "from": 8,
+              "to": 9
+            },
+            {
+              "name": "Pat Sabatini",
+              "from": 15,
+              "to": 13
+            }
+          ],
+          "entered": [
+            {
+              "name": "Josh Emmett",
+              "to": 15
+            }
+          ],
+          "left": [
+            {
+              "name": "Brian Ortega",
+              "from": 13
+            }
+          ]
+        },
+        {
+          "id": "welterweight",
+          "moves": [
+            {
+              "name": "Uroš Medić",
+              "from": 12,
+              "to": 11
+            },
+            {
+              "name": "Yaroslav Amosov",
+              "from": 11,
+              "to": 12
+            }
+          ],
+          "entered": [],
+          "left": []
+        },
+        {
+          "id": "middleweight",
+          "moves": [
+            {
+              "name": "Ikram Aliskerov",
+              "from": 13,
+              "to": 11
+            },
+            {
+              "name": "Abus Magomedov",
+              "from": 11,
+              "to": 12
+            },
+            {
+              "name": "Bo Nickal",
+              "from": 14,
+              "to": 13
+            },
+            {
+              "name": "Shara Magomedov",
+              "from": 15,
+              "to": 14
+            },
+            {
+              "name": "Jared Cannonier",
+              "from": 12,
+              "to": 15
+            }
+          ],
+          "entered": [],
+          "left": []
+        },
+        {
+          "id": "light-heavyweight",
+          "moves": [
+            {
+              "name": "Navajo Stirling",
+              "from": 5,
+              "to": 2
+            },
+            {
+              "name": "Jiří Procházka",
+              "from": 2,
+              "to": 3
+            },
+            {
+              "name": "Alex Pereira",
+              "from": 3,
+              "to": 4
+            },
+            {
+              "name": "Khalil Rountree Jr.",
+              "from": 4,
+              "to": 5
+            },
+            {
+              "name": "Dominick Reyes",
+              "from": 7,
+              "to": 6
+            },
+            {
+              "name": "Paulo Costa",
+              "from": 6,
+              "to": 7
+            }
+          ],
+          "entered": [],
+          "left": []
+        },
+        {
+          "id": "p4p-women",
+          "moves": [
+            {
+              "name": "Amanda Nunes",
+              "from": 10,
+              "to": 7
+            },
+            {
+              "name": "Manon Fiorot",
+              "from": 7,
+              "to": 8
+            },
+            {
+              "name": "Tatiana Suarez",
+              "from": 8,
+              "to": 9
+            },
+            {
+              "name": "Jasmine Jasudavicius",
+              "from": 9,
+              "to": 10
+            },
+            {
+              "name": "Rose Namajunas",
+              "from": 14,
+              "to": 13
+            },
+            {
+              "name": "Denise Gomes",
+              "from": 15,
+              "to": 14
+            }
+          ],
+          "entered": [
+            {
+              "name": "Joselyne Edwards",
+              "to": 15
+            }
+          ],
+          "left": [
+            {
+              "name": "Virna Jandiroba",
+              "from": 13
+            }
+          ]
+        },
+        {
+          "id": "strawweight-women",
+          "moves": [
+            {
+              "name": "Denise Gomes",
+              "from": 4,
+              "to": 3
+            },
+            {
+              "name": "Gillian Robertson",
+              "from": 5,
+              "to": 4
+            },
+            {
+              "name": "Fatima Kline",
+              "from": 6,
+              "to": 5
+            },
+            {
+              "name": "Yan Xiaonan",
+              "from": 7,
+              "to": 6
+            },
+            {
+              "name": "Loopy Godinez",
+              "from": 8,
+              "to": 7
+            },
+            {
+              "name": "Alexia Thainara",
+              "from": 9,
+              "to": 8
+            },
+            {
+              "name": "Tabatha Ricci",
+              "from": 10,
+              "to": 9
+            },
+            {
+              "name": "Amanda Lemos",
+              "from": 11,
+              "to": 10
+            },
+            {
+              "name": "Jéssica Andrade",
+              "from": 12,
+              "to": 11
+            },
+            {
+              "name": "Amanda Ribas",
+              "from": 13,
+              "to": 12
+            },
+            {
+              "name": "Piera Rodriguez",
+              "from": 14,
+              "to": 13
+            },
+            {
+              "name": "Angela Hill",
+              "from": 15,
+              "to": 14
+            }
+          ],
+          "entered": [
+            {
+              "name": "Mizuki",
+              "to": 15
+            }
+          ],
+          "left": [
+            {
+              "name": "Virna Jandiroba",
+              "from": 3
+            }
+          ]
+        },
+        {
+          "id": "bantamweight-women",
+          "moves": [
+            {
+              "name": "Bia Mesquita",
+              "from": 8,
+              "to": 7
+            },
+            {
+              "name": "Raquel Pennington",
+              "from": 7,
+              "to": 8
+            }
+          ],
+          "entered": [],
+          "left": []
+        }
+      ]
+    }
   ]
 }

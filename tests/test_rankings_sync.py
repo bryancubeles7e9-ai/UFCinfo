@@ -46,3 +46,38 @@ class RankingsTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RankingChangesTests(unittest.TestCase):
+    now = datetime(2026, 12, 9, tzinfo=timezone.utc)
+
+    def feed(self, champion, names, ranks=None, published='Tuesday, Dec. 08'):
+        return {'published': published, 'categories': [{'id': 'bantamweight', 'champion': champion, 'names': names,
+                                                         'ranks': ranks or list(range(1, len(names) + 1))}]}
+
+    def test_moves_title_change_entries_and_exits(self):
+        before = self.feed('Merab', ['Sean', 'Song', 'Umar', 'Cory'])
+        after = self.feed('Petr', ['Merab', 'Umar', 'Sean', 'Nuevo'])
+        result = module.with_changes(before, after, self.now)
+        change = result['changes'][0]
+        self.assertEqual(change['published'], 'Tuesday, Dec. 08')
+        category = change['categories'][0]
+        self.assertEqual(category['id'], 'bantamweight')
+        self.assertEqual(category['moves'], [{'name': 'Merab', 'from': 0, 'to': 1}, {'name': 'Umar', 'from': 3, 'to': 2},
+                                             {'name': 'Sean', 'from': 1, 'to': 3}])
+        self.assertEqual(category['entered'], [{'name': 'Petr', 'to': 0}, {'name': 'Nuevo', 'to': 4}])
+        self.assertEqual(category['left'], [{'name': 'Song', 'from': 2}, {'name': 'Cory', 'from': 4}])
+
+    def test_same_positions_add_nothing_and_history_is_kept_and_capped(self):
+        same = self.feed('Merab', ['Sean', 'Song'])
+        self.assertEqual(module.with_changes(same, same, self.now)['changes'], [])
+        old = [{'published': f'p{i}', 'detectedAt': '2026-01-01T00:00:00+00:00', 'categories': []} for i in range(20)]
+        carried = module.with_changes({**same, 'changes': old}, self.feed('Merab', ['Song', 'Sean']), self.now)['changes']
+        self.assertEqual(len(carried), module.KEEP_CHANGES)
+        self.assertEqual(carried[0]['published'], 'Tuesday, Dec. 08')
+        self.assertEqual(carried[1]['published'], 'p0')
+        # Only the synchronization time changed: the history stays as it was.
+        self.assertEqual(module.with_changes({**same, 'changes': old}, same, self.now)['changes'], old[:module.KEEP_CHANGES])
+
+    def test_first_run_without_previous_file(self):
+        self.assertEqual(module.with_changes(None, self.feed('Merab', ['Sean']), self.now)['changes'], [])

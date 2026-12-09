@@ -17,13 +17,14 @@ export function publishedLabel(snapshot) {
   return new Date(Date.UTC(year, month, Number(match[2]), 12)).toLocaleDateString(getLocale(), {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'});
 }
 import { rankingPath } from "./share-paths.js";
-import { validRankingCategory } from "./ranking-validation.js";
+import { validRankingCategory, validRankingChanges } from "./ranking-validation.js";
 
 // Respaldo del top 15 de «All Rankings», no de «All Meta Rankings».
 export const rankingSnapshot = {
   "source": "https://www.ufc.com/rankings",
   "published": "How are rankings determined?",
-  "synchronizedAt": "2026-10-13T06:23:32.641409+00:00"
+  "synchronizedAt": "2026-10-13T06:23:32.641409+00:00",
+  "changes": []
 };
 export const rankingCategories = [
   {
@@ -591,6 +592,7 @@ export async function refreshRankings() {
     }
     rankingSnapshot.published = feed.published;
     rankingSnapshot.synchronizedAt = feed.synchronizedAt;
+    rankingSnapshot.changes = validRankingChanges(feed.changes, ids);
     synchronizeChampionships(rankingCategories, rankingSnapshot);
     synchronizeDivisions(rankingCategories);
     document.dispatchEvent?.(new Event("octagon:rankings-updated"));
@@ -608,6 +610,48 @@ function localProfile(name) {
 }
 function nameLink(name) {
   return fighterNameLink(name);
+}
+
+// «Últimos cambios»: movements of the latest UFC updates (scripts/sync-ufc-rankings.py keeps them in «changes»).
+const placeLabel = place => (place === 0 ? "C" : String(place));
+const changeDate = update => publishedLabel({ published: update.published, synchronizedAt: update.detectedAt }) ||
+  new Date(update.detectedAt).toLocaleDateString(getLocale(), { day: "numeric", month: "long", year: "numeric" });
+export function latestMoves(snapshot, categoryId) {
+  const latest = snapshot.changes?.[0]?.categories.find(c => c.id === categoryId);
+  const moves = new Map();
+  for (const m of latest?.moves || []) moves.set(m.name, m);
+  for (const m of latest?.entered || []) moves.set(m.name, { ...m, from: null });
+  return moves;
+}
+export function moveBadge(move) {
+  if (!move) return "";
+  if (move.from === null) return '<span class="rank-move is-new" title="Nuevo en el ranking">NUEVO</span>';
+  // The champion is position 0: winning the belt is going up; losing it, going down.
+  const steps = move.from - move.to;
+  const up = steps > 0;
+  const text = move.to === 0 ? "CAMPEÓN" : move.from === 0 ? "EX-CAMPEÓN" : `${up ? "▲" : "▼"}${Math.abs(steps)}`;
+  const label = move.to === 0 ? "Nuevo campeón" : move.from === 0 ? "Perdió el título" :
+    `${up ? "Sube" : "Baja"} ${Math.abs(steps)} ${Math.abs(steps) === 1 ? "puesto" : "puestos"} (antes ${placeLabel(move.from)})`;
+  return `<span class="rank-move ${up ? "is-up" : "is-down"}" title="${label}"><span aria-hidden="true">${text}</span><span class="sr-only">${label}</span></span>`;
+}
+export function changesHTML(snapshot, category, categories, link = name => esc(name)) {
+  const updates = (snapshot.changes || []).map(update => ({ update, change: update.categories.find(c => c.id === category.id) }))
+    .filter(item => item.change).slice(0, 4);
+  const latest = snapshot.changes?.[0];
+  const others = (latest?.categories || []).filter(c => c.id !== category.id)
+    .map(c => categories.find(x => x.id === c.id)).filter(Boolean);
+  const lines = change => [
+    ...change.moves.map(m => ({ order: m.to, html: `<li>${moveBadge(m)} ${link(m.name)} <span class="muted">${placeLabel(m.from)} → ${placeLabel(m.to)}</span></li>` })),
+    ...change.entered.map(m => ({ order: m.to, html: `<li>${moveBadge({ ...m, from: null })} ${link(m.name)} <span class="muted">entra en el ${placeLabel(m.to)}</span></li>` })),
+    ...change.left.map(m => ({ order: 16 + m.from, html: `<li><span class="rank-move is-out">FUERA</span> ${link(m.name)} <span class="muted">era ${placeLabel(m.from)}</span></li>` })),
+  ].sort((a, b) => a.order - b.order).map(item => item.html).join("");
+  const body = updates.length
+    ? updates.map(({ update, change }) => `<h4>${esc(changeDate(update))}</h4><ul class="ranking-change-list">${lines(change)}</ul>`).join("")
+    : '<p class="ranking-change-empty">Sin cambios de posición en las últimas actualizaciones de UFC.</p>';
+  const more = others.length && latest
+    ? `<p class="ranking-change-others">También cambió el ${esc(changeDate(latest))}:</p><div class="ranking-change-chips">${others.map(c => `<button type="button" class="outline-button small" data-ranking-change="${c.id}">${esc(c.label)}</button>`).join("")}</div>`
+    : "";
+  return `<p class="eyebrow">ÚLTIMOS CAMBIOS</p><h3>${esc(category.short)}</h3>${body}${more}`;
 }
 
 export function initializeRankings() {
@@ -633,6 +677,8 @@ export function initializeRankings() {
       .filter((row) => matches(row.name));
     const showChampion = category.champion && matches(category.champion);
     const leader = category.champion || category.names[0];
+    const moves = latestMoves(rankingSnapshot, category.id);
+    $("#ranking-changes").innerHTML = changesHTML(rankingSnapshot, category, rankingCategories, nameLink);
     $("#ranking-category-title").textContent = category.label;
     const share = $("#ranking-share");
     share.dataset.sharePath = rankingPath(category);
@@ -643,13 +689,20 @@ export function initializeRankings() {
     $("#ranking-result-count").textContent =
       `${rows.length} de ${category.names.length} luchadores${showChampion ? " + campeón" : ""}`;
     $("#ranking-table-body").innerHTML =
-      `${showChampion ? `<tr class="champion-row"><th scope="row"><span class="rank-champion">C</span></th><td>${nameLink(category.champion)}</td><td><span class="badge orange">CAMPEÓN</span></td></tr>` : ""}${rows.map((row) => `<tr><th scope="row"><span class="rank-position ${row.rank <= 3 ? "podium" : ""}">${String(row.rank).padStart(2, "0")}</span></th><td>${nameLink(row.name)}</td><td>${localProfile(row.name) ? '' : '<span class="ranking-status muted">Sin ficha en UFCinfo</span>'}</td></tr>`).join("")}`;
+      `${showChampion ? `<tr class="champion-row"><th scope="row"><span class="rank-champion">C</span></th><td>${nameLink(category.champion)} ${moveBadge(moves.get(category.champion))}</td><td><span class="badge orange">CAMPEÓN</span></td></tr>` : ""}${rows.map((row) => `<tr><th scope="row"><span class="rank-position ${row.rank <= 3 ? "podium" : ""}">${String(row.rank).padStart(2, "0")}</span></th><td>${nameLink(row.name)} ${moveBadge(moves.get(row.name))}</td><td>${localProfile(row.name) ? '' : '<span class="ranking-status muted">Sin ficha en UFCinfo</span>'}</td></tr>`).join("")}`;
     $("#ranking-table").hidden = !rows.length && !showChampion;
     $("#ranking-empty").hidden = rows.length > 0 || Boolean(showChampion);
   }
   const animate = () => enterRankings($("#ranking-table"), $("#ranking-leader"));
   $("#ranking-category").addEventListener("change", () => { render(); animate(); });
   $("#ranking-search").addEventListener("input", render);
+  // «También cambió»: jump to that category.
+  $("#ranking-changes").addEventListener("click", event => {
+    const button = event.target.closest?.("[data-ranking-change]");
+    if (!button) return;
+    $("#ranking-category").value = button.dataset.rankingChange;
+    render(); animate();
+  });
   $("#ranking-local-only").addEventListener("change", render);
   $("#ranking-clear").addEventListener("click", () => {
     $("#ranking-search").value = "";

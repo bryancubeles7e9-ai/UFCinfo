@@ -136,6 +136,12 @@ En las carteleras pasadas, los combates que UFC ha publicado completos en sus ca
 - **Clave**: necesita el secreto `YOUTUBE_API_KEY` en GitHub (Settings › Secrets and variables › Actions). Es gratuita: en Google Cloud Console se crea un proyecto, se activa «YouTube Data API v3» y se crea una clave de API restringida a esa API. Cada ejecución usa unos cientos de unidades de las 10.000 diarias gratuitas. Sin la clave, el workflow no cambia nada.
 - **Diagnóstico**: lanzado a mano con `publish` desmarcado, el workflow no publica y muestra por canal cuántos vídeos y peleas completas ha visto, títulos con «vs» que no ha reconocido, los descartes por duración o revancha y, si un canal no tiene peleas, canales con nombre parecido.
 
+## Últimos cambios de los rankings
+
+Cada vez que UFC publica rankings con alguna posición distinta, `scripts/sync-ufc-rankings.py` guarda en `ufc-rankings.json` (`changes`) quién sube, baja, entra o sale en cada categoría, con la fecha de UFC; el campeón cuenta como posición 0 («C»). Se conservan las 12 últimas actualizaciones (unos tres meses). Si solo cambia la hora de consulta, no se añade nada.
+
+En Rankings, la tabla marca junto a cada nombre el movimiento de la última actualización (▲, ▼, NUEVO, CAMPEÓN, EX-CAMPEÓN) y el panel «Últimos cambios» lista las cuatro últimas actualizaciones de la categoría elegida, con botones a las otras categorías que cambiaron. El historial inicial (24 de noviembre y 8 de diciembre de 2026) se calculó con las versiones guardadas en git.
+
 ## Enlaces para compartir e indexar
 
 Cada luchador, cada velada y cada ranking tienen su propia dirección: **/luchadores/ilia-topuria**, **/carteleras/ufc-335** o **/rankings/peso-ligero** (las categorías femeninas terminan en `-femenino`). El servidor responde con la web normal, pero con el título, la descripción, la foto y la dirección canónica de esa página, así que al compartirla en WhatsApp o en redes se ve su vista previa, y Google puede indexarla. Al abrirla, la web muestra la sección y abre la ficha o la cartelera. Mientras una ficha o una cartelera está abierta, la barra de direcciones muestra su enlace; al cerrarla, vuelve a la portada.

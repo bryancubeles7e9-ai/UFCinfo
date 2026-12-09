@@ -100,6 +100,44 @@ def parse_rankings(html, now):
     return {'schemaVersion': 1, 'source': SOURCE, 'synchronizedAt': now.isoformat(), 'published': published, 'categories': categories}
 
 
+KEEP_CHANGES = 12   # Ranking updates kept in «Últimos cambios» (UFC publishes about one a week).
+
+
+def positions(category):
+    """Name → position; a divisional champion is position 0 («C» on the page)."""
+    places = {name: rank for name, rank in zip(category.get('names', []), category.get('ranks', []))}
+    if category.get('champion'):
+        places[category['champion']] = 0
+    return places
+
+
+def category_changes(before, after):
+    """Who moved, entered or left between two versions of one category (None when nothing changed)."""
+    old, new = positions(before), positions(after)
+    moves = [{'name': name, 'from': old[name], 'to': rank} for name, rank in new.items() if name in old and old[name] != rank]
+    entered = [{'name': name, 'to': rank} for name, rank in new.items() if name not in old]
+    left = [{'name': name, 'from': rank} for name, rank in old.items() if name not in new]
+    if not (moves or entered or left):
+        return None
+    order = lambda item: (item.get('to', item.get('from')), item['name'])
+    return {'moves': sorted(moves, key=order), 'entered': sorted(entered, key=order), 'left': sorted(left, key=order)}
+
+
+def with_changes(previous, feed, now):
+    """The new feed carrying the previous «changes», plus one more entry when any position changed."""
+    history = [entry for entry in (previous or {}).get('changes', []) if isinstance(entry, dict)]
+    before = {c['id']: c for c in (previous or {}).get('categories', []) if isinstance(c, dict) and c.get('id')}
+    categories = []
+    for category in feed['categories']:
+        if category['id'] in before:
+            change = category_changes(before[category['id']], category)
+            if change:
+                categories.append({'id': category['id'], **change})
+    if categories:
+        history.insert(0, {'published': feed.get('published'), 'detectedAt': now.isoformat(), 'categories': categories})
+    return {**feed, 'changes': history[:KEEP_CHANGES]}
+
+
 def main():
     try:
         request = Request(SOURCE, headers={'User-Agent': 'Mozilla/5.0 (compatible; Octagon/1.0)', 'Accept': 'text/html'})
@@ -107,8 +145,14 @@ def main():
             html = response.read(3_000_001)
         if len(html) > 3_000_000:
             raise ValueError('Response too large')
-        feed = parse_rankings(html.decode('utf-8'), datetime.now(timezone.utc))
+        now = datetime.now(timezone.utc)
+        feed = parse_rankings(html.decode('utf-8'), now)
         target = ROOT / 'assets/data/ufc-rankings.json'
+        try:
+            previous = json.loads(target.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            previous = None
+        feed = with_changes(previous, feed, now)
         target.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(mode='w', encoding='utf-8', dir=target.parent, delete=False) as tmp:
             json.dump(feed, tmp, ensure_ascii=False, indent=2)

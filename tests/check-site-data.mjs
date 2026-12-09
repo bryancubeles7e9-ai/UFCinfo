@@ -10,7 +10,7 @@ import { validPhotoEntry } from '../assets/js/fighter-photos-feed.js';
 import { validEvent } from '../assets/js/events-feed.js';
 import { validVideoBoutEvent } from '../assets/js/video-bouts.js';
 import { validId } from '../assets/js/fight-videos.js';
-import { validRankingCategory } from '../assets/js/ranking-validation.js';
+import { validRankingCategory, validRankingChanges } from '../assets/js/ranking-validation.js';
 import { usableRumorFeed, validateRumorFeed } from '../assets/js/rumors.js';
 import { usableGroupFeed } from '../assets/js/rumor-groups.js';
 
@@ -57,6 +57,13 @@ await check('ufc-rankings.json', feed => {
     const category = feed.categories.find(c => c?.id === id);
     if (!validRankingCategory(category, RANKING_IDS)) report('ufc-rankings.json', `categoría descartada o ausente: ${id}`);
   }
+  // «Últimos cambios»: every update, category and line must reach the page.
+  const kept = validRankingChanges(feed.changes || [], RANKING_IDS);
+  const count = list => list.reduce((n, u) => n + u.categories.reduce((m, c) => m + c.moves.length + c.entered.length + c.left.length, 0), 0);
+  const published = (Array.isArray(feed.changes) ? feed.changes : []).map(u => ({...u, categories: (u?.categories || []).map(c => ({
+    moves: c?.moves || [], entered: c?.entered || [], left: c?.left || []}))}));
+  if (feed.changes !== undefined && !Array.isArray(feed.changes)) report('ufc-rankings.json', 'cambios con formato no válido');
+  else if (kept.length !== published.length || count(kept) !== count(published)) report('ufc-rankings.json', 'algún cambio de posición se descartaría');
 });
 await check('video-bouts.json', data => {
   if (data.schemaVersion !== 1 || !Array.isArray(data.events)) return report('video-bouts.json', 'formato general no válido');
