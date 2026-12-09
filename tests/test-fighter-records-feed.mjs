@@ -20,7 +20,15 @@ entry = {...entry, record: '18-1-0', info: {...entry.info, strikingAccuracy: 50,
 assert.equal(await refreshFighterRecords(), true, 'UFC Stats profile accepted as statistics source');
 entry = {...entry, info: {...entry.info, statisticsSource: 'https://example.com/stats'}};
 assert.equal(await refreshFighterRecords(), false, 'other statistics sources are rejected');
+// One invalid profile is left out on its own: the others still get their official record.
+const other = directoryFighters.find(f => f.id === 'pereira');
+globalThis.fetch = async () => ({ok: true, text: async () => JSON.stringify({schemaVersion: 1, source: 'UFC', records: {
+  topuria: {...entry, record: '20-1-0', info: {...entry.info, statisticsSource: 'https://www.ufc.com/athlete/old-address'}},
+  pereira: {record: '99-0-0', source: 'UFC', updatedAt: '2026-12-09T07:00:00Z'}}})});
+assert.equal(await refreshFighterRecords(), true);
+assert.equal(other.record, '99-0-0', 'the valid profile is applied');
+assert.equal(fighter.record, '18-1-0', 'the invalid one keeps its previous record');
 globalThis.fetch = async () => {throw new Error('offline');};
 assert.equal(await refreshFighterRecords(), false);
 assert.equal(fighterInfo.topuria.strikesLanded, 5);
-console.log('PASS: records and stats update together; an unchanged file skips the redraw; invalid feed and network failures preserve prior data');
+console.log('PASS: records and stats update together; one invalid profile never blocks the others; an unchanged file skips the redraw; invalid feed and network failures preserve prior data');

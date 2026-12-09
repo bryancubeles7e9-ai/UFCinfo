@@ -289,5 +289,25 @@ class UpcomingCardTest(unittest.TestCase):
         self.assertEqual(state['records']['deb']['record'], '12-1-0')
 
 
+
+class MovedProfileTest(unittest.TestCase):
+    def test_saved_profile_follows_the_new_address(self):
+        state = {"records": {"su": {"record": "20-7-0", "source": "UFC", "sourceUrl": "https://www.ufc.com/athlete/sumudaerji",
+                                    "info": {"strikesLanded": 4.2, "statisticsSource": "https://www.ufc.com/athlete/sumudaerji"}},
+                             "stats": {"record": "5-0-0", "source": "UFC", "sourceUrl": "https://www.ufc.com/athlete/old",
+                                       "info": {"statisticsSource": "http://ufcstats.com/fighter-details/0123456789abcdef"}},
+                             "same": {"record": "1-0-0", "source": "UFC", "sourceUrl": "https://www.ufc.com/athlete/same"}}}
+        fighters = [{"id": "su", "source": "https://www.ufc.com/athlete/su-mudaerji"},
+                    {"id": "stats", "source": "https://www.ufc.com/athlete/new"},
+                    {"id": "same", "source": "https://www.ufc.com/athlete/same"}]
+        with patch("builtins.print"):
+            self.assertEqual(module.follow_moved_profiles(state, fighters), ["su", "stats"])
+        su = state["records"]["su"]
+        self.assertEqual((su["sourceUrl"], su["info"]["statisticsSource"]), ("https://www.ufc.com/athlete/su-mudaerji",) * 2)
+        self.assertEqual(state["records"]["stats"]["info"]["statisticsSource"], "http://ufcstats.com/fighter-details/0123456789abcdef",
+                         "A UFC Stats source stays as it is")
+        self.assertEqual(module.follow_moved_profiles(state, fighters), [], "Nothing left to move")
+
+
 if __name__ == "__main__":
     unittest.main()

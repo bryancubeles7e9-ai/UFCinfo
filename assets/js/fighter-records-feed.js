@@ -28,9 +28,10 @@ export async function refreshFighterRecords() {
     const feed = JSON.parse(text);
     if (feed.schemaVersion !== 1 || feed.source !== 'UFC' ||
         !feed.records || typeof feed.records !== 'object' || Array.isArray(feed.records)) return false;
-    const updates = Object.entries(feed.records);
-    if (updates.some(([id, entry]) => !byId.has(id) || entry?.source !== 'UFC' ||
-        !/^\d{1,3}-\d{1,3}-\d{1,3}$/.test(entry.record) || !validStats(entry, byId.get(id)) || !Number.isFinite(Date.parse(entry.updatedAt)))) return false;
+    // Each profile is checked on its own: one invalid entry is left out, never the whole file (a single profile with
+    // an outdated statistics address once kept every official record off the site).
+    const updates = Object.entries(feed.records).filter(([id, entry]) => byId.has(id) && entry?.source === 'UFC' &&
+        /^\d{1,3}-\d{1,3}-\d{1,3}$/.test(entry.record) && validStats(entry, byId.get(id)) && Number.isFinite(Date.parse(entry.updatedAt)));
     for (const [id, entry] of updates) {
       byId.get(id).record = entry.record;
       byId.get(id).recordSource = 'UFC.com';

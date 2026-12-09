@@ -490,7 +490,27 @@ def main():
     if state.get("lastSync", {}).get("mode") == "all":
         state.setdefault("fullRefreshAttemptedAt", state["lastSync"]["checkedAt"])
     full = "--all" in sys.argv or ("--ensure-full" in sys.argv and not state.get("fullRefreshAttemptedAt"))
+    if follow_moved_profiles(state, fighters):
+        save(state)
     print("Official UFC profiles consulted:", sync(events, state, fighters, full=full))
+
+
+def follow_moved_profiles(state, fighters):
+    """A profile UFC moved to a new address (its directory source changed): the saved record and its UFC.com statistics
+    point to the new address too. The site only accepts statistics whose source is the fighter's current profile."""
+    moved = []
+    for fighter in fighters:
+        entry = state["records"].get(fighter["id"])
+        if not entry or not fighter.get("source") or entry.get("sourceUrl") == fighter["source"]:
+            continue
+        entry["sourceUrl"] = fighter["source"]
+        info = entry.get("info")
+        if isinstance(info, dict) and str(info.get("statisticsSource", "")).startswith("https://www.ufc.com/athlete/"):
+            info["statisticsSource"] = fighter["source"]
+        moved.append(fighter["id"])
+    if moved:
+        print("::notice::Saved profiles moved to their new address: " + ", ".join(moved))
+    return moved
 
 
 if __name__ == "__main__":
