@@ -124,7 +124,7 @@ READ_JS = r"""() => {
 }"""
 
 # Version of the PC robot: a running robot whose number is lower downloads the new one (with its own key) and restarts.
-ROBOT_PC_VERSION = 3
+ROBOT_PC_VERSION = 4
 
 PC_TEMPLATE = r'''#!/usr/bin/env python3
 """Robot de resultados en directo de UFCinfo para tu PC (Windows) o un servidor.
@@ -229,17 +229,19 @@ def get_json(url):
 
 
 def heartbeat(state, detail=None, event=None, check=None):
-    """Avisa a UFCinfo de que este robot está encendido y de lo que hace. Devuelve la última versión del robot."""
+    """Avisa a UFCinfo de que este robot está encendido y de lo que hace. Devuelve la respuesta de UFCinfo: la última
+    versión del robot y si han pedido «Comprobar ahora» en Tus robots ({} si no ha podido avisar)."""
     body = {"version": VERSION, "state": state, "detail": detail, "event": event}
     if check is not None:
         body["check"] = check
     try:
-        return json.loads(call("/api/robot/heartbeat", body)).get("version")
+        answer = json.loads(call("/api/robot/heartbeat", body))
+        return answer if isinstance(answer, dict) else {}
     except KeyRejected:
         key_rejected()
     except Exception as error:
         log.info("No se pudo avisar a UFCinfo (%s).", error)
-    return None
+    return {}
 
 
 def send(event_id, results):
@@ -412,9 +414,14 @@ def run():
                     checked[soon["id"]] = time.time()
                     check = check_card(soon)
                 following = soon or (events[0] if events else None)
-                latest = heartbeat("esperando", "Próxima velada: " + describe(following) if following else "No hay veladas anunciadas",
-                                   following["id"] if following else None, check)
-                if update(latest):
+                waiting = "Próxima velada: " + describe(following) if following else "No hay veladas anunciadas"
+                answer = heartbeat("esperando", waiting, following["id"] if following else None, check)
+                if answer.get("checkNow") and following:
+                    # «Comprobar ahora» en Tus robots: comprueba ya la página de la próxima velada y lo cuenta.
+                    log.info("Han pedido comprobar ahora la página de %s.", describe(following))
+                    checked[following["id"]] = time.time()
+                    answer = heartbeat("esperando", waiting, following["id"], check_card(following))
+                if update(answer.get("version")):
                     restart()
         except Exception as error:
             reason = (str(error).splitlines() or [type(error).__name__])[0][:150]

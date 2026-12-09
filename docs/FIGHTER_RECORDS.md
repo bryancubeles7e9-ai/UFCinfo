@@ -36,7 +36,7 @@ El 25 de noviembre de 2026 se resolvió así la revisión de Jake Matthews (23-9
 
 ## Respaldo de UFC Stats
 
-Si la ficha de UFC.com publica el récord pero le faltan estadísticas principales (golpes por minuto, derribos o sumisiones por 15 minutos), la sincronización busca al luchador en UFC Stats y usa sus cifras solo si el nombre y el récord coinciden exactamente con UFC.com. Las cifras que UFC.com sí publica, como las finalizaciones, tienen prioridad. La ficha indica entonces «Fuente: UFC Stats» con el enlace al perfil consultado. Si UFC Stats no responde o no coincide, se conserva el comportamiento anterior: récord actualizado y estadísticas pendientes de reintento. UFC Stats solo responde por HTTP, así que el respaldo funciona desde GitHub Actions.
+Si la ficha de UFC.com publica el récord pero le faltan estadísticas principales (golpes por minuto, derribos o sumisiones por 15 minutos), la sincronización busca al luchador en UFC Stats y usa sus cifras solo si el nombre y el récord coinciden exactamente con UFC.com. Las cifras que UFC.com sí publica, como las finalizaciones, tienen prioridad. La ficha indica entonces «Fuente: UFC Stats» con el enlace al perfil consultado. Si UFC Stats no responde o no coincide, se conserva el comportamiento anterior: récord actualizado y estadísticas pendientes de reintento. UFC Stats solo responde por HTTP, así que el respaldo funciona desde GitHub Actions. Desde diciembre de 2026 UFC Stats muestra a los programas una página de «Checking your browser…» (una prueba anti-robots) y el respaldo devuelve «Loading…»; no se esquiva a propósito. Esas estadísticas llegan cuando UFC.com las publica, y pasado `STATS_GRACE` (3 días) el récord se publica sin ellas.
 
 ## Correcciones oficiales confirmadas
 

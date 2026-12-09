@@ -208,6 +208,9 @@ class Database:
                 user_id TEXT NOT NULL REFERENCES users(id), name TEXT NOT NULL, kind TEXT NOT NULL, token_hash TEXT NOT NULL,
                 version INTEGER, state TEXT, detail TEXT, event_id TEXT, last_seen INTEGER NOT NULL, last_sent INTEGER,
                 check_ok INTEGER, check_at INTEGER, check_detail TEXT, PRIMARY KEY (user_id, name))""")
+            # «Comprobar ahora» in Tus robots: when it was asked for (the robot does it on its next contact).
+            if "check_requested" not in {r[1] for r in db.execute("PRAGMA table_info(robot_status)")}:
+                db.execute("ALTER TABLE robot_status ADD COLUMN check_requested INTEGER")
             self.apply_renames(db, os.environ.get("ACCOUNT_RENAMES", ""))
         os.chmod(self.path, 0o600)
 
@@ -689,7 +692,20 @@ def make_handler(database, public_origin, fighter_ids):
             if isinstance(check, dict):
                 fields.update(check_ok=1 if check.get("ok") else 0, check_at=int(time.time()), check_detail=str(check.get("detail") or "")[:200] or None)
             self.robot_seen(owner, data, **fields)
-            return self.json_response(200, {"ok": True, "version": ROBOT_PC_VERSION})
+            name = self.robot_name(owner, data)
+            with database.connect() as db:
+                row = db.execute("SELECT check_requested, check_at FROM robot_status WHERE user_id=? AND name=?", (owner["user_id"], name)).fetchone()
+            # A check asked for in Tus robots and not done since: the answer tells the robot to do it now.
+            pending = bool(row and row["check_requested"] and (row["check_at"] is None or row["check_at"] < row["check_requested"]))
+            return self.json_response(200, {"ok": True, "version": ROBOT_PC_VERSION, "checkNow": pending})
+
+        def robot_check_now(self, row):
+            """«Comprobar ahora»: every PC robot of the account checks the next card's page on its next contact."""
+            with database.connect() as db:
+                changed = db.execute("UPDATE robot_status SET check_requested=? WHERE user_id=? AND kind='pc'", (int(time.time()), row["id"])).rowcount
+            if not changed:
+                raise APIError(404, "No tienes robots de PC que hayan dado señales.")
+            return self.json_response(200, self.robot_status(row))
 
         def robot_update(self):
             """The latest PC robot, with the same key inside (the robot downloads it to update itself)."""
@@ -716,6 +732,7 @@ def make_handler(database, public_origin, fighter_ids):
                 "name": r["name"], "kind": r["kind"], "version": r["version"], "state": r["state"], "detail": r["detail"],
                 "event": r["event_id"], "lastSeen": r["last_seen"], "lastSent": r["last_sent"], "keyCurrent": r["token_hash"] in current,
                 "check": None if r["check_at"] is None else {"ok": bool(r["check_ok"]), "at": r["check_at"], "detail": r["check_detail"]},
+                "checkRequested": bool(r["check_requested"] and (r["check_at"] is None or r["check_at"] < r["check_requested"])),
             } for r in robots]}
 
         def robot_comparisons(self):
@@ -883,6 +900,13 @@ def make_handler(database, public_origin, fighter_ids):
                     if row["username"].lower() not in live_admins():
                         raise APIError(403, "Tu cuenta no puede usar el robot.")
                     return self.json_response(200, self.robot_status(row))
+                if self.command == "POST" and path == "/api/robot/check-now":
+                    row = self.session(True)
+                    if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):
+                        raise APIError(403, "Sesión no válida. Vuelve a cargar la página.")
+                    if row["username"].lower() not in live_admins():
+                        raise APIError(403, "Tu cuenta no puede usar el robot.")
+                    return self.robot_check_now(row)
                 if self.command == "POST" and path == "/api/robot/install":
                     # «Instalar robot» in Tu cuenta: a link, valid ten minutes and only once, to the robot with a new key.
                     row = self.session(True)

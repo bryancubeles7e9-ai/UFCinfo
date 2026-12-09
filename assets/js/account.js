@@ -427,6 +427,7 @@ export function initializeAccount({store, onChange}) {
     if (pc && !offline) card.append(line(`Último aviso ${ago(age)}`));
     if (robot.lastSent) card.append(line(`Último envío de resultados ${ago(data.now - robot.lastSent)}`));
     if (robot.check) card.append(line(`Comprobación previa ${ago(data.now - robot.check.at)}: ${robot.check.ok ? "✓" : "✗"} ${robot.check.detail || ""}`, robot.check.ok ? "good" : "bad"));
+    if (pc && robot.checkRequested) card.append(line("Comprobación pedida: la hará en su próximo aviso (como mucho 5 minutos)."));
     if (pc && robot.keyCurrent && (robot.version || 0) < data.latestVersion)
       card.append(line(robot.version ? `Hay una versión nueva (${data.latestVersion}): se actualizará sola en unos minutos.` : "Versión antigua: no se actualiza sola. Pon en este equipo el archivo nuevo y ejecuta --instalar.", "bad"));
     return card;
@@ -454,7 +455,20 @@ export function initializeAccount({store, onChange}) {
       const comparison = compared.length ? [Object.assign(document.createElement("p"), {className: "eyebrow robot-list-title", textContent: "ROBOT FRENTE A RESULTADOS OFICIALES"}),
         Object.assign(document.createElement("ul"), {className: "robot-cards"})] : [];
       if (compared.length) comparison[1].append(...compared);
-      box.replaceChildren(summary, ...(data.robots.length ? [list] : []), ...comparison);
+      // «Comprobar ahora»: every PC robot opens the next card's page on UFC.com on its next contact.
+      const check = pcs.length ? [Object.assign(document.createElement("button"), {type: "button", className: "outline-button small robot-check-now",
+        textContent: "Comprobar ahora", disabled: pcs.some(r => r.checkRequested)})] : [];
+      check[0]?.addEventListener("click", async () => {
+        check[0].disabled = true;
+        try {
+          await accountRequest("robot/check-now", {method: "POST", csrf, body: {}});
+        } catch (error) {
+          box.append(line(error.message || "No se pudo pedir la comprobación.", "bad"));
+          return;
+        }
+        loadRobots();
+      });
+      box.replaceChildren(summary, ...check, ...(data.robots.length ? [list] : []), ...comparison);
     } catch (error) {
       box.replaceChildren(line(error.message || "No se pudo consultar el estado de los robots.", "bad"));
     }

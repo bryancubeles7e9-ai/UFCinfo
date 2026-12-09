@@ -199,6 +199,25 @@ class LivePanelTests(unittest.TestCase):
         robots = {r["name"]: r for r in self.request("GET", "/api/robot/status", cookie=cookie)[1]["robots"]}
         self.assertTrue(robots["Casa PC"]["keyCurrent"], "Once updated, the robot is current again")
 
+    def test_check_now_reaches_the_robot_on_its_next_contact(self):
+        with mock.patch.dict(os.environ, {"LIVE_ADMINS": os.environ["LIVE_ADMINS"] + ", paco4"}):
+            admin, cookie = self.account("paco4")
+            self.assertEqual(self.request("POST", "/api/robot/check-now", {}, cookie, admin["csrf"])[0], 404, "No PC robot yet")
+            key = self.pc_key(cookie, admin["csrf"])
+            hello = {"robot": "Salon", "version": server.ROBOT_PC_VERSION, "state": "esperando"}
+            self.assertFalse(json.loads(self.robot_call(key, "/api/robot/heartbeat", hello)[1])["checkNow"])
+            self.assertEqual(self.request("POST", "/api/robot/check-now", {}, cookie, "wrong")[0], 403)
+            status, data, _ = self.request("POST", "/api/robot/check-now", {}, cookie, admin["csrf"])
+            self.assertEqual(status, 200, data)
+            self.assertTrue(data["robots"][0]["checkRequested"])
+            self.assertTrue(json.loads(self.robot_call(key, "/api/robot/heartbeat", hello)[1])["checkNow"], "The robot is told to check")
+            # The robot reports its check: the request is done.
+            done = {**hello, "check": {"ok": True, "detail": "Página de UFC.com leída: 2 de 2 combates"}}
+            self.assertFalse(json.loads(self.robot_call(key, "/api/robot/heartbeat", done)[1])["checkNow"])
+            self.assertFalse(self.request("GET", "/api/robot/status", cookie=cookie)[1]["robots"][0]["checkRequested"])
+        _, other = self.account("curioso2")
+        self.assertEqual(self.request("POST", "/api/robot/check-now", {}, other, "x")[0], 403)
+
     def test_pc_robot_downloads_its_update_with_the_same_key(self):
         admin, cookie = self.account("otra2")
         key = self.pc_key(cookie, admin["csrf"])

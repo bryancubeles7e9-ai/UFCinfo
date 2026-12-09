@@ -10,6 +10,8 @@ All local times use Europe/Madrid (including daylight saving changes).
 | Encrypted backup of accounts and Pick'em | Sundays 04:23 | cron-job.org (8949663) and GitHub schedule backup, `backup.yml` |
 | Weekly review of errors, data and backups | Mondays 08:32 | Claude Code scheduled task, reports to the owner |
 | Site uptime check | Every 15 minutes | cron-job.org (8942439) requests `/api/health/full` (database readable and writable, at least 50 MB free on the data disk) and emails on failure |
+| Fight videos (YouTube) | After each events sync (at most once every 6 hours) and a GitHub schedule backup at 06:37 UTC | `fight-videos.yml` (`workflow_run` on «Actualizar eventos UFC») |
+| Eurosport summaries | Every 5 minutes during the 4 days after each official card | The Render server itself (`recent_summaries.py`) |
 | Rumors and official confirmations | Every hour, minute 0 (paused while TwitterAPI.io is inactive) | cron-job.org (8616997, disabled) and GitHub backup, `rumor-sync.yml` |
 
 cron-job.org is the primary trigger for the events workflow: GitHub's native

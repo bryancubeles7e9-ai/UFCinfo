@@ -2,6 +2,12 @@ name: Vídeos de peleas de UFC
 # Each day: finds full fights published on the official UFC YouTube channels and links them to past bouts
 # (assets/data/fight-videos.json). Needs the YOUTUBE_API_KEY secret; without it nothing changes.
 on:
+  # GitHub starts its own schedule hours late; the events sync (started on time by cron-job.org at 08:00 and 14:00)
+  # also triggers it when it finishes. A run is skipped if another one already succeeded in the last 6 hours.
+  workflow_run:
+    workflows: [Actualizar eventos UFC]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '37 6 * * *'
   workflow_dispatch:
@@ -20,7 +26,36 @@ concurrency:
   group: octagon-ufc-sync
   cancel-in-progress: false
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      due: ${{ steps.due.outputs.due }}
+    steps:
+      - name: Comprobar si ya se buscó hace poco
+        id: due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$EVENT" != "workflow_run" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u -d '6 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          searched=0
+          # Only runs whose search job really ran count (a skipped one also ends as «success»).
+          for run in $(gh api "repos/$REPO/actions/workflows/fight-videos.yml/runs?status=success&per_page=10" \
+              --jq ".workflow_runs[] | select(.run_started_at >= \"$since\") | .id" || true); do
+            if gh api "repos/$REPO/actions/runs/$run/jobs" --jq '.jobs[] | select(.name == "videos") | .conclusion' | grep -q success; then
+              searched=1; break
+            fi
+          done
+          if [ "$searched" = 1 ]; then echo "Ya se buscó en las últimas 6 horas."; echo "due=false" >> "$GITHUB_OUTPUT"
+          else echo "due=true" >> "$GITHUB_OUTPUT"; fi
   videos:
+    needs: gate
+    if: needs.gate.outputs.due == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -37,7 +72,7 @@ jobs:
       - name: Buscar peleas completas en YouTube
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+          PUBLISH: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
           BACKFILL: ${{ inputs.backfill }}
         run: |
           args=""

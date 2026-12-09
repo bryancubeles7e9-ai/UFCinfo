@@ -671,6 +671,7 @@ body.light .bout.is-live-next .bout-live-badge{color:var(--accent)}
 #auth-robot-list .robot-line,#auth-robot-list .robot-name{margin:0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .robot-line{color:var(--muted)}
 .robot-summary{font-weight:600;color:var(--ink)}
+.robot-check-now{margin:.4rem 0 .6rem}
 .robot-line.is-good{color:#3aa866}
 .robot-line.is-bad{color:var(--accent)}
 body.light .robot-line.is-good{color:#1d7a43}
