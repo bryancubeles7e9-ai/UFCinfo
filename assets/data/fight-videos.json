@@ -28,7 +28,7 @@
  },
  "schemaVersion": 1,
  "source": "YouTube",
- "synchronizedAt": "2026-12-08T19:05:45.370891+00:00",
+ "synchronizedAt": "2026-12-09T11:02:30.661454+00:00",
  "videos": {
   "fight-night-atlantic-city-2018|merab dvalishvili|ricky simon": [
    {
@@ -4240,17 +4240,6 @@
     "language": "es",
     "publishedAt": "2026-04-27T19:00:07Z",
     "title": "#UFCPerth Pelea Gratis: Prates vs Edwards"
-   },
-   {
-    "blocked": [
-     "BR",
-     "KR"
-    ],
-    "channel": "@ufc",
-    "id": "N86epPb_HpA",
-    "language": "en",
-    "publishedAt": "2026-04-28T16:00:39Z",
-    "title": "NASTY KNOCKOUT | Carlos Prates vs Leon Edwards | FULL FIGHT | UFC Perth"
    }
   ],
   "ufc-322|gerald meerschaert|kyle daukaus": [
@@ -9035,6 +9024,19 @@
     "language": "es",
     "publishedAt": "2026-09-06T11:40:51Z",
     "title": "Michael ALJAROUJ vs Fabià SINTES | RESUMEN EN ESPAÑOL - HIGHLIGHTS | UFC PARIS"
+   }
+  ],
+  "ufc-fight-night-september-12-2026|brandon moreno|joseph morales": [
+   {
+    "blocked": [
+     "BR",
+     "KR"
+    ],
+    "channel": "@UFCEspanol",
+    "id": "YhxVLFhE6PU",
+    "language": "es",
+    "publishedAt": "2026-12-09T03:29:18Z",
+    "title": "Brandon Moreno vs Joseph Morales: Pelea Gratis | UFC 335"
    }
   ],
   "ufc-fight-night-september-12-2026|jean silva|jose miguel delgado": [
