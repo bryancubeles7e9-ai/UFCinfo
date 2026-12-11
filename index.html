@@ -11,6 +11,42 @@
       try { var lang = ufcLang(); if (lang === "en" || lang === "ca") { document.documentElement.lang = lang;
         document.documentElement.classList.add("i18n-pending"); setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 2000); } } catch (e) {}</script>
     <style>.i18n-pending body{visibility:hidden}</style>
+    <script>
+      // Mobile intro: the logo's two halves meet in the centre, then the page appears. Once per visit (a new tab or
+      // opening the installed app), never for reduced motion or crawlers; a tap skips it. Styles below, element in <body>.
+      // The screen's size, not the page's: the page width is only known after the viewport tag below.
+      try { if (Math.min(screen.width, screen.height) <= 760 && !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          !/bot|crawl|spider|slurp|headlesschrome|lighthouse/i.test(navigator.userAgent) && !sessionStorage.getItem("ufcinfo-intro")) {
+        sessionStorage.setItem("ufcinfo-intro", "1");
+        document.documentElement.classList.add("intro");
+        if (localStorage.getItem("ufcinfo-theme") === "light") document.documentElement.classList.add("intro-light");
+        setTimeout(function () { document.documentElement.classList.remove("intro"); }, 2200);
+      } } catch (e) {}
+    </script>
+    <style>
+      #intro{display:none}
+      .intro #intro{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+        background:#101010;color:#f3f1ec;visibility:visible;animation:intro-out .45s ease-in 1.35s forwards;-webkit-tap-highlight-color:transparent}
+      .intro-light #intro{background:#f4f2ed;color:#1f211f}
+      .intro body{overflow:hidden}
+      #intro .intro-mark{position:relative;width:132px;height:132px;animation:intro-zoom .45s ease-in 1.35s forwards}
+      #intro svg{position:relative;width:100%;height:100%;overflow:visible}
+      #intro .i-red{fill:#f4512b;transform-box:fill-box;animation:intro-left .55s cubic-bezier(.3,1.25,.5,1) both}
+      #intro .i-blue{fill:currentColor;transform-box:fill-box;animation:intro-right .55s cubic-bezier(.3,1.25,.5,1) both}
+      #intro .i-core{fill:#f4512b;transform-box:fill-box;transform-origin:center;animation:intro-core .5s cubic-bezier(.3,1.8,.5,1) .45s both}
+      #intro .intro-ring{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;
+        border:3px solid #f4512b;opacity:0;animation:intro-ring .6s ease-out .5s forwards}
+      #intro .intro-word{font:800 44px/1 "Barlow Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:1.5px;text-transform:uppercase;
+        animation:intro-word .5s cubic-bezier(.2,.9,.3,1) .62s both}
+      #intro .intro-word span{color:#f4512b;font-weight:600;text-transform:none}
+      @keyframes intro-left{from{transform:translateX(-170%);opacity:0}to{transform:none;opacity:1}}
+      @keyframes intro-right{from{transform:translateX(170%);opacity:0}to{transform:none;opacity:1}}
+      @keyframes intro-core{from{transform:scale(0) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
+      @keyframes intro-ring{0%{transform:scale(.25);opacity:.9}100%{transform:scale(2.6);opacity:0}}
+      @keyframes intro-word{from{transform:translateY(14px);opacity:0;letter-spacing:12px}to{transform:none;opacity:1}}
+      @keyframes intro-zoom{to{transform:scale(1.12)}}
+      @keyframes intro-out{to{opacity:0;visibility:hidden}}
+    </style>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
@@ -44,6 +80,10 @@
   </head>
   <body>
     <script>try { if (localStorage.getItem("ufcinfo-theme") === "light") document.body.classList.add("light"); } catch (e) {}</script>
+    <div id="intro" aria-hidden="true"><div class="intro-mark"><span class="intro-ring"></span><svg viewBox="0 0 48 48" focusable="false">
+      <path class="i-red" d="M20 7H10L3 24l7 17h10l-7-17Z" /><path class="i-blue" d="M28 7h10l7 17-7 17H28l7-17Z" />
+      <path class="i-core" d="m24 19 5 5-5 5-5-5Z" /></svg></div><div class="intro-word">UFC<span>info</span></div></div>
+    <script>document.getElementById("intro").addEventListener("click", function () { document.documentElement.classList.remove("intro"); });</script>
     <a class="skip" href="#main">Saltar al contenido</a>
     <header class="header">
       <a class="logo" href="#inicio"
