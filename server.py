@@ -142,24 +142,18 @@ class APIError(Exception):
         self.status, self.body = status, {"error": message, **fields}
 
 
-def client_address(peer, forwarded):
-    """The visitor's address. Behind Render's proxy the socket only sees the proxy's internal address, and Render
-    adds the visitor's to X-Forwarded-For. A visitor can send that header with made-up addresses, but Render adds
-    the real one after them, so the last public address in it is the one to trust. Without a proxy in between
-    (the socket's address is public), the header is ignored."""
+def client_address(peer, connecting):
+    """The visitor's address. Render sits behind Cloudflare, so the socket only sees an internal proxy address.
+    Cloudflare puts the visitor's real address in CF-Connecting-IP and always overwrites any value the visitor
+    sends (X-Forwarded-For can carry made-up addresses, so it is not used). Checked in Render's logs on 11/12/2026:
+    the header matches the first X-Forwarded-For entry, and the second one is Render's own edge. Without a proxy in
+    between (the socket's address is public), the header is ignored."""
     try:
         if ipaddress.ip_address(peer).is_global:
             return peer
+        return str(ipaddress.ip_address((connecting or "").strip()))
     except ValueError:
         return peer
-    for part in reversed((forwarded or "").split(",")):
-        try:
-            candidate = ipaddress.ip_address(part.strip())
-        except ValueError:
-            continue
-        if candidate.is_global:
-            return str(candidate)
-    return peer
 
 
 def site_owner():
@@ -981,7 +975,7 @@ def make_handler(database, public_origin, fighter_ids):
                     "favorites": json.loads(row["favorites"]), "revision": row["revision"], "updatedAt": row["updated_at"]}
 
         def visitor_ip(self):
-            return client_address(self.client_address[0], self.headers.get("X-Forwarded-For"))
+            return client_address(self.client_address[0], self.headers.get("CF-Connecting-IP"))
 
         def verify_origin(self):
             if self.headers.get("Host") not in allowed_hosts:
@@ -995,18 +989,6 @@ def make_handler(database, public_origin, fighter_ids):
             try:
                 path = urlsplit(self.path).path
                 if self.command == "GET" and path == "/api/health":
-                    forwarded = self.headers.get("X-Forwarded-For")
-                    if forwarded:   # TEMPORARY: how Render's proxy fills the header (kinds only, never addresses).
-                        kinds = []
-                        for part in forwarded.split(","):
-                            try:
-                                kinds.append("pub" if ipaddress.ip_address(part.strip()).is_global else "priv")
-                            except ValueError:
-                                kinds.append("bad")
-                        parts = [x.strip() for x in forwarded.split(",")]
-                        cf, true = self.headers.get("CF-Connecting-IP", ""), self.headers.get("True-Client-IP", "")
-                        print("xff_shape " + ",".join(kinds) + f" cf_is={[i for i, x in enumerate(parts) if x == cf]}"
-                              + f" true_is={[i for i, x in enumerate(parts) if x == true]} cf_eq_true={cf == true}", flush=True)
                     return self.json_response(200, {"ok": True})
                 if self.command == "GET" and path == "/api/health/full":
                     # Liveness stays minimal for Render; this one is for the external uptime monitor.

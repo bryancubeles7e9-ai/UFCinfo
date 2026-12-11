@@ -110,7 +110,7 @@ class AdminPanelTests(unittest.TestCase):
 
     def visit(self, data, agent="Mozilla/5.0 (iPhone) Safari", address="81.40.1.7", cookie=None):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
-        headers = {"Origin": self.origin, "Content-Type": "application/json", "User-Agent": agent, "X-Forwarded-For": address + ", 10.0.0.1"}
+        headers = {"Origin": self.origin, "Content-Type": "application/json", "User-Agent": agent, "X-Forwarded-For": "1.2.3.4, " + address + ", 172.64.0.1", "CF-Connecting-IP": address}
         if cookie:
             headers["Cookie"] = cookie
         conn.request("POST", "/api/visit", json.dumps(data), headers)
@@ -141,22 +141,21 @@ class AdminPanelTests(unittest.TestCase):
         self.assertNotIn("81.40.1.7", stored, "addresses are never stored")
         self.assertNotIn("Set-Cookie", self.request("POST", "/api/visit", {"view": "inicio"})[3])
 
-    def test_the_visitor_address_comes_from_the_proxy_header(self):
+    def test_the_visitor_address_comes_from_cloudflare(self):
         from server import client_address
         self.assertEqual(client_address("10.24.1.5", "81.40.1.7"), "81.40.1.7", "behind Render")
-        self.assertEqual(client_address("10.24.1.5", "1.2.3.4, 81.40.1.7"), "81.40.1.7", "a made-up first address is skipped")
-        self.assertEqual(client_address("10.24.1.5", "81.40.1.7, 10.0.0.3"), "81.40.1.7", "internal hops are skipped")
-        self.assertEqual(client_address("10.24.1.5", "basura, ::1"), "10.24.1.5", "nothing usable: the socket's address")
+        self.assertEqual(client_address("10.24.1.5", " 2a02:9130::1 "), "2a02:9130::1")
+        self.assertEqual(client_address("10.24.1.5", "basura"), "10.24.1.5", "nothing usable: the socket's address")
         self.assertEqual(client_address("10.24.1.5", None), "10.24.1.5")
         self.assertEqual(client_address("81.40.1.7", "1.2.3.4"), "81.40.1.7", "no proxy in between: the header is ignored")
-        self.assertEqual(client_address("10.24.1.5", "2a02:9130::1"), "2a02:9130::1")
 
     def test_login_limit_is_per_visitor(self):
         """30 failed logins from one visitor do not lock out another one behind the same proxy."""
         def login(address, n):
             conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
             conn.request("POST", "/api/auth/login", json.dumps({"username": f"nadie{address[-2:]}x{n}", "password": "wrong-password-123"}),
-                         {"Origin": self.origin, "Content-Type": "application/json", "X-Forwarded-For": address})
+                         {"Origin": self.origin, "Content-Type": "application/json", "CF-Connecting-IP": address,
+                          "X-Forwarded-For": f"9.9.9.{n % 200}, {address}"})   # A made-up first entry changes nothing.
             status = conn.getresponse().status
             conn.close()
             return status
