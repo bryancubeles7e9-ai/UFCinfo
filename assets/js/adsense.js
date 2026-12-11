@@ -71,7 +71,7 @@ export async function initializeAdSense({doc = document, win = window, fetcher =
       (win.adsbygoogle = win.adsbygoogle || []).push({});
     } catch {
       failed = true;
-      hide(); // Blocking ads must not break the rest of UFCinfo.
+      hide(); // Blocking ads must not break the rest of CageInfo.
     }
   }
 

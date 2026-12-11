@@ -11,7 +11,7 @@ Los nombres e identidades enlazan a las páginas oficiales de UFC:
 
 Los textos de presentación son originales. Las categorías editoriales de estilo y los enfrentamientos de demostración son ejemplos ficticios, no estadísticas oficiales. Las fechas iniciales se generan respecto al primer arranque y quedan guardadas en el navegador; no son fechas anunciadas por UFC. Las fichas muestran fotografías descargadas de los perfiles oficiales UFC. Los archivos originales se conservan sin modificaciones en assets/images/fighters/.
 
-UFCinfo es un proyecto independiente de aficionados, sin afiliación con UFC. Para rankings, récords, divisiones y eventos reales, consulta [UFC.com](https://www.ufc.com).
+CageInfo es un proyecto independiente de aficionados, sin afiliación con UFC. Para rankings, récords, divisiones y eventos reales, consulta [UFC.com](https://www.ufc.com).
 
 ## Rankings
 
@@ -59,7 +59,7 @@ Para renovar la copia, descarga cada URL del catálogo como `/tmp/octagon-ID.htm
 
 El catálogo se amplía a 165 atletas: los 24 perfiles iniciales y 141 perfiles adicionales consultados el 6 de octubre de 2026. `fighter-directory-sources.json` conserva el manifiesto de nombres, alias y URLs. `assets/js/fighter-directory-data.js` guarda el nombre oficial, división, récord, apodo, estilo, altura, alcance, lugar de nacimiento y las estadísticas ampliadas con fecha y fuente. Las fotografías se descargan del perfil oficial y se sirven localmente.
 
-Todos los nombres de la copia actual de rankings y carteleras abren una ficha dentro de UFCinfo. La resolución admite tildes y variantes tipográficas de apóstrofos, y conserva «Zhang Weili» como alias de «Weili Zhang». Las fichas adicionales aparecen en Luchadores y se pueden buscar por nombre, apodo, división, lugar de nacimiento, estilo oficial y gimnasio, y filtrar por división. Los filtros de estilo editorial, guardia y cinturones se aplican a las fichas iniciales que tienen esa información documentada; no se asignan esos campos por deducción a los nuevos atletas. El seguimiento y Fight Lab admiten los 165 perfiles.
+Todos los nombres de la copia actual de rankings y carteleras abren una ficha dentro de CageInfo. La resolución admite tildes y variantes tipográficas de apóstrofos, y conserva «Zhang Weili» como alias de «Weili Zhang». Las fichas adicionales aparecen en Luchadores y se pueden buscar por nombre, apodo, división, lugar de nacimiento, estilo oficial y gimnasio, y filtrar por división. Los filtros de estilo editorial, guardia y cinturones se aplican a las fichas iniciales que tienen esa información documentada; no se asignan esos campos por deducción a los nuevos atletas. El seguimiento y Fight Lab admiten los 165 perfiles.
 
 Cuando el perfil oficial omite una estadística, se muestra «No indicado». Esto ocurre, por ejemplo, con las medias de golpeo de Jack Della Maddalena y Roberto Soldić. No se calculan datos sustitutos. Si una actualización futura incorpora un nombre todavía desconocido, se ofrece un enlace al directorio oficial de UFC.
 

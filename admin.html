@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>UFCinfo · Panel</title>
+<title>CageInfo · Panel</title>
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <style>
@@ -20,8 +20,8 @@
   a { color:var(--accent); }
   header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); }
   .bar { width:min(1180px,100%); margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
-  .brand { font:800 24px/1 "Barlow Condensed", "Arial Narrow", Impact, sans-serif; color:var(--ink); text-decoration:none; text-transform:uppercase; }
-  .brand span { color:var(--accent); }
+  .brand { display:inline-block; font:900 24px/.82 "Barlow Condensed", "Arial Narrow", Impact, sans-serif; color:var(--ink); text-decoration:none; text-transform:uppercase; }
+  .brand span { color:var(--accent); display:block; }
   .brand small { font:700 13px/1 "DM Sans", Arial, sans-serif; color:var(--muted); text-transform:none; margin-left:6px; letter-spacing:.02em; }
   .spacer { flex:1; }
   .updated { color:var(--muted); font-size:13px; }
@@ -101,7 +101,7 @@
 <body>
 <header>
   <div class="bar">
-    <a class="brand" href="/">UFC<span>info</span><small>Panel</small></a>
+    <a class="brand" href="/">Cage<span>info</span><small>Panel</small></a>
     <span class="spacer"></span>
     <span class="updated" id="updated" aria-live="polite"></span>
     <button type="button" id="refresh">Actualizar</button>

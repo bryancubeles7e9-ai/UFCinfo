@@ -23,15 +23,15 @@ const day = (iso, lang) => {
 };
 // Previews are written in Spanish, English and Catalan; the server picks one with ?lang=en|ca.
 const copy = {
-  es: { record: 'récord', legend: ' Leyenda retirada.', fighterEnd: 'Ficha, estadísticas, historial y próximos combates en UFCinfo.',
-    main: 'Combate estelar', cardEnd: done => `Cartelera${done ? ', resultados' : ''} y horarios en UFCinfo.`,
-    rankingTitle: 'Ranking UFC', top: 'Top 15 oficial de UFC', champion: 'Campeón', championWoman: 'Campeona', rankingEnd: 'Consulta el ranking completo en UFCinfo.' },
-  en: { record: 'record', legend: ' Retired legend.', fighterEnd: 'Profile, stats, fight history and upcoming bouts on UFCinfo.',
-    main: 'Main event', cardEnd: done => `Fight card${done ? ', results' : ''} and times on UFCinfo.`,
-    rankingTitle: 'UFC rankings', top: 'Official UFC top 15', champion: 'Champion', championWoman: 'Champion', rankingEnd: 'See the full ranking on UFCinfo.' },
-  ca: { record: 'rècord', legend: ' Llegenda retirada.', fighterEnd: 'Fitxa, estadístiques, historial i propers combats a UFCinfo.',
-    main: 'Combat estel·lar', cardEnd: done => `Cartellera${done ? ', resultats' : ''} i horaris a UFCinfo.`,
-    rankingTitle: 'Rànquing UFC', top: 'Top 15 oficial d’UFC', champion: 'Campió', championWoman: 'Campiona', rankingEnd: 'Consulta el rànquing complet a UFCinfo.' },
+  es: { record: 'récord', legend: ' Leyenda retirada.', fighterEnd: 'Ficha, estadísticas, historial y próximos combates en CageInfo.',
+    main: 'Combate estelar', cardEnd: done => `Cartelera${done ? ', resultados' : ''} y horarios en CageInfo.`,
+    rankingTitle: 'Ranking UFC', top: 'Top 15 oficial de UFC', champion: 'Campeón', championWoman: 'Campeona', rankingEnd: 'Consulta el ranking completo en CageInfo.' },
+  en: { record: 'record', legend: ' Retired legend.', fighterEnd: 'Profile, stats, fight history and upcoming bouts on CageInfo.',
+    main: 'Main event', cardEnd: done => `Fight card${done ? ', results' : ''} and times on CageInfo.`,
+    rankingTitle: 'UFC rankings', top: 'Official UFC top 15', champion: 'Champion', championWoman: 'Champion', rankingEnd: 'See the full ranking on CageInfo.' },
+  ca: { record: 'rècord', legend: ' Llegenda retirada.', fighterEnd: 'Fitxa, estadístiques, historial i propers combats a CageInfo.',
+    main: 'Combat estel·lar', cardEnd: done => `Cartellera${done ? ', resultats' : ''} i horaris a CageInfo.`,
+    rankingTitle: 'Rànquing UFC', top: 'Top 15 oficial d’UFC', champion: 'Campió', championWoman: 'Campiona', rankingEnd: 'Consulta el rànquing complet a CageInfo.' },
 };
 const inLanguages = build => {
   const result = {};
@@ -74,7 +74,7 @@ for (const f of directoryFighters) {
   fighters[fighterPath(f).split('/').pop()] = withData(fighterData(f), inLanguages((lang, t) => {
     const facts = [f.division && translate(f.division), f.record && f.record !== 'No indicado' ? `${t.record} ${f.record}` : null].filter(Boolean).join(' · ');
     return {
-      id: f.id, title: `${name}${f.nickname ? ` «${f.nickname}»` : ''} — UFCinfo`,
+      id: f.id, title: `${name}${f.nickname ? ` «${f.nickname}»` : ''} — CageInfo`,
       description: `${name}${facts ? `: ${facts}` : ''}.${retired ? t.legend : ''} ${t.fighterEnd}`,
       image: f.image && !/placeholder/.test(f.image) ? f.image : null,
     };
@@ -88,7 +88,7 @@ const currentIds = new Set(feed.events.map(e => e.id));
 for (const e of [...feed.events, ...archived.filter(e => !currentIds.has(e.id))].filter(e => e.type === 'official' && !['cancelled', 'postponed'].includes(e.status))) {
   const main = e.bouts?.[0];
   events[eventPath(e).split('/').pop()] = withData(eventData(e, eventTitle(e, 'es')), inLanguages((lang, t) => ({
-    id: e.id, title: `${eventTitle(e, lang)} — UFCinfo`,
+    id: e.id, title: `${eventTitle(e, lang)} — CageInfo`,
     description: `${e.title} · ${day(e.date, lang)} · ${formatLocation(e.location)}.${main ? ` ${t.main}: ${main.red} vs ${main.blue} (${translate(boutDivisionLabel(main.division)).toLowerCase()}).` : ''} ${t.cardEnd(e.status === 'completed')}`,
     image: e.poster || null,
   })));
@@ -102,7 +102,7 @@ for (const category of rankingCategories) {
   rankings[rankingPath(category).split('/').pop()] = localized(inLanguages((lang, t) => {
     const label = translate(category.label);
     return {
-      id: category.id, title: `${t.rankingTitle} · ${label} — UFCinfo`,
+      id: category.id, title: `${t.rankingTitle} · ${label} — CageInfo`,
       description: `${t.top}: ${label.replace(' · ', ', ').toLowerCase()}.${current.champion ? ` ${category.id.endsWith('-women') ? t.championWoman : t.champion}: ${current.champion}.` : ''} ${top}. ${t.rankingEnd}`,
       image: face?.image && !/placeholder/.test(face.image) ? face.image : null,
     };

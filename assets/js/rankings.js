@@ -689,7 +689,7 @@ export function initializeRankings() {
     $("#ranking-result-count").textContent =
       `${rows.length} de ${category.names.length} luchadores${showChampion ? " + campeón" : ""}`;
     $("#ranking-table-body").innerHTML =
-      `${showChampion ? `<tr class="champion-row"><th scope="row"><span class="rank-champion">C</span></th><td>${nameLink(category.champion)} ${moveBadge(moves.get(category.champion))}</td><td><span class="badge orange">CAMPEÓN</span></td></tr>` : ""}${rows.map((row) => `<tr><th scope="row"><span class="rank-position ${row.rank <= 3 ? "podium" : ""}">${String(row.rank).padStart(2, "0")}</span></th><td>${nameLink(row.name)} ${moveBadge(moves.get(row.name))}</td><td>${localProfile(row.name) ? '' : '<span class="ranking-status muted">Sin ficha en UFCinfo</span>'}</td></tr>`).join("")}`;
+      `${showChampion ? `<tr class="champion-row"><th scope="row"><span class="rank-champion">C</span></th><td>${nameLink(category.champion)} ${moveBadge(moves.get(category.champion))}</td><td><span class="badge orange">CAMPEÓN</span></td></tr>` : ""}${rows.map((row) => `<tr><th scope="row"><span class="rank-position ${row.rank <= 3 ? "podium" : ""}">${String(row.rank).padStart(2, "0")}</span></th><td>${nameLink(row.name)} ${moveBadge(moves.get(row.name))}</td><td>${localProfile(row.name) ? '' : '<span class="ranking-status muted">Sin ficha en CageInfo</span>'}</td></tr>`).join("")}`;
     $("#ranking-table").hidden = !rows.length && !showChampion;
     $("#ranking-empty").hidden = rows.length > 0 || Boolean(showChampion);
   }

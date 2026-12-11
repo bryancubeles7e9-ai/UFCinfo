@@ -1,4 +1,4 @@
-"""Refresh only UFCinfo fighters who appeared on newly completed cards.
+"""Refresh only CageInfo fighters who appeared on newly completed cards.
 
 The committed fighter-records.json is a cursor as well as a small override feed.
 No key means no network access or changes. Unrecognized API responses are never

@@ -42,7 +42,7 @@ class FightVideoTests(unittest.TestCase):
         bouts = [
             {'event': 'ufc-285', 'number': 285, 'date': '2023-03-05T03:00:00+00:00', 'red': 'Alexa Grasso', 'blue': 'Valentina Shevchenko', 'round': '4', 'time': '4:34'},
             {'event': 'nf-sep-2023', 'number': None, 'date': '2023-09-17T02:00:00+00:00', 'red': 'Alexa Grasso', 'blue': 'Valentina Shevchenko', 'round': '5', 'time': '5:00'},
-            # Their fourth meeting; the first three were before 2023 and UFCinfo does not know them.
+            # Their fourth meeting; the first three were before 2023 and CageInfo does not know them.
             {'event': 'ufc-283', 'number': 283, 'date': '2023-01-22T03:00:00+00:00', 'red': 'Brandon Moreno', 'blue': 'Deiveson Figueiredo', 'round': '3', 'time': '5:00'},
             {'event': 'ufc-318', 'number': 318, 'date': '2025-07-20T03:00:00+00:00', 'red': 'Max Holloway', 'blue': 'Dustin Poirier', 'round': '5', 'time': '5:00'},
             {'event': 'ufc-291', 'number': 291, 'date': '2023-07-30T03:00:00+00:00', 'red': 'Dustin Poirier', 'blue': 'Justin Gaethje', 'round': '2', 'time': '1:00'},
@@ -51,7 +51,7 @@ class FightVideoTests(unittest.TestCase):
         self.assertEqual(find('Pelea Completa: Alexa Grasso vs Valentina Shevchenko 1'), 'ufc-285')
         self.assertEqual(find('Pelea Completa: Alexa Grasso vs Valentina Shevchenko 2'), 'nf-sep-2023')
         self.assertEqual(find('Grasso vs Shevchenko | FULL FIGHT'), 'nf-sep-2023')
-        # A number above the meetings UFCinfo knows: only the latest, and only if the video lasts like it.
+        # A number above the meetings CageInfo knows: only the latest, and only if the video lasts like it.
         self.assertEqual(find('Max Holloway vs Dustin Poirier 3 | FULL FIGHT | UFC 326', 31), 'ufc-318')
         self.assertIsNone(find('Max Holloway vs Dustin Poirier 3 | FULL FIGHT | UFC 326'))
         self.assertIsNone(find('Deiveson Figueiredo vs Brandon Moreno 3 | FULL FIGHT | UFC 332', 27))   # The 25-minute third fight, not their 15-minute fourth.

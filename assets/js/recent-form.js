@@ -1,5 +1,5 @@
 // "Forma reciente": each fighter's last results and current streak, from assets/data/fight-history.json
-// (every completed bout UFCinfo has recorded, kept across seasons by scripts/build-fight-history.mjs).
+// (every completed bout CageInfo has recorded, kept across seasons by scripts/build-fight-history.mjs).
 import { escapeHTML as esc } from './utils.js';
 import { getLanguage } from './i18n.js';
 import { directoryFighterByName, normalizeFighterName } from './fighter-directory.js';
@@ -83,15 +83,15 @@ export function currentStreak(form) {
 }
 
 const words = {
-  es: { W: ['V', 'Victoria'], L: ['D', 'Derrota'], D: ['E', 'Empate'], NC: ['SR', 'Sin resultado'], vs: 'ante', label: 'Forma reciente', none: 'Sin combates registrados en UFCinfo todavía.',
+  es: { W: ['V', 'Victoria'], L: ['D', 'Derrota'], D: ['E', 'Empate'], NC: ['SR', 'Sin resultado'], vs: 'ante', label: 'Forma reciente', none: 'Sin combates registrados en CageInfo todavía.',
     streak: (r, n) => `Racha: ${n} ${r === 'W' ? (n === 1 ? 'victoria' : 'victorias') : (n === 1 ? 'derrota' : 'derrotas')}`,
-    note: year => `Combates registrados en UFCinfo desde ${year}; la trayectoria completa está en su perfil oficial de UFC.` },
-  en: { W: ['W', 'Win'], L: ['L', 'Loss'], D: ['D', 'Draw'], NC: ['NC', 'No contest'], vs: 'vs', label: 'Recent form', none: 'No bouts recorded on UFCinfo yet.',
+    note: year => `Combates registrados en CageInfo desde ${year}; la trayectoria completa está en su perfil oficial de UFC.` },
+  en: { W: ['W', 'Win'], L: ['L', 'Loss'], D: ['D', 'Draw'], NC: ['NC', 'No contest'], vs: 'vs', label: 'Recent form', none: 'No bouts recorded on CageInfo yet.',
     streak: (r, n) => `Streak: ${n} ${r === 'W' ? (n === 1 ? 'win' : 'wins') : (n === 1 ? 'loss' : 'losses')}`,
-    note: year => `Bouts recorded on UFCinfo since ${year}; the full career is on their official UFC profile.` },
-  ca: { W: ['V', 'Victòria'], L: ['D', 'Derrota'], D: ['E', 'Empat'], NC: ['SR', 'Sense resultat'], vs: 'contra', label: 'Forma recent', none: 'Encara no hi ha combats registrats a UFCinfo.',
+    note: year => `Bouts recorded on CageInfo since ${year}; the full career is on their official UFC profile.` },
+  ca: { W: ['V', 'Victòria'], L: ['D', 'Derrota'], D: ['E', 'Empat'], NC: ['SR', 'Sense resultat'], vs: 'contra', label: 'Forma recent', none: 'Encara no hi ha combats registrats a CageInfo.',
     streak: (r, n) => `Ratxa: ${n} ${r === 'W' ? (n === 1 ? 'victòria' : 'victòries') : (n === 1 ? 'derrota' : 'derrotes')}`,
-    note: year => `Combats registrats a UFCinfo des del ${year}; la trajectòria completa és al seu perfil oficial d’UFC.` },
+    note: year => `Combats registrats a CageInfo des del ${year}; la trajectòria completa és al seu perfil oficial d’UFC.` },
 };
 const text = () => words[getLanguage()] || words.es;
 const className = { W: 'is-win', L: 'is-loss', D: 'is-draw', NC: 'is-nc' };

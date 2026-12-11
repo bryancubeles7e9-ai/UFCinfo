@@ -1,6 +1,6 @@
 # Alertas de automatización
 
-`Vigilar automatizaciones UFCinfo` revisa cada tres horas, al minuto 43 UTC,
+`Vigilar automatizaciones CageInfo` revisa cada tres horas, al minuto 43 UTC,
 los archivos publicados y el historial de GitHub Actions. También admite ejecución
 manual. GitHub puede retrasar las ejecuciones programadas.
 

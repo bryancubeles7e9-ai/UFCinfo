@@ -1,5 +1,5 @@
 name: Peleas antiguas para los vídeos
-# Run by hand: saves the 2018–2020 fights of the fighters on UFCinfo (assets/data/video-bouts.json) so the video
+# Run by hand: saves the 2018–2020 fights of the fighters on CageInfo (assets/data/video-bouts.json) so the video
 # search can find their full fights. Adds nothing to Carteleras or to the fight history.
 on:
   workflow_dispatch:
@@ -47,7 +47,7 @@ jobs:
           if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Peleas de 2018-2020 de los luchadores de UFCinfo, para sus vídeos [skip render]"
+          git commit -m "Peleas de 2018-2020 de los luchadores de CageInfo, para sus vídeos [skip render]"
           for attempt in 1 2 3 4 5; do
             if ! git pull --rebase origin main; then git rebase --abort || true; echo "::error::No se pudo integrar main"; exit 1; fi
             if git push origin HEAD:main; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi

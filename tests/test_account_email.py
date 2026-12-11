@@ -171,8 +171,8 @@ class GmailMessageTests(unittest.TestCase):
         self.assertEqual(sent["login"], ("ufcinfo.web@gmail.com", "abcdefghijklmnop"))   # Spaces of the app password removed.
         message = sent["message"]
         self.assertEqual(message["To"], "ana@example.test")
-        self.assertEqual(message["From"], "UFCinfo <ufcinfo.web@gmail.com>")
-        self.assertEqual(message["Subject"], "Canvia la contrasenya d’UFCinfo")
+        self.assertEqual(message["From"], "CageInfo <ufcinfo.web@gmail.com>")
+        self.assertEqual(message["Subject"], "Canvia la contrasenya de CageInfo")
         self.assertIn("https://ufcinfo.onrender.com/?cuenta=restablecer&token=abc", message.get_content())
 
 

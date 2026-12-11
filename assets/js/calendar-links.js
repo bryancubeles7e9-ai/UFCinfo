@@ -22,7 +22,7 @@ export function googleCalendarUrl(item) {
 // iCalendar text (RFC 5545): commas, semicolons and backslashes escaped, lines ended with CRLF.
 export function icsText(item, now = Date.now()) {
   const text = value => String(value).replace(/[\\,;]/g, c => `\\${c}`).replace(/\n/g, '\\n');
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//UFCinfo//Carteleras//ES', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CageInfo//Carteleras//ES', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT',
     `UID:${item.id}@ufcinfo`, `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(item.begin)}`, `DTEND:${stamp(item.end)}`,
     `SUMMARY:${text(item.title)}`, `LOCATION:${text(item.location)}`, `DESCRIPTION:${text(item.details)}`, `URL:${item.url}`,
     'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');

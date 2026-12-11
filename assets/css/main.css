@@ -148,8 +148,9 @@ html {
 }
 .logo-corner, .logo-center { fill: var(--accent); }
 .logo-opponent { fill: currentColor; }
-.logo-wordmark { letter-spacing: .5px; }
-.logo-wordmark > span { color: var(--accent); font-weight: 600; }
+/* CageInfo wordmark: CAGE over INFO, as tall as the symbol beside it. */
+.logo-wordmark { display: flex; flex-direction: column; font-size: .8em; font-weight: 900; line-height: .82; letter-spacing: 1px; text-transform: uppercase; }
+.logo-wordmark > span { color: var(--accent); }
 .logo-dot {
   font: 10px var(--body);
   align-self: flex-start;
@@ -1162,7 +1163,9 @@ footer {
   font: 700 22px var(--display);
   letter-spacing: 1px;
 }
-.footer-brand > span {
+.footer-brand > .footer-word { display: flex; flex-direction: column; margin: 0; font: 900 26px/.82 var(--display); letter-spacing: 1px; color: inherit; text-transform: uppercase; }
+.footer-word > b { color: var(--accent); font-weight: inherit; }
+.footer-brand > span:not(.footer-word) {
   display: block;
   font: 10px var(--body);
   letter-spacing: 1.5px;

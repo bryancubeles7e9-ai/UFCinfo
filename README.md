@@ -1,10 +1,10 @@
-# UFCinfo — Inside the fight
+# CageInfo — Inside the fight
 
 **Una web para seguir UFC y reunir en un mismo lugar sus eventos, luchadores, rankings y posibles próximos combates.**
 
-UFCinfo nace de la perspectiva de un aficionado: consultar una cartelera, conocer mejor a sus protagonistas y seguir a los luchadores favoritos sin tener que buscar cada dato por separado. Es un proyecto personal e independiente, sin afiliación oficial con UFC.
+CageInfo nace de la perspectiva de un aficionado: consultar una cartelera, conocer mejor a sus protagonistas y seguir a los luchadores favoritos sin tener que buscar cada dato por separado. Es un proyecto personal e independiente, sin afiliación oficial con UFC.
 
-**[Entrar en UFCinfo](https://ufcinfo.onrender.com)**
+**[Entrar en CageInfo](https://ufcinfo.onrender.com)**
 
 La portada destaca la próxima estelar con imágenes, cuenta atrás y accesos a Carteleras y Pick’em, y resume la web en cuatro cifras destacadas. Los carteles se funden con su fondo sin franjas, las tarjetas de veladas y luchadores se elevan al pasar el ratón (los campeones actuales con un borde dorado) y los datos de la fuente de Carteleras quedan en un desplegable. El diseño comparte tipografía, espacios y tarjetas entre secciones, con modos claro y oscuro y navegación adaptada a móvil y ordenador. Los carteles mantienen su proporción y utilizan un fondo integrado cuando sobra espacio.
 
@@ -14,7 +14,7 @@ La portada destaca la próxima estelar con imágenes, cuenta atrás y accesos a 
 | --- | --- |
 | **Inicio** | Una portada **«Para ti»** que cambia con cada visitante: el cartel grande de la próxima velada sigue arriba y, si alguien que sigues pelea pronto, su combate aparece justo debajo con cuenta atrás; **Lo que te has perdido** desde tu última visita (resultados de tus luchadores sin desvelar el ganador, vídeos nuevos y veladas anunciadas); el estado de **tu Pick’em**; la **pelea del día** en vídeo (de tus luchadores si los hay) y **Prepárate**, con la última pelea en vídeo de quienes pelean en la próxima velada. Quien aún no sigue a nadie puede elegir favoritos allí mismo («Hazlo tuyo»). Todo se calcula en el navegador; la última visita se guarda solo en ese navegador. |
 | **Carteleras** | Eventos numerados, Fight Night y especiales, con próximos combates, resultados disponibles, franjas estimadas por pelea y cuenta atrás. Un selector de **temporada** abre también las carteleras completas de **2025, 2024 y 2023**. Incluye filtros combinables, «Mi esquina», accesos entre bloques, enlaces para compartir cada combate y, en las veladas pasadas, la **pelea completa en vídeo** cuando UFC la ha publicado. |
-| **Luchadores** | Un catálogo con participantes de veladas recientes y próximas, con fotografías, récords, datos físicos, guardia, formación marcial y estadísticas documentadas. Puedes elegir entre lista compacta y tarjetas, buscar y filtrar por Todos, Siguiendo, Campeones o Leyendas. Los perfiles se organizan en **Resumen, Estadísticas, Historial y Vídeos**, con fuentes y fechas de consulta. El resumen muestra la **forma reciente** (últimos combates y racha). El historial reúne los combates de las carteleras disponibles desde 2023; no representa necesariamente toda la carrera. La pestaña Vídeos lista sus peleas completas en los canales oficiales de UFC. En **Leyendas** está el Salón de leyendas: 47 luchadores retirados del Salón de la Fama de UFC y de la selección de UFCinfo, con fotos oficiales, ala y año de ingreso, cinturones históricos, una nota sobre su trayectoria en tres idiomas y filtros por ala (ver `docs/LEGENDS.md`). |
+| **Luchadores** | Un catálogo con participantes de veladas recientes y próximas, con fotografías, récords, datos físicos, guardia, formación marcial y estadísticas documentadas. Puedes elegir entre lista compacta y tarjetas, buscar y filtrar por Todos, Siguiendo, Campeones o Leyendas. Los perfiles se organizan en **Resumen, Estadísticas, Historial y Vídeos**, con fuentes y fechas de consulta. El resumen muestra la **forma reciente** (últimos combates y racha). El historial reúne los combates de las carteleras disponibles desde 2023; no representa necesariamente toda la carrera. La pestaña Vídeos lista sus peleas completas en los canales oficiales de UFC. En **Leyendas** está el Salón de leyendas: 47 luchadores retirados del Salón de la Fama de UFC y de la selección de CageInfo, con fotos oficiales, ala y año de ingreso, cinturones históricos, una nota sobre su trayectoria en tres idiomas y filtros por ala (ver `docs/LEGENDS.md`). |
 | **Rankings** | El top 15 de las 11 divisiones y las dos listas libra por libra, con el campeón separado cuando corresponde y acceso a los perfiles. |
 | **Fight Lab** | Comparación de dos luchadores: perfil, trayectoria y estadísticas de golpeo, derribos y finalizaciones. |
 | **Pick’em** | Pronósticos para la próxima velada, con victoria general o método exacto, cuenta atrás, resultados personales y ranking por puntos con el nombre de tu cuenta. |
@@ -31,7 +31,7 @@ La interfaz está disponible en **español, inglés y catalán** (al entrar por 
 4. Prepara tus pronósticos en **Pick’em**. Para participar en el ranking, inicia sesión y guarda antes de que termine la cuenta atrás.
 5. Usa **Fight Lab** cuando quieras comparar las cifras disponibles de dos atletas.
 
-No necesitas una cuenta para explorar la web. Como invitado, tu seguimiento se guarda en ese navegador. Puedes crear una cuenta con usuario y contraseña o **con Google** («Continuar con Google»: la primera vez eliges tu nombre de usuario; las cuentas con contraseña pueden vincular Google desde «Tu cuenta»). Desde «Tu cuenta» también puedes añadir y confirmar tu email; con él, **«¿Has olvidado tu contraseña?»** te envía un enlace para elegir una nueva (los emails salen de una cuenta de Gmail de UFCinfo; detalles en [cuentas](docs/CUENTAS.md)). Con una cuenta, la lista de luchadores seguidos se guarda en el servidor y puedes recuperarla desde otros dispositivos. También puedes exportar e importar una copia del seguimiento.
+No necesitas una cuenta para explorar la web. Como invitado, tu seguimiento se guarda en ese navegador. Puedes crear una cuenta con usuario y contraseña o **con Google** («Continuar con Google»: la primera vez eliges tu nombre de usuario; las cuentas con contraseña pueden vincular Google desde «Tu cuenta»). Desde «Tu cuenta» también puedes añadir y confirmar tu email; con él, **«¿Has olvidado tu contraseña?»** te envía un enlace para elegir una nueva (los emails salen de una cuenta de Gmail de CageInfo; detalles en [cuentas](docs/CUENTAS.md)). Con una cuenta, la lista de luchadores seguidos se guarda en el servidor y puedes recuperarla desde otros dispositivos. También puedes exportar e importar una copia del seguimiento.
 
 El **modo sin spoilers** está activo al entrar y se reactiva al recargar. Oculta los resultados de combates en Carteleras, Mi esquina y el Historial del perfil; puedes revelarlos individualmente o desactivar el modo. Las listas de vídeos no muestran resultados. Las fichas, los récords y los rankings mantienen sus datos publicados, por lo que pueden reflejar el desenlace de un evento.
 
@@ -46,7 +46,7 @@ Al abrir una cartelera, los combates entran de forma escalonada. Las tarjetas se
 
 ## Peleas completas en vídeo
 
-UFC publica en YouTube muchas peleas completas. UFCinfo las encuentra y las enlaza sola cada día en sus cuatro canales oficiales: **UFC** (inglés), **UFC Español**, **UFC Brasil** (portugués) y **UFC Eurasia** (ruso). Además enlaza los **resúmenes de Eurosport España**, que emite UFC en España.
+UFC publica en YouTube muchas peleas completas. CageInfo las encuentra y las enlaza sola cada día en sus cuatro canales oficiales: **UFC** (inglés), **UFC Español**, **UFC Brasil** (portugués) y **UFC Eurasia** (ruso). Además enlaza los **resúmenes de Eurosport España**, que emite UFC en España.
 
 - **Dónde aparecen:** bajo cada combate con vídeo, un desplegable discreto «▶ Ver pelea completa» y, aparte, «▶ Ver resumen» cuando Eurosport tiene su resumen; una marca «▶ N combates en vídeo» en las carteleras que los tienen, la pestaña **Vídeos** de cada luchador y **Vídeos de tus luchadores** en Mi esquina.
 - **Idioma:** si hay varias versiones, primero la del idioma del visitante y botones para cambiar de comentario.
@@ -131,7 +131,7 @@ Los horarios son de inicio previsto: la ejecución, la publicación y la disponi
 
 ## Alertas y comprobaciones
 
-El workflow **Vigilar automatizaciones UFCinfo** revisa los archivos publicados y el historial de GitHub Actions. Señala dos fallos consecutivos, datos sin una sincronización verificable durante más de 30 horas, pendientes continuos durante más de 48 horas y, si la búsqueda de rumores está activa, más de tres horas sin buscar (en pausa solo es un aviso). Cuenta como ejecutada cada franja de las 08:00 y 14:00 tanto si la lanzó cron-job.org como la programación de GitHub.
+El workflow **Vigilar automatizaciones CageInfo** revisa los archivos publicados y el historial de GitHub Actions. Señala dos fallos consecutivos, datos sin una sincronización verificable durante más de 30 horas, pendientes continuos durante más de 48 horas y, si la búsqueda de rumores está activa, más de tres horas sin buscar (en pausa solo es un aviso). Cuenta como ejecutada cada franja de las 08:00 y 14:00 tanto si la lanzó cron-job.org como la programación de GitHub.
 
 Además:
 
@@ -183,7 +183,7 @@ Más información: [Funcionamiento de rumores](docs/RUMORES.md) y [criterios del
 
 ## Próxima fase
 
-UFCinfo empieza como proyecto personal y muestra de desarrollo, aspira a ser una **comunidad internacional de aficionados a las MMA** y, cuando tenga público, a cubrir sus costes. La base técnica (fase 1) quedó completada en noviembre de 2026. Las siguientes fases, con plazos orientativos:
+CageInfo empieza como proyecto personal y muestra de desarrollo, aspira a ser una **comunidad internacional de aficionados a las MMA** y, cuando tenga público, a cubrir sus costes. La base técnica (fase 1) quedó completada en noviembre de 2026. Las siguientes fases, con plazos orientativos:
 
 1. **Lanzamiento público internacional** (dic. 2026 – feb. 2027): dominio propio, direcciones indexables por luchador y velada, inglés al mismo nivel que el español, privacidad y copias de seguridad.
 2. **Aplicación instalable (PWA) y notificaciones** (mar. – may. 2027): instalación desde el navegador y avisos de combates, cierre de Pick’em y resultados.

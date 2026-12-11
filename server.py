@@ -384,19 +384,19 @@ def mail_settings():
 
 MAIL_TEXT = {
     "es": {
-        "verify": ("Confirma tu email en UFCinfo", "Hola, {name}:\n\nPara confirmar que este es tu email en UFCinfo, abre este enlace (válido 24 horas):\n{link}\n\nCon tu email confirmado podrás recuperar tu contraseña si la olvidas.\nSi no has sido tú, ignora este mensaje."),
-        "reset": ("Cambia tu contraseña de UFCinfo", "Hola, {name}:\n\nHemos recibido una petición para cambiar la contraseña de tu cuenta de UFCinfo. Abre este enlace para elegir una nueva (válido 1 hora, un solo uso):\n{link}\n\nSi no lo has pedido tú, ignora este mensaje: tu contraseña no cambia."),
-        "footer": "UFCinfo · Mensaje automático de tu cuenta; no respondas a este email.",
+        "verify": ("Confirma tu email en CageInfo", "Hola, {name}:\n\nPara confirmar que este es tu email en CageInfo, abre este enlace (válido 24 horas):\n{link}\n\nCon tu email confirmado podrás recuperar tu contraseña si la olvidas.\nSi no has sido tú, ignora este mensaje."),
+        "reset": ("Cambia tu contraseña de CageInfo", "Hola, {name}:\n\nHemos recibido una petición para cambiar la contraseña de tu cuenta de CageInfo. Abre este enlace para elegir una nueva (válido 1 hora, un solo uso):\n{link}\n\nSi no lo has pedido tú, ignora este mensaje: tu contraseña no cambia."),
+        "footer": "CageInfo · Mensaje automático de tu cuenta; no respondas a este email.",
     },
     "en": {
-        "verify": ("Confirm your email on UFCinfo", "Hi {name},\n\nTo confirm this is your email on UFCinfo, open this link (valid for 24 hours):\n{link}\n\nWith a confirmed email you can recover your password if you forget it.\nIf this wasn't you, ignore this message."),
-        "reset": ("Change your UFCinfo password", "Hi {name},\n\nWe received a request to change the password of your UFCinfo account. Open this link to choose a new one (valid for 1 hour, single use):\n{link}\n\nIf you didn't ask for it, ignore this message: your password stays the same."),
-        "footer": "UFCinfo · Automatic message about your account; do not reply to this email.",
+        "verify": ("Confirm your email on CageInfo", "Hi {name},\n\nTo confirm this is your email on CageInfo, open this link (valid for 24 hours):\n{link}\n\nWith a confirmed email you can recover your password if you forget it.\nIf this wasn't you, ignore this message."),
+        "reset": ("Change your CageInfo password", "Hi {name},\n\nWe received a request to change the password of your CageInfo account. Open this link to choose a new one (valid for 1 hour, single use):\n{link}\n\nIf you didn't ask for it, ignore this message: your password stays the same."),
+        "footer": "CageInfo · Automatic message about your account; do not reply to this email.",
     },
     "ca": {
-        "verify": ("Confirma el teu correu a UFCinfo", "Hola, {name}:\n\nPer confirmar que aquest és el teu correu a UFCinfo, obre aquest enllaç (vàlid 24 hores):\n{link}\n\nAmb el correu confirmat podràs recuperar la contrasenya si l’oblides.\nSi no has estat tu, ignora aquest missatge."),
-        "reset": ("Canvia la contrasenya d’UFCinfo", "Hola, {name}:\n\nHem rebut una petició per canviar la contrasenya del teu compte d’UFCinfo. Obre aquest enllaç per triar-ne una de nova (vàlid 1 hora, un sol ús):\n{link}\n\nSi no ho has demanat tu, ignora aquest missatge: la contrasenya no canvia."),
-        "footer": "UFCinfo · Missatge automàtic del teu compte; no responguis aquest correu.",
+        "verify": ("Confirma el teu correu a CageInfo", "Hola, {name}:\n\nPer confirmar que aquest és el teu correu a CageInfo, obre aquest enllaç (vàlid 24 hores):\n{link}\n\nAmb el correu confirmat podràs recuperar la contrasenya si l’oblides.\nSi no has estat tu, ignora aquest missatge."),
+        "reset": ("Canvia la contrasenya de CageInfo", "Hola, {name}:\n\nHem rebut una petició per canviar la contrasenya del teu compte de CageInfo. Obre aquest enllaç per triar-ne una de nova (vàlid 1 hora, un sol ús):\n{link}\n\nSi no ho has demanat tu, ignora aquest missatge: la contrasenya no canvia."),
+        "footer": "CageInfo · Missatge automàtic del teu compte; no responguis aquest correu.",
     },
 }
 
@@ -409,7 +409,7 @@ def send_mail(to, purpose, name, link, language="es"):
     texts = MAIL_TEXT.get(language, MAIL_TEXT["es"])
     subject, body = texts[purpose]
     message = EmailMessage()
-    message["From"] = formataddr(("UFCinfo", settings[0]))
+    message["From"] = formataddr(("CageInfo", settings[0]))
     message["To"] = to
     message["Subject"] = subject
     message.set_content(body.format(name=name, link=link) + "\n\n— " + texts["footer"])
@@ -425,10 +425,10 @@ def send_notice(to, subject, body):
     if not settings:
         raise OSError("Emails are not configured")
     message = EmailMessage()
-    message["From"] = formataddr(("UFCinfo", settings[0]))
+    message["From"] = formataddr(("CageInfo", settings[0]))
     message["To"] = to
     message["Subject"] = subject
-    message.set_content(body + "\n\n— UFCinfo · Aviso automático para administradores; no respondas a este email.")
+    message.set_content(body + "\n\n— CageInfo · Aviso automático para administradores; no respondas a este email.")
     with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=20) as smtp:
         smtp.starttls()
         smtp.login(*settings)
@@ -1185,8 +1185,8 @@ def make_handler(database, public_origin, fighter_ids):
                             raise APIError(429, "Ya se ha enviado uno hace menos de un minuto.")
                         test_email_sent[row["id"]] = time.time()
                     try:
-                        send_notice(row["email"], "UFCinfo: correo de prueba de los avisos",
-                                    f"Hola, {row['username']}:\n\nSi lees esto, te llegarán los avisos de UFCinfo: ningún robot conectado "
+                        send_notice(row["email"], "CageInfo: correo de prueba de los avisos",
+                                    f"Hola, {row['username']}:\n\nSi lees esto, te llegarán los avisos de CageInfo: ningún robot conectado "
                                     "antes de una velada y datos que falten después (resultados, Pick'em, récords o resúmenes).")
                     except (OSError, smtplib.SMTPException) as error:
                         print(f"Test notice not sent: {type(error).__name__}", flush=True)
@@ -1326,7 +1326,7 @@ def make_handler(database, public_origin, fighter_ids):
                                           json.dumps(initial), int(time.time()), identity["email"], identity["sub"], int(time.time())))
                     except sqlite3.IntegrityError as error:
                         if "google" in str(error):
-                            raise APIError(409, "Esta cuenta de Google ya tiene una cuenta en UFCinfo. Inicia sesión con Google.")
+                            raise APIError(409, "Esta cuenta de Google ya tiene una cuenta en CageInfo. Inicia sesión con Google.")
                         raise APIError(409, "Este nombre de usuario ya está registrado. Elige otro.")
                     self.take_state(value, {"signup"})
                     session_cookie, csrf = self.start_session(user_id)
@@ -1641,11 +1641,11 @@ def make_handler(database, public_origin, fighter_ids):
             poster = home_poster()
             if poster and not entry:
                 metadata += f'\n<link rel="preload" as="image" href="/{escape(poster, quote=True)}" fetchpriority="high" />'
-            # Shared links always carry an image: the page's own photo, or the UFCinfo card.
+            # Shared links always carry an image: the page's own photo, or the CageInfo card.
             if not (entry and entry.get("image")):
                 metadata += (f'\n<meta property="og:image" content="{escape(home, quote=True)}assets/images/brand/ufcinfo-share.jpg" />'
                              '\n<meta property="og:image:width" content="1200" />\n<meta property="og:image:height" content="630" />'
-                             '\n<meta property="og:image:alt" content="UFCinfo: carteleras, luchadores, rankings y Pick’em de UFC" />'
+                             '\n<meta property="og:image:alt" content="CageInfo: carteleras, luchadores, rankings y Pick’em de UFC" />'
                              '\n<meta name="twitter:card" content="summary_large_image" />')
             if entry:
                 title, description = escape(entry["title"]), escape(entry["description"], quote=True)

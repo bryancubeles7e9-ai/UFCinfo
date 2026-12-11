@@ -103,7 +103,7 @@ let savedViewHash = '';
 let openTitle = null;
 const viewTitles = { eventos: "Carteleras", luchadores: "Luchadores", rankings: "Rankings", laboratorio: "Fight Lab", pickem: "Pick’em", guardados: "Mi esquina", rumores: "Rumores" };
 function updateTitle(view = document.querySelector("[data-view]:not([hidden])")?.dataset.view || "inicio") {
-  document.title = openTitle ? `${openTitle} — UFCinfo` : view === "inicio" ? translate("UFCinfo — Carteleras UFC, luchadores y rankings MMA") : `${translate(viewTitles[view] || "Inicio")} — UFCinfo`;
+  document.title = openTitle ? `${openTitle} — CageInfo` : view === "inicio" ? translate("CageInfo — Carteleras UFC, luchadores y rankings MMA") : `${translate(viewTitles[view] || "Inicio")} — CageInfo`;
 }
 function syncSharePath(path, title) {
   openTitle = title || null;
@@ -677,7 +677,7 @@ function renderSaved() {
   if (options.some(f => f.id === selected)) select.value = selected;
   select.disabled = $("#follow-selected").disabled = !options.length;
 }
-// «Vídeos de tus luchadores»: full fights of the followed fighters, every season UFCinfo has, newest first.
+// «Vídeos de tus luchadores»: full fights of the followed fighters, every season CageInfo has, newest first.
 // The archive and the video list load the first time «Mi esquina» is shown with someone followed.
 let followingVideosExpanded = false;
 function renderFollowingVideos({force = false} = {}) {
@@ -769,7 +769,7 @@ function showProfile(id, {animate = false} = {}) {
   if (animate) countProfileFigures(detail); // Data refreshes re-render silently.
 }
 // Current season plus the archived ones once they have loaded.
-// For the videos: the cards UFCinfo has plus the older fights kept only for their videos (video-bouts.js).
+// For the videos: the cards CageInfo has plus the older fights kept only for their videos (video-bouts.js).
 function videoEvents() {
   return [...historyEvents(), ...videoOnlyEvents()];
 }
@@ -1094,7 +1094,7 @@ $("#import-file").addEventListener("change", async (event) => {
     if (file.size > 2000000) throw new Error("El archivo supera los 2 MB.");
     const data = JSON.parse(await file.text());
     if (!validateState(data))
-      throw new Error("La copia no contiene datos válidos de UFCinfo.");
+      throw new Error("La copia no contiene datos válidos de CageInfo.");
     $("#confirm-title").textContent = "¿Restaurar esta copia?";
     $("#confirm-dialog p").textContent =
       "Tu seguimiento y tus datos guardados se sustituirán por los de la copia.";

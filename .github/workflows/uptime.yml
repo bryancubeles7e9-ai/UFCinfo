@@ -42,7 +42,7 @@ jobs:
           now=$(TZ=Europe/Madrid date '+%d/%m/%Y %H:%M')
           if [ "$UP" != "true" ] && [ -z "$open" ]; then
             reason="sin respuesta"; [ -n "$LAST" ] && [ "$LAST" != "000" ] && reason="responde con el código $LAST"
-            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="🔴 UFCinfo no responde ($now)" -f "labels[]=$label" \
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="🔴 CageInfo no responde ($now)" -f "labels[]=$label" \
               -f body="@$OWNER la web https://ufcinfo.onrender.com no responde desde las $now (hora de Madrid): $reason en tres intentos seguidos.
 
           Qué mirar: el panel de Render (servicio ufcinfo → Events y Logs). Si es una publicación que ha fallado, se puede volver a la anterior desde Render.

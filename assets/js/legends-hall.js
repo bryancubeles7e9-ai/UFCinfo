@@ -4,10 +4,10 @@ import { escapeHTML as esc } from './utils.js';
 import { fullName } from './data.js';
 import { fighterPath } from './share-paths.js';
 
-export const legendWings = { modern: 'Ala moderna', pioneer: 'Ala de pioneros', ufcinfo: 'Selección UFCinfo' };
+export const legendWings = { modern: 'Ala moderna', pioneer: 'Ala de pioneros', ufcinfo: 'Selección CageInfo' };
 export const legendWing = fighter => fighter.hallOfFame?.wing || 'ufcinfo';
 
-// UFCinfo's selection of recent retirements first, then Hall of Fame members by induction year.
+// CageInfo's selection of recent retirements first, then Hall of Fame members by induction year.
 export function sortLegends(list) {
   const year = f => legendWing(f) === 'ufcinfo' ? 10000 + (f.hallOfFame?.retired || 0) : f.hallOfFame?.inducted || 0;
   return [...list].sort((a, b) => year(b) - year(a) || fullName(a).localeCompare(fullName(b), 'es'));
@@ -19,7 +19,7 @@ export function filterLegends(list, wing) {
 
 export function legendTagline(fighter) {
   const wing = legendWing(fighter);
-  if (wing === 'ufcinfo') return ['Selección UFCinfo', fighter.hallOfFame?.retired && `Retiro en ${fighter.hallOfFame.retired}`].filter(Boolean).join(' · ');
+  if (wing === 'ufcinfo') return ['Selección CageInfo', fighter.hallOfFame?.retired && `Retiro en ${fighter.hallOfFame.retired}`].filter(Boolean).join(' · ');
   return ['Salón de la Fama de UFC', legendWings[wing], fighter.hallOfFame?.inducted].filter(Boolean).join(' · ');
 }
 
@@ -34,7 +34,7 @@ export function legendsHallHeader(legends, wing = 'all') {
   return `<div class="legends-hall-intro">
       <p class="eyebrow">SALÓN DE LEYENDAS</p>
       <h2>Los que hicieron historia en el octágono.</h2>
-      <p>Luchadores retirados del Salón de la Fama de UFC, con su ala y año de ingreso, sus cinturones y lo que los hizo únicos, junto a la selección propia de UFCinfo. Las fotografías y los datos proceden de UFC.com.</p>
+      <p>Luchadores retirados del Salón de la Fama de UFC, con su ala y año de ingreso, sus cinturones y lo que los hizo únicos, junto a la selección propia de CageInfo. Las fotografías y los datos proceden de UFC.com.</p>
     </div>
     <dl class="legends-hall-stats">
       <div><dt>Leyendas</dt><dd>${legends.length}</dd></div>

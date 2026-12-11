@@ -36,9 +36,9 @@
       #intro .i-core{fill:#f4512b;transform-box:fill-box;transform-origin:center;animation:intro-core .5s cubic-bezier(.3,1.8,.5,1) .45s both}
       #intro .intro-ring{position:absolute;left:50%;top:50%;width:132px;height:132px;margin:-66px 0 0 -66px;border-radius:50%;
         border:3px solid #f4512b;opacity:0;animation:intro-ring .6s ease-out .5s forwards}
-      #intro .intro-word{font:800 44px/1 "Barlow Condensed","Arial Narrow",Impact,sans-serif;letter-spacing:1.5px;text-transform:uppercase;
-        animation:intro-word .5s cubic-bezier(.2,.9,.3,1) .62s both}
-      #intro .intro-word span{color:#f4512b;font-weight:600;text-transform:none}
+      #intro .intro-word{display:flex;flex-direction:column;align-items:center;font:900 46px/.82 "Barlow Condensed","Arial Narrow",Impact,sans-serif;
+        letter-spacing:2px;text-transform:uppercase;animation:intro-word .5s cubic-bezier(.2,.9,.3,1) .62s both}
+      #intro .intro-word span{color:#f4512b}
       @keyframes intro-left{from{transform:translateX(-170%);opacity:0}to{transform:none;opacity:1}}
       @keyframes intro-right{from{transform:translateX(170%);opacity:0}to{transform:none;opacity:1}}
       @keyframes intro-core{from{transform:scale(0) rotate(-90deg);opacity:0}to{transform:none;opacity:1}}
@@ -50,20 +50,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta
       name="description"
-      content="Explora carteleras UFC, luchadores y rankings de MMA. Compara estilos en Fight Lab y sigue tus favoritos en UFCinfo, con modo sin spoilers."
+      content="Explora carteleras UFC, luchadores y rankings de MMA. Compara estilos en Fight Lab y sigue tus favoritos en CageInfo, con modo sin spoilers."
     />
     <meta name="theme-color" content="#101010" />
-    <title>UFCinfo — Carteleras UFC, luchadores y rankings MMA</title>
+    <title>CageInfo — Carteleras UFC, luchadores y rankings MMA</title>
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="UFCinfo" />
-    <meta property="og:title" content="UFCinfo — Carteleras UFC, luchadores y rankings MMA" />
+    <meta property="og:site_name" content="CageInfo" />
+    <meta property="og:title" content="CageInfo — Carteleras UFC, luchadores y rankings MMA" />
     <meta property="og:description" content="Explora el universo UFC y sigue a tus luchadores favoritos, con modo sin spoilers." />
     <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml" />
     <!-- Installable web app: home-screen icon and full-screen launch. -->
     <link rel="manifest" href="assets/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="assets/images/brand/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="UFCinfo" />
+    <meta name="apple-mobile-web-app-title" content="CageInfo" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <link rel="preload" href="assets/fonts/dm-sans-latin-002a94d0.woff2" as="font" type="font/woff2" crossorigin />
@@ -82,7 +82,7 @@
     <script>try { if (localStorage.getItem("ufcinfo-theme") === "light") document.body.classList.add("light"); } catch (e) {}</script>
     <div id="intro" aria-hidden="true"><div class="intro-mark"><span class="intro-ring"></span><svg viewBox="0 0 48 48" focusable="false">
       <path class="i-red" d="M20 7H10L3 24l7 17h10l-7-17Z" /><path class="i-blue" d="M28 7h10l7 17-7 17H28l7-17Z" />
-      <path class="i-core" d="m24 19 5 5-5 5-5-5Z" /></svg></div><div class="intro-word">UFC<span>info</span></div></div>
+      <path class="i-core" d="m24 19 5 5-5 5-5-5Z" /></svg></div><div class="intro-word">Cage<span>info</span></div></div>
     <script>document.getElementById("intro").addEventListener("click", function () { document.documentElement.classList.remove("intro"); });</script>
     <a class="skip" href="#main">Saltar al contenido</a>
     <header class="header">
@@ -91,7 +91,7 @@
           <path class="logo-corner" d="M20 7H10L3 24l7 17h10l-7-17Z" />
           <path class="logo-opponent" d="M28 7h10l7 17-7 17H28l7-17Z" />
           <path class="logo-center" d="m24 19 5 5-5 5-5-5Z" />
-        </svg><span class="logo-wordmark">UFC<span>info</span></span></a
+        </svg><span class="logo-wordmark">Cage<span>info</span></span></a
       >
       <button class="mobile-menu-toggle outline-button" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-navigation header-actions" hidden>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
@@ -344,7 +344,7 @@
               aria-label="Buscar luchador en el ranking" /></label
           ><label class="ranking-local-filter"
             ><input id="ranking-local-only" type="checkbox" /> Solo con ficha en
-            UFCinfo</label
+            CageInfo</label
           >
         </div>
         <div class="rankings-layout">
@@ -396,7 +396,7 @@
                 filtros. «C» identifica al campeón, separado de los aspirantes.
               </p>
               <p>
-                Los nombres abren su ficha en UFCinfo. Fight Lab permite comparar
+                Los nombres abren su ficha en CageInfo. Fight Lab permite comparar
                 sus datos y estadísticas oficiales.
               </p>
               <a
@@ -490,7 +490,7 @@
     </nav>
     <details id="data-health" class="data-health" hidden><summary>Estado de los datos</summary><div class="data-health-list" aria-live="polite"></div></details>
     <footer>
-      <div class="footer-brand">UFCinfo<span>INSIDE THE FIGHT.</span></div>
+      <div class="footer-brand"><span class="footer-word">Cage<b>info</b></span><span>INSIDE THE FIGHT.</span></div>
       <p>
         Proyecto independiente de aficionados, sin relación con UFC. Fotografías y datos oficiales: UFC.<br />Puedes guardar el seguimiento en tu cuenta o usar el modo invitado en
         este navegador. Sin conexión a resultados en directo.
@@ -532,7 +532,7 @@
           <form id="auth-email-form"><label class="field-label" for="auth-email-input" id="auth-email-label">Añade tu email para poder recuperar la contraseña</label><div class="auth-email-row"><input id="auth-email-input" type="email" autocomplete="email" maxlength="254" required><button id="auth-email-submit" type="submit" class="outline-button small">Enviar enlace</button></div></form>
           <p id="auth-email-status" class="data-note" role="status"></p></div><a id="auth-google-link" class="outline-button small google-link" href="/api/auth/google/start?link=1" hidden><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.1C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 2.9-2.2 5.4-4.7 7.1l7.6 5.9c4.4-4.1 6.9-10.1 6.9-17.5z"/><path fill="#FBBC05" d="M10.6 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg><span>Vincular con Google</span></a><button id="auth-logout" class="outline-button small">Cerrar sesión</button>
         <div class="account-robot" id="auth-robot" hidden><p class="eyebrow">TU ROBOT DE RESULTADOS EN DIRECTO</p>
-          <p class="data-note">Lee los resultados en la página de cada velada en UFC.com y los envía a UFCinfo. Esta información se actualiza cada 20 segundos.</p>
+          <p class="data-note">Lee los resultados en la página de cada velada en UFC.com y los envía a CageInfo. Esta información se actualiza cada 20 segundos.</p>
           <div id="auth-robot-list" class="robot-list" aria-live="polite"></div><p class="data-note" id="auth-robot-status" role="status"></p>
           <p class="data-note robot-mail-note">Avisos por correo: si antes de una velada no hay ningún robot conectado, o si después falta algún dato. <button type="button" class="outline-button small" id="auth-robot-test-email">Enviarme un correo de prueba</button></p>
           <details class="robot-install"><summary>Instalar o sustituir un robot</summary>

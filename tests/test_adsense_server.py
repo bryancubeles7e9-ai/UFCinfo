@@ -13,7 +13,7 @@ class AdSenseRoutesTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             (root / 'assets/data').mkdir(parents=True)
-            (root / 'index.html').write_text('<html><head></head><body>UFCinfo</body></html>')
+            (root / 'index.html').write_text('<html><head></head><body>CageInfo</body></html>')
             config = root / 'assets/data/adsense.json'
             config.write_text('{"enabled":false,"client":""}')
             previous = server.ROOT

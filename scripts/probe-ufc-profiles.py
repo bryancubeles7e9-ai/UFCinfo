@@ -24,7 +24,7 @@ spec.loader.exec_module(info)
 
 
 def statistics(page):
-    """The combat statistics UFCinfo reads from the official profile, and the labels UFC shows."""
+    """The combat statistics CageInfo reads from the official profile, and the labels UFC shows."""
     labels = [re.sub(r"<[^>]+>|\s+", " ", label).strip() for label in re.findall(r'c-stat-compare__label">(.*?)</div>', page, re.S)]
     parsed = info.parse_profile(page)
     core = ("strikesLanded", "strikesAbsorbed", "takedownAverage", "submissionAverage")

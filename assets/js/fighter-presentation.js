@@ -38,9 +38,9 @@ export function compactFighterRow(fighter, follow) {
 }
 export function renderFighterHistory(fighter, events) {
   const history = fighterHistory(fighter, events);
-  return `<p class="data-note">Combates presentes en las carteleras de UFCinfo. Este historial puede no incluir toda su carrera.</p>${history.length ? `<ol class="profile-history">${history.map(({event, bout, key}, index) => {
+  return `<p class="data-note">Combates presentes en las carteleras de CageInfo. Este historial puede no incluir toda su carrera.</p>${history.length ? `<ol class="profile-history">${history.map(({event, bout, key}, index) => {
     const completed = event.status === 'completed';
-    // The oldest bout is marked as the UFC debut only if UFCinfo knows no earlier UFC bout (2018–2020 included).
+    // The oldest bout is marked as the UFC debut only if CageInfo knows no earlier UFC bout (2018–2020 included).
     const debut = index === history.length - 1 && isUfcDebut(fighter, {before: event.date}) ? ` ${debutTag()}` : '';
     const result = completed ? resultHidden(key) ? hiddenResult(key) : `<span>${esc(bout.winner ? `Ganador: ${bout.winner}` : bout.outcome || 'Resultado aún no disponible')}</span><small>${esc([bout.method, bout.round ? `R${bout.round}` : '', bout.time].filter(Boolean).join(' · '))}</small>` : `<span>${Date.parse(event.date) < Date.now() ? 'Resultados pendientes de actualización' : 'Combate anunciado · Sin resultado'}</span>`;
     return `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><a class="text-link" href="${eventPath(event)}" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</a></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${debut}<div class="profile-history-result" data-result-key="${esc(key)}">${result}</div></div></li>`;

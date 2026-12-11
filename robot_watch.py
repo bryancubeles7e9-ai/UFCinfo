@@ -115,7 +115,7 @@ class RobotWatch:
         for user in warned:
             mailed = False
             if self.send and user['email'] and user['email_verified']:
-                subject = f"UFCinfo: ningún robot conectado para {card['title']}"
+                subject = f"CageInfo: ningún robot conectado para {card['title']}"
                 when = (f"{card['title']} está en marcha" if card['started'] else
                         f"{card['title']} empieza a las {madrid(card['first'])} (hora de España)")
                 body = (f"Hola, {user['username']}:\n\n{when} y ninguno de tus robots de resultados está conectado.\n\n"

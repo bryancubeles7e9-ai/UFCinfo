@@ -1,4 +1,4 @@
-// Older fights (2018–2020) of the fighters on UFCinfo, kept only to show their full-fight videos
+// Older fights (2018–2020) of the fighters on CageInfo, kept only to show their full-fight videos
 // (assets/data/video-bouts.json, written by scripts/import-video-bouts.py). They never appear in Carteleras or in
 // the fight history: they load the first time a profile's «Vídeos» tab or Mi esquina's videos are shown.
 let events = null, loading = null;

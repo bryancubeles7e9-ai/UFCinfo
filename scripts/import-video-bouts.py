@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Older fights (2018–2020) of the fighters on UFCinfo, only so their full-fight videos can be found.
+"""Older fights (2018–2020) of the fighters on CageInfo, only so their full-fight videos can be found.
 
 Usage: python3 scripts/import-video-bouts.py [--dry-run]
 
 These seasons are not added to Carteleras or to the fight history: UFC.com does not publish complete results for
 many of their bouts. A video only needs the two fighters and the date, so this keeps, for each official card of
-those years, the bouts with at least one fighter from UFCinfo's catalogue (with round and time when UFC.com has
+those years, the bouts with at least one fighter from CageInfo's catalogue (with round and time when UFC.com has
 them). scripts/sync-fight-videos.py matches videos against them, and each profile's «Vídeos» tab and Mi esquina
 show them. Older cards have irregular addresses on UFC.com (ufc-fight-night-phoenix-2019,
 ufc-fight-night-brooklyn-jan-19-2019…), so they are found through UFC.com's list of past events.
@@ -93,7 +93,7 @@ def parse(page, slug):
 
 
 def catalogue_matches(names):
-    """For each name, whether it is a fighter of UFCinfo's catalogue (the same lookup the site uses)."""
+    """For each name, whether it is a fighter of CageInfo's catalogue (the same lookup the site uses)."""
     output = subprocess.run(['node', '--input-type=module', '-e', """
       import { directoryFighterByName } from './assets/js/fighter-directory.js';
       const names = JSON.parse(await new Promise(r => { let s = ''; process.stdin.on('data', d => s += d).on('end', () => r(s)); }));
@@ -103,7 +103,7 @@ def catalogue_matches(names):
 
 
 def known_events():
-    """Cards already in UFCinfo (current season and archive): their videos are found through them."""
+    """Cards already in CageInfo (current season and archive): their videos are found through them."""
     ids = {e['id'] for e in json.loads((ROOT / 'assets/data/ufc-events.json').read_text())['events']}
     archive = json.loads((ROOT / 'assets/data/ufc-events-archive.json').read_text())
     return ids | {e['id'] for s in archive.get('seasons', {}).values() for e in s.get('events', [])}
@@ -161,7 +161,7 @@ def main():
     names = sorted({n for c in cards for b in c['bouts'] for n in (b['red'], b['blue'])})
     data = build(cards, catalogue_matches(names))
     bouts = sum(len(e['bouts']) for e in data['events'])
-    print(f'{bouts} combates con algún luchador de UFCinfo en {len(data["events"])} veladas')
+    print(f'{bouts} combates con algún luchador de CageInfo en {len(data["events"])} veladas')
     problems = check(cards)
     for problem in problems:
         print(f'::error::{problem}')

@@ -104,7 +104,7 @@ class CardFollowup:
                         "próxima actualización, revisa los registros de GitHub Actions («Actualizar eventos UFC»).")
                 for to in self.recipients():
                     try:
-                        self.send(to, f'UFCinfo: falta algo tras {title}', body)
+                        self.send(to, f'CageInfo: falta algo tras {title}', body)
                         mailed += 1
                     except Exception as error:
                         print(f"card_followup email not sent: {type(error).__name__}", flush=True)

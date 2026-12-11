@@ -3,16 +3,16 @@ robot key inside (server.py, «Instalar robot» in Tu cuenta).
 
 On UFC.com, during the card, the results are filled in by the page's own scripts; the robot reads them there every
 15 seconds, with the same marks the importer uses on finished pages (winner corner «outcome--win», draw, no contest,
-method, round and time), and sends what changed to UFCinfo. It starts in test mode: it only shows what it reads in a
+method, round and time), and sends what changed to CageInfo. It starts in test mode: it only shows what it reads in a
 small box, until «Activar envío» is pressed there.
 """
 import json
 
 TEMPLATE = r"""// ==UserScript==
-// @name         UFCinfo · Robot de resultados en directo
+// @name         CageInfo · Robot de resultados en directo
 // @namespace    __ORIGIN__
 // @version      1.1
-// @description  Lee los resultados de la velada en UFC.com y los envía a UFCinfo mientras tienes la pestaña abierta.
+// @description  Lee los resultados de la velada en UFC.com y los envía a CageInfo mientras tienes la pestaña abierta.
 // @match        https://www.ufc.com/event/*
 // @grant        GM_xmlhttpRequest
 // @grant        GM_getValue
@@ -58,7 +58,7 @@ TEMPLATE = r"""// ==UserScript==
     box.innerHTML = '';
     const title = document.createElement('div');
     title.style.cssText = 'font-weight:700;margin-bottom:6px';
-    title.textContent = 'Robot UFCinfo · ' + (active ? 'ENVIANDO' : 'modo prueba');
+    title.textContent = 'Robot CageInfo · ' + (active ? 'ENVIANDO' : 'modo prueba');
     const list = document.createElement('ol');
     list.style.cssText = 'margin:0 0 8px;padding-left:18px';
     for (const r of results) {
@@ -86,10 +86,10 @@ TEMPLATE = r"""// ==UserScript==
     GM_xmlhttpRequest({method: 'POST', url: ORIGIN + '/api/robot/live-results', data: payload,
       headers: {'Content-Type': 'application/json', 'X-UFCinfo-Robot': KEY},
       onload: response => {
-        if (response.status === 200) { lastSent = payload; draw(results, 'Enviado a UFCinfo a las ' + new Date().toLocaleTimeString() + '.'); }
+        if (response.status === 200) { lastSent = payload; draw(results, 'Enviado a CageInfo a las ' + new Date().toLocaleTimeString() + '.'); }
         else { let message = 'Error ' + response.status; try { message = JSON.parse(response.responseText).error || message; } catch (e) {} draw(results, message); }
       },
-      onerror: () => draw(results, 'No se pudo conectar con UFCinfo; se reintenta.')});
+      onerror: () => draw(results, 'No se pudo conectar con CageInfo; se reintenta.')});
   }
   tick();
   setInterval(tick, 15000);
@@ -124,15 +124,15 @@ READ_JS = r"""() => {
 }"""
 
 # Version of the PC robot: a running robot whose number is lower downloads the new one (with its own key) and restarts.
-ROBOT_PC_VERSION = 7
+ROBOT_PC_VERSION = 8
 
 PC_TEMPLATE = r'''#!/usr/bin/env python3
-"""Robot de resultados en directo de UFCinfo para tu PC (Windows) o un servidor.
+"""Robot de resultados en directo de CageInfo para tu PC (Windows) o un servidor.
 
-Trabaja en segundo plano, sin ventanas. Cada 5 minutos avisa a UFCinfo de que está encendido y mira si hay velada.
+Trabaja en segundo plano, sin ventanas. Cada 5 minutos avisa a CageInfo de que está encendido y mira si hay velada.
 Unas horas antes de una velada comprueba que puede leer su página de UFC.com. Durante la velada la abre en un navegador
 oculto, lee los resultados cada 15 segundos y envía los cambios. Se actualiza solo cuando hay una versión nueva (nunca
-durante una velada). En «Tu cuenta» de UFCinfo ves cada robot: si está encendido, qué hace y cómo fue su comprobación.
+durante una velada). En «Tu cuenta» de CageInfo ves cada robot: si está encendido, qué hace y cómo fue su comprobación.
 
 Uso (en una ventana de «Símbolo del sistema» o PowerShell, dentro de la carpeta de este archivo):
   python ufcinfo_robot.py --instalar      instala lo necesario y lo deja arrancando con Windows (y lo arranca ya)
@@ -169,7 +169,7 @@ VERSION = __VERSION__
 ORIGIN = __ORIGIN_JSON__
 KEY = __KEY_JSON__
 UFC = "https://www.ufc.com/event/"
-TASK = "UFCinfo Robot"
+TASK = "UFCinfo Robot"   # Nombre de la tarea de Windows: no cambia, para que --desinstalar encuentre las instaladas.
 RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
 FILE = Path(__file__).resolve()
 HERE = FILE.parent
@@ -196,11 +196,11 @@ def robot_name():
 
 
 NAME = robot_name()
-# Qué ordenador es (no cambia al copiar la carpeta): si dos equipos usan el mismo nombre, UFCinfo los muestra por separado.
+# Qué ordenador es (no cambia al copiar la carpeta): si dos equipos usan el mismo nombre, CageInfo los muestra por separado.
 COMPUTER = (socket.gethostname() or "PC")[:30]
 MACHINE = hashlib.sha256(f"{socket.gethostname()}|{uuid.getnode()}".encode()).hexdigest()[:16]
 STARTED = time.time()
-LAST = {"latency": None, "chromium": None}   # Lo que tardó el último aviso a UFCinfo (ms) y la versión de Chromium.
+LAST = {"latency": None, "chromium": None}   # Lo que tardó el último aviso a CageInfo (ms) y la versión de Chromium.
 
 
 def system_name():
@@ -260,7 +260,7 @@ def log_tail(lines=15):
 
 
 class KeyRejected(Exception):
-    """UFCinfo no acepta la clave de este robot (se ha descargado otro robot para PC después)."""
+    """CageInfo no acepta la clave de este robot (se ha descargado otro robot para PC después)."""
 
 
 _key_warned = 0.0
@@ -293,7 +293,7 @@ def get_json(url):
 
 
 def heartbeat(state, detail=None, event=None, check=None):
-    """Avisa a UFCinfo de que este robot está encendido y de lo que hace. Devuelve la respuesta de UFCinfo: la última
+    """Avisa a CageInfo de que este robot está encendido y de lo que hace. Devuelve la respuesta de CageInfo: la última
     versión del robot y si han pedido «Comprobar ahora» en Tus robots ({} si no ha podido avisar)."""
     body = {"version": VERSION, "state": state, "detail": detail, "event": event, "system": system_info(), "log": log_tail()}
     if check is not None:
@@ -306,7 +306,7 @@ def heartbeat(state, detail=None, event=None, check=None):
     except KeyRejected:
         key_rejected()
     except Exception as error:
-        log.info("No se pudo avisar a UFCinfo (%s).", error)
+        log.info("No se pudo avisar a CageInfo (%s).", error)
     return {}
 
 
@@ -430,7 +430,7 @@ def follow(event):
 
 
 def update(latest):
-    """Si UFCinfo tiene una versión más nueva, la descarga (con la misma clave), comprueba que arranca y sustituye este
+    """Si CageInfo tiene una versión más nueva, la descarga (con la misma clave), comprueba que arranca y sustituye este
     archivo; guarda el anterior como ufcinfo_robot.anterior. Devuelve True si hay que reiniciar."""
     if not isinstance(latest, int) or latest <= VERSION or os.environ.get("UFCINFO_ROBOT_NO_UPDATE"):
         return False
@@ -494,7 +494,7 @@ def run():
                     restart()
                 if answer.get("restart"):
                     # «Reiniciar» en Tus robots (nunca durante una velada: entonces espera a que termine).
-                    log.info("Han pedido reiniciar el robot desde UFCinfo. Reiniciando…")
+                    log.info("Han pedido reiniciar el robot desde CageInfo. Reiniciando…")
                     restart()
         except Exception as error:
             reason = (str(error).splitlines() or [type(error).__name__])[0][:150]
@@ -548,7 +548,7 @@ def install():
         print(f"Listo: el robot «{NAME}» arranca con Windows y ya está en marcha en segundo plano.")
     else:
         print(f"Instalado. En este sistema arráncalo con: python ufcinfo_robot.py & (aparecerá como «{NAME}»)")
-    print("Para ver qué hace: python ufcinfo_robot.py --estado, o en «Tu cuenta» de UFCinfo.")
+    print("Para ver qué hace: python ufcinfo_robot.py --estado, o en «Tu cuenta» de CageInfo.")
 
 
 def uninstall():

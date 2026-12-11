@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>UFCinfo · Página no encontrada</title>
+<title>CageInfo · Página no encontrada</title>
 <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/fonts.css">
 <style>
@@ -17,8 +17,8 @@
   body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px 16px; background:var(--bg); color:var(--ink);
          font:16px/1.55 "DM Sans", Arial, sans-serif; }
   main { width:min(460px,100%); text-align:center; padding:36px 28px; background:var(--surface); border:1px solid var(--line); border-radius:16px; }
-  .brand { font:800 26px/1 "Barlow Condensed", "Arial Narrow", Impact, sans-serif; letter-spacing:.02em; }
-  .brand span { color:var(--accent); }
+  .brand { display:inline-block; text-transform:uppercase; font:900 26px/.82 "Barlow Condensed", "Arial Narrow", Impact, sans-serif; letter-spacing:.02em; }
+  .brand span { color:var(--accent); display:block; }
   .code { font:900 88px/1 "Barlow Condensed", "Arial Narrow", Impact, sans-serif; color:var(--accent); margin:26px 0 8px; }
   h1 { font:800 30px/1.1 "Barlow Condensed", "Arial Narrow", Impact, sans-serif; margin:0 0 10px; text-transform:uppercase; }
   p { margin:0 0 10px; color:var(--muted); }
@@ -27,7 +27,7 @@
 </head>
 <body>
 <main>
-  <div class="brand">UFC<span>info</span></div>
+  <div class="brand">Cage<span>info</span></div>
   <div class="code" aria-hidden="true">404</div>
   <h1 id="title">Esta página no existe</h1>
   <p id="body">Puede que el enlace esté incompleto o que la página se haya movido.</p>
@@ -36,8 +36,8 @@
 <script>
   try { const theme = localStorage.getItem('ufcinfo-theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch {}
   const texts = {
-    en: {title:'This page does not exist', body:'The link may be incomplete or the page may have moved.', home:'Go to the home page', doc:'UFCinfo · Page not found'},
-    ca: {title:'Aquesta pàgina no existeix', body:'Pot ser que l’enllaç estigui incomplet o que la pàgina s’hagi mogut.', home:'Ves a la portada', doc:'UFCinfo · Pàgina no trobada'},
+    en: {title:'This page does not exist', body:'The link may be incomplete or the page may have moved.', home:'Go to the home page', doc:'CageInfo · Page not found'},
+    ca: {title:'Aquesta pàgina no existeix', body:'Pot ser que l’enllaç estigui incomplet o que la pàgina s’hagi mogut.', home:'Ves a la portada', doc:'CageInfo · Pàgina no trobada'},
   };
   function ufcLang(){try{var s=localStorage.getItem("ufcinfo-language");if(s==="es"||s==="en"||s==="ca")return s;}catch(e){}if(/bot|crawl|spider|slurp|headlesschrome|lighthouse/i.test(navigator.userAgent))return "es";var l=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];for(var i=0;i<l.length;i++){var c=String(l[i]||"").toLowerCase().slice(0,2);if(c==="ca")return "ca";if(c==="es"||c==="gl"||c==="eu")return "es";if(c==="en")return "en";}return l.length&&l[0]?"en":"es";}
   const code = ufcLang();

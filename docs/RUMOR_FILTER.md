@@ -12,7 +12,7 @@ El apartado Rumores muestra la fecha y hora local de la última búsqueda correc
 
 ## Identificación de enfrentamientos
 
-- Se reconocen nombres, alias y apellidos del catálogo de UFCinfo, sin depender de mayúsculas o acentos. Solo se usan apellidos si identifican a un único luchador; no se adivina una identidad a partir de un nombre de pila.
+- Se reconocen nombres, alias y apellidos del catálogo de CageInfo, sin depender de mayúsculas o acentos. Solo se usan apellidos si identifican a un único luchador; no se adivina una identidad a partir de un nombre de pila.
 - Los nombres reconocidos se normalizan al nombre de la ficha para agrupar variantes de una misma pareja.
 - Debe existir una relación explícita entre los dos nombres: enfrentamiento, reto, respuesta o declaración de haber aceptado una pelea. La simple mención de dos luchadores no basta.
 - Si se detectan varias parejas del catálogo en una publicación, no se publica automáticamente un resumen que mezcle enfrentamientos.

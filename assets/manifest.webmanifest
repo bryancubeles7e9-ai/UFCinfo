@@ -1,6 +1,6 @@
 {
-  "name": "UFCinfo — Carteleras UFC, luchadores y rankings",
-  "short_name": "UFCinfo",
+  "name": "CageInfo — Carteleras UFC, luchadores y rankings",
+  "short_name": "CageInfo",
   "description": "Carteleras, luchadores, rankings, leyendas y Pick’em de UFC, con datos oficiales.",
   "lang": "es",
   "dir": "ltr",

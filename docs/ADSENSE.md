@@ -1,4 +1,4 @@
-# Publicidad en UFCinfo
+# Publicidad en CageInfo
 
 La integración está preparada, pero desactivada: no se incluyen identificadores de ejemplo en producción, no se muestran huecos vacíos y no se conecta con Google. No se han creado una cuenta ni una solicitud de aprobación de AdSense.
 

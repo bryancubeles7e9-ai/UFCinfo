@@ -276,7 +276,7 @@ export function initializeAccount({store, onChange}) {
   const googleMessages = {
     "google-ok": "Sesión iniciada con Google.",
     "google-vinculado": "Tu cuenta está vinculada con Google: ya puedes entrar con él.",
-    "google-en-uso": "Esa cuenta de Google ya está vinculada a otra cuenta de UFCinfo.",
+    "google-en-uso": "Esa cuenta de Google ya está vinculada a otra cuenta de CageInfo.",
     "google-cancelado": "Has cancelado el acceso con Google.",
     "google-error": "No se pudo completar el acceso con Google. Inténtalo de nuevo.",
     "google-no-disponible": "El acceso con Google todavía no está disponible.",
@@ -535,7 +535,7 @@ export function initializeAccount({store, onChange}) {
     if (availability) tile(`${availability.day} %`, `conectado en 24 h · ${availability.week} % en 7 días`, availability.day >= 98 ? "good" : availability.day < 90 ? "bad" : "");
     tile(ago(age).replace("hace ", ""), "desde su último aviso", offline ? "bad" : "good");
     if (robot.version) tile(`v${robot.version}`, robot.version >= data.latestVersion ? "versión al día" : `se actualizará a la ${data.latestVersion}`, robot.version >= data.latestVersion ? "good" : "");
-    if (system.latency !== undefined) tile(`${system.latency} ms`, "respuesta de UFCinfo", system.latency > 3000 ? "bad" : "");
+    if (system.latency !== undefined) tile(`${system.latency} ms`, "respuesta de CageInfo", system.latency > 3000 ? "bad" : "");
     card.append(tiles);
     // The last 24 hours, half an hour per bar.
     if (availability?.strip?.length) {

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Find full fights published on the official UFC YouTube channels and link them to UFCinfo's past bouts.
+"""Find full fights published on the official UFC YouTube channels and link them to CageInfo's past bouts.
 
 Usage: YOUTUBE_API_KEY=… python3 scripts/sync-fight-videos.py [--dry-run]
 
-- Reads each channel's uploads back to the oldest season UFCinfo has (YouTube Data API v3, uploads playlist:
+- Reads each channel's uploads back to the oldest season CageInfo has (YouTube Data API v3, uploads playlist:
   1 quota unit per 50 videos, a few hundred units a day against a free limit of 10,000). A video can only be of a
   fight that happened before it was published, so older uploads could not match any known bout.
 - Keeps only full fights («Free Fight», «Full Fight», «Pelea completa», «Luta completa», «Полный бой»…)
@@ -32,7 +32,7 @@ API = 'https://www.googleapis.com/youtube/v3/'
 
 
 def oldest_season(default='2023'):
-    """January 1st of the oldest year UFCinfo has fights of: archived seasons (scripts/import-history-year.py) and the
+    """January 1st of the oldest year CageInfo has fights of: archived seasons (scripts/import-history-year.py) and the
     older fights kept only for their videos (scripts/import-video-bouts.py)."""
     years = [default]
     try:
@@ -74,7 +74,7 @@ def bout_key(event_id, red, blue):
 
 
 def load_bouts():
-    """Every finished bout UFCinfo knows: current season and archived seasons."""
+    """Every finished bout CageInfo knows: current season and archived seasons."""
     events = json.loads((ROOT / 'assets/data/ufc-events.json').read_text())['events']
     try:
         archive = json.loads((ROOT / 'assets/data/ufc-events-archive.json').read_text())
@@ -82,7 +82,7 @@ def load_bouts():
     except OSError:
         pass
     try:
-        # Older fights (2018–2020) of the fighters on UFCinfo, kept only for their videos (scripts/import-video-bouts.py).
+        # Older fights (2018–2020) of the fighters on CageInfo, kept only for their videos (scripts/import-video-bouts.py).
         older = json.loads((ROOT / 'assets/data/video-bouts.json').read_text())
         events += [{**e, 'status': 'completed', 'bouts': [{**b, 'round': b.get('round'), 'time': b.get('time')} for b in e['bouts']]}
                    for e in older.get('events', [])]
@@ -192,7 +192,7 @@ def fits(bout, duration, intro=None):
 
 
 # Official uploads last the fight plus 1–4 minutes (up to ~11 with Russian commentary). The tighter margin is for
-# rematches whose earlier meetings UFCinfo does not know, where the length is the only proof.
+# rematches whose earlier meetings CageInfo does not know, where the length is the only proof.
 INTRO_SECONDS = 12 * 60
 STRICT_INTRO_SECONDS = 6 * 60
 
@@ -225,7 +225,7 @@ def match_details(title, published, bouts, duration=None):
     if len({pair(b) for b in candidates}) > 1:
         return None, None
     if sequel:
-        # «Pereira vs Ankalaev 2»: the second meeting, counting from the first UFCinfo knows (its oldest season onwards). When the
+        # «Pereira vs Ankalaev 2»: the second meeting, counting from the first CageInfo knows (its oldest season onwards). When the
         # number is higher than the meetings known, earlier ones are missing: only the latest can be the one, and
         # only when its length fits the video.
         meetings = sorted((b for b in bouts if pair(b) == pair(candidates[0])), key=lambda b: b['date'])
@@ -273,7 +273,7 @@ def match_summary(title, published, bouts, duration=None):
 
 
 def settle_rematches(guesses):
-    """Rematch numbers above the meetings UFCinfo knows (earlier ones were before its oldest season) only point to the latest known
+    """Rematch numbers above the meetings CageInfo knows (earlier ones were before its oldest season) only point to the latest known
     meeting when no title of the same pair gives that meeting a higher number: if «Holloway vs Poirier 3» is UFC 318,
     «Holloway vs Poirier 2» is an older fight. guesses: [(video id, bout, number)]. Returns the ids to drop."""
     highest = {}

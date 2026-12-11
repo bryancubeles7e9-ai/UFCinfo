@@ -139,7 +139,7 @@ export function mainRobotHTML(b, r, now) {
     ${b.detail ? `<p>${esc(b.detail)}</p>` : ''}
     <div class="tiles">${a ? tile(`${a.day} %`, `conectado en 24 h · ${a.week} % en 7 días`) : ''}${tile(ago(b.lastSeen, now), 'último aviso')}
       ${b.version ? tile(`v${b.version}`, b.version >= r.latestVersion ? 'versión al día' : `se actualizará a la ${r.latestVersion}`) : ''}
-      ${s.latency !== undefined ? tile(`${s.latency} ms`, 'respuesta de UFCinfo') : ''}</div>
+      ${s.latency !== undefined ? tile(`${s.latency} ms`, 'respuesta de CageInfo') : ''}</div>
     ${strip}
     <div class="grid two">
       <div><h3>Próxima velada</h3>${card ? facts([['Velada', card.title], ['Empieza', `${when(card.firstStart)}${card.firstStart > now ? ` (en ${duration(card.firstStart - now)})` : ' (en curso)'}`],

@@ -1,10 +1,10 @@
-# Hoja de ruta de UFCinfo
+# Hoja de ruta de CageInfo
 
 Actualizada el 26 de noviembre de 2026. Sustituye a la versión del 13 de octubre.
 
 ## Visión
 
-UFCinfo empieza como **proyecto personal y muestra de desarrollo**, crece hasta ser una **comunidad internacional de aficionados a las MMA** y, cuando tenga público, **cubre sus costes** sin renunciar a la calidad de los datos.
+CageInfo empieza como **proyecto personal y muestra de desarrollo**, crece hasta ser una **comunidad internacional de aficionados a las MMA** y, cuando tenga público, **cubre sus costes** sin renunciar a la calidad de los datos.
 
 **Meta a un año (noviembre de 2027):** una web y una aplicación instalable usadas de forma habitual por aficionados de habla hispana e inglesa, con Pick’em entre amigos, avisos de los combates que interesan a cada usuario y más de una promotora de MMA.
 

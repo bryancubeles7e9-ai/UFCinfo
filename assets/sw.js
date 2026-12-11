@@ -1,4 +1,4 @@
-// UFCinfo service worker.
+// CageInfo service worker.
 // - Online, every request goes to the network as usual, and a copy of the site's own files is kept.
 // - Offline, the site opens from that copy: the interface plus the last data downloaded.
 // - While Render restarts after a deploy (502/503/504), pages show the friendly "updating" screen.

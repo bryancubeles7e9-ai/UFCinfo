@@ -1,4 +1,4 @@
-/* UFCinfo: one visual rhythm for the agenda, athletes and predictions. */
+/* CageInfo: one visual rhythm for the agenda, athletes and predictions. */
 :root{--bg:#111214;--surface:#191a1d;--surface-2:#222327;--ink:#f4f3ef;--muted:#a7a9ae;--line:#303136;--accent:#ff653e;--radius:14px}
 body{font-size:15px;line-height:1.55}
 body.light{--bg:#f4f3f0;--surface:#fff;--surface-2:#ecece8;--ink:#202125;--muted:#62656d;--line:#dcdde0}

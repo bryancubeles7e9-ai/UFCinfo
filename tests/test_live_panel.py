@@ -147,7 +147,7 @@ class LivePanelTests(unittest.TestCase):
         self.assertTrue(data["url"].endswith("/ufcinfo_robot.py"), data)
         status, program = self.raw_get("/" + data["url"].split("/", 3)[3])
         self.assertEqual(status, 200)
-        self.assertIn('"""Robot de resultados en directo de UFCinfo para tu PC', program)
+        self.assertIn('"""Robot de resultados en directo de CageInfo para tu PC', program)
         pc_key = re.search(r'^KEY = "([^"]+)"', program, re.M)[1]
         compile(program, "ufcinfo_robot.py", "exec")
         self.assertNotEqual(pc_key, browser_key)

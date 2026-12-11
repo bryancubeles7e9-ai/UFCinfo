@@ -21,7 +21,7 @@ for (const legend of reviewed) {
 const legends = directoryFighters.filter(isLegend);
 assert.ok(legends.length >= 40);
 
-// UFCinfo's recent retirements first, then the Hall of Fame by induction year.
+// CageInfo's recent retirements first, then the Hall of Fame by induction year.
 const sorted = sortLegends(legends);
 const years = sorted.map(f => f.hallOfFame?.inducted || 0).filter(Boolean);
 assert.deepEqual(years, [...years].sort((a, b) => b - a));
@@ -32,7 +32,7 @@ assert.equal(filterLegends(legends, 'all').length, legends.length);
 
 const gracie = byId.get('ufc-royce-gracie');
 assert.equal(legendTagline(gracie), 'Salón de la Fama de UFC · Ala de pioneros · 2003');
-assert.equal(legendTagline(byId.get('ufc-dustin-poirier')), 'Selección UFCinfo · Retiro en 2025');
+assert.equal(legendTagline(byId.get('ufc-dustin-poirier')), 'Selección CageInfo · Retiro en 2025');
 const jones = byId.get('ufc-jon-jones');
 assert.ok(isLegend(jones) && jones.championships.length === 2);
 assert.match(legendCard(jones), /Campeón más joven de la historia de UFC/);

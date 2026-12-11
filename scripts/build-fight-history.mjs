@@ -1,4 +1,4 @@
-// Builds assets/data/fight-history.json: every completed UFC bout UFCinfo has recorded, kept forever.
+// Builds assets/data/fight-history.json: every completed UFC bout CageInfo has recorded, kept forever.
 // The events feed only covers the current season; this file keeps earlier seasons, so each
 // fighter's "recent form" (last results and streak) keeps growing instead of resetting each year.
 // Existing entries are never removed: new results are merged in.

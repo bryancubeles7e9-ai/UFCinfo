@@ -10,7 +10,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const out = name => `${root}assets/images/brand/${name}`;
 // Fonts embedded as data URLs: a page opened with setContent cannot read local files.
 const font = file => `url(data:font/woff2;base64,${readFileSync(`${root}assets/fonts/${file}`).toString('base64')})`;
-const fonts = `@font-face{font-family:Barlow;font-weight:800;src:${font('barlow-condensed-latin-00a5e45f.woff2')}}
+const fonts = `@font-face{font-family:Barlow;font-weight:900;src:${font('barlow-condensed-latin-9e121373.woff2')}}
+@font-face{font-family:Barlow;font-weight:800;src:${font('barlow-condensed-latin-00a5e45f.woff2')}}
 @font-face{font-family:Barlow;font-weight:700;src:${font('barlow-condensed-latin-e7616768.woff2')}}
 @font-face{font-family:DM;font-weight:400 700;src:${font('dm-sans-latin-002a94d0.woff2')}}`;
 const mark = (size) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48"><path d="M20 7H10L3 24l7 17h10l-7-17Z" fill="#f4512b"/><path d="M28 7h10l7 17-7 17H28l7-17Z" fill="#f3f1ec"/><path d="m24 19 5 5-5 5-5-5Z" fill="#f4512b"/></svg>`;
@@ -23,15 +24,16 @@ const share = `<html><head><style>${fonts}
 .oct2{position:absolute;right:-20px;top:50%;width:420px;height:420px;transform:translateY(-50%);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);background:#101010}
 .big{position:absolute;right:70px;top:50%;transform:translateY(-50%)}
 main{position:absolute;left:80px;top:90px;width:720px}
-.brand{display:flex;align-items:center;gap:18px;font:800 64px/1 Barlow;letter-spacing:.01em}
-.brand b{color:#f4512b;font-weight:800}
+.brand{display:flex;align-items:center;gap:20px;font:900 50px/.82 Barlow;letter-spacing:.03em;text-transform:uppercase}
+.brand div{display:flex;flex-direction:column}
+.brand b{color:#f4512b;font-weight:900}
 h1{font:800 84px/.95 Barlow;text-transform:uppercase;margin:46px 0 26px}
 h1 span{color:#f4512b}
 p{font-size:28px;line-height:1.4;color:#c9c6c0;max-width:640px}
 .tags{position:absolute;left:80px;bottom:62px;display:flex;gap:12px}
 .tags span{padding:10px 18px;border:1px solid #ffffff2e;border-radius:999px;font-size:21px;font-weight:600;color:#e9e6e0}
 </style></head><body><div class="glow"></div><div class="grid"></div><div class="oct"></div><div class="oct2"></div><div class="big">${mark(330)}</div>
-<main><div class="brand">${mark(66)}<div>UFC<b>info</b></div></div><h1>Inside the fight<span>.</span></h1>
+<main><div class="brand">${mark(84)}<div>Cage<b>info</b></div></div><h1>Inside the fight<span>.</span></h1>
 <p>Carteleras, luchadores, rankings y Pick’em de UFC. Datos oficiales, en español, inglés y catalán.</p></main>
 <div class="tags"><span>Carteleras</span><span>Luchadores</span><span>Rankings</span><span>Pick’em</span><span>Leyendas</span></div></body></html>`;
 

@@ -1,4 +1,4 @@
-name: Vigilar automatizaciones UFCinfo
+name: Vigilar automatizaciones CageInfo
 on:
   schedule:
     - cron: '43 */3 * * *'

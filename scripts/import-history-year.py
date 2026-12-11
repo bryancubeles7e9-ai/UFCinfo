@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Add a past season to UFCinfo: its results to the permanent fight history and its cards to the archive.
+"""Add a past season to CageInfo: its results to the permanent fight history and its cards to the archive.
 
 Usage: python3 scripts/import-history-year.py 2025 [--dry-run]
 

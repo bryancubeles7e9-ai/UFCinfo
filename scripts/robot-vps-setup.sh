@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala el robot de resultados de UFCinfo en un servidor Ubuntu/Debian como servicio que arranca solo.
+# Instala el robot de resultados de CageInfo en un servidor Ubuntu/Debian como servicio que arranca solo.
 #
 # Uso, como root, con el archivo del robot ya copiado al servidor:
 #   sudo bash robot-vps-setup.sh ~/ufcinfo_robot.py
@@ -35,7 +35,7 @@ sudo -u "$USER_NAME" "$HOME_DIR/venv/bin/playwright" install chromium >/dev/null
 echo "4/5 Servicio que arranca con el servidor y se reinicia si falla…"
 cat > "/etc/systemd/system/$SERVICE.service" <<EOF
 [Unit]
-Description=UFCinfo · robot de resultados en directo
+Description=CageInfo · robot de resultados en directo
 Wants=network-online.target
 After=network-online.target
 
@@ -65,7 +65,7 @@ dpkg-reconfigure -f noninteractive unattended-upgrades >/dev/null 2>&1 || true
 
 sleep 5
 if systemctl is-active --quiet "$SERVICE"; then
-  echo "Listo: el robot está en marcha. En unos minutos saldrá en «Tus robots» de UFCinfo con el nombre de este servidor."
+  echo "Listo: el robot está en marcha. En unos minutos saldrá en «Tus robots» de CageInfo con el nombre de este servidor."
 else
   echo "El robot no ha arrancado. Mira el motivo con: journalctl -u $SERVICE -n 50"; exit 1
 fi
