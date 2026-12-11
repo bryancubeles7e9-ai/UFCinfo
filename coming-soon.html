@@ -16,10 +16,11 @@
       html,body{margin:0;min-height:100%}
       body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 16px;background:radial-gradient(120% 80% at 50% 0%,#2a130c 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 var(--body);text-align:center}
       main{width:100%;max-width:720px}
-      .mark{width:84px;height:84px;margin:0 auto 18px}
+      .brand{display:inline-flex;align-items:center;gap:clamp(12px,3vw,20px);margin:0}
+      .mark{width:clamp(64px,15vw,96px);height:clamp(64px,15vw,96px);flex:none}
       .mark .red,.mark .core{fill:var(--accent)} .mark .blue{fill:var(--ink)}
-      .word{font:800 clamp(44px,11vw,80px)/.9 var(--display);letter-spacing:-.5px;margin:0}
-      .word span{color:var(--accent)}
+      .word{font:900 clamp(44px,11vw,76px)/.82 var(--display);letter-spacing:2px;text-transform:uppercase;text-align:left}
+      .word span{display:block;color:var(--accent)}
       .eyebrow{margin:26px 0 8px;font:700 12px var(--body);letter-spacing:2.4px;text-transform:uppercase;color:var(--accent)}
       h1{font:700 clamp(30px,7vw,52px)/1 var(--display);text-transform:uppercase;margin:0}
       .lead{color:var(--muted);max-width:520px;margin:14px auto 0}
@@ -37,8 +38,7 @@
   </head>
   <body>
     <main>
-      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="red" d="M20 7H10L3 24l7 17h10l-7-17Z" /><path class="blue" d="M28 7h10l7 17-7 17H28l7-17Z" /><path class="core" d="m24 19 5 5-5 5-5-5Z" /></svg>
-      <p class="word" translate="no">Cage<span>info</span></p>
+      <p class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="red" d="M20 7H10L3 24l7 17h10l-7-17Z" /><path class="blue" d="M28 7h10l7 17-7 17H28l7-17Z" /><path class="core" d="m24 19 5 5-5 5-5-5Z" /></svg><span class="word" translate="no" aria-label="CageInfo">Cage<span>info</span></span></p>
       <p class="eyebrow" data-t="eyebrow">cageinfo.com</p>
       <h1 data-t="title">Muy pronto</h1>
       <p class="lead" data-t="lead">Carteleras, luchadores, rankings y Pick'em de las MMA, con resultados en directo.</p>
