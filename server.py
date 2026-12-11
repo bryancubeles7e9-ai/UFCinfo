@@ -4,6 +4,7 @@ from datetime import datetime
 import gzip
 import hashlib
 import hmac
+import ipaddress
 import json
 import os
 import re
@@ -139,6 +140,26 @@ def password_hash(password, salt):
 class APIError(Exception):
     def __init__(self, status, message, **fields):
         self.status, self.body = status, {"error": message, **fields}
+
+
+def client_address(peer, forwarded):
+    """The visitor's address. Behind Render's proxy the socket only sees the proxy's internal address, and Render
+    adds the visitor's to X-Forwarded-For. A visitor can send that header with made-up addresses, but Render adds
+    the real one after them, so the last public address in it is the one to trust. Without a proxy in between
+    (the socket's address is public), the header is ignored."""
+    try:
+        if ipaddress.ip_address(peer).is_global:
+            return peer
+    except ValueError:
+        return peer
+    for part in reversed((forwarded or "").split(",")):
+        try:
+            candidate = ipaddress.ip_address(part.strip())
+        except ValueError:
+            continue
+        if candidate.is_global:
+            return str(candidate)
+    return peer
 
 
 def site_owner():
@@ -628,7 +649,7 @@ def make_handler(database, public_origin, fighter_ids):
                 return self.redirect(back("google-error"), clear)
             if query.get("error") or not query.get("code"):
                 return self.redirect(back("google-cancelado"), clear)
-            database.rate_limit(self.client_address[0], "google")
+            database.rate_limit(self.visitor_ip(), "google")
             try:
                 identity = google_identity(query["code"][0], public_origin + "/api/auth/google/callback", settings)
             except (OSError, ValueError) as error:
@@ -959,6 +980,9 @@ def make_handler(database, public_origin, fighter_ids):
             return {"user": account, "csrf": row["csrf"],
                     "favorites": json.loads(row["favorites"]), "revision": row["revision"], "updatedAt": row["updated_at"]}
 
+        def visitor_ip(self):
+            return client_address(self.client_address[0], self.headers.get("X-Forwarded-For"))
+
         def verify_origin(self):
             if self.headers.get("Host") not in allowed_hosts:
                 raise APIError(403, "Origen no permitido.")
@@ -971,6 +995,16 @@ def make_handler(database, public_origin, fighter_ids):
             try:
                 path = urlsplit(self.path).path
                 if self.command == "GET" and path == "/api/health":
+                    forwarded = self.headers.get("X-Forwarded-For")
+                    if forwarded:   # TEMPORARY: how Render's proxy fills the header (kinds only, never addresses).
+                        kinds = []
+                        for part in forwarded.split(","):
+                            try:
+                                kinds.append("pub" if ipaddress.ip_address(part.strip()).is_global else "priv")
+                            except ValueError:
+                                kinds.append("bad")
+                        print("xff_shape " + ",".join(kinds) + " cf=" + str(bool(self.headers.get("CF-Connecting-IP")))
+                              + " true=" + str(bool(self.headers.get("True-Client-IP"))), flush=True)
                     return self.json_response(200, {"ok": True})
                 if self.command == "GET" and path == "/api/health/full":
                     # Liveness stays minimal for Render; this one is for the external uptime monitor.
@@ -1020,8 +1054,7 @@ def make_handler(database, public_origin, fighter_ids):
                     raise APIError(404, "Ruta no disponible.")
                 if self.command == "POST" and path == "/api/visit":
                     # Anonymous page views for the owner's panel: no cookie is set and no address is stored.
-                    # Render puts the visitor's address first in X-Forwarded-For; the socket only sees its proxy.
-                    address = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip() or self.client_address[0]
+                    address = self.visitor_ip()
                     data = self.body()
                     if isinstance(data, dict) and accept_visit(address) and not admin.is_owner(self.session(False)):
                         try:
@@ -1031,7 +1064,7 @@ def make_handler(database, public_origin, fighter_ids):
                     return self.json_response(202, {"ok": True})
                 if self.command == "POST" and path == "/api/client-errors":
                     data = self.body()
-                    if accept_client_error(self.client_address[0]):
+                    if accept_client_error(self.visitor_ip()):
                         fields = {key: str(data.get(key, ""))[:limit] for key, limit in
                                   (("message", 300), ("source", 200), ("view", 40), ("browser", 160))}
                         for key in ("line", "column"):
@@ -1139,7 +1172,7 @@ def make_handler(database, public_origin, fighter_ids):
                         raise APIError(503, "El envío de emails todavía no está disponible.")
                     if len(email) > 254 or not EMAIL_PATTERN.fullmatch(email):
                         raise APIError(400, "Escribe un email válido.")
-                    database.rate_limit(self.client_address[0], "email:" + row["id"])
+                    database.rate_limit(self.visitor_ip(), "email:" + row["id"])
                     with database.connect() as db:
                         taken = db.execute("SELECT id FROM users WHERE email=? COLLATE NOCASE AND email_verified=1 AND id!=?", (email, row["id"])).fetchone()
                     if taken:
@@ -1163,7 +1196,7 @@ def make_handler(database, public_origin, fighter_ids):
                         raise APIError(503, "El envío de emails todavía no está disponible.")
                     if not login or len(login) > 254:
                         raise APIError(400, "Escribe tu nombre de usuario o tu email.")
-                    database.rate_limit(self.client_address[0], "reset:" + login)
+                    database.rate_limit(self.visitor_ip(), "reset:" + login)
                     with database.connect() as db:
                         account = db.execute("""SELECT * FROM users WHERE email_verified=1 AND email IS NOT NULL
                                                 AND (username=? COLLATE NOCASE OR email=? COLLATE NOCASE)""", (login, login)).fetchone()
@@ -1208,7 +1241,7 @@ def make_handler(database, public_origin, fighter_ids):
                     if not isinstance(username, str) or not re.fullmatch(r"[a-z0-9_\-]{3,24}", username.strip().lower()):
                         raise APIError(400, "El nombre de usuario debe tener entre 3 y 24 caracteres: letras, números, guiones o guiones bajos.")
                     username = username.strip().lower()
-                    database.rate_limit(self.client_address[0], username)
+                    database.rate_limit(self.visitor_ip(), username)
                     value = self.read_cookie(SIGNUP_COOKIE)
                     with database.connect() as db:
                         row = db.execute("SELECT payload FROM oauth_states WHERE state_hash=? AND purpose='signup' AND expires_at>?",
@@ -1251,7 +1284,7 @@ def make_handler(database, public_origin, fighter_ids):
                     if registering and len(password) < 12:
                         raise APIError(400, "La contraseña debe tener al menos 12 caracteres.")
                     initial = self.favorites({"favorites": data.get("favorites", [])}) if registering else []
-                    database.rate_limit(self.client_address[0], username)
+                    database.rate_limit(self.visitor_ip(), username)
                     if not password_slots.acquire(blocking=False):
                         raise APIError(503, "El servidor está ocupado. Inténtalo de nuevo.")
                     try:
@@ -1312,7 +1345,7 @@ def make_handler(database, public_origin, fighter_ids):
                         password = None
                     elif not isinstance(password, str) or not password or len(password) > 256:
                         raise APIError(400, "Escribe tu contraseña para confirmar.")
-                    database.rate_limit(self.client_address[0], row["username"])
+                    database.rate_limit(self.visitor_ip(), row["username"])
                     if password is not None:
                         if not password_slots.acquire(blocking=False):
                             raise APIError(503, "El servidor está ocupado. Inténtalo de nuevo.")

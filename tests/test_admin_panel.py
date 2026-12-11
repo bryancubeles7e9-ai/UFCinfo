@@ -108,7 +108,7 @@ class AdminPanelTests(unittest.TestCase):
         self.request("POST", "/api/admin/errors/clear", {}, cookie=cookie, csrf=csrf)
         self.assertEqual(self.request("GET", "/api/admin/overview", cookie=cookie)[1]["errors"], [])
 
-    def visit(self, data, agent="Mozilla/5.0 (iPhone) Safari", address="203.0.113.7", cookie=None):
+    def visit(self, data, agent="Mozilla/5.0 (iPhone) Safari", address="81.40.1.7", cookie=None):
         conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
         headers = {"Origin": self.origin, "Content-Type": "application/json", "User-Agent": agent, "X-Forwarded-For": address + ", 10.0.0.1"}
         if cookie:
@@ -123,10 +123,10 @@ class AdminPanelTests(unittest.TestCase):
         before = self.request("GET", "/api/admin/overview", cookie=cookie)[1]["visits"]
         self.assertEqual(self.visit({"view": "inicio", "entry": True, "device": "mobile", "ref": "www.google.com"}), 202)
         self.visit({"view": "rankings", "device": "mobile"})
-        self.visit({"view": "rankings", "device": "mobile"}, address="198.51.100.4")          # Another person.
+        self.visit({"view": "rankings", "device": "mobile"}, address="81.40.1.4")          # Another person.
         self.visit({"view": "eventos", "device": "desktop"}, agent="Googlebot/2.1")           # Crawlers do not count.
-        self.visit({"view": "<script>", "device": "desktop"}, address="198.51.100.9")       # Unknown section → inicio.
-        self.visit({"view": "pickem", "device": "mobile"}, address="198.51.100.10", cookie=cookie)   # The owner does not count.
+        self.visit({"view": "<script>", "device": "desktop"}, address="81.40.1.9")       # Unknown section → inicio.
+        self.visit({"view": "pickem", "device": "mobile"}, address="81.40.1.10", cookie=cookie)   # The owner does not count.
         after = self.request("GET", "/api/admin/overview", cookie=cookie)[1]["visits"]
         self.assertEqual(after["today"]["visitors"] - before["today"]["visitors"], 3)
         self.assertEqual(after["today"]["views"] - before["today"]["views"], 4)
@@ -138,8 +138,32 @@ class AdminPanelTests(unittest.TestCase):
         self.assertEqual(after["devices"]["mobile"] - before["devices"]["mobile"], 2)
         with self.database.connect() as db:
             stored = json.dumps([list(r) for t in ("visit_days", "visit_counts", "visit_seen") for r in db.execute(f"SELECT * FROM {t}")])
-        self.assertNotIn("203.0.113.7", stored, "addresses are never stored")
+        self.assertNotIn("81.40.1.7", stored, "addresses are never stored")
         self.assertNotIn("Set-Cookie", self.request("POST", "/api/visit", {"view": "inicio"})[3])
+
+    def test_the_visitor_address_comes_from_the_proxy_header(self):
+        from server import client_address
+        self.assertEqual(client_address("10.24.1.5", "81.40.1.7"), "81.40.1.7", "behind Render")
+        self.assertEqual(client_address("10.24.1.5", "1.2.3.4, 81.40.1.7"), "81.40.1.7", "a made-up first address is skipped")
+        self.assertEqual(client_address("10.24.1.5", "81.40.1.7, 10.0.0.3"), "81.40.1.7", "internal hops are skipped")
+        self.assertEqual(client_address("10.24.1.5", "basura, ::1"), "10.24.1.5", "nothing usable: the socket's address")
+        self.assertEqual(client_address("10.24.1.5", None), "10.24.1.5")
+        self.assertEqual(client_address("81.40.1.7", "1.2.3.4"), "81.40.1.7", "no proxy in between: the header is ignored")
+        self.assertEqual(client_address("10.24.1.5", "2a02:9130::1"), "2a02:9130::1")
+
+    def test_login_limit_is_per_visitor(self):
+        """30 failed logins from one visitor do not lock out another one behind the same proxy."""
+        def login(address, n):
+            conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+            conn.request("POST", "/api/auth/login", json.dumps({"username": f"nadie{address[-2:]}x{n}", "password": "wrong-password-123"}),
+                         {"Origin": self.origin, "Content-Type": "application/json", "X-Forwarded-For": address})
+            status = conn.getresponse().status
+            conn.close()
+            return status
+        statuses = [login("81.40.2.11", n) for n in range(31)]
+        self.assertNotIn(429, statuses[:30])
+        self.assertEqual(statuses[-1], 429, "the same visitor is limited after 30 tries")
+        self.assertNotEqual(login("81.40.2.22", 0), 429, "another visitor is not")
 
     def test_server_stops_are_noted(self):
         _, cookie = self.owner()
