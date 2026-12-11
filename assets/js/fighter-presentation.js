@@ -14,6 +14,7 @@ import { boutPinKey } from './following.js';
 import { legendProfile } from './legend-profile.js';
 import { boutVideoBlock, fightVideosLoaded, videosFor } from './fight-videos.js';
 import { thumbSrcAttributes } from './photo-thumb.js';
+import { fighterPath, eventPath } from './share-paths.js';
 
 export function fighterHistory(fighter, events) {
   const seen = new Set();
@@ -29,7 +30,7 @@ export function fighterHistory(fighter, events) {
 }
 export function compactFighterRow(fighter, follow) {
   return `<article class="fighter-row ${hasCurrentBelt(fighter) ? 'is-champion' : ''} ${isLegend(fighter) ? 'is-legend' : ''}">
-    <button class="fighter-row-identity" data-profile="${esc(fighter.id)}" aria-label="Ver ficha de ${esc(fullName(fighter))}"><img ${thumbSrcAttributes(fighter.image || 'assets/images/fighter-placeholder.svg')} alt="" width="64" height="76" loading="lazy"><span><strong translate="no">${esc(fullName(fighter))}</strong><small>${esc(countryLabel(fighter, getLocale()) || 'País no documentado')}</small></span></button>
+    <a class="fighter-row-identity" href="${fighterPath(fighter)}" data-profile="${esc(fighter.id)}" aria-label="Ver ficha de ${esc(fullName(fighter))}"><img ${thumbSrcAttributes(fighter.image || 'assets/images/fighter-placeholder.svg')} alt="" width="64" height="76" loading="lazy"><span><strong translate="no">${esc(fullName(fighter))}</strong><small>${esc(countryLabel(fighter, getLocale()) || 'País no documentado')}</small></span></a>
     <div class="fighter-row-division"><span>${esc(fighter.division)}</span><div class="fighter-row-badges">${legendBadge(fighter)}${championshipBadge(fighter)}</div></div>
     <div class="fighter-row-record"><small>Récord · V-D-E</small><strong>${esc(fighter.record || '—')}</strong>${isUfcDebut(fighter) ? debutTag() : ''}</div>
     <div class="fighter-row-follow">${follow}</div>
@@ -42,14 +43,14 @@ export function renderFighterHistory(fighter, events) {
     // The oldest bout is marked as the UFC debut only if UFCinfo knows no earlier UFC bout (2018–2020 included).
     const debut = index === history.length - 1 && isUfcDebut(fighter, {before: event.date}) ? ` ${debutTag()}` : '';
     const result = completed ? resultHidden(key) ? hiddenResult(key) : `<span>${esc(bout.winner ? `Ganador: ${bout.winner}` : bout.outcome || 'Resultado aún no disponible')}</span><small>${esc([bout.method, bout.round ? `R${bout.round}` : '', bout.time].filter(Boolean).join(' · '))}</small>` : `<span>${Date.parse(event.date) < Date.now() ? 'Resultados pendientes de actualización' : 'Combate anunciado · Sin resultado'}</span>`;
-    return `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${debut}<div class="profile-history-result" data-result-key="${esc(key)}">${result}</div></div></li>`;
+    return `<li><div><time datetime="${esc(event.date)}">${formatDate(event.date)}</time><a class="text-link" href="${eventPath(event)}" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</a></div><div><strong translate="no">${esc(bout.red)} <span class="muted">vs</span> ${esc(bout.blue)}</strong>${debut}<div class="profile-history-result" data-result-key="${esc(key)}">${result}</div></div></li>`;
   }).join('')}</ol>` : '<p class="profile-empty">Todavía no hay combates de este luchador en las carteleras disponibles.</p>'}`;
 }
 // Full fights of this fighter on the official UFC channels, newest first (no results shown: no spoilers).
 // The event of a video: a link to its card, or just its name for the older fights kept only for their videos.
 export function videoEventLink(event) {
   return event.videoOnly ? `<span class="muted" translate="no">${esc(event.title)}</span>`
-    : `<button class="text-link" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</button>`;
+    : `<a class="text-link" href="${eventPath(event)}" data-official-event="${esc(event.id)}" translate="no">${esc(event.title)} ›</a>`;
 }
 export function renderFighterVideos(fighter, events) {
   if (!fightVideosLoaded()) return '<p class="data-note">Cargando vídeos…</p>';

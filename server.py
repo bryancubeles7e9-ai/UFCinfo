@@ -1554,6 +1554,14 @@ def make_handler(database, public_origin, fighter_ids):
                 if image:
                     image = image if image.startswith("https://") else home + image.lstrip("/")
                     metadata += f'\n<meta property="og:image" content="{escape(image, quote=True)}" />\n<meta name="twitter:card" content="summary_large_image" />'
+                if isinstance(entry.get("ld"), dict):
+                    # Structured data (schema.org Person or SportsEvent) so search engines know what the page is about.
+                    data = {"@context": "https://schema.org", **entry["ld"], "url": url, "description": entry["description"],
+                            "inLanguage": lang}
+                    if image:
+                        data["image"] = image
+                    payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+                    metadata += f'\n<script type="application/ld+json">{payload}</script>'
             return body.replace("</head>", metadata + "\n</head>", 1)
 
         def send_error(self, code, message=None, explain=None):

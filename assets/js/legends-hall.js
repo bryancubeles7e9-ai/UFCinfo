@@ -2,6 +2,7 @@
 // with the official UFC Hall of Fame photos, wing filters and each legend's reviewed note.
 import { escapeHTML as esc } from './utils.js';
 import { fullName } from './data.js';
+import { fighterPath } from './share-paths.js';
 
 export const legendWings = { modern: 'Ala moderna', pioneer: 'Ala de pioneros', ufcinfo: 'Selección UFCinfo' };
 export const legendWing = fighter => fighter.hallOfFame?.wing || 'ufcinfo';
@@ -62,7 +63,7 @@ export function legendCard(fighter, follow = '') {
     ${follow}
     <div class="legend-card-body">
       <p class="legend-card-tagline">${esc(legendTagline(fighter))}</p>
-      <h3><button type="button" class="legend-card-name" data-profile="${esc(fighter.id)}">${esc(name)}</button></h3>
+      <h3><a class="legend-card-name" href="${fighterPath(fighter)}" data-profile="${esc(fighter.id)}">${esc(name)}</a></h3>
       <p class="legend-card-meta">${esc(fighter.division || '')}${fighter.record && fighter.record !== 'No indicado' ? ` · <span translate="no">${esc(fighter.record)}</span>` : ''}</p>
       ${belts ? `<ul class="legend-card-belts" aria-label="Cinturones de UFC">${belts}</ul>` : ''}
       ${fighter.legacyNote ? `<p class="legend-card-note">${esc(fighter.legacyNote)}</p>` : ''}

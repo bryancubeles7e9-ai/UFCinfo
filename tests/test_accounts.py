@@ -327,6 +327,29 @@ class AccountAPITests(unittest.TestCase):
         self.assertEqual(self.request("GET", "/rankings/no-existe")[0], 404)
         self.assertIn(b"/rankings/peso-paja-femenino", self.request("GET", "/sitemap.xml")[1])
 
+    def test_shared_pages_describe_themselves_to_search_engines(self):
+        import json, re
+        def data(path):
+            page = self.request("GET", path)[1].decode()
+            found = re.findall(r'<script type="application/ld\+json">(.*?)</script>', page, re.S)
+            self.assertEqual(len(found), 1, path)
+            self.assertNotIn("</", found[0])
+            return json.loads(found[0])
+        fighter = data("/luchadores/ilia-topuria")
+        self.assertEqual((fighter["@context"], fighter["@type"], fighter["name"]), ("https://schema.org", "Person", "Ilia Topuria"))
+        self.assertEqual(fighter["url"], f"{self.origin}/luchadores/ilia-topuria")
+        self.assertTrue(any("ufc.com/athlete/" in link for link in fighter.get("sameAs", [])))
+        event = data("/carteleras/ufc-335")
+        self.assertEqual(event["@type"], "SportsEvent")
+        self.assertTrue(event["startDate"])
+        self.assertEqual(event["organizer"]["name"], "UFC")
+        self.assertEqual(data("/carteleras/ufc-335?lang=en")["inLanguage"], "en")
+        self.assertNotIn("application/ld+json", self.request("GET", "/rankings/peso-ligero")[1].decode())
+        # Cards whose main event is still to be announced are titled by their date, not by "TBD vs TBD".
+        index = json.loads((Path(__file__).resolve().parents[1] / "assets/data/share-index.json").read_text())
+        titles = [title for entry in index["events"].values() for title in [entry["title"], entry["en"]["title"], entry["ca"]["title"]]]
+        self.assertFalse([t for t in titles if "TBD" in t])
+
     def test_home_preview_image_and_installable_app(self):
         home = self.request("GET", "/")[1].decode()
         self.assertIn(f'<meta property="og:image" content="{self.origin}/assets/images/brand/ufcinfo-share.jpg"', home)

@@ -10,6 +10,8 @@ for (const name of names) {
   const profile = directoryFighterByName(name);
   assert.ok(profile, `Missing profile: ${name}`);
   assert.ok(fighterNameLink(name).includes(`data-profile="${profile.id}"`));
+  // A real link to the fighter's own page, so search engines can follow it.
+  assert.match(fighterNameLink(name), /^<a [^>]*href="\/luchadores\/[a-z0-9-]+"/);
 }
 assert.equal(new Set(directoryFighters.map(f => f.id)).size, directoryFighters.length);
 assert.equal(directoryFighterByName("Lone’er Kavanagh"), directoryFighterByName("Lone'er Kavanagh"));

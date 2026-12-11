@@ -40,12 +40,38 @@ const inLanguages = build => {
   return result;
 };
 const localized = ({ es, en, ca }) => ({ ...es, en: { title: en.title, description: en.description }, ca: { title: ca.title, description: ca.description } });
+const withData = (ld, languages) => ({ ...localized(languages), ld });
+
+// Structured data (schema.org) for search engines: the server adds the address, description and photo.
+const fighterData = f => {
+  const ld = { '@type': 'Person', name: fullName(f) };
+  if (f.nickname) ld.alternateName = f.nickname;
+  if (f.birthplace) ld.birthPlace = f.birthplace;
+  if (Number.isFinite(f.heightCm)) ld.height = { '@type': 'QuantitativeValue', value: f.heightCm, unitCode: 'CMT' };
+  if (f.info?.gym) ld.affiliation = { '@type': 'SportsOrganization', name: f.info.gym };
+  if (/^https:\/\/www\.ufc\.com\/athlete\//.test(f.source || '')) ld.sameAs = [f.source];
+  return ld;
+};
+const eventData = (e, name) => {
+  const [venue, ...rest] = String(e.location || '').split(',').map(part => part.trim());
+  const main = e.bouts?.[0];
+  const ld = { '@type': 'SportsEvent', name, startDate: e.date, sport: 'Mixed martial arts',
+    eventStatus: 'https://schema.org/EventScheduled', eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    organizer: { '@type': 'SportsOrganization', name: 'UFC', url: 'https://www.ufc.com' } };
+  if (venue) ld.location = { '@type': 'Place', name: venue, ...(rest.length ? { address: rest.join(', ') } : {}) };
+  if (main?.red && main?.blue && !/^TBD$/i.test(main.red) && !/^TBD$/i.test(main.blue)) {
+    ld.competitor = [main.red, main.blue].map(name => ({ '@type': 'Person', name }));
+  }
+  return ld;
+};
+// Cards announced before their bouts are known come as «TBD vs TBD»: their title says the date instead.
+const eventTitle = (e, lang) => /\bTBD\b/i.test(e.subtitle || '') || !e.subtitle ? `${e.title} · ${day(e.date, lang)}` : `${e.title}: ${e.subtitle}`;
 
 const fighters = {};
 for (const f of directoryFighters) {
   const name = fullName(f);
   const retired = f.legend && f.careerStatus === 'retired';
-  fighters[fighterPath(f).split('/').pop()] = localized(inLanguages((lang, t) => {
+  fighters[fighterPath(f).split('/').pop()] = withData(fighterData(f), inLanguages((lang, t) => {
     const facts = [f.division && translate(f.division), f.record && f.record !== 'No indicado' ? `${t.record} ${f.record}` : null].filter(Boolean).join(' · ');
     return {
       id: f.id, title: `${name}${f.nickname ? ` «${f.nickname}»` : ''} — UFCinfo`,
@@ -61,8 +87,8 @@ try { archived = Object.values(JSON.parse(readFileSync(new URL('../assets/data/u
 const currentIds = new Set(feed.events.map(e => e.id));
 for (const e of [...feed.events, ...archived.filter(e => !currentIds.has(e.id))].filter(e => e.type === 'official' && !['cancelled', 'postponed'].includes(e.status))) {
   const main = e.bouts?.[0];
-  events[eventPath(e).split('/').pop()] = localized(inLanguages((lang, t) => ({
-    id: e.id, title: `${e.title}: ${e.subtitle} — UFCinfo`,
+  events[eventPath(e).split('/').pop()] = withData(eventData(e, eventTitle(e, 'es')), inLanguages((lang, t) => ({
+    id: e.id, title: `${eventTitle(e, lang)} — UFCinfo`,
     description: `${e.title} · ${day(e.date, lang)} · ${formatLocation(e.location)}.${main ? ` ${t.main}: ${main.red} vs ${main.blue} (${translate(boutDivisionLabel(main.division)).toLowerCase()}).` : ''} ${t.cardEnd(e.status === 'completed')}`,
     image: e.poster || null,
   })));
