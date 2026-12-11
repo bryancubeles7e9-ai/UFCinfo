@@ -350,6 +350,22 @@ class AccountAPITests(unittest.TestCase):
         titles = [title for entry in index["events"].values() for title in [entry["title"], entry["en"]["title"], entry["ca"]["title"]]]
         self.assertFalse([t for t in titles if "TBD" in t])
 
+    def test_standalone_coming_soon_site_has_everything_it_needs(self):
+        import os, re, subprocess, sys
+        root = Path(__file__).resolve().parent.parent
+        env = dict(os.environ, LAUNCH_AT="2027-02-01 20:00", SITE_URL="https://ufcinfo.onrender.com")
+        subprocess.run([sys.executable, str(root / "scripts" / "build-coming-soon.py")], env=env, check=True, capture_output=True)
+        out = root / "coming-soon-site"
+        page = (out / "index.html").read_text()
+        self.assertNotIn("{{", page)
+        self.assertIn('href="https://ufcinfo.onrender.com/"', page)
+        self.assertIn('Date.parse("2027-02-01T20:00:00+01:00")', page)
+        self.assertIn("noindex", page)
+        for asset in re.findall(r'(?:href|src)="/(assets/[^"]+)"', page):
+            self.assertTrue((out / asset).is_file(), asset)
+        for font in re.findall(r"url\(\.\./([^)]+)\)", (out / "assets/css/fonts.css").read_text()):
+            self.assertTrue((out / "assets" / font).is_file(), font)
+
     def test_new_domain_shows_coming_soon_until_launch(self):
         def get(path, host):
             conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)

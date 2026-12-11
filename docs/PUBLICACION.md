@@ -29,18 +29,16 @@ El servidor incluye la verificación en el HTML, sin depender de JavaScript. El 
 
 ## Dominio propio con página «Muy pronto»
 
-La web puede mostrar una página «Muy pronto» (`coming-soon.html`) a quien entre por un dominio nuevo, mientras la dirección actual sigue con la web completa. Está apagada hasta que se configure en Render (Environment):
+`cageinfo.com` tiene su propio servicio en Render, separado de la web en la que se trabaja:
 
-- `COMING_SOON_HOSTS`: los dominios que la muestran, separados por comas, por ejemplo `ufcinfo.com,www.ufcinfo.com`.
-- `LAUNCH_AT` (opcional): fecha y hora de estreno, por ejemplo `2027-02-01 20:00` (hora de España salvo que lleve su propio desfase, como `+00:00`). Con ella aparece una cuenta atrás; sin ella, solo «Muy pronto».
+- **`cageinfo`** (Static Site, gratis): solo la página «Muy pronto» (`coming-soon.html`). Se construye con `python3 scripts/build-coming-soon.py`, que genera `coming-soon-site/` con la página y solo los archivos que usa (favicon y fuentes). Variables de Environment: `SITE_URL` (adónde lleva el botón «entra en la web»; por defecto `https://ufcinfo.onrender.com/`) y `LAUNCH_AT` (opcional, fecha de estreno como `2027-02-01 20:00`, hora de España; con ella aparece la cuenta atrás). Cada cambio en `main` la vuelve a publicar.
+- **`ufcinfo`** (`ufcinfo.onrender.com`): la web completa, donde se sigue trabajando. No cambia.
 
-La página tiene un botón a la dirección actual de la web, no la indexan los buscadores (`noindex`) y sale en español, inglés o catalán según el navegador. Pasos para conectarla:
+La página no la indexan los buscadores (`noindex`) y sale en español, inglés o catalán según el navegador. Para conectar el dominio: Render › `cageinfo` › Settings › Custom Domains › añadir `cageinfo.com` (y `www.cageinfo.com`); crear en Cloudflare › DNS los registros que indica Render con «DNS only» (nube gris) y pulsar Verify. El certificado HTTPS lo pone Render solo. Lo comprueba `tests/test_accounts.py` (`test_standalone_coming_soon_site_has_everything_it_needs`).
 
-1. Comprar el dominio.
-2. En Render › servicio `ufcinfo` › Settings › Custom Domains, añadir `ufcinfo.com` (Render añade también `www`). Render indica los registros DNS (un `A` para el dominio y un `CNAME` para `www`) que hay que crear en el panel de quien vende el dominio. El certificado HTTPS lo pone Render solo.
-3. Añadir `COMING_SOON_HOSTS` (y `LAUNCH_AT` si ya hay fecha) en Environment. Render vuelve a desplegar.
+La web completa también sabe mostrar la página a ciertos dominios (`COMING_SOON_HOSTS`, separados por comas, y `LAUNCH_AT` en su Environment), por si algún día se quiere servir desde el mismo servicio (`test_new_domain_shows_coming_soon_until_launch`).
 
-**El día del estreno:** cambiar `OCTAGON_PUBLIC_ORIGIN` a `https://ufcinfo.com` y borrar `COMING_SOON_HOSTS` y `LAUNCH_AT`. Después, en Search Console, añadir la nueva propiedad y enviar su `sitemap.xml`. Las sesiones iniciadas en la dirección antigua no pasan al dominio nuevo: cada usuario vuelve a iniciar sesión una vez. Pendiente antes del estreno: que `ufcinfo.onrender.com` redirija al dominio nuevo (ahora mismo, al cambiar el origen, la dirección antigua dejaría de responder) y apuntar los workflows (`uptime.yml` y los demás que usan la dirección de Render) al dominio nuevo. Lo comprueba `tests/test_accounts.py` (`test_new_domain_shows_coming_soon_until_launch`).
+**El día del estreno:** decidir qué servicio sirve la web completa en `cageinfo.com`, moverle el dominio, cambiar su `OCTAGON_PUBLIC_ORIGIN` a `https://cageinfo.com` y, en Search Console, añadir la nueva propiedad y enviar su `sitemap.xml`. Las sesiones iniciadas en la dirección antigua no pasan al dominio nuevo: cada usuario vuelve a iniciar sesión una vez. Pendiente antes: apuntar los workflows (`uptime.yml` y los demás que usan la dirección de Render) y el robot al dominio nuevo.
 
 La indexación y la posición en búsquedas dependen de Google. Un sitemap no garantiza indexación. Documentación: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap y https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl.
 
