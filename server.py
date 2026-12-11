@@ -546,6 +546,9 @@ def make_handler(database, public_origin, fighter_ids):
             self.send_header("X-Content-Type-Options", "nosniff")
             self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
             self.send_header("X-Frame-Options", "SAMEORIGIN")
+            if os.environ.get("OCTAGON_PREVIEW"):
+                # Test copy of the site (its own throwaway data): search engines must not list it.
+                self.send_header("X-Robots-Tag", "noindex, nofollow")
             super().end_headers()
 
         def log_message(self, format, *args):
@@ -1537,6 +1540,8 @@ def make_handler(database, public_origin, fighter_ids):
                 home = public_origin.rstrip("/") + "/"
                 if path == "/robots.txt":
                     body = f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nSitemap: {home}sitemap.xml\n"
+                    if os.environ.get("OCTAGON_PREVIEW"):
+                        body = "User-agent: *\nDisallow: /\n"
                     content_type = "text/plain; charset=utf-8"
                 elif path == "/sitemap.xml":
                     body = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{escape(home + page)}</loc></url>" for page in ["", "privacidad", *share_pages()]) + "</urlset>\n"

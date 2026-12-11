@@ -366,6 +366,20 @@ class AccountAPITests(unittest.TestCase):
         for font in re.findall(r"url\(\.\./([^)]+)\)", (out / "assets/css/fonts.css").read_text()):
             self.assertTrue((out / "assets" / font).is_file(), font)
 
+    def test_preview_copy_is_hidden_from_search_engines(self):
+        def get(path):
+            conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+            conn.request("GET", path)
+            response = conn.getresponse()
+            result = response.read().decode(errors="replace"), dict(response.getheaders())
+            conn.close()
+            return result
+        self.assertNotIn("X-Robots-Tag", get("/")[1])
+        with unittest.mock.patch.dict("os.environ", {"OCTAGON_PREVIEW": "1"}):
+            body, headers = get("/")
+            self.assertEqual(headers["X-Robots-Tag"], "noindex, nofollow")
+            self.assertEqual(get("/robots.txt")[0], "User-agent: *\nDisallow: /\n")
+
     def test_new_domain_shows_coming_soon_until_launch(self):
         def get(path, host):
             conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
