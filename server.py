@@ -1003,8 +1003,10 @@ def make_handler(database, public_origin, fighter_ids):
                                 kinds.append("pub" if ipaddress.ip_address(part.strip()).is_global else "priv")
                             except ValueError:
                                 kinds.append("bad")
-                        print("xff_shape " + ",".join(kinds) + " cf=" + str(bool(self.headers.get("CF-Connecting-IP")))
-                              + " true=" + str(bool(self.headers.get("True-Client-IP"))), flush=True)
+                        parts = [x.strip() for x in forwarded.split(",")]
+                        cf, true = self.headers.get("CF-Connecting-IP", ""), self.headers.get("True-Client-IP", "")
+                        print("xff_shape " + ",".join(kinds) + f" cf_is={[i for i, x in enumerate(parts) if x == cf]}"
+                              + f" true_is={[i for i, x in enumerate(parts) if x == true]} cf_eq_true={cf == true}", flush=True)
                     return self.json_response(200, {"ok": True})
                 if self.command == "GET" and path == "/api/health/full":
                     # Liveness stays minimal for Render; this one is for the external uptime monitor.
