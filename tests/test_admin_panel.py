@@ -1,0 +1,129 @@
+"""Owner's control panel (/admin): only SITE_OWNER reads it; visitor errors are grouped and kept."""
+import http.client
+import json
+import os
+import tempfile
+import threading
+import unittest
+from http.server import ThreadingHTTPServer
+from pathlib import Path
+from unittest import mock
+
+from server import Database, fighter_ids, make_handler
+
+
+class AdminPanelTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory()
+        cls.env = mock.patch.dict(os.environ, {"SITE_OWNER": "Jefe", "LIVE_ADMINS": "jefe,amigo"})
+        cls.env.start()
+        cls.database = Database(Path(cls.directory.name) / "accounts.sqlite3")
+        cls.server = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(cls.database, "http://127.0.0.1:1", fighter_ids()))
+        cls.port = cls.server.server_port
+        cls.origin = f"http://127.0.0.1:{cls.port}"
+        cls.server.RequestHandlerClass = make_handler(cls.database, cls.origin, fighter_ids())
+        cls.server.RequestHandlerClass.log_message = lambda *args: None
+        cls.thread = threading.Thread(target=cls.server.serve_forever, daemon=True)
+        cls.thread.start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.server.shutdown()
+        cls.server.server_close()
+        cls.thread.join()
+        cls.env.stop()
+        cls.directory.cleanup()
+
+    def request(self, method, path, data=None, cookie=None, csrf=None, raw=False):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        headers = {"Origin": self.origin}
+        if cookie:
+            headers["Cookie"] = cookie
+        if csrf:
+            headers["X-Octagon-CSRF"] = csrf
+        payload = json.dumps(data) if data is not None else None
+        if payload:
+            headers["Content-Type"] = "application/json"
+        conn.request(method, path, payload, headers)
+        response = conn.getresponse()
+        body = response.read()
+        cookie_set = response.getheader("Set-Cookie")
+        result = (response.status, body if raw else json.loads(body or b"null"),
+                  cookie_set.split(";")[0] if cookie_set else None, dict(response.getheaders()))
+        conn.close()
+        return result
+
+    def account(self, username):
+        status, data, cookie, _ = self.request("POST", "/api/auth/register", {"username": username, "password": "first-password-123"})
+        self.assertEqual(status, 201, data)
+        return data, cookie
+
+    def owner(self):
+        """The owner's session, whichever test signs up first."""
+        status, data, cookie, _ = self.request("POST", "/api/auth/login", {"username": "jefe", "password": "first-password-123"})
+        return (data, cookie) if status == 200 else self.account("jefe")
+
+    def test_only_the_owner_reads_the_panel(self):
+        owner, cookie = self.owner()
+        friend, friend_cookie = self.account("amigo")
+        self.assertTrue(owner["user"]["siteOwner"])
+        self.assertFalse(friend["user"]["siteOwner"], "LIVE_ADMINS alone is not enough")
+        self.assertTrue(friend["user"]["liveAdmin"], "the friend keeps the robots")
+        for who in (None, friend_cookie):
+            self.assertEqual(self.request("GET", "/api/admin/overview", cookie=who)[0], 404)
+            self.assertEqual(self.request("POST", "/api/admin/errors/clear", {}, cookie=who, csrf=friend["csrf"])[0], 404)
+        status, data, _, _ = self.request("GET", "/api/admin/overview", cookie=cookie)
+        self.assertEqual(status, 200, data)
+        self.assertEqual({p["username"] for p in data["robots"]["people"]}, {"jefe", "amigo"})
+        self.assertGreaterEqual(data["users"]["total"], 2)
+        self.assertGreaterEqual(data["users"]["new7"], 2, "sign-up time is kept for new accounts")
+        self.assertIn("amigo", [u["username"] for u in data["users"]["recent"]])
+        self.assertNotIn("@", json.dumps(data["users"]), "no emails in the panel")
+        # Without the CSRF token, nothing is cleared.
+        self.assertEqual(self.request("POST", "/api/admin/errors/clear", {}, cookie=cookie)[0], 403)
+
+    def test_page_is_served_but_not_indexed(self):
+        status, body, _, headers = self.request("GET", "/admin", raw=True)
+        self.assertEqual(status, 200)
+        self.assertIn(b"/assets/js/admin.js", body)
+        self.assertIn("noindex", headers.get("X-Robots-Tag", ""))
+        self.assertIn(b"Disallow: /admin", self.request("GET", "/robots.txt", raw=True)[1])
+
+    def test_visitor_errors_are_grouped_counted_and_cleared(self):
+        _, cookie = self.owner()
+        error = {"message": "TypeError: x is null", "source": "/assets/js/app.bundle.js", "line": 10, "column": 4, "view": "eventos"}
+        for _ in range(3):
+            self.assertEqual(self.request("POST", "/api/client-errors", error)[0], 202)
+        self.request("POST", "/api/client-errors", {**error, "line": 99})
+        status, data, _, _ = self.request("GET", "/api/admin/overview", cookie=cookie)
+        counts = sorted(e["count"] for e in data["errors"] if e["message"] == "TypeError: x is null")
+        self.assertEqual(counts, [1, 3])
+        self.assertTrue(any("errores de visitantes" in a for a in data["alerts"]))
+        csrf = self.request("GET", "/api/auth/session", cookie=cookie)[1]["csrf"]
+        key = next(e["key"] for e in data["errors"] if e["count"] == 3)
+        self.assertEqual(self.request("POST", "/api/admin/errors/clear", {"key": key}, cookie=cookie, csrf=csrf)[0], 200)
+        data = self.request("GET", "/api/admin/overview", cookie=cookie)[1]
+        self.assertEqual([e["count"] for e in data["errors"]], [1])
+        self.request("POST", "/api/admin/errors/clear", {}, cookie=cookie, csrf=csrf)
+        self.assertEqual(self.request("GET", "/api/admin/overview", cookie=cookie)[1]["errors"], [])
+
+    def test_backup_download_is_noted(self):
+        token = "t" * 40
+        with mock.patch.dict(os.environ, {"OCTAGON_BACKUP_TOKEN": token, "SITE_OWNER": "dueno"}):
+            _, cookie = self.account("dueno")
+            with self.database.connect() as db:
+                db.execute("DELETE FROM admin_meta")
+            data = self.request("GET", "/api/admin/overview", cookie=cookie)[1]
+            self.assertIn("La copia de seguridad de GitHub no ha pasado en más de 50 horas.", data["alerts"])
+            conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+            conn.request("GET", "/api/admin/backup", headers={"Authorization": "Bearer " + token})
+            self.assertEqual(conn.getresponse().status, 200)
+            conn.close()
+            data = self.request("GET", "/api/admin/overview", cookie=cookie)[1]
+        self.assertIsNotNone(data["status"]["backups"]["github"])
+        self.assertFalse(any("GitHub" in a for a in data["alerts"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

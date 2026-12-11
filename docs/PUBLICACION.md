@@ -61,6 +61,19 @@ Necesita tres valores que solo conoce el propietario (nunca se escriben en el c�
 
 Para volver a un día de la última semana basta con el paso 4, usando `/var/data/backups/accounts-AAAA-MM-DD.sqlite3` como copia.
 
+## Panel de administrador (`/admin`)
+
+Solo lo ve la cuenta indicada en la variable de Render `SITE_OWNER` (nombre de usuario). A esa cuenta le aparece «Abrir el panel de administrador» en «Tu cuenta». Cualquier otra sesión, o ninguna, recibe 404 en `/api/admin/*`, igual que una dirección que no existe. La página `/admin` no lleva datos y no se indexa (`noindex` y `Disallow` en `robots.txt`). Las cuentas de `LIVE_ADMINS` siguen usando sus robots desde «Tu cuenta», pero no ven el panel.
+
+El panel (`admin.html`, `assets/js/admin.js`, servidor en `admin_panel.py`) se actualiza cada minuto y tiene cuatro pestañas:
+
+- **Estado:** cuándo se actualizó bien por última vez cada tipo de dato (según `sync-health.json`), las copias de seguridad (cuándo la descargó GitHub por última vez y las 7 copias del servidor), la salud de la base de datos y del disco, la versión publicada y las revisiones tras las veladas.
+- **Robots:** los robots de todas las cuentas de `LIVE_ADMINS`, si están conectados, su versión y si su clave sigue valiendo; los intentos con clave antigua; la próxima velada; y el botón del correo de prueba.
+- **Usuarios y Pick'em:** número de cuentas, altas recientes (la fecha de alta se guarda desde el 11/12/2026), emails confirmados y sesiones abiertas; cuántos han apostado en la próxima velada y la clasificación general. No muestra emails.
+- **Errores:** los errores que ven los visitantes (`/api/client-errors`), agrupados por mensaje, archivo, línea y sección, con cuántas veces han pasado. Se guardan en la tabla `client_errors` (como mucho 200, y se olvidan a los 30 días sin repetirse) y se pueden marcar como resueltos.
+
+Arriba sale un resumen con lo que necesita atención: datos sin actualizar en más de 30 horas o con dos fallos seguidos, una copia de GitHub de hace más de 50 horas, problemas de disco, una velada próxima sin robot, una revisión tras velada con datos que faltaban y errores de visitantes en las últimas 24 horas.
+
 ## Pantalla de actualización durante los despliegues
 
 Mientras Render reinicia el servidor tras un despliegue, su proxy responde 502–504 con una página propia que no se puede personalizar. Para que el visitante entienda qué pasa:

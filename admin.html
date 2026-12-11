@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>UFCinfo · Panel</title>
+<link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/fonts.css">
+<style>
+  /* Owner's panel: self-contained, same palette as the site. */
+  :root { --bg:#101010; --surface:#191919; --raised:#222; --ink:#f3f1ec; --muted:#b4b1ab; --line:#2b2b2b; --accent:#f4512b;
+          --ok:#3fb27f; --warn:#e0a526; --bad:#ef5350; }
+  @media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --bg:#f4f2ed; --surface:#fff; --raised:#f7f5f0; --ink:#151515; --muted:#55524d; --line:#dedad2; --accent:#c8391a;
+          --ok:#1d7f52; --warn:#9a6a00; --bad:#c62828; } }
+  :root[data-theme="light"] { --bg:#f4f2ed; --surface:#fff; --raised:#f7f5f0; --ink:#151515; --muted:#55524d; --line:#dedad2; --accent:#c8391a;
+          --ok:#1d7f52; --warn:#9a6a00; --bad:#c62828; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 "DM Sans", Arial, sans-serif; }
+  a { color:var(--accent); }
+  header { position:sticky; top:0; z-index:2; background:var(--bg); border-bottom:1px solid var(--line); }
+  .bar { width:min(1180px,100%); margin:0 auto; padding:14px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .brand { font:800 24px/1 "Barlow Condensed", "Arial Narrow", Impact, sans-serif; color:var(--ink); text-decoration:none; text-transform:uppercase; }
+  .brand span { color:var(--accent); }
+  .brand small { font:700 13px/1 "DM Sans", Arial, sans-serif; color:var(--muted); text-transform:none; margin-left:6px; letter-spacing:.02em; }
+  .spacer { flex:1; }
+  .updated { color:var(--muted); font-size:13px; }
+  button, .button { font:inherit; font-size:13px; font-weight:700; padding:7px 12px; border-radius:8px; border:1px solid var(--line);
+                    background:var(--surface); color:var(--ink); cursor:pointer; text-decoration:none; display:inline-block; }
+  button:hover, .button:hover { border-color:var(--accent); }
+  button:disabled { opacity:.55; cursor:default; }
+  nav.tabs { width:min(1180px,100%); margin:0 auto; padding:0 16px; display:flex; gap:4px; overflow-x:auto; }
+  nav.tabs a { padding:10px 12px; color:var(--muted); text-decoration:none; font-weight:700; font-size:14px; border-bottom:2px solid transparent; white-space:nowrap; }
+  nav.tabs a.active { color:var(--ink); border-bottom-color:var(--accent); }
+  nav.tabs .count { display:inline-block; min-width:18px; padding:0 5px; margin-left:4px; border-radius:9px; background:var(--bad); color:#fff; font-size:11px; line-height:18px; text-align:center; }
+  main { width:min(1180px,100%); margin:0 auto; padding:20px 16px 60px; }
+  h2 { font:800 22px/1.1 "Barlow Condensed", "Arial Narrow", Impact, sans-serif; text-transform:uppercase; margin:0 0 12px; letter-spacing:.01em; }
+  h3 { font-size:13px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:18px 0 8px; }
+  h3:first-child { margin-top:0; }
+  .alerts { margin:0 0 20px; padding:14px 16px; border-radius:12px; border:1px solid var(--line); background:var(--surface); }
+  .alerts.bad { border-color:var(--bad); }
+  .alerts.good { border-color:var(--ok); }
+  .alerts ul { margin:6px 0 0; padding-left:20px; }
+  .alerts strong { font-size:16px; }
+  .grid { display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(340px, 1fr)); }
+  .card { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:16px; min-width:0; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:10px; }
+  .tile { background:var(--raised); border-radius:10px; padding:10px 12px; }
+  .tile b { display:block; font:800 28px/1.1 "Barlow Condensed", "Arial Narrow", Impact, sans-serif; }
+  .tile span { color:var(--muted); font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; color:var(--muted); font-size:12px; font-weight:700; padding:4px 6px; border-bottom:1px solid var(--line); }
+  td { padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:last-child td { border-bottom:0; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:6px; background:var(--muted); vertical-align:middle; }
+  .dot.ok { background:var(--ok); } .dot.warn { background:var(--warn); } .dot.bad { background:var(--bad); }
+  .muted { color:var(--muted); font-size:13px; }
+  .tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 7px; border-radius:6px; background:var(--raised); color:var(--muted); margin-left:4px; }
+  .tag.warn { color:var(--warn); } .tag.bad { color:var(--bad); } .tag.ok { color:var(--ok); }
+  .person { padding:10px 0; border-top:1px solid var(--line); }
+  .person:first-of-type { border-top:0; padding-top:0; }
+  .robot { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; padding:4px 0; }
+  .error { padding:12px 0; border-top:1px solid var(--line); }
+  .error:first-child { border-top:0; padding-top:0; }
+  .error code { font-size:13px; word-break:break-word; }
+  .error .meta { color:var(--muted); font-size:12px; margin-top:4px; word-break:break-word; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .gate { max-width:520px; margin:60px auto; text-align:center; }
+  .note { color:var(--muted); font-size:13px; margin:8px 0 0; }
+  section[hidden] { display:none; }
+  @media (max-width:560px) { .grid { grid-template-columns:1fr; } .hide-small { display:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="/">UFC<span>info</span><small>Panel</small></a>
+    <span class="spacer"></span>
+    <span class="updated" id="updated" aria-live="polite"></span>
+    <button type="button" id="refresh">Actualizar</button>
+    <a class="button" href="/">Volver a la web</a>
+  </div>
+  <nav class="tabs" id="tabs" hidden aria-label="Secciones del panel">
+    <a href="#estado" data-tab="estado">Estado</a>
+    <a href="#robots" data-tab="robots">Robots</a>
+    <a href="#usuarios" data-tab="usuarios">Usuarios y Pick'em</a>
+    <a href="#errores" data-tab="errores">Errores</a>
+  </nav>
+</header>
+<main>
+  <div class="gate" id="gate"><p class="muted">Cargando…</p></div>
+  <div id="panel" hidden>
+    <div class="alerts" id="alerts"></div>
+    <section id="tab-estado" data-section="estado"></section>
+    <section id="tab-robots" data-section="robots" hidden></section>
+    <section id="tab-usuarios" data-section="usuarios" hidden></section>
+    <section id="tab-errores" data-section="errores" hidden></section>
+  </div>
+</main>
+<script>
+  try { const theme = localStorage.getItem('ufcinfo-theme'); if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme; } catch {}
+</script>
+<script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

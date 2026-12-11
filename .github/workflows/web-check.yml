@@ -12,6 +12,8 @@ on:
       - 'recent_summaries.py'
       - 'robot_watch.py'
       - 'card_followup.py'
+      - 'admin_panel.py'
+      - 'admin.html'
       - 'assets/js/**'
       - 'assets/css/**'
       - 'assets/*.html'

@@ -22,6 +22,7 @@ from live_results import LiveResults
 from recent_summaries import RecentSummaries
 from robot_watch import RobotWatch
 from card_followup import CardFollowup
+from admin_panel import AdminPanel
 from robot_script import robot_script, robot_pc_script, ROBOT_PC_VERSION
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
@@ -140,6 +141,11 @@ class APIError(Exception):
         self.status, self.body = status, {"error": message, **fields}
 
 
+def site_owner():
+    """The one account that sees the control panel (/admin), set in Render as SITE_OWNER="username"."""
+    return os.environ.get("SITE_OWNER", "").strip().lower()
+
+
 def live_admins():
     """Usernames allowed to mark results during a card, set in Render as LIVE_ADMINS="name1,name2"."""
     return {name.strip().lower() for name in os.environ.get("LIVE_ADMINS", "").split(",") if name.strip()}
@@ -178,7 +184,8 @@ class Database:
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS unique_username ON users(username COLLATE NOCASE)")
             columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
             for column, definition in (("email", "TEXT"), ("email_verified", "INTEGER NOT NULL DEFAULT 0"),
-                                       ("google_sub", "TEXT"), ("has_password", "INTEGER NOT NULL DEFAULT 1")):
+                                       ("google_sub", "TEXT"), ("has_password", "INTEGER NOT NULL DEFAULT 1"),
+                                       ("created_at", "INTEGER")):   # Sign-up time; accounts made before it was kept have none.
                 if column not in columns:
                     db.execute(f"ALTER TABLE users ADD COLUMN {column} {definition}")
             db.execute("CREATE UNIQUE INDEX IF NOT EXISTS unique_google ON users(google_sub) WHERE google_sub IS NOT NULL")
@@ -434,6 +441,7 @@ def make_handler(database, public_origin, fighter_ids):
     robot_watch = RobotWatch(ROOT / "assets/data/ufc-events.json", database, live_admins, send_notice)
     test_email_sent, test_email_lock = {}, threading.Lock()   # «Correo de prueba»: at most one a minute per account.
     card_followup = CardFollowup(ROOT / "assets/data", database, competition, live_admins, send_notice)
+    admin = AdminPanel(ROOT, database, competition, robot_watch, live_admins, site_owner, ROBOT_PC_VERSION)
     client_errors = {"window": 0, "total": 0, "by_address": {}}
     client_errors_lock = threading.Lock()
 
@@ -931,6 +939,7 @@ def make_handler(database, public_origin, fighter_ids):
                        "hasPassword": bool(row["has_password"]) if "has_password" in keys else True,
                        "email": row["email"] if "email" in keys and row["email"] and row["email_verified"] else None}
             account["liveAdmin"] = row["username"].lower() in live_admins()
+            account["siteOwner"] = admin.is_owner(row)
             return {"user": account, "csrf": row["csrf"],
                     "favorites": json.loads(row["favorites"]), "revision": row["revision"], "updatedAt": row["updated_at"]}
 
@@ -958,6 +967,7 @@ def make_handler(database, public_origin, fighter_ids):
                     if len(expected) < 32 or not hmac.compare_digest(supplied.encode(), expected.encode()):
                         raise APIError(404, "Ruta no disponible.")
                     payload = database.backup_bytes()
+                    admin.note("backup_download")   # The panel shows when GitHub last took its copy.
                     self.send_response(200)
                     self.send_header("Content-Type", "application/vnd.sqlite3")
                     self.send_header("Cache-Control", "no-store")
@@ -978,6 +988,20 @@ def make_handler(database, public_origin, fighter_ids):
                 if self.command == "GET" and path == "/api/robot/update":
                     return self.robot_update()
                 self.verify_origin()
+                if path.startswith("/api/admin/"):
+                    # Owner's control panel (/admin). Anyone else gets the same answer as for an unknown address.
+                    row = self.session(False)
+                    if not admin.is_owner(row):
+                        raise APIError(404, "Ruta no disponible.")
+                    if self.command == "GET" and path == "/api/admin/overview":
+                        return self.json_response(200, admin.overview(row, os.environ.get("RENDER_GIT_COMMIT")))
+                    if self.command == "POST" and path == "/api/admin/errors/clear":
+                        if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):
+                            raise APIError(403, "Sesión no válida. Vuelve a cargar la página.")
+                        key = self.body().get("key")
+                        admin.clear_errors(key if isinstance(key, str) and re.fullmatch(r"[0-9a-f]{24}", key) else None)
+                        return self.json_response(200, {"ok": True})
+                    raise APIError(404, "Ruta no disponible.")
                 if self.command == "POST" and path == "/api/client-errors":
                     data = self.body()
                     if accept_client_error(self.client_address[0]):
@@ -987,6 +1011,10 @@ def make_handler(database, public_origin, fighter_ids):
                             fields[key] = data.get(key) if isinstance(data.get(key), int) and 0 <= data[key] < 10_000_000 else None
                         # One JSON line per error, without cookies, IP addresses or request bodies.
                         print("client_error " + json.dumps(fields, ensure_ascii=False), flush=True)
+                        try:
+                            admin.record_error(fields)   # Shown in the owner's panel (/admin).
+                        except sqlite3.Error:
+                            pass
                     return self.json_response(202, {"ok": True})
                 if self.command == "GET" and path == "/api/live-results":
                     # Results of a card while it is being fought: those sent by the robot first, then those UFC.com
@@ -1166,9 +1194,9 @@ def make_handler(database, public_origin, fighter_ids):
                     try:
                         with database.connect() as db:
                             # No password of its own: an unusable random one keeps the table's constraints.
-                            db.execute("""INSERT INTO users (id,username,salt,password,favorites,updated_at,email,email_verified,google_sub,has_password)
-                                          VALUES (?,?,?,?,?,?,?,1,?,0)""", (user_id, username, secrets.token_bytes(16), secrets.token_bytes(64),
-                                          json.dumps(initial), int(time.time()), identity["email"], identity["sub"]))
+                            db.execute("""INSERT INTO users (id,username,salt,password,favorites,updated_at,email,email_verified,google_sub,has_password,created_at)
+                                          VALUES (?,?,?,?,?,?,?,1,?,0,?)""", (user_id, username, secrets.token_bytes(16), secrets.token_bytes(64),
+                                          json.dumps(initial), int(time.time()), identity["email"], identity["sub"], int(time.time())))
                     except sqlite3.IntegrityError as error:
                         if "google" in str(error):
                             raise APIError(409, "Esta cuenta de Google ya tiene una cuenta en UFCinfo. Inicia sesión con Google.")
@@ -1208,7 +1236,7 @@ def make_handler(database, public_origin, fighter_ids):
                             user_id = str(uuid.uuid4())
                             try:
                                 with database.connect() as db:
-                                    db.execute("INSERT INTO users (id,username,salt,password,favorites,updated_at) VALUES (?,?,?,?,?,?)", (user_id,username,salt,hashed,json.dumps(initial),int(time.time())))
+                                    db.execute("INSERT INTO users (id,username,salt,password,favorites,updated_at,created_at) VALUES (?,?,?,?,?,?,?)", (user_id,username,salt,hashed,json.dumps(initial),int(time.time()),int(time.time())))
                             except sqlite3.IntegrityError:
                                 raise APIError(409, "Este nombre de usuario ya está registrado. Elige otro o inicia sesión.")
                         else:
@@ -1348,6 +1376,17 @@ def make_handler(database, public_origin, fighter_ids):
                 self.end_headers()
                 self.wfile.write(payload)
                 return
+            if path in {"/admin", "/admin/"}:
+                # The page holds no data: /api/admin/overview answers only to the owner's session.
+                payload = (ROOT / "admin.html").read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache")
+                self.send_header("X-Robots-Tag", "noindex, nofollow")
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+                return
             if path in {"/privacidad", "/privacy"}:
                 # Owner and contact come from Render's settings (PRIVACY_OWNER, PRIVACY_CONTACT), not from the repository.
                 owner = os.environ.get("PRIVACY_OWNER", "").strip() or "Pendiente de indicar"
@@ -1367,7 +1406,7 @@ def make_handler(database, public_origin, fighter_ids):
             if path in {"/", "/index.html", "/robots.txt", "/sitemap.xml"}:
                 home = public_origin.rstrip("/") + "/"
                 if path == "/robots.txt":
-                    body = f"User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: {home}sitemap.xml\n"
+                    body = f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nSitemap: {home}sitemap.xml\n"
                     content_type = "text/plain; charset=utf-8"
                 elif path == "/sitemap.xml":
                     body = '<?xml version="1.0" encoding="UTF-8"?>\n' + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(f"<url><loc>{escape(home + page)}</loc></url>" for page in ["", "privacidad", *share_pages()]) + "</urlset>\n"

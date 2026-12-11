@@ -117,6 +117,7 @@ export function initializeAccount({store, onChange}) {
     // Email of the account: shown when confirmed; a form to add or change it.
     $("#auth-email-section").hidden = !user || expired || (!mailEnabled && !user?.email);
     $("#auth-robot").hidden = !user?.liveAdmin || expired;
+    $("#auth-admin-link").hidden = !user?.siteOwner || expired;
     $("#auth-email-current").hidden = !user?.email;
     $("#auth-email-value").textContent = user?.email || "";
     $("#auth-email-form").hidden = !mailEnabled;
