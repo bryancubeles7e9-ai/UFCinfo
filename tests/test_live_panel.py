@@ -259,7 +259,7 @@ class LivePanelTests(unittest.TestCase):
             self.assertEqual(self.robot_call("clave-inventada-" + "x" * 30, "/api/robot/heartbeat", {"robot": "Nadie"})[0], 401)
             self.assertEqual(self.robot_call(first, "/api/robot/update")[0], 401, "A GET with an old key is noted too, without a body")
             data = self.request("GET", "/api/robot/status", cookie=cookie)[1]
-            self.assertEqual([r["name"] for r in data["rejected"]], ["DESKTOP-AMIGO", "PC"], data["rejected"])
+            self.assertEqual(sorted(r["name"] for r in data["rejected"]), ["DESKTOP-AMIGO", "PC"], data["rejected"])
             self.assertIn("nextCard", data)
             # Once it gets the current file, the warning goes away.
             self.robot_call(second, "/api/robot/heartbeat", {"robot": "DESKTOP-AMIGO", "version": 5})

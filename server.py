@@ -808,7 +808,7 @@ def make_handler(database, public_origin, fighter_ids):
                 robots = [dict(r) for r in db.execute("SELECT * FROM robot_status WHERE user_id=? ORDER BY last_seen DESC", (row["id"],))]
                 db.execute("DELETE FROM robot_rejected WHERE last_seen<?", (now - 7 * 86400,))
                 rejected = [{"name": r["name"], "kind": r["kind"], "lastSeen": r["last_seen"]} for r in
-                            db.execute("SELECT * FROM robot_rejected WHERE user_id=? ORDER BY last_seen DESC", (row["id"],))]
+                            db.execute("SELECT * FROM robot_rejected WHERE user_id=? ORDER BY last_seen DESC, rowid DESC", (row["id"],))]
             return {"now": now, "latestVersion": ROBOT_PC_VERSION, "comparisons": self.robot_comparisons(),
                     "nextCard": self.robot_watch.card_state(row["id"]), "rejected": rejected, "robots": [{
                 "name": r["name"], "kind": r["kind"], "version": r["version"], "state": r["state"], "detail": r["detail"],
