@@ -211,6 +211,9 @@ class Database:
             # «Comprobar ahora» in Tus robots: when it was asked for (the robot does it on its next contact).
             if "check_requested" not in {r[1] for r in db.execute("PRAGMA table_info(robot_status)")}:
                 db.execute("ALTER TABLE robot_status ADD COLUMN check_requested INTEGER")
+            # Which computer a PC robot runs on (version 5+): two computers with the same name stay two robots.
+            if "machine" not in {r[1] for r in db.execute("PRAGMA table_info(robot_status)")}:
+                db.execute("ALTER TABLE robot_status ADD COLUMN machine TEXT")
             self.apply_renames(db, os.environ.get("ACCOUNT_RENAMES", ""))
         os.chmod(self.path, 0o600)
 
@@ -663,15 +666,32 @@ def make_handler(database, public_origin, fighter_ids):
                 raise APIError(401, "Clave del robot no válida. Vuelve a instalarlo desde Tu cuenta.")
             return {"token": token, "token_hash": token_hash, "user_id": owner["id"], "kind": owner["kind"]}
 
-        @staticmethod
-        def robot_name(owner, data):
-            """The name the robot gives itself (its computer's), or its kind."""
+        def robot_name(self, owner, data):
+            """The name the robot gives itself (its computer's, or the one in ufcinfo_robot_nombre.txt), or its kind.
+            Two computers that give the same name (a copied folder with the name file) stay apart: the second one is
+            shown as «name · its computer»."""
             name = re.sub(r"[^\w .@()-]", "", str(data.get("robot") or "")).strip()[:40]
-            return name or ("Navegador" if owner["kind"] == "browser" else "PC")
+            name = name or ("Navegador" if owner["kind"] == "browser" else "PC")
+            machine = str(data.get("machine") or "")
+            if not re.fullmatch(r"[0-9a-f]{16}", machine):
+                return name   # Robots before version 5 do not say which computer they are.
+            with database.connect() as db:
+                mine = db.execute("SELECT name FROM robot_status WHERE user_id=? AND machine=? AND (name=? OR name LIKE ?)",
+                                  (owner["user_id"], machine, name, name + " · %")).fetchone()
+                if mine:
+                    return mine["name"]
+                taken = db.execute("SELECT machine FROM robot_status WHERE user_id=? AND name=?", (owner["user_id"], name)).fetchone()
+            if not taken or taken["machine"] in (None, machine):
+                return name
+            computer = re.sub(r"[^\w .@()-]", "", str(data.get("computer") or "")).strip()[:30] or machine[:6]
+            return f"{name} · {computer}"[:80]
 
         def robot_seen(self, owner, data, **fields):
             """Records that a robot is alive (and what it says it is doing)."""
             name = self.robot_name(owner, data)
+            machine = str(data.get("machine") or "")
+            if re.fullmatch(r"[0-9a-f]{16}", machine):
+                fields = {**fields, "machine": machine}
             with database.connect() as db:
                 db.execute("""INSERT INTO robot_status (user_id, name, kind, token_hash, last_seen) VALUES (?,?,?,?,?)
                     ON CONFLICT(user_id, name) DO UPDATE SET kind=excluded.kind, token_hash=excluded.token_hash,

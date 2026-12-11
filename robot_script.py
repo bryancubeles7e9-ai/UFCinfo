@@ -124,7 +124,7 @@ READ_JS = r"""() => {
 }"""
 
 # Version of the PC robot: a running robot whose number is lower downloads the new one (with its own key) and restarts.
-ROBOT_PC_VERSION = 4
+ROBOT_PC_VERSION = 5
 
 PC_TEMPLATE = r'''#!/usr/bin/env python3
 """Robot de resultados en directo de UFCinfo para tu PC (Windows) o un servidor.
@@ -148,6 +148,7 @@ Puedes copiar este mismo archivo a varios equipos: todos envían a la vez y, si 
 Lleva dentro la clave del robot: no lo compartas con quien no te fíes. Si se filtra, descarga otro desde «Tu cuenta»
 (la clave anterior deja de valer en todos los equipos).
 """
+import hashlib
 import json
 import logging
 from logging.handlers import RotatingFileHandler
@@ -158,6 +159,7 @@ import socket
 import subprocess
 import sys
 import time
+import uuid
 from datetime import datetime, timedelta, timezone
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -193,6 +195,9 @@ def robot_name():
 
 
 NAME = robot_name()
+# Qué ordenador es (no cambia al copiar la carpeta): si dos equipos usan el mismo nombre, UFCinfo los muestra por separado.
+COMPUTER = (socket.gethostname() or "PC")[:30]
+MACHINE = hashlib.sha256(f"{socket.gethostname()}|{uuid.getnode()}".encode()).hexdigest()[:16]
 
 
 class KeyRejected(Exception):
@@ -211,7 +216,7 @@ def key_rejected():
 
 
 def call(path, body=None):
-    data = json.dumps({**body, "robot": NAME}).encode() if body is not None else None
+    data = json.dumps({**body, "robot": NAME, "machine": MACHINE, "computer": COMPUTER}).encode() if body is not None else None
     request = Request(ORIGIN + path, data=data, method="POST" if data else "GET",
                       headers={"Content-Type": "application/json", "X-UFCinfo-Robot": KEY, "User-Agent": "UFCinfo robot"})
     try:

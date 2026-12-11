@@ -227,6 +227,26 @@ class LivePanelTests(unittest.TestCase):
         _, other = self.account("curioso2")
         self.assertEqual(self.request("POST", "/api/robot/check-now", {}, other, "x")[0], 403)
 
+    def test_two_computers_with_the_same_robot_name_stay_apart(self):
+        # A friend got the owner's folder, name file included: both robots say «Salon».
+        with mock.patch.dict(os.environ, {"LIVE_ADMINS": os.environ["LIVE_ADMINS"] + ", paco5"}):
+            admin, cookie = self.account("paco5")
+            key = self.pc_key(cookie, admin["csrf"])
+            old = {"robot": "Salon", "version": 4, "state": "esperando"}
+            self.robot_call(key, "/api/robot/heartbeat", old)   # Before version 5: no computer given.
+            mine = {**old, "version": 5, "machine": "a" * 16, "computer": "CASA"}
+            friend = {**old, "version": 5, "machine": "b" * 16, "computer": "DESKTOP-AMIGO"}
+            for _ in range(2):
+                self.robot_call(key, "/api/robot/heartbeat", mine)
+                self.robot_call(key, "/api/robot/heartbeat", friend)
+            names = sorted(r["name"] for r in self.request("GET", "/api/robot/status", cookie=cookie)[1]["robots"])
+            self.assertEqual(names, ["Salon", "Salon · DESKTOP-AMIGO"])
+            # A different name is never changed, and a bad identifier is ignored.
+            self.robot_call(key, "/api/robot/heartbeat", {**friend, "robot": "Oficina", "machine": "c" * 16})
+            self.robot_call(key, "/api/robot/heartbeat", {**old, "robot": "Salon", "machine": "no-hex"})
+            names = sorted(r["name"] for r in self.request("GET", "/api/robot/status", cookie=cookie)[1]["robots"])
+            self.assertEqual(names, ["Oficina", "Salon", "Salon · DESKTOP-AMIGO"])
+
     def test_pc_robot_downloads_its_update_with_the_same_key(self):
         admin, cookie = self.account("otra2")
         key = self.pc_key(cookie, admin["csrf"])
