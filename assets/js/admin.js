@@ -113,25 +113,81 @@ export function visitsHTML(d) {
   </div>`;
 }
 
+const duration = seconds => seconds < 3600 ? `${Math.max(1, Math.round(seconds / 60))} min` : seconds < 86400 ? `${Math.round(seconds / 3600)} h`
+  : `${Math.floor(seconds / 86400)} d${Math.round(seconds % 86400 / 3600) ? ` ${Math.round(seconds % 86400 / 3600)} h` : ''}`;
+const gb = mb => (mb / 1024).toLocaleString('es-ES', {maximumFractionDigits: 1});
+const facts = rows => `<table>${rows.filter(([, v]) => v !== undefined && v !== null && v !== '').map(([k, v, tone]) =>
+  `<tr><td class="muted">${esc(k)}</td><td${tone ? ` class="${tone}"` : ''}>${esc(v)}</td></tr>`).join('')}</table>`;
+
+// Your main robot (the one working, preferably on a server), in full: as in «Tus robots» on the site.
+export function mainRobotHTML(b, r, now) {
+  const s = b.system || {}, offline = b.kind === 'pc' && now - b.lastSeen > 400;
+  const server = b.kind === 'pc' && (s.service === 'systemd' || (s.os && !/windows/i.test(s.os)));
+  const states = {siguiendo: ['Siguiendo la velada', 'ok'], esperando: ['En marcha', 'ok'], problema: ['Problema', 'bad'], error: ['Error', 'bad']};
+  const [label, tone] = !b.keyCurrent ? ['Clave antigua', 'bad'] : offline ? ['Sin conexión', 'bad'] : states[b.state] || ['En marcha', 'ok'];
+  const a = b.availability;
+  const strip = a ? `<div class="strip" role="img" aria-label="Conectado el ${a.day} % de las últimas 24 horas">${a.strip.map((v, i) =>
+    `<span class="${v === null ? 'none' : v >= 0.99 ? 'ok' : v === 0 ? 'bad' : 'warn'}" title="${esc(new Date((now - (48 - i) * 1800) * 1000).toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid'}))}: ${v === null ? 'aún no estaba instalado' : Math.round(v * 100) + ' % conectado'}"></span>`).join('')}</div>
+    <div class="strip-scale"><span>hace 24 h</span><span>ahora</span></div>` : '';
+  const card = r.nextCard;
+  const check = b.check ? `${b.check.ok ? '✓' : '✗'} ${ago(b.check.at, now)} · ${b.check.detail || ''}${b.checkSeconds ? ` · cargó en ${String(b.checkSeconds).replace('.', ',')} s` : ''}` : 'todavía no la ha hecho (cada 2 h desde 8 h antes)';
+  const commands = server && b.address ? [['Entrar al servidor', `ssh ubuntu@${b.address}`], ['¿Está en marcha?', 'systemctl status ufcinfo-robot'],
+    ['Ver lo que hace en directo', 'journalctl -u ufcinfo-robot -f'], ['Reiniciarlo', 'sudo systemctl restart ufcinfo-robot'],
+    ['Actualizar el sistema', 'sudo apt update && sudo apt upgrade -y']] : [];
+  return `<div class="card wide"><h2>${dot(tone)}${esc(b.name)} <span class="tag ${tone}">${esc(label)}</span></h2>
+    <p class="muted">${esc([b.kind === 'pc' ? (server ? 'Tu servidor' : 'PC') : 'Navegador', s.os, b.address && `IP ${b.address}`].filter(Boolean).join(' · '))}</p>
+    ${b.detail ? `<p>${esc(b.detail)}</p>` : ''}
+    <div class="tiles">${a ? tile(`${a.day} %`, `conectado en 24 h · ${a.week} % en 7 días`) : ''}${tile(ago(b.lastSeen, now), 'último aviso')}
+      ${b.version ? tile(`v${b.version}`, b.version >= r.latestVersion ? 'versión al día' : `se actualizará a la ${r.latestVersion}`) : ''}
+      ${s.latency !== undefined ? tile(`${s.latency} ms`, 'respuesta de UFCinfo') : ''}</div>
+    ${strip}
+    <div class="grid two">
+      <div><h3>Próxima velada</h3>${card ? facts([['Velada', card.title], ['Empieza', `${when(card.firstStart)}${card.firstStart > now ? ` (en ${duration(card.firstStart - now)})` : ' (en curso)'}`],
+        ['Cartelera principal', when(card.mainStart)], ['Comprobación de UFC.com', check, b.check ? b.check.ok ? 'ok-text' : 'bad-text' : ''],
+        ['Último envío de resultados', b.lastSent ? ago(b.lastSent, now) : 'todavía ninguno']]) : '<p class="muted">No hay ninguna velada anunciada.</p>'}</div>
+      <div><h3>${server ? 'Servidor' : 'Equipo'}</h3>${facts([['Procesador', s.cpus ? `${s.cpus} núcleos${s.load !== undefined ? ` · carga ${(s.load / 100).toLocaleString('es-ES', {maximumFractionDigits: 2})}` : ''}` : ''],
+        ['Memoria libre', s.memTotal ? `${gb(s.memFree)} de ${gb(s.memTotal)} GB` : '', s.memTotal && s.memFree < 400 ? 'bad-text' : ''],
+        ['Disco libre', s.diskTotal ? `${gb(s.diskFree)} de ${gb(s.diskTotal)} GB` : '', s.diskTotal && s.diskFree < 2048 ? 'bad-text' : ''],
+        ['Robot en marcha', !offline && s.uptime !== undefined ? `desde hace ${duration(s.uptime)}` : ''],
+        ['Servidor encendido', s.hostUptime ? `desde hace ${duration(s.hostUptime)}` : ''],
+        ['Arranque automático', s.service === 'systemd' ? 'servicio ufcinfo-robot' : s.service === 'windows' ? 'con Windows' : ''],
+        ['Python · Playwright · Chromium', [s.python, s.playwright, s.chromium].filter(Boolean).join(' · ')]])}</div>
+    </div>
+    ${b.checkRequested ? '<p class="muted">Comprobación pedida: la hará en su próximo aviso (como mucho 5 minutos).</p>' : ''}
+    ${b.restartRequested ? '<p class="muted">Reinicio pedido: se reiniciará en su próximo aviso (si sigue una velada, al terminarla).</p>' : ''}
+    ${b.kind === 'pc' && b.keyCurrent ? `<div class="row"><button type="button" data-robot-check ${b.checkRequested || offline ? 'disabled' : ''}>Comprobar UFC.com ahora</button>
+      <button type="button" data-robot-restart="${esc(b.name)}" ${b.restartRequested || offline ? 'disabled' : ''}>Reiniciar robot</button>
+      <span class="muted" id="robot-action-status" role="status"></span></div>` : ''}
+    ${b.log?.length ? `<details><summary>Su registro (últimas ${b.log.length} líneas)</summary><pre class="log">${esc(b.log.join('\n'))}</pre></details>` : ''}
+    ${commands.length ? `<details><summary>Entrar al servidor y comandos útiles</summary><table>${commands.map(([k, c]) =>
+      `<tr><td class="muted">${esc(k)}</td><td><code>${esc(c)}</code> <button type="button" data-copy="${esc(c)}">Copiar</button></td></tr>`).join('')}</table>
+      <p class="note">En OVH el usuario es «ubuntu».</p></details>` : ''}
+  </div>`;
+}
+
 export function robotsHTML(d) {
   const r = d.robots;
   const card = r.nextCard;
+  const rank = b => (b.kind === 'pc' && d.now - b.lastSeen > 400 ? 2 : 0) + (b.system?.service === 'systemd' ? 0 : 1);
+  const mine = r.people.find(p => p.you);
+  const [main] = mine ? [...mine.robots].filter(b => b.system !== undefined).sort((a, b) => rank(a) - rank(b) || b.lastSeen - a.lastSeen) : [];
   const next = card ? `<p>${dot(card.warning ? 'bad' : 'ok')}Próxima velada: <strong>${esc(card.title)}</strong>, empieza ${esc(when(card.firstStart))}.
     ${card.warning ? '<strong>Ningún robot conectado.</strong>' : ''}</p>` : '<p class="muted">No hay ninguna velada próxima.</p>';
   const people = r.people.map(p => {
-    const robots = p.robots.length ? p.robots.map(b => {
+    const robots = p.robots.filter(b => b !== main).length ? p.robots.filter(b => b !== main).map(b => {
       const old = b.kind === 'pc' && b.version && b.version < r.latestVersion;
       return `<div class="robot">${dot(!b.keyCurrent ? 'bad' : b.online ? 'ok' : '')}<strong>${esc(b.name)}</strong>
         <span class="tag">${b.kind === 'pc' ? 'PC' : 'Navegador'}${b.version ? ' v' + esc(b.version) : ''}</span>
         ${old ? '<span class="tag warn">se actualizará solo</span>' : ''}
         ${!b.keyCurrent ? '<span class="tag bad">clave antigua</span>' : ''}
         <span class="muted">${b.online ? 'conectado' : esc(ago(b.lastSeen, d.now))}${b.state ? ' · ' + esc(b.state) : ''}</span></div>`;
-    }).join('') : '<p class="muted">Ningún robot en los últimos 30 días.</p>';
+    }).join('') : `<p class="muted">${p.you && main ? 'Ningún otro robot.' : 'Ningún robot en los últimos 30 días.'}</p>`;
     const rejected = p.rejected.map(x => `<div class="robot">${dot('bad')}<span>“${esc(x.name)}” intentó conectarse con una clave antigua ${esc(ago(x.lastSeen, d.now))}.</span></div>`).join('');
-    return `<div class="person"><h3>${esc(p.username)}</h3>${robots}${rejected}</div>`;
+    return `<div class="person"><h3>${esc(p.username)}${p.you ? ' (tú)' : ''}</h3>${robots}${rejected}</div>`;
   }).join('');
   return `<div class="grid">
-    <div class="card"><h2>Robots de resultados</h2>${next}${people || '<p class="muted">No hay cuentas en LIVE_ADMINS.</p>'}
+    ${main ? mainRobotHTML(main, r, d.now) : ''}
+    <div class="card"><h2>${main ? 'Otros robots' : 'Robots de resultados'}</h2>${next}${people || '<p class="muted">No hay cuentas en LIVE_ADMINS.</p>'}
       <p class="note">Para descargar o instalar un robot, ve a «Mi cuenta» en la web. Descargar uno nuevo invalida la clave del anterior.</p></div>
     <div class="card"><h2>Avisos por correo</h2>
       <p>Te llega un correo si 3 horas antes de una velada no hay ningún robot conectado, y si después falta algún dato.</p>
@@ -179,7 +235,9 @@ function render() {
   alerts.className = 'alerts ' + (data.alerts.length ? 'bad' : 'good');
   alerts.innerHTML = alertsHTML(data);
   $('#tab-estado').innerHTML = statusHTML(data);
+  const open = [...document.querySelectorAll('#tab-robots details[open] summary')].map(x => x.textContent);
   $('#tab-robots').innerHTML = robotsHTML(data);
+  document.querySelectorAll('#tab-robots details').forEach(x => { x.open = open.includes(x.querySelector('summary')?.textContent); });
   $('#tab-usuarios').innerHTML = usersHTML(data);
   $('#tab-errores').innerHTML = errorsHTML(data);
   $('#tab-visitas').innerHTML = visitsHTML(data);
@@ -250,6 +308,20 @@ if (typeof document !== 'undefined' && document.getElementById('panel')) {
       clear.disabled = true;
       try { await post('/api/admin/errors/clear', all ? {} : {key: clear.dataset.clear}); await load(); }
       catch (error) { clear.disabled = false; window.alert(error.message); }
+    }
+    // Your robot: ask it to check UFC.com or to restart (it does it on its next contact), and copy a command.
+    const robot = event.target.closest('[data-robot-check], [data-robot-restart]');
+    if (robot) {
+      const restart = robot.dataset.robotRestart;
+      if (restart && !window.confirm(`¿Reiniciar «${restart}»? Tarda unos segundos y vuelve solo.`)) return;
+      robot.disabled = true;
+      try { await post(restart ? '/api/robot/restart' : '/api/robot/check-now', restart ? {name: restart} : {}); await load(); }
+      catch (error) { robot.disabled = false; const status = $('#robot-action-status'); if (status) status.textContent = error.message; }
+    }
+    const copy = event.target.closest('[data-copy]');
+    if (copy) {
+      try { await navigator.clipboard.writeText(copy.dataset.copy); copy.textContent = 'Copiado'; } catch { copy.textContent = 'No se pudo'; }
+      setTimeout(() => { copy.textContent = 'Copiar'; }, 2000);
     }
     if (event.target.id === 'test-email') {
       const button = event.target, status = $('#test-email-status');

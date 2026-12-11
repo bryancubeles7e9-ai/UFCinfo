@@ -41,6 +41,29 @@ def setup(db):
         count INTEGER NOT NULL, PRIMARY KEY (day, kind, name))""")
 
 
+def robot_availability(slots, now):
+    """Share of 5-minute slots with a report in the last 24 hours and 7 days (counted from the robot's first report
+    when it is newer), and the last 24 hours in 48 half hours (share of their six slots with a report; None before
+    the robot's first report)."""
+    current = now // 300
+    if not slots:
+        return None
+    first = min(slots)
+    def share(span):
+        start = max(current - span + 1, first)
+        return round(100 * sum(1 for s in slots if s >= start) / (current - start + 1))
+    strip = []
+    for half in range(47, -1, -1):
+        block = range(current - half * 6 - 5, current - half * 6 + 1)
+        strip.append(None if block[-1] < first else round(sum(1 for s in block if s in slots) / len([s for s in block if s >= first]), 2))
+    return {"day": share(288), "week": share(7 * 288), "strip": strip}
+
+
+def restart_pending(row):
+    """«Reiniciar» asked for in Tus robots and the robot has not started again since."""
+    return bool(row and row["restart_requested"] and (row["started_at"] is None or row["started_at"] < row["restart_requested"]))
+
+
 class AdminPanel:
     def __init__(self, root, database, competition, robot_watch, admins, owner, robot_version, clock=time.time):
         self.root, self.database, self.competition = Path(root), database, competition
@@ -235,15 +258,30 @@ class AdminPanel:
                 if "robot_tokens" in tables:
                     current = {r["token_hash"] for r in db.execute("SELECT token_hash FROM robot_tokens WHERE user_id=?", (account["id"],))}
                 if "robot_status" in tables:
-                    robots = [{"name": r["name"], "kind": r["kind"], "version": r["version"], "state": r["state"],
-                               "lastSeen": r["last_seen"], "keyCurrent": r["token_hash"] in current,
-                               "online": now - r["last_seen"] < 15 * 60}
-                              for r in db.execute("SELECT * FROM robot_status WHERE user_id=? AND last_seen>? ORDER BY last_seen DESC",
-                                                  (account["id"], now - 30 * 86400))]
+                    rows = db.execute("SELECT * FROM robot_status WHERE user_id=? AND last_seen>? ORDER BY last_seen DESC",
+                                      (account["id"], now - 30 * 86400)).fetchall()
+                    beats = {}
+                    if "robot_beats" in tables and account["id"] == owner_row["id"]:
+                        for b in db.execute("SELECT name, slot FROM robot_beats WHERE user_id=? AND slot>=?", (account["id"], now // 300 - 7 * 288)):
+                            beats.setdefault(b["name"], set()).add(b["slot"])
+                    for r in rows:
+                        robot = {"name": r["name"], "kind": r["kind"], "version": r["version"], "state": r["state"],
+                                 "lastSeen": r["last_seen"], "keyCurrent": r["token_hash"] in current,
+                                 "online": now - r["last_seen"] < 15 * 60}
+                        columns = r.keys()
+                        if account["id"] == owner_row["id"] and "system" in columns:
+                            # Your own robots in full, as in «Tus robots» (other accounts' robots stay summarised).
+                            robot.update({"detail": r["detail"], "lastSent": r["last_sent"], "address": r["address"],
+                                "system": json.loads(r["system"]) if r["system"] else None, "log": json.loads(r["log"]) if r["log"] else [],
+                                "check": None if r["check_at"] is None else {"ok": bool(r["check_ok"]), "at": r["check_at"], "detail": r["check_detail"]},
+                                "checkSeconds": r["check_seconds"], "availability": robot_availability(beats.get(r["name"], set()), now),
+                                "checkRequested": bool(r["check_requested"] and (r["check_at"] is None or r["check_at"] < r["check_requested"])),
+                                "restartRequested": restart_pending(r)})
+                        robots.append(robot)
                 if "robot_rejected" in tables:
                     rejected = [{"name": r["name"], "lastSeen": r["last_seen"]} for r in db.execute(
                         "SELECT * FROM robot_rejected WHERE user_id=? AND last_seen>? ORDER BY last_seen DESC", (account["id"], now - 7 * 86400))]
-                people.append({"username": account["username"], "robots": robots, "rejected": rejected})
+                people.append({"username": account["username"], "robots": robots, "rejected": rejected, "you": account["id"] == owner_row["id"]})
         return {"latestVersion": self.robot_version, "people": people,
                 "nextCard": self.robot_watch.card_state(owner_row["id"]) if self.robot_watch else None}
 

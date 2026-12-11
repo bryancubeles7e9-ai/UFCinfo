@@ -1,6 +1,7 @@
 """Owner's control panel (/admin): only SITE_OWNER reads it; visitor errors are grouped and kept."""
 import http.client
 import json
+import time
 import os
 import tempfile
 import threading
@@ -82,6 +83,27 @@ class AdminPanelTests(unittest.TestCase):
         self.assertNotIn("@", json.dumps(data["users"]), "no emails in the panel")
         # Without the CSRF token, nothing is cleared.
         self.assertEqual(self.request("POST", "/api/admin/errors/clear", {}, cookie=cookie)[0], 403)
+
+    def test_your_robot_in_full_others_summarised(self):
+        owner, cookie = self.owner()
+        friend = self.request("POST", "/api/auth/login", {"username": "amigo", "password": "first-password-123"})
+        friend = (friend[1], friend[2]) if friend[0] == 200 else self.account("amigo")
+        now = int(time.time())
+        system = json.dumps({"os": "Ubuntu 24.04", "memFree": 3000, "memTotal": 3800, "service": "systemd"})
+        with self.database.connect() as db:
+            for user, name in ((owner["user"]["id"], "vps"), (friend[0]["user"]["id"], "casa-amigo")):
+                db.execute("""INSERT OR REPLACE INTO robot_status (user_id, name, kind, token_hash, last_seen, version, state, system, log, address)
+                              VALUES (?,?,?,?,?,?,?,?,?,?)""", (user, name, "pc", "x", now, 7, "esperando", system, '["hola"]', "146.59.1.2"))
+                db.execute("INSERT OR IGNORE INTO robot_beats VALUES (?,?,?)", (user, name, now // 300))
+        people = {p["username"]: p for p in self.request("GET", "/api/admin/overview", cookie=cookie)[1]["robots"]["people"]}
+        mine = people["jefe"]["robots"][0]
+        self.assertTrue(people["jefe"]["you"])
+        self.assertEqual((mine["system"]["os"], mine["address"], mine["log"]), ("Ubuntu 24.04", "146.59.1.2", ["hola"]))
+        self.assertEqual(mine["availability"]["day"], 100)
+        theirs = people["amigo"]["robots"][0]
+        self.assertFalse(people["amigo"]["you"])
+        self.assertNotIn("address", theirs, "another account's server address is not shown")
+        self.assertNotIn("system", theirs)
 
     def test_page_is_served_but_not_indexed(self):
         status, body, _, headers = self.request("GET", "/admin", raw=True)

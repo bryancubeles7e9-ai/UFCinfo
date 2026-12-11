@@ -24,7 +24,7 @@ from live_results import LiveResults
 from recent_summaries import RecentSummaries
 from robot_watch import RobotWatch
 from card_followup import CardFollowup
-from admin_panel import AdminPanel
+from admin_panel import AdminPanel, robot_availability, restart_pending
 from robot_script import robot_script, robot_pc_script, ROBOT_PC_VERSION
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
@@ -155,29 +155,6 @@ def client_address(peer, connecting):
         return str(ipaddress.ip_address((connecting or "").strip()))
     except ValueError:
         return peer
-
-
-def robot_availability(slots, now):
-    """Share of 5-minute slots with a report in the last 24 hours and 7 days (counted from the robot's first report
-    when it is newer), and the last 24 hours in 48 half hours (share of their six slots with a report; None before
-    the robot's first report)."""
-    current = now // 300
-    if not slots:
-        return None
-    first = min(slots)
-    def share(span):
-        start = max(current - span + 1, first)
-        return round(100 * sum(1 for s in slots if s >= start) / (current - start + 1))
-    strip = []
-    for half in range(47, -1, -1):
-        block = range(current - half * 6 - 5, current - half * 6 + 1)
-        strip.append(None if block[-1] < first else round(sum(1 for s in block if s in slots) / len([s for s in block if s >= first]), 2))
-    return {"day": share(288), "week": share(7 * 288), "strip": strip}
-
-
-def restart_pending(row):
-    """«Reiniciar» asked for in Tus robots and the robot has not started again since."""
-    return bool(row and row["restart_requested"] and (row["started_at"] is None or row["started_at"] < row["restart_requested"]))
 
 
 def coming_soon_hosts():
