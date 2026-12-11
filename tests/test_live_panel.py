@@ -270,6 +270,23 @@ class LivePanelTests(unittest.TestCase):
         _, other = self.account("curioso6")
         self.assertEqual(self.request("GET", "/api/robot/status", cookie=other)[0], 403)
 
+    def test_test_email_goes_to_the_confirmed_address(self):
+        with mock.patch.dict(os.environ, {"LIVE_ADMINS": os.environ["LIVE_ADMINS"] + ", paco7"}):
+            admin, cookie = self.account("paco7")
+            status, data, _ = self.request("POST", "/api/robot/test-email", {}, cookie, admin["csrf"])
+            self.assertEqual(status, 400, "Without a confirmed email")
+            self.assertIn("correo confirmado", data["error"])
+            with self.database.connect() as db:
+                db.execute("UPDATE users SET email='paco7@example.test', email_verified=1 WHERE username='paco7'")
+            with mock.patch.object(server, "send_notice") as send:
+                status, data, _ = self.request("POST", "/api/robot/test-email", {}, cookie, admin["csrf"])
+                self.assertEqual(status, 200, data)
+                self.assertEqual(send.call_args.args[0], "paco7@example.test")
+                self.assertEqual(self.request("POST", "/api/robot/test-email", {}, cookie, admin["csrf"])[0], 429, "One a minute")
+            self.assertEqual(self.request("POST", "/api/robot/test-email", {}, cookie, "mal")[0], 403)
+        _, other = self.account("curioso7")
+        self.assertEqual(self.request("POST", "/api/robot/test-email", {}, other, "x")[0], 403)
+
     def test_pc_robot_downloads_its_update_with_the_same_key(self):
         admin, cookie = self.account("otra2")
         key = self.pc_key(cookie, admin["csrf"])

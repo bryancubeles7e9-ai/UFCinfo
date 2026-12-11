@@ -21,6 +21,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from live_results import LiveResults
 from recent_summaries import RecentSummaries
 from robot_watch import RobotWatch
+from card_followup import CardFollowup
 from robot_script import robot_script, robot_pc_script, ROBOT_PC_VERSION
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
@@ -404,6 +405,8 @@ def make_handler(database, public_origin, fighter_ids):
     live_results = LiveResults(ROOT / "assets/data/ufc-events.json")
     recent_summaries = RecentSummaries(ROOT / "assets/data/ufc-events.json", database)
     robot_watch = RobotWatch(ROOT / "assets/data/ufc-events.json", database, live_admins, send_notice)
+    test_email_sent, test_email_lock = {}, threading.Lock()   # «Correo de prueba»: at most one a minute per account.
+    card_followup = CardFollowup(ROOT / "assets/data", database, competition, live_admins, send_notice)
     client_errors = {"window": 0, "total": 0, "by_address": {}}
     client_errors_lock = threading.Lock()
 
@@ -986,6 +989,27 @@ def make_handler(database, public_origin, fighter_ids):
                     if row["username"].lower() not in live_admins():
                         raise APIError(403, "Tu cuenta no puede usar el robot.")
                     return self.robot_check_now(row)
+                if self.command == "POST" and path == "/api/robot/test-email":
+                    # «Enviarme un correo de prueba» in Tus robots: the same way the robot and post-card warnings go out.
+                    row = self.session(True)
+                    if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):
+                        raise APIError(403, "Sesión no válida. Vuelve a cargar la página.")
+                    if row["username"].lower() not in live_admins():
+                        raise APIError(403, "Tu cuenta no puede usar el robot.")
+                    if not row["email"] or not row["email_verified"]:
+                        raise APIError(400, "Tu cuenta no tiene un correo confirmado: añádelo y confírmalo arriba para recibir los avisos.")
+                    with test_email_lock:
+                        if time.time() - test_email_sent.get(row["id"], 0) < 60:
+                            raise APIError(429, "Ya se ha enviado uno hace menos de un minuto.")
+                        test_email_sent[row["id"]] = time.time()
+                    try:
+                        send_notice(row["email"], "UFCinfo: correo de prueba de los avisos",
+                                    f"Hola, {row['username']}:\n\nSi lees esto, te llegarán los avisos de UFCinfo: ningún robot conectado "
+                                    "antes de una velada y datos que falten después (resultados, Pick'em, récords o resúmenes).")
+                    except (OSError, smtplib.SMTPException) as error:
+                        print(f"Test notice not sent: {type(error).__name__}", flush=True)
+                        raise APIError(502, "No se pudo enviar el correo. Inténtalo más tarde.")
+                    return self.json_response(200, {"ok": True, "to": row["email"]})
                 if self.command == "POST" and path == "/api/robot/install":
                     # «Instalar robot» in Tu cuenta: a link, valid ten minutes and only once, to the robot with a new key.
                     row = self.session(True)
@@ -1450,6 +1474,7 @@ def make_handler(database, public_origin, fighter_ids):
 
     Handler.recent_summaries = recent_summaries
     Handler.robot_watch = robot_watch
+    Handler.card_followup = card_followup
     return Handler
 
 
@@ -1479,6 +1504,8 @@ def main():
         handler.recent_summaries.start()   # Eurosport summaries in the days after a card (recent_summaries.py).
     if not os.environ.get("UFCINFO_NO_ROBOT_WATCH"):
         handler.robot_watch.start()   # Email when a card is near and no robot is connected (robot_watch.py).
+    if not os.environ.get("UFCINFO_NO_CARD_FOLLOWUP"):
+        handler.card_followup.start()   # Email if results, Pick'em, records or summaries are missing after a card.
     server = ThreadingHTTPServer((args.host, args.port), handler)
     print(f"Octagon: {origin} — database: {args.database}", flush=True)
     try:

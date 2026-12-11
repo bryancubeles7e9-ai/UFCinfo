@@ -495,6 +495,20 @@ export function initializeAccount({store, onChange}) {
     }
   }
   setInterval(loadRobots, 20000);
+  // «Enviarme un correo de prueba»: the warnings about robots and missing data go out the same way.
+  $("#auth-robot-test-email")?.addEventListener("click", async event => {
+    const button = event.currentTarget, note = $("#auth-robot-status");
+    button.disabled = true;
+    note.textContent = "Enviando el correo de prueba…";
+    try {
+      const data = await accountRequest("robot/test-email", {method: "POST", csrf, body: {}});
+      note.textContent = `Correo enviado a ${data.to}. Si no lo ves en unos minutos, mira en spam y márcalo como «no es spam».`;
+    } catch (error) {
+      note.textContent = error.message || "No se pudo enviar el correo de prueba.";
+    } finally {
+      setTimeout(() => { button.disabled = false; }, 60000);
+    }
+  });
   // «Descargar robot para PC»: ufcinfo_robot.py with its own key (the browser robot keeps working).
   $("#auth-robot-pc")?.addEventListener("click", async () => {
     if (!confirmNewKey("pc")) return;

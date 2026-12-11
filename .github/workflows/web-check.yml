@@ -11,6 +11,7 @@ on:
       - 'live_results.py'
       - 'recent_summaries.py'
       - 'robot_watch.py'
+      - 'card_followup.py'
       - 'assets/js/**'
       - 'assets/css/**'
       - 'assets/*.html'
