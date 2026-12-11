@@ -69,6 +69,22 @@
   .gate { max-width:520px; margin:60px auto; text-align:center; }
   .note { color:var(--muted); font-size:13px; margin:8px 0 0; }
   section[hidden] { display:none; }
+  .card.wide { grid-column:1 / -1; }
+  .vchart { position:relative; margin-top:4px; }
+  .vchart-max { position:absolute; inset:0 0 22px 0; border-top:1px dashed var(--line); pointer-events:none; }
+  .vchart-max span { position:absolute; top:-9px; left:0; background:var(--surface); padding-right:6px; color:var(--muted); font-size:12px; line-height:16px; }
+  .vbars { height:160px; display:flex; align-items:flex-end; gap:2px; padding-top:12px; border-bottom:1px solid var(--line); }
+  .vbar { flex:1; height:100%; display:flex; align-items:flex-end; position:relative; outline:none; cursor:default; }
+  .vbar span { display:block; width:100%; background:var(--accent); border-radius:4px 4px 0 0; opacity:.85; }
+  .vbar.today span { opacity:1; }
+  .vbar:hover span, .vbar:focus-visible span { opacity:1; box-shadow:0 0 0 2px var(--ink); }
+  .vbar:hover::after, .vbar:focus-visible::after { content:attr(data-tip); position:absolute; bottom:calc(100% + 6px); left:50%; transform:translateX(-50%);
+    width:max-content; max-width:220px; padding:6px 9px; border-radius:8px; background:var(--ink); color:var(--bg); font-size:12px; line-height:1.35; z-index:3; pointer-events:none; }
+  .vbar:nth-child(-n+5):hover::after, .vbar:nth-child(-n+5):focus-visible::after { left:0; transform:none; }
+  .vbar:nth-last-child(-n+5):hover::after, .vbar:nth-last-child(-n+5):focus-visible::after { left:auto; right:0; transform:none; }
+  .vaxis { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; margin-top:4px; }
+  .vtable { margin-top:10px; font-size:13px; } .vtable summary { cursor:pointer; color:var(--muted); }
+  .vtable table { margin-top:6px; }
   @media (max-width:560px) { .grid { grid-template-columns:1fr; } .hide-small { display:none; } }
 </style>
 </head>
@@ -83,6 +99,7 @@
   </div>
   <nav class="tabs" id="tabs" hidden aria-label="Secciones del panel">
     <a href="#estado" data-tab="estado">Estado</a>
+    <a href="#visitas" data-tab="visitas">Visitas</a>
     <a href="#robots" data-tab="robots">Robots</a>
     <a href="#usuarios" data-tab="usuarios">Usuarios y Pick'em</a>
     <a href="#errores" data-tab="errores">Errores</a>
@@ -93,6 +110,7 @@
   <div id="panel" hidden>
     <div class="alerts" id="alerts"></div>
     <section id="tab-estado" data-section="estado"></section>
+    <section id="tab-visitas" data-section="visitas" hidden></section>
     <section id="tab-robots" data-section="robots" hidden></section>
     <section id="tab-usuarios" data-section="usuarios" hidden></section>
     <section id="tab-errores" data-section="errores" hidden></section>

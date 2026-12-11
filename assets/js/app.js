@@ -5,6 +5,7 @@ import {boutShareKey, boutShareUrl, parseBoutLink, resolveBoutLink} from './bout
 import {parseSharePath, fighterIdFromSlug, fighterPath, eventPath, pathSlug, shareUrl, shareLink} from './share-paths.js';
 import {renderHomeHero} from './home-hero.js';
 import { previousVisit, recordVisit, followedFocus, followedFightCard, makeItYours, sinceLastVisit, pickemPanel, fightOfTheDay, getReady } from "./home-feed.js";
+import { countVisit } from './visits.js';
 import {initializeClientErrors, initializeRestartNotice, registerUpdatingPage, initializeOfflineNotice } from './client-errors.js';
 initializeClientErrors();
 initializeRestartNotice();
@@ -801,6 +802,7 @@ function navigate() {
     else link.removeAttribute("aria-current");
   });
   updateTitle(view);
+  countVisit(view);
   window.scrollTo({ top: 0, behavior: "instant" });
   if (view === 'laboratorio') lab.animate();
   if (view === 'inicio') enterHomeHero($("#home-event-banner"));

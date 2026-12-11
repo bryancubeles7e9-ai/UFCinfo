@@ -65,14 +65,19 @@ Para volver a un día de la última semana basta con el paso 4, usando `/var/dat
 
 Solo lo ve la cuenta indicada en la variable de Render `SITE_OWNER` (nombre de usuario). A esa cuenta le aparece «Abrir el panel de administrador» en «Tu cuenta». Cualquier otra sesión, o ninguna, recibe 404 en `/api/admin/*`, igual que una dirección que no existe. La página `/admin` no lleva datos y no se indexa (`noindex` y `Disallow` en `robots.txt`). Las cuentas de `LIVE_ADMINS` siguen usando sus robots desde «Tu cuenta», pero no ven el panel.
 
-El panel (`admin.html`, `assets/js/admin.js`, servidor en `admin_panel.py`) se actualiza cada minuto y tiene cuatro pestañas:
+El panel (`admin.html`, `assets/js/admin.js`, servidor en `admin_panel.py`) se actualiza cada minuto y tiene cinco pestañas:
 
-- **Estado:** cuándo se actualizó bien por última vez cada tipo de dato (según `sync-health.json`), las copias de seguridad (cuándo la descargó GitHub por última vez y las 7 copias del servidor), la salud de la base de datos y del disco, la versión publicada y las revisiones tras las veladas.
+- **Estado:** cuándo se actualizó bien por última vez cada tipo de dato (según `sync-health.json`), las copias de seguridad (cuándo la descargó GitHub por última vez y las 7 copias del servidor), la salud de la base de datos y del disco, la versión publicada, las revisiones tras las veladas y las paradas del servidor de los últimos 30 días. El servidor deja una marca cada minuto (`admin_meta.alive`); al arrancar, si la última tiene más de 3 minutos, guarda la parada en `downtime`. Las de 3 a 5 minutos suelen ser publicaciones.
+- **Visitas:** visitantes y páginas vistas de hoy, 7 y 30 días, gráfico por día (con los datos también en tabla), secciones más vistas, móvil u ordenador, aplicación instalada y webs de las que llegan. Cada vista de sección envía `POST /api/visit` (`assets/js/visits.js`) sin cookies. Para contar a cada visitante una sola vez al día se usa una huella de una clave aleatoria de ese día, la dirección (la primera de `X-Forwarded-For`, que pone Render) y el navegador; la huella y la clave se borran al día siguiente y la dirección no se guarda. Se guardan solo los totales diarios (`visit_days`, `visit_counts`, 400 días). No cuentan los buscadores ni las visitas del propio `SITE_OWNER`, y hay un límite de 300 vistas por hora y dirección.
 - **Robots:** los robots de todas las cuentas de `LIVE_ADMINS`, si están conectados, su versión y si su clave sigue valiendo; los intentos con clave antigua; la próxima velada; y el botón del correo de prueba.
 - **Usuarios y Pick'em:** número de cuentas, altas recientes (la fecha de alta se guarda desde el 11/12/2026), emails confirmados y sesiones abiertas; cuántos han apostado en la próxima velada y la clasificación general. No muestra emails.
 - **Errores:** los errores que ven los visitantes (`/api/client-errors`), agrupados por mensaje, archivo, línea y sección, con cuántas veces han pasado. Se guardan en la tabla `client_errors` (como mucho 200, y se olvidan a los 30 días sin repetirse) y se pueden marcar como resueltos.
 
 Arriba sale un resumen con lo que necesita atención: datos sin actualizar en más de 30 horas o con dos fallos seguidos, una copia de GitHub de hace más de 50 horas, problemas de disco, una velada próxima sin robot, una revisión tras velada con datos que faltaban y errores de visitantes en las últimas 24 horas.
+
+## Aviso si la web se cae
+
+El workflow **Vigilar que la web responde** (`uptime.yml`) pide `/api/health` cada 5 minutos (GitHub puede retrasar alguna ejecución). Solo da la web por caída si fallan tres intentos seguidos, separados 45 segundos, para no confundir una publicación con una caída. Entonces abre una incidencia con la etiqueta «web caída» que menciona al dueño del repositorio, y GitHub le envía un correo. Mientras siga caída no abre otra. Cuando la web vuelve a responder, la comenta y la cierra (otro correo). No necesita contraseñas: usa el token propio de la ejecución.
 
 ## Pantalla de actualización durante los despliegues
 

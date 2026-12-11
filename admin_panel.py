@@ -4,14 +4,21 @@ Only the account named in Render's SITE_OWNER setting can read it; the server an
 """
 import hashlib
 import json
+import re
+import secrets
 import shutil
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ERROR_DAYS = 30      # Visitor errors not seen again in this time are forgotten.
 ERROR_ROWS = 200     # At most this many different errors are kept.
 JOB_HOURS = 30       # A data job without a good run in this time needs a look.
 BACKUP_HOURS = 50    # Same threshold as scripts/check-data-health.py.
+DOWN_AFTER = 180     # Seconds without the server's minute mark that count as a stop (a deploy takes ~1–2 min).
+VISIT_DAYS = 400     # Daily visit totals kept.
+VIEWS = {"inicio", "eventos", "luchadores", "rankings", "laboratorio", "pickem", "guardados", "rumores"}
+BOTS = re.compile(r"bot|crawl|spider|slurp|headless|lighthouse|preview|facebookexternalhit|curl|python|wget", re.I)
 JOB_NAMES = {"events": "Eventos y carteleras", "results": "Resultados", "rankings": "Rankings",
              "photos": "Fotos de luchadores", "records": "Récords", "stats": "Estadísticas",
              "videos": "Vídeos", "rumors": "Rumores"}
@@ -22,6 +29,16 @@ def setup(db):
         key TEXT PRIMARY KEY, message TEXT NOT NULL, source TEXT, view TEXT, browser TEXT, line INTEGER,
         col INTEGER, first_seen INTEGER NOT NULL, last_seen INTEGER NOT NULL, count INTEGER NOT NULL)""")
     db.execute("CREATE TABLE IF NOT EXISTS admin_meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+    # Server stops: from the last minute mark before the stop to the start after it.
+    db.execute("CREATE TABLE IF NOT EXISTS downtime (started INTEGER NOT NULL, ended INTEGER NOT NULL)")
+    # Visits without cookies: daily totals only. A visitor is told apart within one day by a hash of a random
+    # salt of that day, the address and the browser; the salt and the hashes are deleted the next day.
+    db.execute("""CREATE TABLE IF NOT EXISTS visit_days (day TEXT PRIMARY KEY, visitors INTEGER NOT NULL DEFAULT 0,
+        views INTEGER NOT NULL DEFAULT 0, mobile INTEGER NOT NULL DEFAULT 0, desktop INTEGER NOT NULL DEFAULT 0,
+        app INTEGER NOT NULL DEFAULT 0)""")
+    db.execute("CREATE TABLE IF NOT EXISTS visit_seen (day TEXT NOT NULL, hash TEXT NOT NULL, PRIMARY KEY (day, hash))")
+    db.execute("""CREATE TABLE IF NOT EXISTS visit_counts (day TEXT NOT NULL, kind TEXT NOT NULL, name TEXT NOT NULL,
+        count INTEGER NOT NULL, PRIMARY KEY (day, kind, name))""")
 
 
 class AdminPanel:
@@ -66,6 +83,73 @@ class AdminPanel:
             setup(db)
             db.execute("INSERT OR REPLACE INTO admin_meta (key,value) VALUES (?,?)", (key, str(int(self.clock()) if value is None else value)))
 
+    # Server stops ---------------------------------------------------------------------------------------------
+    def mark_alive(self, starting=False):
+        """Called every minute. On start, a long gap since the last mark is saved as a stop."""
+        now = int(self.clock())
+        with self.database.connect() as db:
+            setup(db)
+            last = db.execute("SELECT value FROM admin_meta WHERE key='alive'").fetchone()
+            if starting and last and last["value"].isdigit() and now - int(last["value"]) > DOWN_AFTER:
+                db.execute("INSERT INTO downtime (started, ended) VALUES (?,?)", (int(last["value"]), now))
+            db.execute("INSERT OR REPLACE INTO admin_meta (key,value) VALUES ('alive',?)", (str(now),))
+            db.execute("DELETE FROM downtime WHERE ended<?", (now - 90 * 86400,))
+
+    # Visits -------------------------------------------------------------------------------------------------
+    def record_visit(self, data, address, agent):
+        """One page view. `entry` marks the first view of a page load; anything else is a change of section."""
+        if not agent or BOTS.search(agent):
+            return False
+        view = data.get("view") if data.get("view") in VIEWS else "inicio"
+        device = "mobile" if data.get("device") == "mobile" else "desktop"
+        now = self.clock()
+        day = datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%d")
+        source = None
+        if data.get("entry") and isinstance(data.get("ref"), str):
+            host = data["ref"].strip().lower().removeprefix("www.")[:60]
+            if re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", host):
+                source = host
+        with self.database.connect() as db:
+            setup(db)
+            salt = db.execute("SELECT value FROM admin_meta WHERE key=?", ("visit_salt_" + day,)).fetchone()
+            if not salt:
+                db.execute("DELETE FROM admin_meta WHERE key LIKE 'visit_salt_%'")
+                db.execute("DELETE FROM visit_seen WHERE day<>?", (day,))
+                salt = secrets.token_hex(16)
+                db.execute("INSERT OR IGNORE INTO admin_meta (key,value) VALUES (?,?)", ("visit_salt_" + day, salt))
+                salt = db.execute("SELECT value FROM admin_meta WHERE key=?", ("visit_salt_" + day,)).fetchone()["value"]
+            else:
+                salt = salt["value"]
+            visitor = hashlib.sha256(f"{salt}|{address}|{agent}".encode()).hexdigest()[:20]
+            new = db.execute("INSERT OR IGNORE INTO visit_seen (day, hash) VALUES (?,?)", (day, visitor)).rowcount == 1
+            db.execute("INSERT OR IGNORE INTO visit_days (day) VALUES (?)", (day,))
+            db.execute(f"""UPDATE visit_days SET views=views+1{", visitors=visitors+1, " + device + "=" + device + "+1" if new else ""}
+                           {", app=app+1" if new and data.get("app") else ""} WHERE day=?""", (day,))
+            counts = [("view", view)] + ([("source", source)] if source else [])
+            for kind, name in counts:
+                db.execute("""INSERT INTO visit_counts (day, kind, name, count) VALUES (?,?,?,1)
+                              ON CONFLICT(day, kind, name) DO UPDATE SET count=count+1""", (day, kind, name))
+            oldest = datetime.fromtimestamp(now - VISIT_DAYS * 86400, timezone.utc).strftime("%Y-%m-%d")
+            db.execute("DELETE FROM visit_days WHERE day<?", (oldest,))
+            db.execute("DELETE FROM visit_counts WHERE day<?", (oldest,))
+        return True
+
+    def visits(self, now):
+        today = datetime.fromtimestamp(now, timezone.utc).date()
+        days = [(today - timedelta(days=n)).isoformat() for n in range(29, -1, -1)]
+        with self.database.connect() as db:
+            setup(db)
+            rows = {r["day"]: dict(r) for r in db.execute("SELECT * FROM visit_days WHERE day>=?", (days[0],))}
+            counts = [dict(r) for r in db.execute(
+                "SELECT kind, name, SUM(count) AS n FROM visit_counts WHERE day>=? GROUP BY kind, name ORDER BY n DESC", (days[0],))]
+        daily = [{"day": d, "visitors": rows.get(d, {}).get("visitors", 0), "views": rows.get(d, {}).get("views", 0)} for d in days]
+        total = lambda key, n: sum(rows.get(d, {}).get(key, 0) for d in days[-n:])
+        return {"daily": daily, "today": daily[-1], "week": {"visitors": total("visitors", 7), "views": total("views", 7)},
+                "month": {"visitors": total("visitors", 30), "views": total("views", 30)},
+                "devices": {"mobile": total("mobile", 30), "desktop": total("desktop", 30), "app": total("app", 30)},
+                "sections": [{"name": c["name"], "views": c["n"]} for c in counts if c["kind"] == "view"],
+                "sources": [{"name": c["name"], "visits": c["n"]} for c in counts if c["kind"] == "source"][:10]}
+
     # Overview -------------------------------------------------------------------------------------------------
     def overview(self, owner_row, commit=None):
         now = int(self.clock())
@@ -75,6 +159,8 @@ class AdminPanel:
         with self.database.connect() as db:
             setup(db)
             errors = [dict(r) for r in db.execute("SELECT * FROM client_errors ORDER BY last_seen DESC LIMIT 100")]
+            stops = [dict(r) for r in db.execute("SELECT * FROM downtime WHERE ended>? ORDER BY started DESC LIMIT 20",
+                                                 (now - 30 * 86400,))]
             followups = []
             if db.execute("SELECT 1 FROM sqlite_master WHERE name='card_followups'").fetchone():
                 followups = [dict(r) for r in db.execute(
@@ -87,7 +173,11 @@ class AdminPanel:
         recent_errors = sum(e["count"] for e in errors if e["last_seen"] > now - 86400)
         if recent_errors:
             alerts.append(f"{recent_errors} error{'es' if recent_errors != 1 else ''} de visitantes en las últimas 24 horas.")
-        return {"now": now, "alerts": alerts, "status": status, "robots": robots, "users": users,
+        long_stops = [x for x in stops if x["ended"] > now - 86400 and x["ended"] - x["started"] > 10 * 60]
+        if long_stops:
+            alerts.append(f"El servidor estuvo parado {round((long_stops[0]['ended'] - long_stops[0]['started']) / 60)} min en las últimas 24 horas.")
+        status["stops"] = stops
+        return {"now": now, "alerts": alerts, "status": status, "robots": robots, "users": users, "visits": self.visits(now),
                 "pickem": pickem, "followups": followups, "errors": [{
                     "key": e["key"], "message": e["message"], "source": e["source"], "view": e["view"], "browser": e["browser"],
                     "line": e["line"], "column": e["col"], "firstSeen": e["first_seen"], "lastSeen": e["last_seen"], "count": e["count"],

@@ -108,6 +108,57 @@ class AdminPanelTests(unittest.TestCase):
         self.request("POST", "/api/admin/errors/clear", {}, cookie=cookie, csrf=csrf)
         self.assertEqual(self.request("GET", "/api/admin/overview", cookie=cookie)[1]["errors"], [])
 
+    def visit(self, data, agent="Mozilla/5.0 (iPhone) Safari", address="203.0.113.7", cookie=None):
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+        headers = {"Origin": self.origin, "Content-Type": "application/json", "User-Agent": agent, "X-Forwarded-For": address + ", 10.0.0.1"}
+        if cookie:
+            headers["Cookie"] = cookie
+        conn.request("POST", "/api/visit", json.dumps(data), headers)
+        status = conn.getresponse().status
+        conn.close()
+        return status
+
+    def test_visits_are_counted_without_cookies(self):
+        _, cookie = self.owner()
+        before = self.request("GET", "/api/admin/overview", cookie=cookie)[1]["visits"]
+        self.assertEqual(self.visit({"view": "inicio", "entry": True, "device": "mobile", "ref": "www.google.com"}), 202)
+        self.visit({"view": "rankings", "device": "mobile"})
+        self.visit({"view": "rankings", "device": "mobile"}, address="198.51.100.4")          # Another person.
+        self.visit({"view": "eventos", "device": "desktop"}, agent="Googlebot/2.1")           # Crawlers do not count.
+        self.visit({"view": "<script>", "device": "desktop"}, address="198.51.100.9")       # Unknown section → inicio.
+        self.visit({"view": "pickem", "device": "mobile"}, address="198.51.100.10", cookie=cookie)   # The owner does not count.
+        after = self.request("GET", "/api/admin/overview", cookie=cookie)[1]["visits"]
+        self.assertEqual(after["today"]["visitors"] - before["today"]["visitors"], 3)
+        self.assertEqual(after["today"]["views"] - before["today"]["views"], 4)
+        self.assertEqual(len(after["daily"]), 30)
+        sections = {x["name"]: x["views"] for x in after["sections"]}
+        self.assertEqual(sections.get("rankings"), 2)
+        self.assertNotIn("pickem", sections)
+        self.assertIn({"name": "google.com", "visits": 1}, after["sources"])
+        self.assertEqual(after["devices"]["mobile"] - before["devices"]["mobile"], 2)
+        with self.database.connect() as db:
+            stored = json.dumps([list(r) for t in ("visit_days", "visit_counts", "visit_seen") for r in db.execute(f"SELECT * FROM {t}")])
+        self.assertNotIn("203.0.113.7", stored, "addresses are never stored")
+        self.assertNotIn("Set-Cookie", self.request("POST", "/api/visit", {"view": "inicio"})[3])
+
+    def test_server_stops_are_noted(self):
+        _, cookie = self.owner()
+        panel = self.server.RequestHandlerClass.admin
+        clock = [1_000_000.0]
+        real = panel.clock
+        panel.clock = lambda: clock[0]
+        try:
+            panel.mark_alive(True)
+            clock[0] += 120
+            panel.mark_alive(True)          # A 2-minute restart (a deploy) is not a stop.
+            clock[0] += 1500
+            panel.mark_alive(True)          # 25 minutes without marks.
+        finally:
+            panel.clock = real
+        with self.database.connect() as db:
+            stops = [dict(r) for r in db.execute("SELECT * FROM downtime")]
+        self.assertEqual([(x["started"], x["ended"]) for x in stops], [(1_000_120, 1_001_620)])
+
     def test_backup_download_is_noted(self):
         token = "t" * 40
         with mock.patch.dict(os.environ, {"OCTAGON_BACKUP_TOKEN": token, "SITE_OWNER": "dueno"}):

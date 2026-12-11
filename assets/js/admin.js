@@ -58,9 +58,59 @@ export function statusHTML(d) {
         <tr><td>Disco</td><td class="num">${esc(disk)}</td></tr>
         <tr><td>Base de datos</td><td class="num">${esc(server.databaseKB)} KB</td></tr>
       </table>
+      <h3>Paradas del servidor (30 días)</h3>${(d.status.stops || []).length ? `<table>${d.status.stops.map(x =>
+        `<tr><td>${dot(x.ended - x.started > 600 ? 'bad' : 'warn')}${esc(when(x.started))}</td><td class="num">${esc(Math.max(1, Math.round((x.ended - x.started) / 60)))} min</td></tr>`).join('')}</table>
+        <p class="note">Las de 3 a 5 minutos suelen ser publicaciones de una versión nueva.</p>` : '<p class="muted">Ninguna.</p>'}
       ${d.followups.length ? `<h3>Revisiones tras las veladas</h3><table>${d.followups.map(f =>
         `<tr><td>${dot(f.ok ? 'ok' : 'bad')}${esc(f.event_id)} <span class="muted">(${f.check_no === 1 ? '1.ª' : '2.ª'})</span></td><td class="num">${f.ok ? 'Todo bien' : 'Faltaba algo'}</td></tr>`).join('')}</table>` : ''}
     </div></div>`;
+}
+
+const SECTION_NAMES = {inicio: 'Inicio', eventos: 'Carteleras', luchadores: 'Luchadores', rankings: 'Rankings',
+  laboratorio: 'Fight Lab', pickem: "Pick'em", guardados: 'Tu esquina', rumores: 'Rumores'};
+
+function dayLabel(day, long) {
+  const date = new Date(day + 'T12:00:00Z');
+  return date.toLocaleDateString('es-ES', long ? {weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC'} : {day: 'numeric', month: 'short', timeZone: 'UTC'});
+}
+
+export function visitsChart(daily) {
+  const max = Math.max(1, ...daily.map(d => d.visitors));
+  const peak = daily.reduce((best, d) => (d.visitors > best.visitors ? d : best), daily[0]);
+  const bars = daily.map((d, i) => {
+    const height = d.visitors ? Math.max(3, Math.round(d.visitors / max * 100)) : 0;
+    const label = `${dayLabel(d.day, true)}: ${d.visitors} visitante${d.visitors === 1 ? '' : 's'}, ${d.views} página${d.views === 1 ? '' : 's'} vista${d.views === 1 ? '' : 's'}`;
+    return `<div class="vbar${i === daily.length - 1 ? ' today' : ''}" tabindex="0" role="img" aria-label="${esc(label)}" data-tip="${esc(label)}">
+      <span style="height:${height}%"></span></div>`;
+  }).join('');
+  return `<div class="vchart" aria-label="Visitantes por día, últimos 30 días">
+      <div class="vchart-max"><span>${esc(max)}</span></div>
+      <div class="vbars">${bars}</div>
+      <div class="vaxis"><span>${esc(dayLabel(daily[0].day))}</span><span>Hoy</span></div>
+    </div>
+    ${peak.visitors ? `<p class="note">Día con más visitantes: ${esc(dayLabel(peak.day, true))} (${esc(peak.visitors)}).</p>` : ''}
+    <details class="vtable"><summary>Ver los datos en tabla</summary><table><tr><th>Día</th><th class="num">Visitantes</th><th class="num">Páginas</th></tr>
+      ${daily.slice().reverse().map(d => `<tr><td>${esc(dayLabel(d.day))}</td><td class="num">${esc(d.visitors)}</td><td class="num">${esc(d.views)}</td></tr>`).join('')}</table></details>`;
+}
+
+export function visitsHTML(d) {
+  const v = d.visits;
+  const list = (items, key, name) => items.length ? `<table>${items.map(x =>
+    `<tr><td>${esc(name(x.name))}</td><td class="num">${esc(x[key])}</td></tr>`).join('')}</table>` : '<p class="muted">Todavía no hay datos.</p>';
+  const people = v.devices.mobile + v.devices.desktop;
+  const share = n => people ? Math.round(n / people * 100) + ' %' : '—';
+  return `<div class="grid">
+    <div class="card wide"><h2>Visitas</h2>
+      <div class="tiles">${tile(v.today.visitors, 'visitantes hoy')}${tile(v.week.visitors, 'en 7 días')}${tile(v.month.visitors, 'en 30 días')}${tile(v.month.views, 'páginas vistas en 30 días')}</div>
+      <h3>Visitantes por día</h3>${visitsChart(v.daily)}
+      <p class="note">Sin cookies ni datos personales: un visitante se distingue solo dentro del mismo día, así que quien vuelve otro día cuenta otra vez. Tus propias visitas no cuentan.</p></div>
+    <div class="card"><h2>Secciones</h2><p class="muted">Páginas vistas en 30 días.</p>${list(v.sections, 'views', n => SECTION_NAMES[n] || n)}</div>
+    <div class="card"><h2>Dispositivos</h2>
+      <table><tr><td>Móvil</td><td class="num">${esc(share(v.devices.mobile))}</td></tr><tr><td>Ordenador</td><td class="num">${esc(share(v.devices.desktop))}</td></tr>
+      <tr><td>Con la aplicación instalada</td><td class="num">${esc(v.devices.app)}</td></tr></table>
+      <h3>De dónde llegan</h3>${list(v.sources, 'visits', n => n)}
+      <p class="note">Solo cuando vienen de otra web (Google, Instagram…). Quien escribe la dirección o usa un marcador no aparece.</p></div>
+  </div>`;
 }
 
 export function robotsHTML(d) {
@@ -132,6 +182,7 @@ function render() {
   $('#tab-robots').innerHTML = robotsHTML(data);
   $('#tab-usuarios').innerHTML = usersHTML(data);
   $('#tab-errores').innerHTML = errorsHTML(data);
+  $('#tab-visitas').innerHTML = visitsHTML(data);
   const recent = data.errors.filter(e => data.now - e.lastSeen < 86400).length;
   const link = document.querySelector('[data-tab="errores"]');
   link.innerHTML = 'Errores' + (recent ? `<span class="count">${recent}</span>` : '');
@@ -171,7 +222,7 @@ async function load() {
 }
 
 function showTab(name) {
-  const tab = ['estado', 'robots', 'usuarios', 'errores'].includes(name) ? name : 'estado';
+  const tab = ['estado', 'visitas', 'robots', 'usuarios', 'errores'].includes(name) ? name : 'estado';
   document.querySelectorAll('[data-section]').forEach(s => { s.hidden = s.dataset.section !== tab; });
   document.querySelectorAll('[data-tab]').forEach(a => {
     a.classList.toggle('active', a.dataset.tab === tab);

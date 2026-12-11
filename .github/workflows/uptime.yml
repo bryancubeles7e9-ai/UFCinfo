@@ -1,0 +1,67 @@
+name: Vigilar que la web responde
+on:
+  # Every 5 minutes (GitHub may delay a run a few minutes when it is busy).
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: ufcinfo-uptime
+  cancel-in-progress: false
+jobs:
+  uptime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Comprobar la web
+        id: check
+        # Down only when three tries in a row fail, 45 s apart (a deploy restart takes 1–2 min).
+        run: |
+          for try in 1 2 3; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 25 https://ufcinfo.onrender.com/api/health || true)
+            echo "Intento $try: HTTP $code"
+            if [ "$code" = "200" ]; then echo "up=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "last=$code" >> "$GITHUB_OUTPUT"
+            [ "$try" -lt 3 ] && sleep 45
+          done
+          echo "up=false" >> "$GITHUB_OUTPUT"
+      - name: Avisar al abrir y al cerrar la caída
+        # One open issue per outage: GitHub emails the repository owner when it opens (they are mentioned in it)
+        # and when it is closed on recovery. A long outage does not send an email every 5 minutes.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UP: ${{ steps.check.outputs.up }}
+          LAST: ${{ steps.check.outputs.last }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          label="web caída"
+          gh label create "$label" --repo "$GITHUB_REPOSITORY" --color B60205 --description "Aviso automático: la web no responde" 2>/dev/null || true
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=web%20ca%C3%ADda&per_page=1" --jq '.[0].number // empty')
+          now=$(TZ=Europe/Madrid date '+%d/%m/%Y %H:%M')
+          if [ "$UP" != "true" ] && [ -z "$open" ]; then
+            reason="sin respuesta"; [ -n "$LAST" ] && [ "$LAST" != "000" ] && reason="responde con el código $LAST"
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="🔴 UFCinfo no responde ($now)" -f "labels[]=$label" \
+              -f body="@$OWNER la web https://ufcinfo.onrender.com no responde desde las $now (hora de Madrid): $reason en tres intentos seguidos.
+
+          Qué mirar: el panel de Render (servicio ufcinfo → Events y Logs). Si es una publicación que ha fallado, se puede volver a la anterior desde Render.
+
+          Esta incidencia se cierra sola cuando la web vuelva a responder.
+
+          ---
+          _Aviso automático de .github/workflows/uptime.yml_"
+            echo "::error::La web no responde ($reason)."
+            exit 1
+          fi
+          if [ "$UP" != "true" ]; then
+            echo "::error::La web sigue sin responder (incidencia #$open abierta)."
+            exit 1
+          fi
+          if [ -n "$open" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$open/comments" -f body="🟢 La web vuelve a responder ($now, hora de Madrid)."
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$open" -f state=closed
+            echo "La web vuelve a responder; incidencia #$open cerrada."
+          else
+            echo "La web responde."
+          fi

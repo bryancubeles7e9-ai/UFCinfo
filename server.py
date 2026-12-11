@@ -442,6 +442,22 @@ def make_handler(database, public_origin, fighter_ids):
     test_email_sent, test_email_lock = {}, threading.Lock()   # «Correo de prueba»: at most one a minute per account.
     card_followup = CardFollowup(ROOT / "assets/data", database, competition, live_admins, send_notice)
     admin = AdminPanel(ROOT, database, competition, robot_watch, live_admins, site_owner, ROBOT_PC_VERSION)
+    visit_limits = {"window": 0, "total": 0, "by_address": {}}
+    visit_lock = threading.Lock()
+
+    def accept_visit(address):
+        """At most 300 page views an hour from one address and 30,000 in all, so nobody can inflate the count."""
+        hour = int(time.time() // 3600)
+        with visit_lock:
+            if visit_limits["window"] != hour:
+                visit_limits.update(window=hour, total=0, by_address={})
+            seen = visit_limits["by_address"].get(address, 0)
+            if seen >= 300 or visit_limits["total"] >= 30_000:
+                return False
+            visit_limits["by_address"][address] = seen + 1
+            visit_limits["total"] += 1
+            return True
+
     client_errors = {"window": 0, "total": 0, "by_address": {}}
     client_errors_lock = threading.Lock()
 
@@ -1002,6 +1018,17 @@ def make_handler(database, public_origin, fighter_ids):
                         admin.clear_errors(key if isinstance(key, str) and re.fullmatch(r"[0-9a-f]{24}", key) else None)
                         return self.json_response(200, {"ok": True})
                     raise APIError(404, "Ruta no disponible.")
+                if self.command == "POST" and path == "/api/visit":
+                    # Anonymous page views for the owner's panel: no cookie is set and no address is stored.
+                    # Render puts the visitor's address first in X-Forwarded-For; the socket only sees its proxy.
+                    address = (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip() or self.client_address[0]
+                    data = self.body()
+                    if isinstance(data, dict) and accept_visit(address) and not admin.is_owner(self.session(False)):
+                        try:
+                            admin.record_visit(data, address, self.headers.get("User-Agent", ""))
+                        except sqlite3.Error:
+                            pass
+                    return self.json_response(202, {"ok": True})
                 if self.command == "POST" and path == "/api/client-errors":
                     data = self.body()
                     if accept_client_error(self.client_address[0]):
@@ -1541,6 +1568,7 @@ def make_handler(database, public_origin, fighter_ids):
     Handler.recent_summaries = recent_summaries
     Handler.robot_watch = robot_watch
     Handler.card_followup = card_followup
+    Handler.admin = admin
     return Handler
 
 
@@ -1548,6 +1576,20 @@ def fighter_ids():
     initial = json.loads((ROOT / "docs/fighter-details-sources.json").read_text())
     additional = json.loads((ROOT / "docs/fighter-directory-sources.json").read_text())
     return set(initial) | {f["id"] for f in additional}
+
+
+def start_alive_marks(admin, every=60):
+    """A mark every minute; on start, a long gap since the last one is saved as a server stop (owner's panel)."""
+    def run():
+        starting = True
+        while True:
+            try:
+                admin.mark_alive(starting)
+                starting = False
+            except sqlite3.Error as error:
+                print(f"alive_mark error {type(error).__name__}", flush=True)
+            time.sleep(every)
+    threading.Thread(target=run, name="alive-marks", daemon=True).start()
 
 
 def start_local_backups(database, folder, every=3600):
@@ -1587,6 +1629,7 @@ def main():
         handler.robot_watch.start()   # Email when a card is near and no robot is connected (robot_watch.py).
     if not os.environ.get("UFCINFO_NO_CARD_FOLLOWUP"):
         handler.card_followup.start()   # Email if results, Pick'em, records or summaries are missing after a card.
+    start_alive_marks(handler.admin)
     if not os.environ.get("UFCINFO_NO_LOCAL_BACKUP"):
         start_local_backups(database, Path(args.database).parent / "backups")
     server = ThreadingHTTPServer((args.host, args.port), handler)
