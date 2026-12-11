@@ -247,6 +247,29 @@ class LivePanelTests(unittest.TestCase):
             names = sorted(r["name"] for r in self.request("GET", "/api/robot/status", cookie=cookie)[1]["robots"])
             self.assertEqual(names, ["Oficina", "Salon", "Salon · DESKTOP-AMIGO"])
 
+    def test_robot_with_a_replaced_key_shows_in_the_panel(self):
+        # Ayer: a friend got the first file, then the owner downloaded another one (the friend's key stopped working).
+        with mock.patch.dict(os.environ, {"LIVE_ADMINS": os.environ["LIVE_ADMINS"] + ", paco6"}):
+            admin, cookie = self.account("paco6")
+            first = self.pc_key(cookie, admin["csrf"])
+            second = self.pc_key(cookie, admin["csrf"])
+            with mock.patch("builtins.print"):
+                status, _ = self.robot_call(first, "/api/robot/heartbeat", {"robot": "DESKTOP-AMIGO", "version": 4})
+            self.assertEqual(status, 401)
+            self.assertEqual(self.robot_call("clave-inventada-" + "x" * 30, "/api/robot/heartbeat", {"robot": "Nadie"})[0], 401)
+            self.assertEqual(self.robot_call(first, "/api/robot/update")[0], 401, "A GET with an old key is noted too, without a body")
+            data = self.request("GET", "/api/robot/status", cookie=cookie)[1]
+            self.assertEqual([r["name"] for r in data["rejected"]], ["DESKTOP-AMIGO", "PC"], data["rejected"])
+            self.assertIn("nextCard", data)
+            # Once it gets the current file, the warning goes away.
+            self.robot_call(second, "/api/robot/heartbeat", {"robot": "DESKTOP-AMIGO", "version": 5})
+            data = self.request("GET", "/api/robot/status", cookie=cookie)[1]
+            self.assertEqual([r["name"] for r in data["rejected"]], ["PC"])
+            self.assertEqual([r["name"] for r in data["robots"]], ["DESKTOP-AMIGO"])
+        # Another account never sees them.
+        _, other = self.account("curioso6")
+        self.assertEqual(self.request("GET", "/api/robot/status", cookie=other)[0], 403)
+
     def test_pc_robot_downloads_its_update_with_the_same_key(self):
         admin, cookie = self.account("otra2")
         key = self.pc_key(cookie, admin["csrf"])

@@ -380,6 +380,7 @@ export function initializeAccount({store, onChange}) {
   // «Instalar robot» (cuentas de LIVE_ADMINS): un enlace de un solo uso al robot con su clave dentro; Tampermonkey lo
   // reconoce por terminar en .user.js y ofrece instalarlo. La clave nunca se muestra.
   $("#auth-robot-install")?.addEventListener("click", async () => {
+    if (!confirmNewKey("browser")) return;
     const note = $("#auth-robot-status");
     note.textContent = "Preparando el robot…";
     try {
@@ -393,6 +394,7 @@ export function initializeAccount({store, onChange}) {
   // «Copiar el robot»: the same program, copied to the clipboard to paste in Tampermonkey (from the installed app,
   // links open inside its own window, where Tampermonkey cannot install).
   $("#auth-robot-copy")?.addEventListener("click", async () => {
+    if (!confirmNewKey("browser")) return;
     const note = $("#auth-robot-status");
     note.textContent = "Preparando el robot…";
     try {
@@ -432,11 +434,24 @@ export function initializeAccount({store, onChange}) {
       card.append(line(robot.version ? `Hay una versión nueva (${data.latestVersion}): se actualizará sola en unos minutos.` : "Versión antigua: no se actualiza sola. Pon en este equipo el archivo nuevo y ejecuta --instalar.", "bad"));
     return card;
   }
+  let lastRobots = null;   // The latest «Tus robots» answer: the download buttons warn when they would cut robots off.
+  // A new download replaces the key of that kind: every robot of that kind (yours and any copy you gave) stops working
+  // until it gets the new file. Ask first when there are any.
+  function confirmNewKey(kind) {
+    const robots = (lastRobots?.robots || []).filter(r => r.kind === kind && r.keyCurrent);
+    if (!robots.length) return true;
+    const names = robots.map(r => r.name).join(", ");
+    const one = robots.length === 1, type = kind === "pc" ? "PC" : "navegador";
+    return window.confirm(`Al descargar un robot nuevo, ${one ? `tu robot de ${type} (${names}) dejará` : `tus ${robots.length} robots de ${type} (${names}) dejarán`} ` +
+      `de funcionar hasta que ${one ? "le pongas" : "les pongas"} el archivo nuevo, también los que hayas pasado a otras personas.\n\n` +
+      "Si solo quieres poner el robot en otro equipo, copia el archivo que ya tienes.\n\n¿Descargar uno nuevo de todos modos?");
+  }
   async function loadRobots() {
     const box = $("#auth-robot-list");
     if (!box || $("#auth-robot").hidden || !$("#auth-dialog").open) return;
     try {
       const data = await accountRequest("robot/status", {}, []);
+      lastRobots = data;
       const pcs = data.robots.filter(r => r.kind === "pc");
       const working = pcs.filter(r => r.keyCurrent && data.now - r.lastSeen <= 400 && !["problema", "error"].includes(r.state)).length;
       const summary = line(data.robots.length ? `Robots de PC funcionando: ${working} de ${pcs.length}` : "Ningún robot ha dado señales todavía. Al arrancar, cada uno aparece aquí en unos minutos.", pcs.length && !working ? "bad" : "");
@@ -468,7 +483,13 @@ export function initializeAccount({store, onChange}) {
         }
         loadRobots();
       });
-      box.replaceChildren(summary, ...check, ...(data.robots.length ? [list] : []), ...comparison);
+      // A card about to start with no robot connected (the server also emails it once per card).
+      const card = data.nextCard;
+      const when = time => new Date(time * 1000).toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
+      const warning = card?.warning ? [line(`⚠ ${card.title} empieza a las ${when(card.firstStart)} y ningún robot está conectado. Enciende el PC con el robot.`, "bad")] : [];
+      // Robots still using a key replaced by a later download: they appear here instead of not at all.
+      const rejected = (data.rejected || []).map(r => line(`«${r.name}» intentó conectarse ${ago(data.now - r.lastSeen)} con una clave antigua: pásale el archivo ${r.kind === "pc" ? "ufcinfo_robot.py" : "del robot"} que usan tus otros robots y que ejecute --instalar.`, "bad"));
+      box.replaceChildren(...warning, summary, ...check, ...(data.robots.length ? [list] : []), ...rejected, ...comparison);
     } catch (error) {
       box.replaceChildren(line(error.message || "No se pudo consultar el estado de los robots.", "bad"));
     }
@@ -476,6 +497,7 @@ export function initializeAccount({store, onChange}) {
   setInterval(loadRobots, 20000);
   // «Descargar robot para PC»: ufcinfo_robot.py with its own key (the browser robot keeps working).
   $("#auth-robot-pc")?.addEventListener("click", async () => {
+    if (!confirmNewKey("pc")) return;
     const note = $("#auth-robot-status");
     note.textContent = "Preparando el robot para PC…";
     try {

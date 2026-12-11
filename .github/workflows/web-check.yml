@@ -10,6 +10,7 @@ on:
       - 'robot_script.py'
       - 'live_results.py'
       - 'recent_summaries.py'
+      - 'robot_watch.py'
       - 'assets/js/**'
       - 'assets/css/**'
       - 'assets/*.html'

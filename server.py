@@ -20,6 +20,7 @@ from http.cookies import SimpleCookie
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from live_results import LiveResults
 from recent_summaries import RecentSummaries
+from robot_watch import RobotWatch
 from robot_script import robot_script, robot_pc_script, ROBOT_PC_VERSION
 from pathlib import Path
 from urllib.parse import urlsplit, unquote, parse_qs, urlencode
@@ -214,6 +215,12 @@ class Database:
             # Which computer a PC robot runs on (version 5+): two computers with the same name stay two robots.
             if "machine" not in {r[1] for r in db.execute("PRAGMA table_info(robot_status)")}:
                 db.execute("ALTER TABLE robot_status ADD COLUMN machine TEXT")
+            # Keys replaced by a new download (kept 60 days) and the robots still trying them: «Tus robots» then says
+            # «this robot tried with an old key» instead of the robot simply not appearing.
+            db.execute("""CREATE TABLE IF NOT EXISTS robot_old_tokens (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL,
+                kind TEXT NOT NULL, replaced_at INTEGER NOT NULL)""")
+            db.execute("""CREATE TABLE IF NOT EXISTS robot_rejected (user_id TEXT NOT NULL, name TEXT NOT NULL, kind TEXT NOT NULL,
+                last_seen INTEGER NOT NULL, PRIMARY KEY (user_id, name))""")
             self.apply_renames(db, os.environ.get("ACCOUNT_RENAMES", ""))
         os.chmod(self.path, 0o600)
 
@@ -331,6 +338,22 @@ def send_mail(to, purpose, name, link, language="es"):
         smtp.send_message(message)
 
 
+def send_notice(to, subject, body):
+    """A plain notice to an administrator (robot watch) through the same Gmail account as the account emails."""
+    settings = mail_settings()
+    if not settings:
+        raise OSError("Emails are not configured")
+    message = EmailMessage()
+    message["From"] = formataddr(("UFCinfo", settings[0]))
+    message["To"] = to
+    message["Subject"] = subject
+    message.set_content(body + "\n\n— UFCinfo · Aviso automático para administradores; no respondas a este email.")
+    with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=20) as smtp:
+        smtp.starttls()
+        smtp.login(*settings)
+        smtp.send_message(message)
+
+
 def google_settings():
     client_id, secret = os.environ.get("GOOGLE_CLIENT_ID", "").strip(), os.environ.get("GOOGLE_CLIENT_SECRET", "").strip()
     return (client_id, secret) if client_id and secret else None
@@ -380,6 +403,7 @@ def make_handler(database, public_origin, fighter_ids):
     competition = Competition(database, ROOT / "assets/data/ufc-events.json")
     live_results = LiveResults(ROOT / "assets/data/ufc-events.json")
     recent_summaries = RecentSummaries(ROOT / "assets/data/ufc-events.json", database)
+    robot_watch = RobotWatch(ROOT / "assets/data/ufc-events.json", database, live_admins, send_notice)
     client_errors = {"window": 0, "total": 0, "by_address": {}}
     client_errors_lock = threading.Lock()
 
@@ -640,6 +664,10 @@ def make_handler(database, public_origin, fighter_ids):
                 if not found or found["kind"] != kind:
                     raise APIError(404, "El enlace del robot ha caducado. Vuelve a pulsar el botón en «Tu cuenta».")
                 token = secrets.token_urlsafe(32)
+                now = int(time.time())
+                db.execute("DELETE FROM robot_old_tokens WHERE replaced_at<?", (now - 60 * 86400,))
+                db.execute("""INSERT OR REPLACE INTO robot_old_tokens SELECT token_hash, user_id, kind, ? FROM robot_tokens
+                    WHERE user_id=? AND kind=?""", (now, found["user_id"], kind))
                 db.execute("DELETE FROM robot_tokens WHERE user_id=? AND kind=?", (found["user_id"], kind))
                 db.execute("INSERT INTO robot_tokens (token_hash, user_id, created_at, kind) VALUES (?,?,?,?)",
                            (hashlib.sha256(token.encode()).hexdigest(), found["user_id"], int(time.time()), kind))
@@ -662,9 +690,27 @@ def make_handler(database, public_origin, fighter_ids):
             with database.connect() as db:
                 owner = db.execute("""SELECT users.id, users.username, robot_tokens.kind FROM robot_tokens JOIN users
                     ON users.id=robot_tokens.user_id WHERE token_hash=?""", (token_hash,)).fetchone() if token else None
+            if not owner and token:
+                self.robot_old_key(token_hash)
             if not owner or owner["username"].lower() not in live_admins():
                 raise APIError(401, "Clave del robot no válida. Vuelve a instalarlo desde Tu cuenta.")
             return {"token": token, "token_hash": token_hash, "user_id": owner["id"], "kind": owner["kind"]}
+
+        def robot_old_key(self, token_hash):
+            """A robot with a key replaced by a later download: noted (by the name it gives) for its account's panel."""
+            with database.connect() as db:
+                old = db.execute("SELECT user_id, kind FROM robot_old_tokens WHERE token_hash=?", (token_hash,)).fetchone()
+            if not old:
+                return
+            try:
+                data = self.body()
+            except APIError:
+                data = {}
+            name = re.sub(r"[^\w .@()-]", "", str(data.get("robot") or "")).strip()[:40] or ("Navegador" if old["kind"] == "browser" else "PC")
+            with database.connect() as db:
+                db.execute("""INSERT INTO robot_rejected VALUES (?,?,?,?) ON CONFLICT(user_id, name) DO UPDATE SET
+                    kind=excluded.kind, last_seen=excluded.last_seen""", (old["user_id"], name, old["kind"], int(time.time())))
+            print("robot_old_key " + json.dumps({"kind": old["kind"]}), flush=True)
 
         def robot_name(self, owner, data):
             """The name the robot gives itself (its computer's, or the one in ufcinfo_robot_nombre.txt), or its kind.
@@ -693,6 +739,7 @@ def make_handler(database, public_origin, fighter_ids):
             if re.fullmatch(r"[0-9a-f]{16}", machine):
                 fields = {**fields, "machine": machine}
             with database.connect() as db:
+                db.execute("DELETE FROM robot_rejected WHERE user_id=? AND name=?", (owner["user_id"], re.sub(r" · .*$", "", name)))
                 db.execute("""INSERT INTO robot_status (user_id, name, kind, token_hash, last_seen) VALUES (?,?,?,?,?)
                     ON CONFLICT(user_id, name) DO UPDATE SET kind=excluded.kind, token_hash=excluded.token_hash,
                     last_seen=excluded.last_seen""", (owner["user_id"], name, owner["kind"], owner["token_hash"], int(time.time())))
@@ -756,7 +803,11 @@ def make_handler(database, public_origin, fighter_ids):
                 db.execute("DELETE FROM robot_status WHERE user_id=? AND last_seen<?", (row["id"], now - 30 * 86400))
                 current = {r["token_hash"] for r in db.execute("SELECT token_hash FROM robot_tokens WHERE user_id=?", (row["id"],))}
                 robots = [dict(r) for r in db.execute("SELECT * FROM robot_status WHERE user_id=? ORDER BY last_seen DESC", (row["id"],))]
-            return {"now": now, "latestVersion": ROBOT_PC_VERSION, "comparisons": self.robot_comparisons(), "robots": [{
+                db.execute("DELETE FROM robot_rejected WHERE last_seen<?", (now - 7 * 86400,))
+                rejected = [{"name": r["name"], "kind": r["kind"], "lastSeen": r["last_seen"]} for r in
+                            db.execute("SELECT * FROM robot_rejected WHERE user_id=? ORDER BY last_seen DESC", (row["id"],))]
+            return {"now": now, "latestVersion": ROBOT_PC_VERSION, "comparisons": self.robot_comparisons(),
+                    "nextCard": self.robot_watch.card_state(row["id"]), "rejected": rejected, "robots": [{
                 "name": r["name"], "kind": r["kind"], "version": r["version"], "state": r["state"], "detail": r["detail"],
                 "event": r["event_id"], "lastSeen": r["last_seen"], "lastSent": r["last_sent"], "keyCurrent": r["token_hash"] in current,
                 "check": None if r["check_at"] is None else {"ok": bool(r["check_ok"]), "at": r["check_at"], "detail": r["check_detail"]},
@@ -1168,7 +1219,8 @@ def make_handler(database, public_origin, fighter_ids):
                             password_slots.release()
                     with database.connect() as db:
                         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
-                        for table in ("pickem_entries", "pickem_profiles", "robot_status", "robot_tokens", "robot_codes"):
+                        for table in ("pickem_entries", "pickem_profiles", "robot_status", "robot_tokens", "robot_codes",
+                                      "robot_old_tokens", "robot_rejected", "robot_alerts"):
                             if table in tables:
                                 db.execute(f"DELETE FROM {table} WHERE user_id=?", (row["id"],))
                         db.execute("DELETE FROM sessions WHERE user_id=?", (row["id"],))
@@ -1397,6 +1449,7 @@ def make_handler(database, public_origin, fighter_ids):
             self.handle_api()
 
     Handler.recent_summaries = recent_summaries
+    Handler.robot_watch = robot_watch
     return Handler
 
 
@@ -1424,6 +1477,8 @@ def main():
     handler = make_handler(Database(args.database), origin, fighter_ids())
     if not os.environ.get("UFCINFO_NO_SUMMARIES"):
         handler.recent_summaries.start()   # Eurosport summaries in the days after a card (recent_summaries.py).
+    if not os.environ.get("UFCINFO_NO_ROBOT_WATCH"):
+        handler.robot_watch.start()   # Email when a card is near and no robot is connected (robot_watch.py).
     server = ThreadingHTTPServer((args.host, args.port), handler)
     print(f"Octagon: {origin} — database: {args.database}", flush=True)
     try:
