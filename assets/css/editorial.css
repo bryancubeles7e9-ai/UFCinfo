@@ -710,3 +710,24 @@ body.light .robot-facts dd.is-good{color:#1d7a43}
 .robot-install{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
 .robot-install .outline-button{margin:4px 0 8px}
 .robot-install code{overflow-wrap:anywhere}
+/* Main robot (version 7): headline figures, the last 24 hours, sections and useful commands. */
+.robot-main{padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);margin-top:8px}
+.robot-main.is-offline{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+#auth-robot-list .robot-main .robot-name{font-size:21px}
+.robot-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px;margin:12px 0 10px}
+.robot-tile{padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-width:0}
+.robot-tile strong{display:block;font:700 24px/1 var(--display);color:var(--ink)}
+.robot-tile span{display:block;margin-top:4px;font-size:11px;line-height:1.35;color:var(--muted)}
+.robot-tile.is-good strong{color:#3aa866}.robot-tile.is-bad strong{color:var(--accent)}
+body.light .robot-tile.is-good strong{color:#1d7a43}
+.robot-strip{display:grid;grid-template-columns:repeat(48,1fr);gap:2px;height:22px;margin-top:4px}
+.robot-strip span{border-radius:2px;background:var(--line)}
+.robot-strip .is-good{background:#3aa866}.robot-strip .is-part{background:#d9a441}.robot-strip .is-bad{background:var(--accent)}
+.robot-strip .is-none{background:transparent;border:1px dashed var(--line)}
+.robot-strip-scale{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin:3px 0 4px}
+.robot-section{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.robot-section-title{margin:0;font-size:11px;font-weight:700;letter-spacing:1.4px;color:var(--accent)}
+.robot-commands{margin:8px 0 0;display:grid;gap:8px}
+.robot-commands dt{font-size:11px;color:var(--muted)}
+.robot-commands dd{margin:2px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.robot-commands code{flex:1 1 200px;min-width:0;padding:6px 8px;border-radius:6px;background:var(--bg);border:1px solid var(--line);font-size:12px;overflow-wrap:anywhere}

@@ -157,6 +157,24 @@ def client_address(peer, connecting):
         return peer
 
 
+def robot_availability(slots, now):
+    """Share of 5-minute slots with a report in the last 24 hours and 7 days (counted from the robot's first report
+    when it is newer), and the last 24 hours in 48 half hours (share of their six slots with a report; None before
+    the robot's first report)."""
+    current = now // 300
+    if not slots:
+        return None
+    first = min(slots)
+    def share(span):
+        start = max(current - span + 1, first)
+        return round(100 * sum(1 for s in slots if s >= start) / (current - start + 1))
+    strip = []
+    for half in range(47, -1, -1):
+        block = range(current - half * 6 - 5, current - half * 6 + 1)
+        strip.append(None if block[-1] < first else round(sum(1 for s in block if s in slots) / len([s for s in block if s >= first]), 2))
+    return {"day": share(288), "week": share(7 * 288), "strip": strip}
+
+
 def restart_pending(row):
     """«Reiniciar» asked for in Tus robots and the robot has not started again since."""
     return bool(row and row["restart_requested"] and (row["started_at"] is None or row["started_at"] < row["restart_requested"]))
@@ -267,9 +285,13 @@ class Database:
             # Version 6: what the robot's computer is like and its latest log lines (JSON), when it started and
             # «Reiniciar» asked for in Tus robots (the robot restarts on its next contact outside a card).
             columns = {r[1] for r in db.execute("PRAGMA table_info(robot_status)")}
-            for column, kind in (("system", "TEXT"), ("log", "TEXT"), ("started_at", "INTEGER"), ("restart_requested", "INTEGER")):
+            for column, kind in (("system", "TEXT"), ("log", "TEXT"), ("started_at", "INTEGER"), ("restart_requested", "INTEGER"),
+                                 ("address", "TEXT"), ("check_seconds", "REAL")):
                 if column not in columns:
                     db.execute(f"ALTER TABLE robot_status ADD COLUMN {column} {kind}")
+            # One row per robot and 5-minute slot in which it reported: its availability in Tus robots (kept 8 days).
+            db.execute("""CREATE TABLE IF NOT EXISTS robot_beats (user_id TEXT NOT NULL, name TEXT NOT NULL, slot INTEGER NOT NULL,
+                PRIMARY KEY (user_id, name, slot))""")
             # Keys replaced by a new download (kept 60 days) and the robots still trying them: «Tus robots» then says
             # «this robot tried with an old key» instead of the robot simply not appearing.
             db.execute("""CREATE TABLE IF NOT EXISTS robot_old_tokens (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL,
@@ -839,7 +861,10 @@ def make_handler(database, public_origin, fighter_ids):
             machine = str(data.get("machine") or "")
             if re.fullmatch(r"[0-9a-f]{16}", machine):
                 fields = {**fields, "machine": machine}
+            if owner["kind"] == "pc":
+                fields = {**fields, "address": self.visitor_ip()}   # Shown only to the robot's owner, to reach the server.
             with database.connect() as db:
+                db.execute("INSERT OR IGNORE INTO robot_beats VALUES (?,?,?)", (owner["user_id"], name, int(time.time()) // 300))
                 db.execute("DELETE FROM robot_rejected WHERE user_id=? AND name=?", (owner["user_id"], re.sub(r" · .*$", "", name)))
                 db.execute("""INSERT INTO robot_status (user_id, name, kind, token_hash, last_seen) VALUES (?,?,?,?,?)
                     ON CONFLICT(user_id, name) DO UPDATE SET kind=excluded.kind, token_hash=excluded.token_hash,
@@ -859,9 +884,10 @@ def make_handler(database, public_origin, fighter_ids):
             system = data.get("system")
             if isinstance(system, dict):
                 # Only known, short values: numbers and the system/Python/Playwright names the robot reports.
-                clean = {k: system[k] for k in ("memFree", "memTotal", "diskFree", "diskTotal", "uptime", "hostUptime")
-                         if isinstance(system.get(k), int) and 0 <= system[k] < 10**10}
-                clean.update({k: str(system[k])[:60] for k in ("os", "python", "playwright", "service") if system.get(k)})
+                clean = {k: system[k] for k in ("memFree", "memTotal", "diskFree", "diskTotal", "uptime", "hostUptime",
+                                                 "cpus", "load", "latency")
+                         if isinstance(system.get(k), int) and not isinstance(system.get(k), bool) and 0 <= system[k] < 10**10}
+                clean.update({k: str(system[k])[:60] for k in ("os", "python", "playwright", "service", "chromium") if system.get(k)})
                 fields["system"] = json.dumps(clean)
                 if "uptime" in clean:
                     fields["started_at"] = int(time.time()) - clean["uptime"]
@@ -869,7 +895,8 @@ def make_handler(database, public_origin, fighter_ids):
                 fields["log"] = json.dumps([str(row)[:200] for row in data["log"][-15:]])
             check = data.get("check")
             if isinstance(check, dict):
-                fields.update(check_ok=1 if check.get("ok") else 0, check_at=int(time.time()), check_detail=str(check.get("detail") or "")[:200] or None)
+                fields.update(check_ok=1 if check.get("ok") else 0, check_at=int(time.time()), check_detail=str(check.get("detail") or "")[:200] or None,
+                              check_seconds=check["seconds"] if isinstance(check.get("seconds"), (int, float)) and 0 <= check["seconds"] < 1000 else None)
             name = self.robot_name(owner, data)
             with database.connect() as db:
                 before = db.execute("SELECT version FROM robot_status WHERE user_id=? AND name=?", (owner["user_id"], name)).fetchone()
@@ -910,6 +937,7 @@ def make_handler(database, public_origin, fighter_ids):
             name = str(self.body().get("name") or "")[:80]
             with database.connect() as db:
                 db.execute("DELETE FROM robot_status WHERE user_id=? AND name=?", (row["id"], name))
+                db.execute("DELETE FROM robot_beats WHERE user_id=? AND name=?", (row["id"], name))
             return self.json_response(200, self.robot_status(row))
 
         def robot_update(self):
@@ -933,6 +961,10 @@ def make_handler(database, public_origin, fighter_ids):
                 db.execute("DELETE FROM robot_status WHERE user_id=? AND last_seen<?", (row["id"], now - 30 * 86400))
                 current = {r["token_hash"] for r in db.execute("SELECT token_hash FROM robot_tokens WHERE user_id=?", (row["id"],))}
                 robots = [dict(r) for r in db.execute("SELECT * FROM robot_status WHERE user_id=? ORDER BY last_seen DESC", (row["id"],))]
+                db.execute("DELETE FROM robot_beats WHERE slot<?", (now // 300 - 8 * 288,))
+                beats = {}
+                for b in db.execute("SELECT name, slot FROM robot_beats WHERE user_id=? AND slot>=?", (row["id"], now // 300 - 7 * 288)):
+                    beats.setdefault(b["name"], set()).add(b["slot"])
                 db.execute("DELETE FROM robot_rejected WHERE last_seen<?", (now - 7 * 86400,))
                 rejected = [{"name": r["name"], "kind": r["kind"], "lastSeen": r["last_seen"]} for r in
                             db.execute("SELECT * FROM robot_rejected WHERE user_id=? ORDER BY last_seen DESC, rowid DESC", (row["id"],))]
@@ -944,6 +976,7 @@ def make_handler(database, public_origin, fighter_ids):
                 "checkRequested": bool(r["check_requested"] and (r["check_at"] is None or r["check_at"] < r["check_requested"])),
                 "restartRequested": restart_pending(r), "startedAt": r["started_at"],
                 "system": json.loads(r["system"]) if r["system"] else None, "log": json.loads(r["log"]) if r["log"] else [],
+                "address": r["address"], "checkSeconds": r["check_seconds"], "availability": robot_availability(beats.get(r["name"], set()), now),
             } for r in robots]}
 
         def robot_comparisons(self):
@@ -1413,7 +1446,7 @@ def make_handler(database, public_origin, fighter_ids):
                     with database.connect() as db:
                         tables = {r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
                         for table in ("pickem_entries", "pickem_profiles", "robot_status", "robot_tokens", "robot_codes",
-                                      "robot_old_tokens", "robot_rejected", "robot_alerts"):
+                                      "robot_old_tokens", "robot_rejected", "robot_alerts", "robot_beats"):
                             if table in tables:
                                 db.execute(f"DELETE FROM {table} WHERE user_id=?", (row["id"],))
                         db.execute("DELETE FROM sessions WHERE user_id=?", (row["id"],))

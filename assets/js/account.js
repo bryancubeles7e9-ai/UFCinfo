@@ -491,6 +491,137 @@ export function initializeAccount({store, onChange}) {
     }
     loadRobots();
   }
+  // The main robot (your server, or the robot that works best): everything useful about it in one place.
+  const facts = rows => {
+    const list = el("dl", "robot-facts");
+    for (const [name, value, tone] of rows) {
+      if (value === undefined || value === null || value === "") continue;
+      const row = el("div");
+      row.append(el("dt", "", name), el("dd", tone ? `is-${tone}` : "", value));
+      list.append(row);
+    }
+    return list;
+  };
+  const section = title => {
+    const box = el("section", "robot-section");
+    box.append(el("p", "robot-section-title", title));
+    return box;
+  };
+  const folded = (key, title, ...content) => {
+    const box = el("details", "robot-log");
+    box.open = openLogs.has(key);
+    box.addEventListener("toggle", () => box.open ? openLogs.add(key) : openLogs.delete(key));
+    box.append(el("summary", "", title), ...content);
+    return box;
+  };
+  const dateTime = time => new Date(time * 1000).toLocaleString("es-ES", {weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit"});
+  function mainRobot(robot, data) {
+    const age = data.now - robot.lastSeen, pc = robot.kind === "pc", system = robot.system || {};
+    const offline = pc && age > 400;
+    const states = {siguiendo: ["Siguiendo la velada", "good"], esperando: ["En marcha", "good"], problema: ["Problema", "bad"], error: ["Error", "bad"]};
+    const [label, tone] = !robot.keyCurrent ? ["Clave antigua", "bad"] : offline ? ["Sin conexión", "bad"] : pc ? (states[robot.state] || ["En marcha", "good"]) : ["Navegador", ""];
+    const server = pc && (system.service === "systemd" || (system.os && !/windows/i.test(system.os)));
+    const card = el("div", `robot-main${offline ? " is-offline" : ""}`);
+    const head = el("div", "robot-head");
+    head.append(el("strong", "robot-name", robot.name), el("span", `robot-pill${tone ? ` is-${tone}` : ""}`, label));
+    card.append(head, el("p", "robot-line", [pc ? (server ? "Tu servidor" : "PC") : "Robot del navegador", system.os, robot.address && `IP ${robot.address}`].filter(Boolean).join(" · ")));
+    if (!robot.keyCurrent) card.append(line("Su clave ya no vale: pon en este equipo el archivo nuevo y vuelve a instalarlo.", "bad"));
+    else if (offline) card.append(line(`No da señales desde ${ago(age).replace("hace ", "hace ")}. ${server ? "Entra al servidor y mira «systemctl status ufcinfo-robot», o pulsa Reiniciar cuando vuelva." : "¿Está encendido ese equipo?"}`, "bad"));
+    else if (robot.detail) card.append(line(robot.detail, robot.state === "problema" || robot.state === "error" ? "bad" : ""));
+    // Headline figures.
+    const tiles = el("div", "robot-tiles");
+    const tile = (value, name, toneTile) => { const t = el("div", `robot-tile${toneTile ? ` is-${toneTile}` : ""}`); t.append(el("strong", "", value), el("span", "", name)); tiles.append(t); };
+    const availability = robot.availability;
+    if (availability) tile(`${availability.day} %`, `conectado en 24 h · ${availability.week} % en 7 días`, availability.day >= 98 ? "good" : availability.day < 90 ? "bad" : "");
+    tile(ago(age).replace("hace ", ""), "desde su último aviso", offline ? "bad" : "good");
+    if (robot.version) tile(`v${robot.version}`, robot.version >= data.latestVersion ? "versión al día" : `se actualizará a la ${data.latestVersion}`, robot.version >= data.latestVersion ? "good" : "");
+    if (system.latency !== undefined) tile(`${system.latency} ms`, "respuesta de UFCinfo", system.latency > 3000 ? "bad" : "");
+    card.append(tiles);
+    // The last 24 hours, half an hour per bar.
+    if (availability?.strip?.length) {
+      const strip = el("div", "robot-strip");
+      strip.setAttribute("role", "img");
+      strip.setAttribute("aria-label", `Conectado el ${availability.day} % de las últimas 24 horas`);
+      availability.strip.forEach((value, index) => {
+        const bar = el("span", value === null ? "is-none" : value >= 0.99 ? "is-good" : value === 0 ? "is-bad" : "is-part");
+        const from = new Date((data.now - (48 - index) * 1800) * 1000).toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
+        bar.title = `${from}: ${value === null ? "aún no estaba instalado" : `${Math.round(value * 100)} % conectado`}`;
+        strip.append(bar);
+      });
+      const scale = el("div", "robot-strip-scale");
+      scale.append(el("span", "", "hace 24 h"), el("span", "", "ahora"));
+      card.append(strip, scale);
+    }
+    // Next card: when it starts and whether the robot can read its page.
+    const next = data.nextCard, nextBox = section("PRÓXIMA VELADA");
+    if (next) {
+      const left = next.firstStart - data.now;
+      nextBox.append(facts([
+        ["Velada", next.title],
+        ["Empieza", `${dateTime(next.firstStart)}${left > 0 ? ` (en ${duration(left)})` : " (en curso)"}`],
+        ["Cartelera principal", dateTime(next.mainStart)],
+        ["El robot la sigue", "desde 3 h antes del primer combate; lee los resultados cada 15 s"],
+        ["Comprobación de UFC.com", robot.check ? `${robot.check.ok ? "✓" : "✗"} ${ago(data.now - robot.check.at)} · ${robot.check.detail || ""}${robot.checkSeconds ? ` · la página cargó en ${String(robot.checkSeconds).replace(".", ",")} s` : ""}` : "todavía no la ha hecho (la hace cada 2 h desde 8 h antes)", robot.check ? robot.check.ok ? "good" : "bad" : ""],
+        ["Último envío de resultados", robot.lastSent ? ago(data.now - robot.lastSent) : "todavía ninguno"],
+      ]));
+    } else nextBox.append(line("No hay ninguna velada anunciada ahora mismo."));
+    card.append(nextBox);
+    // The computer.
+    const computer = section(server ? "SERVIDOR" : "EQUIPO");
+    computer.append(facts([
+      ["Sistema", system.os],
+      ["Procesador", system.cpus ? `${system.cpus} núcleos${system.load !== undefined ? ` · carga ${(system.load / 100).toLocaleString("es-ES", {maximumFractionDigits: 2})}` : ""}` : ""],
+      ["Memoria libre", system.memTotal ? `${gb(system.memFree)} de ${gb(system.memTotal)} GB` : "", system.memTotal && system.memFree < 400 ? "bad" : ""],
+      ["Disco libre", system.diskTotal ? `${gb(system.diskFree)} de ${gb(system.diskTotal)} GB` : "", system.diskTotal && system.diskFree < 2048 ? "bad" : ""],
+      ["Robot en marcha desde hace", !offline && system.uptime !== undefined ? duration(system.uptime) : ""],
+      ["Servidor encendido desde hace", system.hostUptime ? duration(system.hostUptime) : ""],
+      ["Arranque automático", system.service === "systemd" ? "servicio ufcinfo-robot (se reinicia solo si falla)" : system.service === "windows" ? "con Windows" : ""],
+      ["Python · Playwright · Chromium", [system.python, system.playwright, system.chromium].filter(Boolean).join(" · ")],
+    ]));
+    card.append(computer);
+    if (pc && robot.checkRequested) card.append(line("Comprobación pedida: la hará en su próximo aviso (como mucho 5 minutos)."));
+    if (pc && robot.restartRequested) card.append(line(robot.state === "siguiendo" ? "Reinicio pedido: se reiniciará al terminar la velada." : "Reinicio pedido: se reiniciará en su próximo aviso (como mucho 5 minutos)."));
+    // Actions.
+    const actions = el("div", "robot-actions");
+    if (pc && robot.keyCurrent) {
+      const check = el("button", "outline-button small", "Comprobar UFC.com ahora");
+      Object.assign(check, {type: "button", disabled: robot.checkRequested || offline});
+      check.addEventListener("click", async () => {
+        check.disabled = true;
+        try { await accountRequest("robot/check-now", {method: "POST", csrf, body: {}}); }
+        catch (error) { $("#auth-robot-status").textContent = error.message || "No se pudo pedir la comprobación."; return; }
+        loadRobots();
+      });
+      const restart = el("button", "outline-button small", "Reiniciar robot");
+      Object.assign(restart, {type: "button", disabled: robot.restartRequested || offline});
+      restart.addEventListener("click", () => window.confirm(`¿Reiniciar «${robot.name}»? Tarda unos segundos y vuelve solo.`) && robotAction("restart", robot.name, restart));
+      actions.append(check, restart);
+    }
+    if (actions.childElementCount) card.append(actions);
+    if (robot.log?.length) card.append(folded(`log:${robot.name}`, `Ver su registro (últimas ${robot.log.length} líneas)`, el("pre", "", robot.log.join("\n"))));
+    if (server && robot.address) {
+      const commands = [
+        ["Entrar al servidor (desde PowerShell)", `ssh ubuntu@${robot.address}`],
+        ["¿Está en marcha?", "systemctl status ufcinfo-robot"],
+        ["Ver lo que hace en directo (Ctrl+C para salir)", "journalctl -u ufcinfo-robot -f"],
+        ["Reiniciarlo", "sudo systemctl restart ufcinfo-robot"],
+        ["Actualizar el sistema", "sudo apt update && sudo apt upgrade -y"],
+      ];
+      const list = el("dl", "robot-commands");
+      for (const [name, command] of commands) {
+        const row = el("div"), code = el("code", "", command), copy = el("button", "outline-button small", "Copiar");
+        copy.type = "button";
+        copy.addEventListener("click", async () => { try { await navigator.clipboard.writeText(command); copy.textContent = "Copiado"; } catch { copy.textContent = "No se pudo"; } setTimeout(() => { copy.textContent = "Copiar"; }, 2000); });
+        const value = el("dd");
+        value.append(code, copy);
+        row.append(el("dt", "", name), value);
+        list.append(row);
+      }
+      card.append(folded("ssh", "Entrar al servidor y comandos útiles", list,
+        el("p", "data-note", "En OVH el usuario es «ubuntu». Si usas otro proveedor, cambia «ubuntu» por tu usuario.")));
+    }
+    return card;
+  }
   let lastRobots = null;   // The latest «Tus robots» answer: the download buttons warn when they would cut robots off.
   // A new download replaces the key of that kind: every robot of that kind (yours and any copy you gave) stops working
   // until it gets the new file. Ask first when there are any.
@@ -509,12 +640,13 @@ export function initializeAccount({store, onChange}) {
     try {
       const data = await accountRequest("robot/status", {}, []);
       lastRobots = data;
-      const pcs = data.robots.filter(r => r.kind === "pc");
-      const summary = data.robots.length ? [] : [line("Ningún robot ha dado señales todavía. Al arrancar, aparece aquí en unos minutos.", "bad")];
-      const list = Object.assign(document.createElement("ul"), {className: "robot-cards"});
       // Working robots first and, among them, those on a server (the main one); then by last contact.
       const rank = r => (r.kind === "pc" && data.now - r.lastSeen > 400 ? 2 : 0) + (r.system?.service === "systemd" ? 0 : 1);
-      list.append(...[...data.robots].sort((a, b) => rank(a) - rank(b) || b.lastSeen - a.lastSeen).map(robot => robotCard(robot, data)));
+      const [main, ...others] = [...data.robots].sort((a, b) => rank(a) - rank(b) || b.lastSeen - a.lastSeen);
+      const top = main ? [mainRobot(main, data)] : [line("Tu robot todavía no ha dado señales. Al arrancar, aparece aquí en unos minutos.", "bad")];
+      const list = el("ul", "robot-cards");
+      list.append(...others.map(robot => robotCard(robot, data)));
+      const rest = others.length ? [folded("others", `Otros robots (${others.length})`, list)] : [];
       // Robot results against the official ones, for the cards of the last two weeks.
       const compared = (data.comparisons || []).map(c => {
         const item = document.createElement("li");
@@ -527,26 +659,13 @@ export function initializeAccount({store, onChange}) {
       const comparison = compared.length ? [Object.assign(document.createElement("p"), {className: "eyebrow robot-list-title", textContent: "ROBOT FRENTE A RESULTADOS OFICIALES"}),
         Object.assign(document.createElement("ul"), {className: "robot-cards"})] : [];
       if (compared.length) comparison[1].append(...compared);
-      // «Comprobar ahora»: every PC robot opens the next card's page on UFC.com on its next contact.
-      const check = pcs.length ? [Object.assign(document.createElement("button"), {type: "button", className: "outline-button small robot-check-now",
-        textContent: "Comprobar UFC.com ahora", disabled: pcs.some(r => r.checkRequested)})] : [];
-      check[0]?.addEventListener("click", async () => {
-        check[0].disabled = true;
-        try {
-          await accountRequest("robot/check-now", {method: "POST", csrf, body: {}});
-        } catch (error) {
-          box.append(line(error.message || "No se pudo pedir la comprobación.", "bad"));
-          return;
-        }
-        loadRobots();
-      });
       // A card about to start with no robot connected (the server also emails it once per card).
       const card = data.nextCard;
       const when = time => new Date(time * 1000).toLocaleTimeString("es-ES", {hour: "2-digit", minute: "2-digit"});
       const warning = card?.warning ? [line(`⚠ ${card.title} empieza a las ${when(card.firstStart)} y ningún robot está conectado. Revisa tu robot.`, "bad")] : [];
       // Robots still using a key replaced by a later download: they appear here instead of not at all.
       const rejected = (data.rejected || []).map(r => line(`«${r.name}» intentó conectarse ${ago(data.now - r.lastSeen)} con una clave antigua: pásale el archivo ${r.kind === "pc" ? "ufcinfo_robot.py" : "del robot"} que usan tus otros robots y que ejecute --instalar.`, "bad"));
-      box.replaceChildren(...warning, ...summary, ...check, ...(data.robots.length ? [list] : []), ...rejected, ...comparison);
+      box.replaceChildren(...warning, ...top, ...rest, ...rejected, ...comparison);
     } catch (error) {
       box.replaceChildren(line(error.message || "No se pudo consultar el estado de los robots.", "bad"));
     }

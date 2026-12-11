@@ -124,7 +124,7 @@ READ_JS = r"""() => {
 }"""
 
 # Version of the PC robot: a running robot whose number is lower downloads the new one (with its own key) and restarts.
-ROBOT_PC_VERSION = 6
+ROBOT_PC_VERSION = 7
 
 PC_TEMPLATE = r'''#!/usr/bin/env python3
 """Robot de resultados en directo de UFCinfo para tu PC (Windows) o un servidor.
@@ -200,6 +200,7 @@ NAME = robot_name()
 COMPUTER = (socket.gethostname() or "PC")[:30]
 MACHINE = hashlib.sha256(f"{socket.gethostname()}|{uuid.getnode()}".encode()).hexdigest()[:16]
 STARTED = time.time()
+LAST = {"latency": None, "chromium": None}   # Lo que tardó el último aviso a UFCinfo (ms) y la versión de Chromium.
 
 
 def system_name():
@@ -240,7 +241,12 @@ def system_info():
         host_up = None
     free, total = memory()
     service = "systemd" if os.environ.get("INVOCATION_ID") else ("windows" if os.name == "nt" else None)
-    return {"os": system_name(), "python": platform.python_version(), "playwright": playwright_version,
+    try:
+        load = round(os.getloadavg()[0] * 100)   # Carga media del último minuto, en centésimas (solo Linux/macOS).
+    except (AttributeError, OSError):
+        load = None
+    return {"cpus": os.cpu_count(), "load": load, "latency": LAST["latency"], "chromium": LAST["chromium"],
+            "os": system_name(), "python": platform.python_version(), "playwright": playwright_version,
             "memFree": free, "memTotal": total, "diskFree": disk_free, "diskTotal": disk_total,
             "uptime": int(time.time() - STARTED), "hostUptime": host_up, "service": service}
 
@@ -293,7 +299,9 @@ def heartbeat(state, detail=None, event=None, check=None):
     if check is not None:
         body["check"] = check
     try:
+        sent = time.time()
         answer = json.loads(call("/api/robot/heartbeat", body))
+        LAST["latency"] = round((time.time() - sent) * 1000)
         return answer if isinstance(answer, dict) else {}
     except KeyRejected:
         key_rejected()
@@ -352,9 +360,12 @@ def check_card(event):
         playwright = browser()
         try:
             chromium = playwright.chromium.launch(headless=True)
+            LAST["chromium"] = chromium.version
             try:
                 page = chromium.new_page()
+                started = time.time()
                 page.goto(UFC + event["id"], wait_until="domcontentloaded", timeout=90_000)
+                loaded = time.time() - started
                 page.wait_for_timeout(8000)
                 count = page.evaluate(CARD_JS)
             finally:
@@ -365,7 +376,7 @@ def check_card(event):
         result = {"ok": False, "detail": f"No se pudo abrir UFC.com ({(str(error).splitlines() or [type(error).__name__])[0][:120]})"}
     else:
         expected = len(event.get("bouts") or [])
-        result = ({"ok": True, "detail": f"Página de UFC.com leída: {count} de {expected} combates"} if count else
+        result = ({"ok": True, "detail": f"Página de UFC.com leída: {count} de {expected} combates", "seconds": round(loaded, 1)} if count else
                   {"ok": False, "detail": "La página de UFC.com no muestra combates (puede haber cambiado o bloquear este equipo)"})
     log.info("Comprobación previa de %s: %s", event["id"], result["detail"])
     return result

@@ -243,6 +243,12 @@ class LivePanelTests(unittest.TestCase):
             self.assertNotIn("key", robot["system"])
             self.assertNotIn("memTotal2", robot["system"])
             self.assertEqual(robot["log"], [f"line {n}" for n in range(15, 30)], "Only the last 15 lines")
+            self.assertEqual(robot["address"], "127.0.0.1", "The server's address, to reach it")
+            self.assertEqual(robot["availability"]["day"], 100, "Counted from its first report")
+            self.assertEqual(len(robot["availability"]["strip"]), 48)
+            self.assertIsNone(robot["availability"]["strip"][0], "Before its first report")
+            self.robot_call(key, "/api/robot/heartbeat", {**hello, "check": {"ok": True, "detail": "13 de 13", "seconds": 2.4}})
+            self.assertEqual(self.request("GET", "/api/robot/status", cookie=cookie)[1]["robots"][0]["checkSeconds"], 2.4)
             # «Reiniciar»: the robot is told on its next contact, until it starts again.
             self.assertEqual(self.request("POST", "/api/robot/restart", {"name": "vps-1"}, cookie, "wrong")[0], 403)
             self.assertEqual(self.request("POST", "/api/robot/restart", {"name": "otro"}, cookie, admin["csrf"])[0], 404)
