@@ -350,6 +350,36 @@ class AccountAPITests(unittest.TestCase):
         titles = [title for entry in index["events"].values() for title in [entry["title"], entry["en"]["title"], entry["ca"]["title"]]]
         self.assertFalse([t for t in titles if "TBD" in t])
 
+    def test_new_domain_shows_coming_soon_until_launch(self):
+        def get(path, host):
+            conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+            conn.request("GET", path, headers={"Host": host})
+            response = conn.getresponse()
+            result = response.status, response.read().decode(errors="replace"), dict(response.getheaders())
+            conn.close()
+            return result
+        # Without COMING_SOON_HOSTS a foreign domain is refused, as before.
+        with unittest.mock.patch.dict("os.environ", {"COMING_SOON_HOSTS": "", "LAUNCH_AT": ""}):
+            self.assertEqual(get("/", "ufcinfo.com")[0], 403)
+        with unittest.mock.patch.dict("os.environ", {"COMING_SOON_HOSTS": "ufcinfo.com, www.ufcinfo.com", "LAUNCH_AT": ""}):
+            status, page, headers = get("/", "UFCinfo.com")
+            self.assertEqual(status, 200)
+            self.assertIn("Muy pronto", page)
+            self.assertEqual(headers["X-Robots-Tag"], "noindex")
+            self.assertIn(f'href="{self.origin}/"', page)
+            self.assertIn('Date.parse("")', page)
+            # Every page of the new domain shows it, and its pictures and fonts load.
+            self.assertIn("Muy pronto", get("/luchadores/ilia-topuria", "www.ufcinfo.com")[1])
+            self.assertEqual(get("/assets/images/favicon.svg", "ufcinfo.com")[0], 200)
+            self.assertNotIn("import argparse", get("/server.py", "ufcinfo.com")[1])
+            self.assertIn("Allow: /", get("/robots.txt", "ufcinfo.com")[1])
+            # The current address keeps the full site.
+            self.assertNotIn("Muy pronto", self.request("GET", "/")[1].decode())
+        with unittest.mock.patch.dict("os.environ", {"COMING_SOON_HOSTS": "ufcinfo.com", "LAUNCH_AT": "2027-02-01 20:00"}):
+            self.assertIn('Date.parse("2027-02-01T20:00:00+01:00")', get("/", "ufcinfo.com")[1])
+        with unittest.mock.patch.dict("os.environ", {"COMING_SOON_HOSTS": "ufcinfo.com", "LAUNCH_AT": "pronto"}):
+            self.assertIn('Date.parse("")', get("/", "ufcinfo.com")[1])
+
     def test_home_preview_image_and_installable_app(self):
         home = self.request("GET", "/")[1].decode()
         self.assertIn(f'<meta property="og:image" content="{self.origin}/assets/images/brand/ufcinfo-share.jpg"', home)

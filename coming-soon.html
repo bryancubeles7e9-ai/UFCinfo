@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="dark" />
+    <title>UFCinfo · Muy pronto</title>
+    <meta name="description" content="UFCinfo llega muy pronto a su nueva dirección: carteleras, luchadores, rankings y Pick'em de UFC." />
+    <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/assets/css/fonts.css" />
+    <style>
+      /* Shown on the new domain (COMING_SOON_HOSTS in server.py) until the site moves there. */
+      :root{--bg:#101010;--ink:#f4f2ed;--muted:#a3a19b;--line:#2a2a28;--accent:#f4512b;--display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"DM Sans",Arial,sans-serif}
+      *{box-sizing:border-box}
+      html,body{margin:0;min-height:100%}
+      body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:32px 16px;background:radial-gradient(120% 80% at 50% 0%,#2a130c 0%,var(--bg) 60%);color:var(--ink);font:16px/1.5 var(--body);text-align:center}
+      main{width:100%;max-width:720px}
+      .mark{width:84px;height:84px;margin:0 auto 18px}
+      .mark .red,.mark .core{fill:var(--accent)} .mark .blue{fill:var(--ink)}
+      .word{font:800 clamp(44px,11vw,80px)/.9 var(--display);letter-spacing:-.5px;margin:0}
+      .word span{color:var(--accent)}
+      .eyebrow{margin:26px 0 8px;font:700 12px var(--body);letter-spacing:2.4px;text-transform:uppercase;color:var(--accent)}
+      h1{font:700 clamp(30px,7vw,52px)/1 var(--display);text-transform:uppercase;margin:0}
+      .lead{color:var(--muted);max-width:520px;margin:14px auto 0}
+      .clock{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:34px auto 0;max-width:520px;padding:0;list-style:none}
+      .clock li{border:1px solid var(--line);border-radius:14px;padding:16px 4px 12px;background:#ffffff06}
+      .clock strong{display:block;font:800 clamp(34px,9vw,56px)/1 var(--display);font-variant-numeric:tabular-nums}
+      .clock small{display:block;margin-top:6px;color:var(--muted);font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
+      .when{margin-top:14px;color:var(--muted);font-size:14px}
+      .button{display:inline-block;margin-top:34px;padding:14px 22px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
+      .button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+      footer{margin-top:40px;color:var(--muted);font-size:12px}
+      [hidden]{display:none!important}
+      @media (prefers-reduced-motion:no-preference){.mark{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}@keyframes pop{from{transform:scale(.6);opacity:0}}}
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="red" d="M20 7H10L3 24l7 17h10l-7-17Z" /><path class="blue" d="M28 7h10l7 17-7 17H28l7-17Z" /><path class="core" d="m24 19 5 5-5 5-5-5Z" /></svg>
+      <p class="word" translate="no">UFC<span>info</span></p>
+      <p class="eyebrow" data-t="eyebrow">Nueva casa</p>
+      <h1 data-t="title">Muy pronto</h1>
+      <p class="lead" data-t="lead">Carteleras, luchadores, rankings y Pick'em de UFC, en su nueva dirección.</p>
+      <ul class="clock" id="clock" hidden aria-live="off">
+        <li><strong id="d">0</strong><small data-t="days">días</small></li>
+        <li><strong id="h">00</strong><small data-t="hours">horas</small></li>
+        <li><strong id="m">00</strong><small data-t="minutes">min</small></li>
+        <li><strong id="s">00</strong><small data-t="seconds">seg</small></li>
+      </ul>
+      <p class="when" id="when" hidden></p>
+      <a class="button" href="{{SITE}}" data-t="cta">Mientras tanto, entra en UFCinfo ›</a>
+      <footer data-t="footer">UFCinfo es una web de aficionados y no tiene relación con UFC.</footer>
+    </main>
+    <script>
+      (function () {
+        var launch = Date.parse("{{LAUNCH}}");
+        var text = {
+          en: { eyebrow: "New home", title: "Coming soon", lead: "UFC cards, fighters, rankings and Pick'em, at their new address.", days: "days", hours: "hours", minutes: "min", seconds: "sec", cta: "Meanwhile, visit UFCinfo ›", footer: "UFCinfo is a fan site and is not affiliated with UFC.", here: "We're here! Reload the page.", on: "Opens on " },
+          ca: { eyebrow: "Nova casa", title: "Molt aviat", lead: "Cartelleres, lluitadors, rànquings i Pick'em d'UFC, a la seva nova adreça.", days: "dies", hours: "hores", minutes: "min", seconds: "seg", cta: "Mentrestant, entra a UFCinfo ›", footer: "UFCinfo és una web d'aficionats i no té relació amb UFC.", here: "Ja hi som! Torna a carregar la pàgina.", on: "Obre el " },
+          es: { here: "¡Ya estamos aquí! Vuelve a cargar la página.", on: "Abre el " }
+        };
+        var language = (navigator.language || "es").slice(0, 2).toLowerCase();
+        language = language === "ca" ? "ca" : /^(es|gl|eu)$/.test(language) ? "es" : "en";
+        var words = text[language];
+        if (language !== "es") {
+          document.documentElement.lang = language;
+          document.title = "UFCinfo · " + words.title;
+          document.querySelectorAll("[data-t]").forEach(function (node) { if (words[node.dataset.t]) node.textContent = words[node.dataset.t]; });
+        }
+        if (isNaN(launch)) return;
+        var when = document.getElementById("when");
+        when.hidden = false;
+        when.textContent = words.on + new Intl.DateTimeFormat(language === "en" ? "en-GB" : language, { dateStyle: "long", timeStyle: "short" }).format(launch);
+        var clock = document.getElementById("clock");
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function tick() {
+          var left = Math.max(0, Math.floor((launch - Date.now()) / 1000));
+          if (!left) { clock.hidden = true; when.textContent = words.here; return; }
+          clock.hidden = false;
+          document.getElementById("d").textContent = Math.floor(left / 86400);
+          document.getElementById("h").textContent = pad(Math.floor(left % 86400 / 3600));
+          document.getElementById("m").textContent = pad(Math.floor(left % 3600 / 60));
+          document.getElementById("s").textContent = pad(left % 60);
+          setTimeout(tick, 1000 - Date.now() % 1000);
+        }
+        tick();
+      })();
+    </script>
+  </body>
+</html>

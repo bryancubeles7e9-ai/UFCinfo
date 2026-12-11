@@ -1,6 +1,7 @@
 """Octagon website and same-origin account API. Python standard library only."""
 import argparse
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 import gzip
 import hashlib
 import hmac
@@ -154,6 +155,26 @@ def client_address(peer, connecting):
         return str(ipaddress.ip_address((connecting or "").strip()))
     except ValueError:
         return peer
+
+
+def coming_soon_hosts():
+    """Domains that show coming-soon.html instead of the site, e.g. "ufcinfo.com,www.ufcinfo.com"."""
+    return {host.strip().lower() for host in os.environ.get("COMING_SOON_HOSTS", "").split(",") if host.strip()}
+
+
+def launch_time():
+    """LAUNCH_AT for the countdown, e.g. "2027-02-01 20:00" (Spanish time unless it carries its own offset); "" when unset or invalid."""
+    text = os.environ.get("LAUNCH_AT", "").strip()
+    try:
+        moment = datetime.fromisoformat(text)
+    except ValueError:
+        return ""
+    if moment.tzinfo is None:
+        try:
+            moment = moment.replace(tzinfo=ZoneInfo("Europe/Madrid"))
+        except Exception:   # No time zone database on the machine: winter time in Spain.
+            moment = moment.replace(tzinfo=timezone(timedelta(hours=1)))
+    return moment.isoformat()
 
 
 def site_owner():
@@ -1379,9 +1400,12 @@ def make_handler(database, public_origin, fighter_ids):
         def do_GET(self):
             if urlsplit(self.path).path.startswith("/api/"):
                 return self.handle_api()
-            if self.headers.get("Host") not in allowed_hosts:
-                return self.send_error(403)
             path = unquote(urlsplit(self.path).path)
+            soon = re.sub(r":\d+$", "", (self.headers.get("Host") or "").lower()) in coming_soon_hosts()
+            if soon and not path.startswith("/assets/"):
+                return self.coming_soon()
+            if self.headers.get("Host") not in allowed_hosts and not soon:
+                return self.send_error(403)
             if path == '/ads.txt':
                 client = publisher_id(ROOT)
                 if not client:
@@ -1503,6 +1527,24 @@ def make_handler(database, public_origin, fighter_ids):
             if target.suffix.lower() in {".png", ".jpg", ".jpeg"}:
                 self.vary = "Accept"
             return super().do_GET()
+
+        def coming_soon(self):
+            # The new domain shows a "coming soon" page (with a countdown once LAUNCH_AT is set)
+            # until the site moves there: then OCTAGON_PUBLIC_ORIGIN changes and COMING_SOON_HOSTS is removed.
+            if unquote(urlsplit(self.path).path) == "/robots.txt":
+                body, content_type = "User-agent: *\nAllow: /\n", "text/plain; charset=utf-8"
+            else:
+                body = (ROOT / "coming-soon.html").read_text()
+                body = body.replace("{{SITE}}", escape(public_origin.rstrip("/") + "/", quote=True)).replace("{{LAUNCH}}", launch_time())
+                content_type = "text/html; charset=utf-8"
+            payload = body.encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("X-Robots-Tag", "noindex")
+            self.send_header("Content-Length", str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
 
         def send_asset(self, target, payload, etag, vary, encoding=None):
             # The ETag lets returning visitors revalidate without downloading the file again.

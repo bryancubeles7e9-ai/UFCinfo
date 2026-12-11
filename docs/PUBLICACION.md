@@ -27,6 +27,21 @@ El servidor incluye la verificación en el HTML, sin depender de JavaScript. El 
 
 **Qué ve Google en cada página.** El servidor responde cada dirección propia con su título, descripción, foto y enlace canónico (`assets/data/share-index.json`, generado por `scripts/build-share-index.mjs`). Las fichas y carteleras llevan además datos estructurados `application/ld+json` de schema.org: `Person` para un luchador (nombre, apodo, lugar de nacimiento, altura, gimnasio y su ficha oficial de UFC en `sameAs`) y `SportsEvent` para una velada (fecha, lugar, organizador y los luchadores del combate estelar si ya están anunciados). Las veladas con el combate estelar sin anunciar se titulan con su fecha y no con «TBD vs. TBD». Dentro de la web, los nombres de luchadores y los botones de cartelera son enlaces reales (`<a href="/luchadores/…">`), para que el buscador pueda pasar de una página a otra; un clic normal abre la ficha sin recargar y Ctrl/⌘ + clic la abre en otra pestaña. Lo comprueban `tests/test_accounts.py` (`test_shared_pages_describe_themselves_to_search_engines`) y `tests/test-fighter-directory.mjs`. Para ver si Google ya trae visitas: Search Console (Rendimiento) y el panel de administrador, pestaña Visitas, «De dónde llegan».
 
+## Dominio propio con página «Muy pronto»
+
+La web puede mostrar una página «Muy pronto» (`coming-soon.html`) a quien entre por un dominio nuevo, mientras la dirección actual sigue con la web completa. Está apagada hasta que se configure en Render (Environment):
+
+- `COMING_SOON_HOSTS`: los dominios que la muestran, separados por comas, por ejemplo `ufcinfo.com,www.ufcinfo.com`.
+- `LAUNCH_AT` (opcional): fecha y hora de estreno, por ejemplo `2027-02-01 20:00` (hora de España salvo que lleve su propio desfase, como `+00:00`). Con ella aparece una cuenta atrás; sin ella, solo «Muy pronto».
+
+La página tiene un botón a la dirección actual de la web, no la indexan los buscadores (`noindex`) y sale en español, inglés o catalán según el navegador. Pasos para conectarla:
+
+1. Comprar el dominio.
+2. En Render › servicio `ufcinfo` › Settings › Custom Domains, añadir `ufcinfo.com` (Render añade también `www`). Render indica los registros DNS (un `A` para el dominio y un `CNAME` para `www`) que hay que crear en el panel de quien vende el dominio. El certificado HTTPS lo pone Render solo.
+3. Añadir `COMING_SOON_HOSTS` (y `LAUNCH_AT` si ya hay fecha) en Environment. Render vuelve a desplegar.
+
+**El día del estreno:** cambiar `OCTAGON_PUBLIC_ORIGIN` a `https://ufcinfo.com` y borrar `COMING_SOON_HOSTS` y `LAUNCH_AT`. Después, en Search Console, añadir la nueva propiedad y enviar su `sitemap.xml`. Las sesiones iniciadas en la dirección antigua no pasan al dominio nuevo: cada usuario vuelve a iniciar sesión una vez. Pendiente antes del estreno: que `ufcinfo.onrender.com` redirija al dominio nuevo (ahora mismo, al cambiar el origen, la dirección antigua dejaría de responder) y apuntar los workflows (`uptime.yml` y los demás que usan la dirección de Render) al dominio nuevo. Lo comprueba `tests/test_accounts.py` (`test_new_domain_shows_coming_soon_until_launch`).
+
 La indexación y la posición en búsquedas dependen de Google. Un sitemap no garantiza indexación. Documentación: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap y https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl.
 
 ## Fiabilidad en producción
