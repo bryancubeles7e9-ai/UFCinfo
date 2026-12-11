@@ -1,9 +1,11 @@
 """Warns the live-results administrators when a card is about to start and none of their robots is connected.
 
-From three hours before the first block of an official card until its main card starts, every few minutes: for each
+From three hours before the first block of an official card until five hours after its main card starts (so the whole
+card is covered), every few minutes: for each
 LIVE_ADMINS account with no robot heard from in the last 15 minutes (with its current key), one email per card
 (when the account has a confirmed email and Gmail is configured) and one «robot_alert» line in Render's logs. «Tus
-robots» shows the same warning (see card_state).
+robots» shows the same warning (see card_state). /api/health/robot gives the same answer without account details
+(public_state), and .github/workflows/robot-watch.yml opens a GitHub issue while no robot is connected during a card.
 """
 from datetime import datetime, timedelta, timezone
 import json
@@ -14,6 +16,7 @@ import time
 LEAD = timedelta(hours=3)      # How long before the first block the check starts.
 ONLINE = 15 * 60               # A robot heard from in this many seconds counts as connected.
 EVERY = 300                    # Seconds between checks.
+AFTER = timedelta(hours=5)     # How long after the main card starts the check goes on (a main card lasts about 3 h).
 
 
 def first_start(event):
@@ -59,13 +62,13 @@ class RobotWatch:
                 first, main = first_start(event)
             except (KeyError, ValueError, TypeError):
                 continue
-            if main > now:
+            if main + AFTER > now:
                 cards.append((first, main, event))
         if not cards:
             return None
         first, main, event = min(cards, key=lambda card: card[0])
         return {'id': event['id'], 'title': event.get('title') or event['id'], 'first': first, 'main': main,
-                'open': first - LEAD <= now}
+                'open': first - LEAD <= now, 'started': first <= now}
 
     def connected(self, db, user_id):
         """Whether one of the account's robots, with a key that still works, was heard from recently."""
@@ -81,6 +84,18 @@ class RobotWatch:
             ready = self.connected(db, user_id)
         return {'id': card['id'], 'title': card['title'], 'firstStart': int(card['first'].timestamp()),
                 'mainStart': int(card['main'].timestamp()), 'warning': card['open'] and not ready}
+
+    def public_state(self):
+        """For the GitHub watch: whether a card's window is open and whether any administrator's robot is connected."""
+        card = self.next_card()
+        if not card or not card['open']:
+            return {'watching': False, 'card': card['id'] if card else None}
+        admins = self.admins()
+        with self.database.connect() as db:
+            connected = any(self.connected(db, user['id']) for user in db.execute("SELECT id, username FROM users").fetchall()
+                            if user['username'].lower() in admins)
+        return {'watching': True, 'card': card['id'], 'title': card['title'], 'firstStart': int(card['first'].timestamp()),
+                'connected': connected}
 
     def check(self):
         """One pass: warns each administrator without a connected robot, once per card."""
@@ -101,9 +116,12 @@ class RobotWatch:
             mailed = False
             if self.send and user['email'] and user['email_verified']:
                 subject = f"UFCinfo: ningún robot conectado para {card['title']}"
-                body = (f"Hola, {user['username']}:\n\n{card['title']} empieza a las {madrid(card['first'])} (hora de España) "
-                        f"y ninguno de tus robots de resultados está conectado.\n\nEnciende el PC con el robot o, si lo "
-                        "ejecutas a mano: python ufcinfo_robot.py --instalar\n\nEn «Tu cuenta» › «Tus robots» verás cuándo "
+                when = (f"{card['title']} está en marcha" if card['started'] else
+                        f"{card['title']} empieza a las {madrid(card['first'])} (hora de España)")
+                body = (f"Hola, {user['username']}:\n\n{when} y ninguno de tus robots de resultados está conectado.\n\n"
+                        "Si es el del servidor: entra con «ssh ubuntu@IP-del-servidor» y ejecuta «sudo systemctl restart "
+                        "ufcinfo-robot» (o reinicia el servidor desde el panel de OVH). Si es el del PC, enciéndelo o "
+                        "ejecuta «python ufcinfo_robot.py --instalar».\n\nEn «Tu cuenta» › «Tus robots» verás cuándo "
                         "vuelve a conectarse. Este aviso se envía una sola vez por velada.")
                 try:
                     self.send(user['email'], subject, body)

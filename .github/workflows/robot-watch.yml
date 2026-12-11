@@ -1,0 +1,81 @@
+name: Vigilar el robot durante las veladas
+# From three hours before a card until five hours after its main card starts, the site reports whether a results robot
+# of an administrator (LIVE_ADMINS) has been heard from in the last 15 minutes (/api/health/robot, robot_watch.py).
+# If none is, this opens one GitHub issue (GitHub emails the owner) and closes it when a robot is back.
+# It does not depend on the site's Gmail. If the site itself does not answer, uptime.yml warns instead.
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: ufcinfo-robot-watch
+  cancel-in-progress: false
+jobs:
+  robot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Preguntar a la web por el robot
+        id: check
+        run: |
+          answer=$(curl -s --max-time 25 https://ufcinfo.onrender.com/api/health/robot || true)
+          echo "Respuesta: $answer"
+          python3 - "$answer" >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, sys
+          try:
+              state = json.loads(sys.argv[1])
+          except ValueError:
+              state = {}
+          # No answer: the site is down or restarting; uptime.yml handles that, so this run changes nothing.
+          print("known=" + ("true" if "watching" in state else "false"))
+          print("watching=" + ("true" if state.get("watching") else "false"))
+          print("connected=" + ("true" if state.get("connected") else "false"))
+          print("title=" + str(state.get("title") or state.get("card") or "la velada").replace("\n", " "))
+          EOF
+      - name: Avisar al abrir y al cerrar el problema
+        if: steps.check.outputs.known == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WATCHING: ${{ steps.check.outputs.watching }}
+          CONNECTED: ${{ steps.check.outputs.connected }}
+          TITLE: ${{ steps.check.outputs.title }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          label="robot desconectado"
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=robot%20desconectado&per_page=1" --jq '.[0].number // empty')
+          now=$(TZ=Europe/Madrid date '+%d/%m/%Y %H:%M')
+          if [ "$WATCHING" = "true" ] && [ "$CONNECTED" != "true" ]; then
+            if [ -z "$open" ]; then
+              gh label create "$label" --repo "$GITHUB_REPOSITORY" --color B60205 --description "Aviso automático: ningún robot de resultados conectado durante una velada" 2>/dev/null || true
+              gh api "repos/$GITHUB_REPOSITORY/issues" -f title="🔴 Ningún robot conectado durante $TITLE ($now)" -f "labels[]=$label" \
+                -f body="@$OWNER ningún robot de resultados ha dado señal en los últimos 15 minutos y $TITLE está a punto de empezar o en marcha ($now, hora de Madrid).
+
+          Qué hacer:
+          - Robot del servidor (VPS): entra con \`ssh ubuntu@IP-del-servidor\` y ejecuta \`sudo systemctl restart ufcinfo-robot\`. Para ver qué pasa: \`journalctl -u ufcinfo-robot -n 50 --no-pager\`. Si no puedes entrar, reinicia el VPS desde el panel de OVH.
+          - Robot del PC: enciéndelo o ejecuta \`python ufcinfo_robot.py --instalar\`.
+
+          En la web, «Tu cuenta» › «Tus robots» muestra cuándo vuelve. Esta incidencia se cierra sola cuando un robot vuelva a dar señal.
+
+          ---
+          _Aviso automático de .github/workflows/robot-watch.yml_"
+            fi
+            echo "::error::Ningún robot conectado durante $TITLE."
+            exit 1
+          fi
+          if [ -n "$open" ]; then
+            if [ "$CONNECTED" = "true" ]; then
+              msg="🟢 Un robot vuelve a estar conectado ($now, hora de Madrid)."
+            else
+              msg="⚪ La velada ha terminado ($now, hora de Madrid); se cierra el aviso."
+            fi
+            gh api "repos/$GITHUB_REPOSITORY/issues/$open/comments" -f body="$msg"
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$open" -f state=closed
+            echo "Aviso #$open cerrado."
+          elif [ "$WATCHING" = "true" ]; then
+            echo "Robot conectado durante $TITLE."
+          else
+            echo "No hay ninguna velada en curso."
+          fi

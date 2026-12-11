@@ -74,8 +74,28 @@ class RobotWatchTests(unittest.TestCase):
             db.execute("DELETE FROM robot_tokens")   # Its key was replaced by a new download.
         self.assertIn('u1', self.check())
 
-    def test_after_the_main_card_starts_or_without_cards_nothing_happens(self):
-        self.now = self.start + timedelta(hours=4, minutes=1)
+    def test_the_whole_main_card_is_watched(self):
+        self.now = self.start + timedelta(hours=5)   # One hour into the main card: the robot went quiet.
+        self.connect_robot('u1', self.now - timedelta(minutes=20))
+        self.assertIn('u1', self.check())
+        self.assertIn('está en marcha', self.sent[0][2])
+        self.assertIn('systemctl restart ufcinfo-robot', self.sent[0][2])
+
+    def test_public_state_for_the_github_watch(self):
+        self.assertEqual(self.watch.public_state(), {'watching': False, 'card': 'ufc-335'})
+        self.now = self.start + timedelta(hours=2)
+        state = self.watch.public_state()
+        self.assertEqual((state['watching'], state['card'], state['connected']), (True, 'ufc-335', False))
+        self.connect_robot('u3', self.now)   # Not an administrator: does not count.
+        self.assertFalse(self.watch.public_state()['connected'])
+        self.connect_robot('u1', self.now - timedelta(minutes=5))
+        self.assertTrue(self.watch.public_state()['connected'])
+        self.assertNotIn('Paco', json.dumps(self.watch.public_state()))
+        self.now = self.start + timedelta(hours=9, minutes=1)   # Five hours after the main card started.
+        self.assertFalse(self.watch.public_state()['watching'])
+
+    def test_after_the_card_or_without_cards_nothing_happens(self):
+        self.now = self.start + timedelta(hours=9, minutes=1)
         self.assertEqual(self.check(), [])
         self.events.write_text('roto')
         self.assertIsNone(self.watch.card_state('u1'))

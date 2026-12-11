@@ -1067,6 +1067,9 @@ def make_handler(database, public_origin, fighter_ids):
                     # Liveness stays minimal for Render; this one is for the external uptime monitor.
                     ok, checks = database.health()
                     return self.json_response(200 if ok else 503, {"ok": ok, **checks})
+                if self.command == "GET" and path == "/api/health/robot":
+                    # For .github/workflows/robot-watch.yml: is a results robot connected during a card? No account details.
+                    return self.json_response(200, self.robot_watch.public_state())
                 if self.command == "GET" and path == "/api/admin/backup":
                     # Only for the backup workflow; disabled unless the server has a token.
                     expected = os.environ.get("OCTAGON_BACKUP_TOKEN", "")
