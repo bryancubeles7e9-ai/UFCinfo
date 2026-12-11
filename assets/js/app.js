@@ -459,7 +459,27 @@ function renderOverview() {
 // «Para ti»: the home blocks that follow each visitor (see home-feed.js). The video list and the archived seasons load
 // once the page is idle; until then the blocks that need them wait.
 const homeVisit = previousVisit();
-let homeMediaRequested = false, homeFeedFrame = 0;
+let homeMediaRequested = false, homeFeedFrame = 0, homeMediaWatch = null;
+// The videos, past seasons and 2018–2020 fights (~150 KB) only feed the blocks lower down the home page
+// («Pelea del día», «Prepárate»): fetch them when the visitor scrolls near their placeholder. The home page is
+// redrawn now and then (a Pick'em change…), so each drawing watches the placeholder it has just put in.
+function watchHomeMedia() {
+  if (homeMediaRequested) return;
+  const load = () => {
+    if (homeMediaRequested) return;
+    homeMediaRequested = true;
+    homeMediaWatch?.disconnect();
+    Promise.all([fightVideosLoaded() || loadFightVideos(), archiveLoaded() || loadEventArchive(), videoBoutsLoaded() || loadVideoBouts()]).then(renderHomeFeed);
+  };
+  const placeholder = document.querySelector('#home-for-you .home-block-placeholder');
+  if (!placeholder || !('IntersectionObserver' in window)) {
+    if (window.requestIdleCallback) requestIdleCallback(load, {timeout: 2500}); else setTimeout(load, 800);
+    return;
+  }
+  homeMediaWatch?.disconnect();
+  homeMediaWatch = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) load(); }, {rootMargin: '900px 0px'});
+  homeMediaWatch.observe(placeholder);
+}
 function upcomingHomeEvents() {
   return availableOfficialEvents().filter(e => isUpcomingEvent(e) && !isAwaitingResults(e))
     .sort((a, b) => (a.status === "live" ? -1 : 0) - (b.status === "live" ? -1 : 0) || Date.parse(a.date) - Date.parse(b.date));
@@ -504,11 +524,7 @@ function renderHomeFeed() {
   ]);
   recordVisit(availableOfficialEvents().map(e => e.id));
   updateCountdowns();
-  if (!media && !homeMediaRequested) {
-    homeMediaRequested = true;
-    const load = () => Promise.all([fightVideosLoaded() || loadFightVideos(), archiveLoaded() || loadEventArchive(), videoBoutsLoaded() || loadVideoBouts()]).then(renderHomeFeed);
-    if (window.requestIdleCallback) requestIdleCallback(load, {timeout: 2500}); else setTimeout(load, 800);
-  }
+  if (!media) watchHomeMedia();
 }
 document.addEventListener("ufcinfo:pickem-changed", () => {
   if (!firstPaint) return;

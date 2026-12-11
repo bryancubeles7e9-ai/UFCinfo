@@ -4,6 +4,7 @@ import { escapeHTML as esc } from './utils.js';
 import { getLanguage } from './i18n.js';
 import { directoryFighterByName, normalizeFighterName } from './fighter-directory.js';
 import { fullName } from './data.js';
+import { loadVideoBouts, videoOnlyEvents } from './video-bouts.js';
 
 let byFighter = null;
 let firstYear = 2026;
@@ -38,8 +39,8 @@ const fighterKey = name => directoryFighterByName(name)?.id || `name:${normalize
 export function useEarlierBouts(events) {
   earlier = new Set((events || []).flatMap(e => (e.bouts || []).flatMap(b => [b.red, b.blue])).filter(Boolean).map(fighterKey));
 }
-const earlierBouts = () => fetch(new URL('../data/video-bouts.json', import.meta.url), { cache: 'no-cache' })
-  .then(response => (response.ok ? response.json() : null)).then(data => useEarlierBouts(data?.events)).catch(() => {});
+// The same download as the videos section (video-bouts.js), so the file is fetched once.
+const earlierBouts = () => loadVideoBouts().then(() => useEarlierBouts(videoOnlyEvents())).catch(() => {});
 export function loadFightHistory() {
   loading ??= Promise.all([fetch(new URL('../data/fight-history.json', import.meta.url), { cache: 'no-cache' })
     .then(response => (response.ok ? response.json() : null)), earlierBouts()])
