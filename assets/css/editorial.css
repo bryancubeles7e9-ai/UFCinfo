@@ -689,3 +689,24 @@ body.light .rank-move.is-up{color:#1d7a43}
 /* «Abrir el panel de administrador» in Tu cuenta (SITE_OWNER only). */
 .admin-link { display: inline-block; margin: 4px 0 10px; }
 .admin-link[hidden] { display: none; }
+/* «Tus robots» (version 6): one card per robot with its state, computer, facts, actions and log. */
+.robot-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#auth-robot-list .robot-name{font:700 17px/1.2 var(--display);letter-spacing:.2px}
+.robot-pill{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.robot-pill.is-good{color:#3aa866;border-color:#3aa86655}
+.robot-pill.is-bad{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+body.light .robot-pill.is-good{color:#1d7a43}
+.robot-card.is-offline{opacity:.8}
+.robot-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:6px 14px;margin:10px 0 4px}
+.robot-facts div{min-width:0}
+.robot-facts dt{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.robot-facts dd{margin:1px 0 0;font-size:13px;color:var(--ink);overflow-wrap:anywhere}
+.robot-facts dd.is-good{color:#3aa866}.robot-facts dd.is-bad{color:var(--accent)}
+body.light .robot-facts dd.is-good{color:#1d7a43}
+.robot-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.robot-log{margin-top:8px}
+.robot-log summary,.robot-install summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);padding:6px 0}
+.robot-log pre{margin:6px 0 0;max-height:220px;overflow:auto;padding:8px 10px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.robot-install{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+.robot-install .outline-button{margin:4px 0 8px}
+.robot-install code{overflow-wrap:anywhere}

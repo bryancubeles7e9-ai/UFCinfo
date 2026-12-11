@@ -157,6 +157,11 @@ def client_address(peer, connecting):
         return peer
 
 
+def restart_pending(row):
+    """«Reiniciar» asked for in Tus robots and the robot has not started again since."""
+    return bool(row and row["restart_requested"] and (row["started_at"] is None or row["started_at"] < row["restart_requested"]))
+
+
 def coming_soon_hosts():
     """Domains that show coming-soon.html instead of the site, e.g. "ufcinfo.com,www.ufcinfo.com"."""
     return {host.strip().lower() for host in os.environ.get("COMING_SOON_HOSTS", "").split(",") if host.strip()}
@@ -259,6 +264,12 @@ class Database:
             # Which computer a PC robot runs on (version 5+): two computers with the same name stay two robots.
             if "machine" not in {r[1] for r in db.execute("PRAGMA table_info(robot_status)")}:
                 db.execute("ALTER TABLE robot_status ADD COLUMN machine TEXT")
+            # Version 6: what the robot's computer is like and its latest log lines (JSON), when it started and
+            # «Reiniciar» asked for in Tus robots (the robot restarts on its next contact outside a card).
+            columns = {r[1] for r in db.execute("PRAGMA table_info(robot_status)")}
+            for column, kind in (("system", "TEXT"), ("log", "TEXT"), ("started_at", "INTEGER"), ("restart_requested", "INTEGER")):
+                if column not in columns:
+                    db.execute(f"ALTER TABLE robot_status ADD COLUMN {column} {kind}")
             # Keys replaced by a new download (kept 60 days) and the robots still trying them: «Tus robots» then says
             # «this robot tried with an old key» instead of the robot simply not appearing.
             db.execute("""CREATE TABLE IF NOT EXISTS robot_old_tokens (token_hash TEXT PRIMARY KEY, user_id TEXT NOT NULL,
@@ -845,6 +856,17 @@ def make_handler(database, public_origin, fighter_ids):
                       "event_id": str(data.get("event") or "")[:120] or None}
             if isinstance(data.get("version"), int) and 0 < data["version"] < 10_000:
                 fields["version"] = data["version"]
+            system = data.get("system")
+            if isinstance(system, dict):
+                # Only known, short values: numbers and the system/Python/Playwright names the robot reports.
+                clean = {k: system[k] for k in ("memFree", "memTotal", "diskFree", "diskTotal", "uptime", "hostUptime")
+                         if isinstance(system.get(k), int) and 0 <= system[k] < 10**10}
+                clean.update({k: str(system[k])[:60] for k in ("os", "python", "playwright", "service") if system.get(k)})
+                fields["system"] = json.dumps(clean)
+                if "uptime" in clean:
+                    fields["started_at"] = int(time.time()) - clean["uptime"]
+            if isinstance(data.get("log"), list):
+                fields["log"] = json.dumps([str(row)[:200] for row in data["log"][-15:]])
             check = data.get("check")
             if isinstance(check, dict):
                 fields.update(check_ok=1 if check.get("ok") else 0, check_at=int(time.time()), check_detail=str(check.get("detail") or "")[:200] or None)
@@ -859,10 +881,11 @@ def make_handler(database, public_origin, fighter_ids):
             if isinstance(check, dict):
                 print("robot_check " + json.dumps({"kind": owner["kind"], "ok": bool(check.get("ok"))}), flush=True)
             with database.connect() as db:
-                row = db.execute("SELECT check_requested, check_at FROM robot_status WHERE user_id=? AND name=?", (owner["user_id"], name)).fetchone()
+                row = db.execute("SELECT check_requested, check_at, restart_requested, started_at FROM robot_status WHERE user_id=? AND name=?",
+                                 (owner["user_id"], name)).fetchone()
             # A check asked for in Tus robots and not done since: the answer tells the robot to do it now.
             pending = bool(row and row["check_requested"] and (row["check_at"] is None or row["check_at"] < row["check_requested"]))
-            return self.json_response(200, {"ok": True, "version": ROBOT_PC_VERSION, "checkNow": pending})
+            return self.json_response(200, {"ok": True, "version": ROBOT_PC_VERSION, "checkNow": pending, "restart": restart_pending(row)})
 
         def robot_check_now(self, row):
             """«Comprobar ahora»: every PC robot of the account checks the next card's page on its next contact."""
@@ -870,6 +893,23 @@ def make_handler(database, public_origin, fighter_ids):
                 changed = db.execute("UPDATE robot_status SET check_requested=? WHERE user_id=? AND kind='pc'", (int(time.time()), row["id"])).rowcount
             if not changed:
                 raise APIError(404, "No tienes robots de PC que hayan dado señales.")
+            return self.json_response(200, self.robot_status(row))
+
+        def robot_restart(self, row):
+            """«Reiniciar»: that PC robot restarts on its next contact (every 5 minutes; after the card if one is on)."""
+            name = str(self.body().get("name") or "")[:80]
+            with database.connect() as db:
+                changed = db.execute("UPDATE robot_status SET restart_requested=? WHERE user_id=? AND name=? AND kind='pc'",
+                                     (int(time.time()), row["id"], name)).rowcount
+            if not changed:
+                raise APIError(404, "Ese robot no está en tu lista.")
+            return self.json_response(200, self.robot_status(row))
+
+        def robot_forget(self, row):
+            """«Quitar de la lista»: a robot you no longer use (it comes back if it is still running)."""
+            name = str(self.body().get("name") or "")[:80]
+            with database.connect() as db:
+                db.execute("DELETE FROM robot_status WHERE user_id=? AND name=?", (row["id"], name))
             return self.json_response(200, self.robot_status(row))
 
         def robot_update(self):
@@ -902,6 +942,8 @@ def make_handler(database, public_origin, fighter_ids):
                 "event": r["event_id"], "lastSeen": r["last_seen"], "lastSent": r["last_sent"], "keyCurrent": r["token_hash"] in current,
                 "check": None if r["check_at"] is None else {"ok": bool(r["check_ok"]), "at": r["check_at"], "detail": r["check_detail"]},
                 "checkRequested": bool(r["check_requested"] and (r["check_at"] is None or r["check_at"] < r["check_requested"])),
+                "restartRequested": restart_pending(r), "startedAt": r["started_at"],
+                "system": json.loads(r["system"]) if r["system"] else None, "log": json.loads(r["log"]) if r["log"] else [],
             } for r in robots]}
 
         def robot_comparisons(self):
@@ -1102,6 +1144,13 @@ def make_handler(database, public_origin, fighter_ids):
                     if row["username"].lower() not in live_admins():
                         raise APIError(403, "Tu cuenta no puede usar el robot.")
                     return self.json_response(200, self.robot_status(row))
+                if self.command == "POST" and path in {"/api/robot/restart", "/api/robot/forget"}:
+                    row = self.session(True)
+                    if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):
+                        raise APIError(403, "Sesión no válida. Vuelve a cargar la página.")
+                    if row["username"].lower() not in live_admins():
+                        raise APIError(403, "Tu cuenta no puede usar el robot.")
+                    return self.robot_restart(row) if path.endswith("restart") else self.robot_forget(row)
                 if self.command == "POST" and path == "/api/robot/check-now":
                     row = self.session(True)
                     if not hmac.compare_digest(self.headers.get("X-Octagon-CSRF", ""), row["csrf"]):

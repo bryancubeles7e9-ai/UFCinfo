@@ -227,6 +227,39 @@ class LivePanelTests(unittest.TestCase):
         _, other = self.account("curioso2")
         self.assertEqual(self.request("POST", "/api/robot/check-now", {}, other, "x")[0], 403)
 
+    def test_robot_details_restart_and_forget(self):
+        with mock.patch.dict(os.environ, {"LIVE_ADMINS": os.environ["LIVE_ADMINS"] + ", robotero9"}):
+            admin, cookie = self.account("robotero9")
+            key = self.pc_key(cookie, admin["csrf"])
+            system = {"os": "Ubuntu 24.04.1 LTS", "python": "3.12.3", "playwright": "1.49.0", "service": "systemd",
+                      "memFree": 3100, "memTotal": 3900, "diskFree": 30000, "diskTotal": 39000, "uptime": 600, "hostUptime": 9000,
+                      "key": "should not be kept", "memTotal2": "<b>"}
+            hello = {"robot": "vps-1", "version": server.ROBOT_PC_VERSION, "state": "esperando", "system": system,
+                     "log": [f"line {n}" for n in range(30)]}
+            self.assertFalse(json.loads(self.robot_call(key, "/api/robot/heartbeat", hello)[1])["restart"])
+            robot = self.request("GET", "/api/robot/status", cookie=cookie)[1]["robots"][0]
+            self.assertEqual(robot["system"]["os"], "Ubuntu 24.04.1 LTS")
+            self.assertEqual(robot["system"]["memTotal"], 3900)
+            self.assertNotIn("key", robot["system"])
+            self.assertNotIn("memTotal2", robot["system"])
+            self.assertEqual(robot["log"], [f"line {n}" for n in range(15, 30)], "Only the last 15 lines")
+            # «Reiniciar»: the robot is told on its next contact, until it starts again.
+            self.assertEqual(self.request("POST", "/api/robot/restart", {"name": "vps-1"}, cookie, "wrong")[0], 403)
+            self.assertEqual(self.request("POST", "/api/robot/restart", {"name": "otro"}, cookie, admin["csrf"])[0], 404)
+            status, data, _ = self.request("POST", "/api/robot/restart", {"name": "vps-1"}, cookie, admin["csrf"])
+            self.assertEqual(status, 200, data)
+            self.assertTrue(data["robots"][0]["restartRequested"])
+            with self.database.connect() as db:   # Asked a minute ago.
+                db.execute("UPDATE robot_status SET restart_requested=restart_requested-60 WHERE name='vps-1'")
+            self.assertTrue(json.loads(self.robot_call(key, "/api/robot/heartbeat", hello)[1])["restart"])
+            started = {**hello, "system": {**system, "uptime": 5}}
+            self.assertFalse(json.loads(self.robot_call(key, "/api/robot/heartbeat", started)[1])["restart"], "Restarted: done")
+            # «Quitar de la lista».
+            status, data, _ = self.request("POST", "/api/robot/forget", {"name": "vps-1"}, cookie, admin["csrf"])
+            self.assertEqual((status, data["robots"]), (200, []))
+        _, other = self.account("miron9")
+        self.assertEqual(self.request("POST", "/api/robot/restart", {"name": "vps-1"}, other, "x")[0], 403)
+
     def test_two_computers_with_the_same_robot_name_stay_apart(self):
         # A friend got the owner's folder, name file included: both robots say «Salon».
         with mock.patch.dict(os.environ, {"LIVE_ADMINS": os.environ["LIVE_ADMINS"] + ", paco5"}):

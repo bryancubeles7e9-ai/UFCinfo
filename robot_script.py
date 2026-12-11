@@ -124,7 +124,7 @@ READ_JS = r"""() => {
 }"""
 
 # Version of the PC robot: a running robot whose number is lower downloads the new one (with its own key) and restarts.
-ROBOT_PC_VERSION = 5
+ROBOT_PC_VERSION = 6
 
 PC_TEMPLATE = r'''#!/usr/bin/env python3
 """Robot de resultados en directo de UFCinfo para tu PC (Windows) o un servidor.
@@ -154,6 +154,7 @@ import logging
 from logging.handlers import RotatingFileHandler
 import os
 from pathlib import Path
+import platform
 import shutil
 import socket
 import subprocess
@@ -198,6 +199,58 @@ NAME = robot_name()
 # Qué ordenador es (no cambia al copiar la carpeta): si dos equipos usan el mismo nombre, UFCinfo los muestra por separado.
 COMPUTER = (socket.gethostname() or "PC")[:30]
 MACHINE = hashlib.sha256(f"{socket.gethostname()}|{uuid.getnode()}".encode()).hexdigest()[:16]
+STARTED = time.time()
+
+
+def system_name():
+    """Sistema del equipo, por ejemplo «Ubuntu 24.04.1 LTS» o «Windows 11»."""
+    try:
+        for row in Path("/etc/os-release").read_text(encoding="utf-8").splitlines():
+            if row.startswith("PRETTY_NAME="):
+                return row.split("=", 1)[1].strip().strip('"')[:60]
+    except OSError:
+        pass
+    return f"{platform.system()} {platform.release()}".strip()[:60]
+
+
+def memory():
+    """(MB libres, MB totales) de memoria, si el sistema lo dice (en Linux)."""
+    try:
+        info = dict(row.split(":", 1) for row in Path("/proc/meminfo").read_text().splitlines() if ":" in row)
+        return int(info["MemAvailable"].split()[0]) // 1024, int(info["MemTotal"].split()[0]) // 1024
+    except (OSError, KeyError, ValueError):
+        return None, None
+
+
+def system_info():
+    """Lo que «Tus robots» muestra de este equipo. Nada de claves, cuentas ni direcciones."""
+    try:
+        from importlib.metadata import version
+        playwright_version = version("playwright")
+    except Exception:
+        playwright_version = None
+    try:
+        disk = shutil.disk_usage(HERE)
+        disk_free, disk_total = disk.free // 2**20, disk.total // 2**20
+    except OSError:
+        disk_free = disk_total = None
+    try:
+        host_up = int(float(Path("/proc/uptime").read_text().split()[0]))
+    except (OSError, ValueError, IndexError):
+        host_up = None
+    free, total = memory()
+    service = "systemd" if os.environ.get("INVOCATION_ID") else ("windows" if os.name == "nt" else None)
+    return {"os": system_name(), "python": platform.python_version(), "playwright": playwright_version,
+            "memFree": free, "memTotal": total, "diskFree": disk_free, "diskTotal": disk_total,
+            "uptime": int(time.time() - STARTED), "hostUptime": host_up, "service": service}
+
+
+def log_tail(lines=15):
+    """Las últimas líneas del registro, para verlas en «Tus robots» sin entrar al equipo."""
+    try:
+        return [row[:200] for row in (HERE / "ufcinfo_robot.log").read_text(encoding="utf-8").splitlines()[-lines:]]
+    except OSError:
+        return []
 
 
 class KeyRejected(Exception):
@@ -236,7 +289,7 @@ def get_json(url):
 def heartbeat(state, detail=None, event=None, check=None):
     """Avisa a UFCinfo de que este robot está encendido y de lo que hace. Devuelve la respuesta de UFCinfo: la última
     versión del robot y si han pedido «Comprobar ahora» en Tus robots ({} si no ha podido avisar)."""
-    body = {"version": VERSION, "state": state, "detail": detail, "event": event}
+    body = {"version": VERSION, "state": state, "detail": detail, "event": event, "system": system_info(), "log": log_tail()}
     if check is not None:
         body["check"] = check
     try:
@@ -427,6 +480,10 @@ def run():
                     checked[following["id"]] = time.time()
                     answer = heartbeat("esperando", waiting, following["id"], check_card(following))
                 if update(answer.get("version")):
+                    restart()
+                if answer.get("restart"):
+                    # «Reiniciar» en Tus robots (nunca durante una velada: entonces espera a que termine).
+                    log.info("Han pedido reiniciar el robot desde UFCinfo. Reiniciando…")
                     restart()
         except Exception as error:
             reason = (str(error).splitlines() or [type(error).__name__])[0][:150]
