@@ -273,6 +273,33 @@ class Database:
                 copy.close(); source.close()
             return target.read_bytes()
 
+    def snapshot(self, folder, day, keep=7):
+        """Keep one verified copy per day next to the database (the latest `keep` days).
+
+        A quick way back after a bad change; the encrypted weekly-to-daily copies in
+        GitHub (backup.yml) cover losing the whole disk.
+        """
+        folder = Path(folder)
+        target = folder / f"accounts-{day}.sqlite3"
+        if target.exists():
+            return None
+        folder.mkdir(parents=True, exist_ok=True)
+        size = Path(self.path).stat().st_size if Path(self.path).exists() else 0
+        if shutil.disk_usage(folder).free < MIN_FREE_DISK + size:
+            raise OSError("not enough free disk for a local copy")
+        partial = folder / (target.name + ".partial")
+        source, copy = sqlite3.connect(self.path, timeout=10), sqlite3.connect(partial)
+        try:
+            source.backup(copy)
+            if copy.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+                raise sqlite3.DatabaseError("local copy failed its integrity check")
+        finally:
+            copy.close(); source.close()
+        partial.replace(target)
+        for old in sorted(folder.glob("accounts-*.sqlite3"))[:-keep]:
+            old.unlink()
+        return target
+
     @contextmanager
     def connect(self):
         db = sqlite3.connect(self.path, timeout=10)
@@ -1484,6 +1511,20 @@ def fighter_ids():
     return set(initial) | {f["id"] for f in additional}
 
 
+def start_local_backups(database, folder, every=3600):
+    """One copy a day on the server's own disk; checked every hour so a restart never skips a day."""
+    def run():
+        while True:
+            try:
+                made = database.snapshot(folder, time.strftime("%Y-%m-%d", time.gmtime()))
+                if made:
+                    print(f"local_backup ok {made.name}", flush=True)
+            except (OSError, sqlite3.Error) as error:
+                print(f"local_backup error {type(error).__name__}: {error}", flush=True)
+            time.sleep(every)
+    threading.Thread(target=run, name="local-backups", daemon=True).start()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--host", default="127.0.0.1")
@@ -1499,13 +1540,16 @@ def main():
         parser.error("Public accounts require an HTTPS origin.")
     if args.host not in {"127.0.0.1", "localhost", "::1"} and not args.public_origin:
         parser.error("A public listener requires --public-origin; use HTTPS through a reverse proxy.")
-    handler = make_handler(Database(args.database), origin, fighter_ids())
+    database = Database(args.database)
+    handler = make_handler(database, origin, fighter_ids())
     if not os.environ.get("UFCINFO_NO_SUMMARIES"):
         handler.recent_summaries.start()   # Eurosport summaries in the days after a card (recent_summaries.py).
     if not os.environ.get("UFCINFO_NO_ROBOT_WATCH"):
         handler.robot_watch.start()   # Email when a card is near and no robot is connected (robot_watch.py).
     if not os.environ.get("UFCINFO_NO_CARD_FOLLOWUP"):
         handler.card_followup.start()   # Email if results, Pick'em, records or summaries are missing after a card.
+    if not os.environ.get("UFCINFO_NO_LOCAL_BACKUP"):
+        start_local_backups(database, Path(args.database).parent / "backups")
     server = ThreadingHTTPServer((args.host, args.port), handler)
     print(f"Octagon: {origin} — database: {args.database}", flush=True)
     try:

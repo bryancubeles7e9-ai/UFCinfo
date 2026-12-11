@@ -162,6 +162,20 @@ def schedule_warning(runs, now):
     return None
 
 
+BACKUP_HOURS = 50   # Daily copies; two missed days in a row is an alert.
+
+
+def backup_alert(runs, now):
+    """Alert when no backup run has succeeded recently (any trigger counts)."""
+    good = [age for r in runs if r.get('status') == 'completed' and r.get('conclusion') == 'success'
+            and (age := hours(r.get('created_at'), now)) is not None and age >= 0]
+    if not good:
+        return 'Copia de seguridad: no consta ninguna copia correcta reciente de cuentas y Pick\'em.'
+    if min(good) > BACKUP_HOURS:
+        return f'Copia de seguridad: la última copia correcta de cuentas y Pick\'em es de hace {int(min(good))} horas.'
+    return None
+
+
 def main():
     alerts = []
     warnings = []
@@ -174,7 +188,7 @@ def main():
     except (OSError, ValueError, TypeError, KeyError):
         alerts.append('No se puede verificar el estado: faltan datos o el formato es inválido.')
     if os.environ.get('GITHUB_TOKEN'):
-        for workflow in ('rumor-sync.yml', 'ufc-events.yml', 'fighter-records.yml'):
+        for workflow in ('rumor-sync.yml', 'ufc-events.yml', 'fighter-records.yml', 'backup.yml'):
             url = f"https://api.github.com/repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/{workflow}/runs?branch=main&per_page=20"
             try:
                 request = Request(url, headers={'Authorization': 'Bearer ' + os.environ['GITHUB_TOKEN'], 'Accept': 'application/vnd.github+json'})
@@ -182,6 +196,8 @@ def main():
                     runs = json.load(response)['workflow_runs']
                 if workflow == 'ufc-events.yml' and (warning := schedule_warning(runs, now)):
                     warnings.append(warning)
+                if workflow == 'backup.yml' and (alert := backup_alert(runs, now)):
+                    alerts.append(alert)
                 if repeated_failures(runs):
                     alerts.append(f'{workflow}: las dos últimas ejecuciones terminadas han fallado.')
             except (OSError, ValueError, KeyError):

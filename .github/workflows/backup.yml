@@ -1,8 +1,9 @@
 name: Copia de seguridad de cuentas y Pick'em
 on:
-  # cron-job.org dispatches it weekly; GitHub's schedule is a backup.
+  # Every day at 11:23 UTC (after Saturday-night cards end). cron-job.org also
+  # dispatches it weekly; the concurrency group keeps the runs apart.
   schedule:
-    - cron: '23 3 * * 0'
+    - cron: '23 11 * * *'
   workflow_dispatch:
 permissions:
   contents: read

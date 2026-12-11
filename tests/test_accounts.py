@@ -191,6 +191,22 @@ class AccountAPITests(unittest.TestCase):
             self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
             self.assertEqual(db.execute("SELECT COUNT(*) FROM users WHERE username='backupuser'").fetchone()[0], 1)
 
+    def test_daily_local_copies_keep_the_last_seven_days(self):
+        self.register("copiadiaria")
+        folder = Path(self.directory.name) / "backups"
+        for day in range(1, 10):
+            self.assertIsNotNone(self.database.snapshot(folder, f"2026-12-{day:02d}"))
+        self.assertIsNone(self.database.snapshot(folder, "2026-12-09"), "only one copy per day")
+        names = sorted(f.name for f in folder.iterdir())
+        self.assertEqual(names, [f"accounts-2026-12-{d:02d}.sqlite3" for d in range(3, 10)])
+        with sqlite3.connect(folder / names[-1]) as db:
+            self.assertEqual(db.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM users WHERE username='copiadiaria'").fetchone()[0], 1)
+        with unittest.mock.patch("server.shutil.disk_usage", return_value=SimpleNamespace(free=0)):
+            with self.assertRaises(OSError):
+                self.database.snapshot(folder, "2026-12-10")
+        self.assertFalse(list(folder.glob("*.partial")), "a refused copy leaves nothing half-written")
+
     def test_text_assets_are_compressed_and_revalidated(self):
         import gzip
         def get(path, **headers):

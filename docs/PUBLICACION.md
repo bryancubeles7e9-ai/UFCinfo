@@ -38,7 +38,11 @@ La indexación y la posición en búsquedas dependen de Google. Un sitemap no ga
 
 ## Copias de seguridad de cuentas y Pick’em
 
-El workflow **Copia de seguridad de cuentas y Pick'em** (`backup.yml`) se ejecuta cada semana. Descarga una copia coherente de la base de datos desde `/api/admin/backup` sin detener la web, comprueba su integridad y las tablas principales, la cifra con AES-256, verifica que se puede descifrar y la guarda como artefacto privado de GitHub Actions durante 90 días.
+El workflow **Copia de seguridad de cuentas y Pick'em** (`backup.yml`) se ejecuta cada día a las 11:23 UTC (después de las veladas del sábado). Descarga una copia coherente de la base de datos desde `/api/admin/backup` sin detener la web, comprueba su integridad y las tablas principales, la cifra con AES-256, verifica que se puede descifrar y la guarda como artefacto de GitHub Actions durante 90 días. El repositorio es público, así que el archivo lo puede descargar cualquiera con cuenta de GitHub: solo está protegido por el cifrado, por eso la contraseña debe ser larga y no repetirse en ningún otro sitio.
+
+La comprobación de salud (`data-health.yml`) da una alerta si la última copia correcta tiene más de 50 horas.
+
+Además, el propio servidor guarda una copia diaria verificada en su disco, en `/var/data/backups/accounts-AAAA-MM-DD.sqlite3`, y conserva las 7 últimas. Sirve para deshacer rápido un error (sin descargar ni descifrar nada), pero no protege si se pierde el disco entero: para eso están las copias de GitHub. Se desactiva con `UFCINFO_NO_LOCAL_BACKUP=1`.
 
 Necesita tres valores que solo conoce el propietario (nunca se escriben en el código ni en el chat):
 
@@ -54,6 +58,8 @@ Necesita tres valores que solo conoce el propietario (nunca se escriben en el c�
 2. Descífralo en tu ordenador: `openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in ufcinfo-AAAA-MM-DD.sqlite3.enc -out accounts.sqlite3` (pide la contraseña de cifrado).
 3. Comprueba la copia: `sqlite3 accounts.sqlite3 "PRAGMA integrity_check;"` debe responder `ok`.
 4. Activa el modo de mantenimiento en Render, sustituye `/var/data/accounts.sqlite3` por la copia (desde la *Shell* del servicio) y vuelve a desactivarlo.
+
+Para volver a un día de la última semana basta con el paso 4, usando `/var/data/backups/accounts-AAAA-MM-DD.sqlite3` como copia.
 
 ## Pantalla de actualización durante los despliegues
 

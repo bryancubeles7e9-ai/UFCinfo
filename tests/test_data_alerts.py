@@ -65,6 +65,15 @@ class AlertTests(unittest.TestCase):
         feed['pendingProfileIds'].append('otro')
         self.assertEqual(len(self.check()), 1)
 
+    def test_backup_alert_when_the_last_good_copy_is_old(self):
+        run = lambda age, conclusion='success': {'status': 'completed', 'conclusion': conclusion,
+                                                  'created_at': (self.now - timedelta(hours=age)).isoformat()}
+        self.assertIsNone(m.backup_alert([run(20), run(44)], self.now))
+        self.assertIsNone(m.backup_alert([run(2, 'failure'), run(30)], self.now), 'one failed day is not an alert yet')
+        self.assertIn('hace 60 horas', m.backup_alert([run(10, 'failure'), run(60)], self.now))
+        self.assertIn('no consta', m.backup_alert([run(5, 'failure')], self.now))
+        self.assertIn('no consta', m.backup_alert([], self.now))
+
     def test_repeated_failures_and_newer_retry(self):
         self.state['jobs']['records'].update(consecutiveFailures=2, attemptedAt=(self.now-timedelta(hours=2)).isoformat())
         self.assertEqual(len(self.check()), 1)
