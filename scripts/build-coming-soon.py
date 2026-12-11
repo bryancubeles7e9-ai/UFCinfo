@@ -1,15 +1,13 @@
 """Builds the standalone "coming soon" site for the new domain (Render static site "cageinfo").
 
 Output: coming-soon-site/ with index.html, robots.txt and only the assets the page uses.
-Settings (environment variables of the static site):
-  SITE_URL   where the "enter the web" button goes (default https://ufcinfo.onrender.com/)
+Setting (environment variable of the static site):
   LAUNCH_AT  countdown target, e.g. "2027-02-01 20:00" (Spanish time unless it carries its own offset)
 """
 import os
 import re
 import shutil
 from datetime import datetime, timedelta, timezone
-from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,9 +38,7 @@ def copy(relative):
 def main():
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir()
-    site = os.environ.get("SITE_URL", "").strip() or "https://ufcinfo.onrender.com/"
-    page = (ROOT / "coming-soon.html").read_text()
-    page = page.replace("{{SITE}}", escape(site.rstrip("/") + "/", quote=True)).replace("{{LAUNCH}}", launch_time())
+    page = (ROOT / "coming-soon.html").read_text().replace("{{LAUNCH}}", launch_time())
     (OUT / "index.html").write_text(page)
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n")
     for asset in re.findall(r'(?:href|src)="/(assets/[^"]+)"', page):

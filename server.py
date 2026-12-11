@@ -1594,7 +1594,7 @@ def make_handler(database, public_origin, fighter_ids):
                 body, content_type = "User-agent: *\nAllow: /\n", "text/plain; charset=utf-8"
             else:
                 body = (ROOT / "coming-soon.html").read_text()
-                body = body.replace("{{SITE}}", escape(public_origin.rstrip("/") + "/", quote=True)).replace("{{LAUNCH}}", launch_time())
+                body = body.replace("{{LAUNCH}}", launch_time())
                 content_type = "text/html; charset=utf-8"
             payload = body.encode("utf-8")
             self.send_response(200)

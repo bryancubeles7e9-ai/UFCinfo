@@ -29,8 +29,6 @@
       .clock strong{display:block;font:800 clamp(34px,9vw,56px)/1 var(--display);font-variant-numeric:tabular-nums}
       .clock small{display:block;margin-top:6px;color:var(--muted);font-size:11px;letter-spacing:1.6px;text-transform:uppercase}
       .when{margin-top:14px;color:var(--muted);font-size:14px}
-      .button{display:inline-block;margin-top:34px;padding:14px 22px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;text-decoration:none}
-      .button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
       footer{margin-top:40px;color:var(--muted);font-size:12px}
       [hidden]{display:none!important}
       @media (prefers-reduced-motion:no-preference){.mark{animation:pop .7s cubic-bezier(.3,1.4,.5,1) both}@keyframes pop{from{transform:scale(.6);opacity:0}}}
@@ -49,15 +47,14 @@
         <li><strong id="s">00</strong><small data-t="seconds">seg</small></li>
       </ul>
       <p class="when" id="when" hidden></p>
-      <a class="button" href="{{SITE}}" data-t="cta">Mientras tanto, entra en la web ›</a>
       <footer data-t="footer">CageInfo es una web de aficionados a las MMA y no tiene relación con UFC ni con ninguna otra organización.</footer>
     </main>
     <script>
       (function () {
         var launch = Date.parse("{{LAUNCH}}");
         var text = {
-          en: { eyebrow: "cageinfo.com", title: "Coming soon", lead: "MMA cards, fighters, rankings and Pick'em, with live results.", days: "days", hours: "hours", minutes: "min", seconds: "sec", cta: "Meanwhile, visit the site ›", footer: "CageInfo is an MMA fan site and is not affiliated with UFC or any other organization.", here: "We're here! Reload the page.", on: "Opens on " },
-          ca: { eyebrow: "cageinfo.com", title: "Molt aviat", lead: "Cartelleres, lluitadors, rànquings i Pick'em de les MMA, amb resultats en directe.", days: "dies", hours: "hores", minutes: "min", seconds: "seg", cta: "Mentrestant, entra a la web ›", footer: "CageInfo és una web d'aficionats a les MMA i no té relació amb UFC ni amb cap altra organització.", here: "Ja hi som! Torna a carregar la pàgina.", on: "Obre el " },
+          en: { eyebrow: "cageinfo.com", title: "Coming soon", lead: "MMA cards, fighters, rankings and Pick'em, with live results.", days: "days", hours: "hours", minutes: "min", seconds: "sec", footer: "CageInfo is an MMA fan site and is not affiliated with UFC or any other organization.", here: "We're here! Reload the page.", on: "Opens on " },
+          ca: { eyebrow: "cageinfo.com", title: "Molt aviat", lead: "Cartelleres, lluitadors, rànquings i Pick'em de les MMA, amb resultats en directe.", days: "dies", hours: "hores", minutes: "min", seconds: "seg", footer: "CageInfo és una web d'aficionats a les MMA i no té relació amb UFC ni amb cap altra organització.", here: "Ja hi som! Torna a carregar la pàgina.", on: "Obre el " },
           es: { here: "¡Ya estamos aquí! Vuelve a cargar la página.", on: "Abre el " }
         };
         var language = (navigator.language || "es").slice(0, 2).toLowerCase();

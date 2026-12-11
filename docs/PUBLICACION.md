@@ -31,7 +31,7 @@ El servidor incluye la verificación en el HTML, sin depender de JavaScript. El 
 
 `cageinfo.com` tiene su propio servicio en Render, separado de la web en la que se trabaja:
 
-- **`cageinfo`** (Static Site, gratis): solo la página «Muy pronto» (`coming-soon.html`). Se construye con `python3 scripts/build-coming-soon.py`, que genera `coming-soon-site/` con la página y solo los archivos que usa (favicon y fuentes). Variables de Environment: `SITE_URL` (adónde lleva el botón «entra en la web»; por defecto `https://ufcinfo.onrender.com/`) y `LAUNCH_AT` (opcional, fecha de estreno como `2027-02-01 20:00`, hora de España; con ella aparece la cuenta atrás). Cada cambio en `main` la vuelve a publicar.
+- **`cageinfo`** (Static Site, gratis): solo la página «Muy pronto» (`coming-soon.html`). Se construye con `python3 scripts/build-coming-soon.py`, que genera `coming-soon-site/` con la página y solo los archivos que usa (favicon y fuentes). No enlaza a la web actual. Variable de Environment: `LAUNCH_AT` (opcional, fecha de estreno como `2027-02-01 20:00`, hora de España; con ella aparece la cuenta atrás). Cada cambio en `main` la vuelve a publicar.
 - **`ufcinfo`** (`ufcinfo.onrender.com`): la web completa, donde se sigue trabajando. No cambia.
 
 La página no la indexan los buscadores (`noindex`) y sale en español, inglés o catalán según el navegador. Para conectar el dominio: Render › `cageinfo` › Settings › Custom Domains › añadir `cageinfo.com` (y `www.cageinfo.com`); crear en Cloudflare › DNS los registros que indica Render con «DNS only» (nube gris) y pulsar Verify. El certificado HTTPS lo pone Render solo. Lo comprueba `tests/test_accounts.py` (`test_standalone_coming_soon_site_has_everything_it_needs`).
