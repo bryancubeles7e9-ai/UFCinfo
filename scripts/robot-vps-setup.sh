@@ -2,7 +2,7 @@
 # Instala el robot de resultados de UFCinfo en un servidor Ubuntu/Debian como servicio que arranca solo.
 #
 # Uso, como root, con el archivo del robot ya copiado al servidor:
-#   bash robot-vps-setup.sh /root/ufcinfo_robot.py
+#   sudo bash robot-vps-setup.sh ~/ufcinfo_robot.py
 #
 # Usa el MISMO archivo que tu PC (copiarlo no anula nada); descargar uno nuevo en «Tu cuenta»
 # dejaría sin clave a los robots que ya tienes. Se puede volver a ejecutar para actualizar la instalación.
@@ -14,13 +14,13 @@ USER_NAME=ufcrobot
 SERVICE=ufcinfo-robot
 
 [ "$(id -u)" -eq 0 ] || { echo "Ejecútalo como root (o con sudo)."; exit 1; }
-[ -f "$ROBOT" ] || { echo "No encuentro el robot en $ROBOT. Cópialo antes con: scp ufcinfo_robot.py root@IP:/root/"; exit 1; }
+[ -f "$ROBOT" ] || { echo "No encuentro el robot en $ROBOT. Cópialo antes con: scp ufcinfo_robot.py ubuntu@IP:~/"; exit 1; }
 python3 -m py_compile "$ROBOT" || { echo "Ese archivo no es un robot válido."; exit 1; }
 
 echo "1/5 Paquetes del sistema…"
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -qq
-apt-get install -y -qq python3-venv ufw unattended-upgrades >/dev/null
+apt-get install -y -qq python3-venv libatomic1 ufw unattended-upgrades >/dev/null
 
 echo "2/5 Usuario sin privilegios para el robot…"
 id "$USER_NAME" >/dev/null 2>&1 || useradd --system --create-home --home-dir "$HOME_DIR" --shell /usr/sbin/nologin "$USER_NAME"
