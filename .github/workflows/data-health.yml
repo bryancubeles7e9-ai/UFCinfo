@@ -18,6 +18,7 @@ jobs:
     permissions:
       contents: read
       actions: write   # To start a backup when the newest one is too old.
+      issues: write    # To open the «tareas programadas» issue when cron-job.org stops starting tasks.
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
@@ -56,3 +57,43 @@ jobs:
             gh api -X POST "repos/$REPO/actions/workflows/backup.yml/dispatches" -f ref=main || echo '::warning::No se pudo lanzar la copia.'
           fi
           if [ "$hours" -ge 72 ]; then echo '::error::Hace más de 3 días que no hay copia de seguridad en GitHub.'; exit 1; fi
+      # cron-job.org starts the robot watch every 5 minutes and the data update at 08:00 and 14:00. If its GitHub key
+      # expires or it stops, the runs just stop arriving: this notices it (from GitHub's own schedule as fallback),
+      # starts a substitute data update and opens an issue (emailed to whoever watches the repository).
+      - name: Comprobar que cron-job.org sigue lanzando las tareas
+        id: scheduler
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_scheduler.py
+      - name: Avisar si cron-job.org dejó de lanzar las tareas
+        if: always() && steps.scheduler.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PROBLEM: ${{ steps.scheduler.outputs.problem }}
+          RELAUNCH: ${{ steps.scheduler.outputs.relaunch }}
+          # Organisations are not notified by @mentions: name people in the ALERT_MENTIONS repository variable.
+          OWNER: ${{ vars.ALERT_MENTIONS || 'bryancubeles7e9-ai' }}
+        run: |
+          if [ "$RELAUNCH" = true ]; then
+            gh api -X POST "repos/$REPO/actions/workflows/ufc-events.yml/dispatches" -f ref=main || echo '::warning::No se pudo lanzar la actualización.'
+          fi
+          label="tareas programadas"
+          open=$(gh api "repos/$REPO/issues?state=open&labels=tareas%20programadas&per_page=1" --jq '.[0].number // empty')
+          now=$(TZ=Europe/Madrid date '+%d/%m %H:%M')
+          if [ -n "$PROBLEM" ]; then
+            echo "::warning::$PROBLEM"
+            if [ -z "$open" ]; then
+              gh label create "$label" --repo "$REPO" --color B60205 --description "Aviso automático: cron-job.org no lanza las tareas" 2>/dev/null || true
+              gh api "repos/$REPO/issues" -f title="🔴 cron-job.org no lanza las tareas programadas ($now)" -f "labels[]=$label" \
+                -f body="$(printf '@%s ' $OWNER)$PROBLEM
+
+          Lo más probable es que haya caducado la clave de GitHub que usa cron-job.org. Comprueba en console.cron-job.org el historial de las tareas (un 401 o 403 indica clave caducada o sin permiso), crea una clave nueva para bc-builds/CAGEinfo y ponla en las cabeceras de cada tarea. Mientras tanto, la actualización de datos se lanza desde aquí cuando hace falta.
+
+          Esta incidencia se cierra sola cuando las tareas vuelven a llegar." >/dev/null
+            fi
+          elif [ -n "$open" ]; then
+            gh api "repos/$REPO/issues/$open/comments" -f body="🟢 cron-job.org vuelve a lanzar las tareas ($now, hora de Madrid)." >/dev/null
+            gh api -X PATCH "repos/$REPO/issues/$open" -f state=closed >/dev/null
+          fi
