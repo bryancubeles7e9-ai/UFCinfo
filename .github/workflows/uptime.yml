@@ -34,7 +34,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           UP: ${{ steps.check.outputs.up }}
           LAST: ${{ steps.check.outputs.last }}
-          OWNER: ${{ github.repository_owner }}
+          # Organisations are not notified by @mentions: name people in the ALERT_MENTIONS repository variable.
+          OWNER: ${{ vars.ALERT_MENTIONS || 'bryancubeles7e9-ai' }}
         run: |
           label="web caída"
           gh label create "$label" --repo "$GITHUB_REPOSITORY" --color B60205 --description "Aviso automático: la web no responde" 2>/dev/null || true
@@ -43,7 +44,7 @@ jobs:
           if [ "$UP" != "true" ] && [ -z "$open" ]; then
             reason="sin respuesta"; [ -n "$LAST" ] && [ "$LAST" != "000" ] && reason="responde con el código $LAST"
             gh api "repos/$GITHUB_REPOSITORY/issues" -f title="🔴 CageInfo no responde ($now)" -f "labels[]=$label" \
-              -f body="@$OWNER la web https://ufcinfo.onrender.com no responde desde las $now (hora de Madrid): $reason en tres intentos seguidos.
+              -f body="$(printf '@%s ' $OWNER)la web https://ufcinfo.onrender.com no responde desde las $now (hora de Madrid): $reason en tres intentos seguidos.
 
           Qué mirar: el panel de Render (servicio ufcinfo → Events y Logs). Si es una publicación que ha fallado, se puede volver a la anterior desde Render.
 

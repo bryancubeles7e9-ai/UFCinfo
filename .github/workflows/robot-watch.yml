@@ -42,7 +42,8 @@ jobs:
           WATCHING: ${{ steps.check.outputs.watching }}
           CONNECTED: ${{ steps.check.outputs.connected }}
           TITLE: ${{ steps.check.outputs.title }}
-          OWNER: ${{ github.repository_owner }}
+          # Organisations are not notified by @mentions: name people in the ALERT_MENTIONS repository variable.
+          OWNER: ${{ vars.ALERT_MENTIONS || 'bryancubeles7e9-ai' }}
         run: |
           label="robot desconectado"
           open=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=robot%20desconectado&per_page=1" --jq '.[0].number // empty')
@@ -51,7 +52,7 @@ jobs:
             if [ -z "$open" ]; then
               gh label create "$label" --repo "$GITHUB_REPOSITORY" --color B60205 --description "Aviso automático: ningún robot de resultados conectado durante una velada" 2>/dev/null || true
               gh api "repos/$GITHUB_REPOSITORY/issues" -f title="🔴 Ningún robot conectado durante $TITLE ($now)" -f "labels[]=$label" \
-                -f body="@$OWNER ningún robot de resultados ha dado señal en los últimos 15 minutos y $TITLE está a punto de empezar o en marcha ($now, hora de Madrid).
+                -f body="$(printf '@%s ' $OWNER)ningún robot de resultados ha dado señal en los últimos 15 minutos y $TITLE está a punto de empezar o en marcha ($now, hora de Madrid).
 
           Qué hacer:
           - Robot del servidor (VPS): entra con \`ssh ubuntu@IP-del-servidor\` y ejecuta \`sudo systemctl restart ufcinfo-robot\`. Para ver qué pasa: \`journalctl -u ufcinfo-robot -n 50 --no-pager\`. Si no puedes entrar, reinicia el VPS desde el panel de OVH.
