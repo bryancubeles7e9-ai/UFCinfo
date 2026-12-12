@@ -31,16 +31,30 @@ jobs:
     timeout-minutes: 5
     permissions:
       actions: read
+      contents: read
     outputs:
       due: ${{ steps.due.outputs.due }}
     steps:
+      # Publishing restarts the server (about a minute offline): during a card, wait until it is over.
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts/card_window.py
+            assets/data/ufc-events.json
+          sparse-checkout-cone-mode: false
+      - name: Comprobar si hay una velada en curso
+        id: card
+        run: python3 scripts/card_window.py --github-output
       - name: Comprobar si ya se buscó hace poco
         id: due
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           REPO: ${{ github.repository }}
+          LIVE: ${{ steps.card.outputs.live }}
         run: |
+          if [ "$LIVE" = true ] && [ "$EVENT" != "workflow_dispatch" ]; then echo "due=false" >> "$GITHUB_OUTPUT"; exit 0; fi
           if [ "$EVENT" != "workflow_run" ]; then echo "due=true" >> "$GITHUB_OUTPUT"; exit 0; fi
           since=$(date -u -d '6 hours ago' +%Y-%m-%dT%H:%M:%SZ)
           searched=0

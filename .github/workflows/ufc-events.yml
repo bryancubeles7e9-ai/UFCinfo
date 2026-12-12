@@ -4,6 +4,11 @@ on:
     - cron: '0 8,14 * * *'
       timezone: Europe/Madrid
   workflow_dispatch:
+    inputs:
+      force:
+        description: 'Actualizar aunque haya una velada en curso (reinicia la web un minuto)'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -32,7 +37,26 @@ concurrency:
   group: octagon-ufc-sync
   cancel-in-progress: false
 jobs:
+  # A deploy restarts the server (about a minute offline): during a card, wait until it is over.
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      live: ${{ steps.card.outputs.live }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          sparse-checkout: |
+            scripts/card_window.py
+            assets/data/ufc-events.json
+          sparse-checkout-cone-mode: false
+      - name: Comprobar si hay una velada en curso
+        id: card
+        run: python3 scripts/card_window.py --github-output
   sync:
+    needs: gate
+    if: ${{ !cancelled() && (needs.gate.outputs.live != 'true' || inputs.force == true) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
