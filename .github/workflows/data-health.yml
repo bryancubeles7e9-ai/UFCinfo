@@ -15,6 +15,9 @@ permissions:
 jobs:
   health:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: write   # To start a backup when the newest one is too old.
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
@@ -35,3 +38,21 @@ jobs:
       - name: Comprobar que la web acepta todos los datos publicados
         if: always()
         run: node tests/check-site-data.mjs
+      # GitHub's own daily schedule for backups is often skipped (no copy from 6 to 11 December 2026). This check
+      # runs at fixed times from cron-job.org: if the newest saved copy is over 26 hours old it starts a backup
+      # (its restore drill follows), and after 3 days without one it fails so GitHub sends the alert.
+      - name: Comprobar que hay una copia de seguridad reciente
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          created=$(gh api "repos/$REPO/actions/artifacts?per_page=100" --jq '[.artifacts[] | select((.name | startswith("ufcinfo-")) and (.expired | not))] | sort_by(.created_at) | last | .created_at // empty')
+          hours=9999
+          if [ -n "$created" ]; then hours=$(( ($(date +%s) - $(date -d "$created" +%s)) / 3600 )); fi
+          echo "Última copia guardada: ${created:-ninguna} (hace ${hours} h)."
+          if [ "$hours" -ge 26 ]; then
+            echo "::warning::La última copia tiene más de 26 horas: se lanza una nueva."
+            gh api -X POST "repos/$REPO/actions/workflows/backup.yml/dispatches" -f ref=main || echo '::warning::No se pudo lanzar la copia.'
+          fi
+          if [ "$hours" -ge 72 ]; then echo '::error::Hace más de 3 días que no hay copia de seguridad en GitHub.'; exit 1; fi

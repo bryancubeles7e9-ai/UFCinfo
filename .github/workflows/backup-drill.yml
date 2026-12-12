@@ -1,0 +1,52 @@
+name: Probar que las copias se pueden recuperar
+# After every backup: downloads the newest encrypted copy saved in GitHub, decrypts it and starts the site on it
+# (on the runner only, never the real site) to prove it really brings accounts and Pick'em back.
+# Nothing is uploaded: the decrypted copy only lives on the runner and is deleted at the end.
+on:
+  workflow_run:
+    workflows: ["Copia de seguridad de cuentas y Pick'em"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: ufcinfo-backup-drill
+  cancel-in-progress: false
+jobs:
+  drill:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Descargar la última copia guardada
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          latest=$(gh api "repos/$REPO/actions/artifacts?per_page=100" --jq '[.artifacts[] | select((.name | startswith("ufcinfo-")) and (.expired | not))] | sort_by(.created_at) | last | select(. != null) | "\(.id) \(.name) \(.created_at)"')
+          if [ -z "$latest" ]; then echo '::error::No hay ninguna copia guardada en GitHub.'; exit 1; fi
+          read -r id name created <<< "$latest"
+          echo "Copia: $name (guardada $created)"
+          gh api "repos/$REPO/actions/artifacts/$id/zip" > copy.zip
+          unzip -q copy.zip -d copy
+          echo "COPY=copy/$name" >> "$GITHUB_ENV"
+      - name: Descifrar con la contraseña de las copias
+        env:
+          PASSPHRASE: ${{ secrets.UFCINFO_BACKUP_PASSPHRASE }}
+        run: |
+          if ! openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -pass env:PASSPHRASE -in "$COPY" -out accounts.sqlite3; then
+            echo '::error::La copia no se puede descifrar con la contraseña guardada en GitHub (¿se cambió UFCINFO_BACKUP_PASSPHRASE?).'
+            exit 1
+          fi
+      - name: Arrancar la web con la copia
+        run: python3 scripts/backup_drill.py accounts.sqlite3
+      - name: Borrar la copia descifrada
+        if: always()
+        run: rm -rf accounts.sqlite3 copy copy.zip
