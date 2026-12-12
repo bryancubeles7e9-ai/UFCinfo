@@ -268,4 +268,4 @@ Para trabajar con los datos ya publicados no hacen falta claves de proveedores.
 
 [Publicación y producción](docs/PUBLICACION.md) · [Cuentas](docs/CUENTAS.md) · [Datos y procedencia](docs/DATOS.md) · [APIs](docs/API.md) · [Récords y estadísticas](docs/FIGHTER_RECORDS.md) · [Horarios de las carteleras](docs/EVENT_TIMES.md) · [Horarios de automatización](docs/AUTOMATION_SCHEDULE.md) · [Alertas](docs/DATA_ALERTS.md) · [Rumores](docs/RUMORES.md) · [Leyendas](docs/LEGENDS.md) · [Hoja de ruta](docs/ROADMAP.md)
 
-¿Has visto un dato incorrecto o un fallo? [Abre una incidencia](https://github.com/bryancubeles7e9-ai/UFCinfo/issues) indicando la sección, el luchador o la velada y, si puedes, una fuente o cómo reproducirlo.
+¿Has visto un dato incorrecto o un fallo? [Abre una incidencia](https://github.com/bc-builds/CAGEinfo/issues) indicando la sección, el luchador o la velada y, si puedes, una fuente o cómo reproducirlo.

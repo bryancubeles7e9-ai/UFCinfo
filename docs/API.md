@@ -7,7 +7,7 @@ La sincronización incremental utiliza [Cito API](https://citoapi.com/ufc-api/),
 ## Activación en GitHub
 
 1. Crea una clave gratuita desde [Cito](https://citoapi.com/free-ufc-api/).
-2. En el repositorio `bryancubeles7e9-ai/UFCinfo`, abre **Settings → Secrets and variables → Actions → New repository secret**.
+2. En el repositorio `bc-builds/CAGEinfo`, abre **Settings → Secrets and variables → Actions → New repository secret**.
 3. Nombre: `CITO_API_KEY`. Valor: tu clave. No la pegues en el chat ni la guardes en archivos del repositorio.
 4. En **Actions → Actualizar eventos UFC → Run workflow**, ejecuta una sincronización manual.
 5. Comprueba el resultado en Actions y revisa `assets/data/ufc-events.json`: fecha `synchronizedAt`, fuente `Cito` o `Cito + UFCalendar` y eventos `dataSource: Cito`.

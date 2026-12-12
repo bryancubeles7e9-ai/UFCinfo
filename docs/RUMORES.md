@@ -8,7 +8,7 @@ La integración se retomó a petición del usuario el 7 de octubre de 2026. El u
 
 ## Activar en GitHub
 
-1. En el repositorio `bryancubeles7e9-ai/UFCinfo`, abrir **Settings → Secrets and variables → Actions → New repository secret** y crear `TWITTERAPI_IO_KEY` con la clave privada de TwitterAPI.io. No subir `.ufcinfo-data` ni la clave a Git.
+1. En el repositorio `bc-builds/CAGEinfo`, abrir **Settings → Secrets and variables → Actions → New repository secret** y crear `TWITTERAPI_IO_KEY` con la clave privada de TwitterAPI.io. No subir `.ufcinfo-data` ni la clave a Git.
 2. En **Actions → Publicar rumores automaticamente → Run workflow**, lanzar una ejecución y revisar que guarda el catálogo. Sin la clave, el flujo falla antes de consultar o consumir créditos.
 3. El bot necesita permiso **Contents: write** para actualizar el catálogo y la rama de contabilidad `ufcinfo-rumor-state`. Las reglas de protección de ramas pueden requerir configuración adicional.
 4. Si la web está en Render, conectar su despliegue automático a `main` o añadir `RENDER_DEPLOY_HOOK_URL` como secreto. La URL del hook se obtiene del servicio Render existente; no crear otro alojamiento ni contratar otro plan como parte de esta integración. Para otro proveedor, adaptar este último paso a su despliegue.
