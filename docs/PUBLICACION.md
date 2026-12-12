@@ -70,6 +70,8 @@ Necesita tres valores que solo conoce el propietario (nunca se escriben en el c�
 | GitHub → *Settings* → *Secrets and variables* → *Actions* | `UFCINFO_BACKUP_TOKEN` | La misma clave que en Render. |
 | GitHub → *Settings* → *Secrets and variables* → *Actions* | `UFCINFO_BACKUP_PASSPHRASE` | Contraseña de cifrado de 20 caracteres o más. **Guárdala también en un gestor de contraseñas: sin ella las copias no se pueden abrir.** |
 
+**Prueba de recuperación automática:** después de cada copia, *Probar que las copias se pueden recuperar* (`backup-drill.yml`) descarga la última copia cifrada, la descifra con la contraseña guardada en GitHub y arranca la web con ella (solo en el ordenador de GitHub, nunca en la web real) con `scripts/backup_drill.py`; si no se descifra, está dañada o la web no arranca con ella, falla y GitHub avisa. No sube nada: la copia descifrada se borra al terminar. Además, *Vigilar automatizaciones* (lanzada a su hora por cron-job.org) lanza una copia nueva si la última tiene más de 26 horas, porque la programación diaria de GitHub a veces se salta días, y falla si pasan 3 días sin ninguna.
+
 ### Restaurar una copia
 
 1. En GitHub → *Actions* → *Copia de seguridad de cuentas y Pick'em*, abre la ejecución deseada y descarga el artefacto `ufcinfo-AAAA-MM-DD.sqlite3.enc`.
