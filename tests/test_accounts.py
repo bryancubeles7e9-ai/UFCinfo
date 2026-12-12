@@ -410,6 +410,40 @@ class AccountAPITests(unittest.TestCase):
         with unittest.mock.patch.dict("os.environ", {"COMING_SOON_HOSTS": "ufcinfo.com", "LAUNCH_AT": "pronto"}):
             self.assertIn('Date.parse("")', get("/", "ufcinfo.com")[1])
 
+    def test_the_site_moves_to_the_new_domain_by_itself_at_launch(self):
+        def get(path, host):
+            conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+            conn.request("GET", path, headers={"Host": host})
+            response = conn.getresponse()
+            result = response.status, response.read().decode(errors="replace"), dict(response.getheaders())
+            conn.close()
+            return result
+        old = f"127.0.0.1:{self.port}"
+        hosts = {"COMING_SOON_HOSTS": "cageinfo.com,www.cageinfo.com", "OCTAGON_LAUNCH_ORIGIN": "https://cageinfo.com"}
+        # Before the launch time: the new domain counts down, the current address is the site.
+        with unittest.mock.patch.dict("os.environ", {**hosts, "LAUNCH_AT": "2999-01-15 20:00"}):
+            self.assertIn("Muy pronto", get("/", "cageinfo.com")[1])
+            self.assertEqual(get("/", old)[0], 200)
+            self.assertEqual(get("/api/admin/overview", "cageinfo.com")[0], 403)   # Not yet an accepted address.
+        # From the launch time on, with no deploy: the site answers on the new domain...
+        with unittest.mock.patch.dict("os.environ", {**hosts, "LAUNCH_AT": "2000-01-15 20:00"}):
+            status, page, _ = get("/", "cageinfo.com")
+            self.assertEqual(status, 200)
+            self.assertNotIn("Muy pronto", page)
+            self.assertIn('<link rel="canonical" href="https://cageinfo.com/"', page)
+            self.assertIn("Sitemap: https://cageinfo.com/sitemap.xml", get("/robots.txt", "cageinfo.com")[1])
+            self.assertIn("<loc>https://cageinfo.com/privacidad</loc>", get("/sitemap.xml", "cageinfo.com")[1])
+            self.assertEqual(get("/api/admin/overview", "cageinfo.com")[0], 404)   # Accepted now (404: not the owner).
+            # ...pages of the old address and of www move there for good, keeping path and query...
+            status, _, headers = get("/luchadores/ilia-topuria?lang=en", old)
+            self.assertEqual((status, headers["Location"]), (301, "https://cageinfo.com/luchadores/ilia-topuria?lang=en"))
+            self.assertEqual(get("/", "www.cageinfo.com")[2]["Location"], "https://cageinfo.com/")
+            # ...and the old address still answers the API, so robots, GitHub checks and backups keep working.
+            self.assertEqual(get("/api/health", old)[0], 200)
+        # A wrong OCTAGON_LAUNCH_ORIGIN never moves the site.
+        with unittest.mock.patch.dict("os.environ", {**hosts, "OCTAGON_LAUNCH_ORIGIN": "http://cageinfo.com", "LAUNCH_AT": "2000-01-15 20:00"}):
+            self.assertEqual(get("/", old)[0], 200)
+
     def test_home_preview_image_and_installable_app(self):
         home = self.request("GET", "/")[1].decode()
         self.assertIn(f'<meta property="og:image" content="{self.origin}/assets/images/brand/ufcinfo-share.jpg"', home)

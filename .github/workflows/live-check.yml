@@ -3,6 +3,10 @@ name: Comprobar la web publicada
 # sign-in sends the browser. Prints no credentials (the client id is not shown). Changes nothing.
 on:
   workflow_dispatch:
+    inputs:
+      site:
+        description: 'Dirección a comprobar (tras el estreno, https://cageinfo.com)'
+        default: 'https://ufcinfo.onrender.com'
 permissions:
   contents: read
 jobs:
@@ -10,9 +14,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Consultar ufcinfo.onrender.com
+      - name: Consultar la web
+        env:
+          SITE: ${{ inputs.site || 'https://ufcinfo.onrender.com' }}
         run: |
-          site=https://ufcinfo.onrender.com
+          site="${SITE%/}"
+          echo "Web: $site"
           echo "Salud: $(curl -s --max-time 30 $site/api/health/full)"
           echo "Google configurado: $(curl -s --max-time 30 $site/api/auth/session | python3 -c 'import json,sys; print(json.load(sys.stdin).get("googleEnabled"))')"
           echo "Emails configurados: $(curl -s --max-time 30 $site/api/auth/session | python3 -c 'import json,sys; print(json.load(sys.stdin).get("mailEnabled"))')"

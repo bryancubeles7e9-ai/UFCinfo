@@ -177,6 +177,23 @@ def launch_time():
     return moment.isoformat()
 
 
+def launch_origin():
+    """OCTAGON_LAUNCH_ORIGIN, e.g. "https://cageinfo.com": the site's address from LAUNCH_AT on; "" when unset or invalid."""
+    text = os.environ.get("OCTAGON_LAUNCH_ORIGIN", "").strip().rstrip("/")
+    parsed = urlsplit(text)
+    if parsed.scheme != "https" or not parsed.hostname or parsed.path or parsed.query or parsed.fragment:
+        return ""
+    return text
+
+
+def launched(now=None):
+    """True from LAUNCH_AT on when OCTAGON_LAUNCH_ORIGIN is set: the site then moves there by itself, with no deploy."""
+    when = launch_time()
+    if not when or not launch_origin():
+        return False
+    return (now or datetime.now(timezone.utc)) >= datetime.fromisoformat(when)
+
+
 def site_owner():
     """The one account that sees the control panel (/admin), set in Render as SITE_OWNER="username"."""
     return os.environ.get("SITE_OWNER", "").strip().lower()
@@ -480,6 +497,18 @@ def make_handler(database, public_origin, fighter_ids):
     if parsed.hostname in {"localhost", "127.0.0.1"}:
         allowed_origins.add(f"{parsed.scheme}://{'localhost' if parsed.hostname == '127.0.0.1' else '127.0.0.1'}:{parsed.port}")
     allowed_hosts = {urlsplit(origin).netloc for origin in allowed_origins}
+    configured_origin = public_origin
+
+    def current_origin():
+        """The address used in links, emails and Google sign-in: the new domain once the launch time has passed."""
+        return launch_origin() if launched() else configured_origin
+
+    def origins_now():
+        # After the launch the old address keeps answering the API (robots, GitHub checks, backups).
+        return allowed_origins | {launch_origin()} if launched() else allowed_origins
+
+    def hosts_now():
+        return {urlsplit(origin).netloc for origin in origins_now()}
     password_slots = threading.BoundedSemaphore(2)
     competition = Competition(database, ROOT / "assets/data/ufc-events.json")
     live_results = LiveResults(ROOT / "assets/data/ufc-events.json")
@@ -608,7 +637,7 @@ def make_handler(database, public_origin, fighter_ids):
             with database.connect() as db:
                 db.execute("DELETE FROM email_tokens WHERE expires_at<=? OR (user_id=? AND purpose=?)", (int(time.time()), account["id"], purpose))
                 db.execute("INSERT INTO email_tokens VALUES (?,?,?,?,?)", (hashlib.sha256(token.encode()).hexdigest(), account["id"], purpose, email, int(time.time()) + seconds))
-            link = f"{public_origin}/?cuenta={'restablecer' if purpose == 'reset' else 'verificar'}&token={token}"
+            link = f"{current_origin()}/?cuenta={'restablecer' if purpose == 'reset' else 'verificar'}&token={token}"
             language = language if language in MAIL_TEXT else "es"
             def deliver():
                 try:
@@ -650,7 +679,7 @@ def make_handler(database, public_origin, fighter_ids):
 
         def google_route(self, path):
             """Browser navigations of «Continuar con Google»: they end in a redirect back to the site."""
-            if self.headers.get("Host") not in allowed_hosts:
+            if self.headers.get("Host") not in hosts_now():
                 raise APIError(403, "Origen no permitido.")
             settings = google_settings()
             back = lambda result: "/?cuenta=" + result
@@ -666,7 +695,7 @@ def make_handler(database, public_origin, fighter_ids):
                 with database.connect() as db:
                     db.execute("INSERT INTO oauth_states VALUES (?,?,?,?,?)", (hashlib.sha256(state.encode()).hexdigest(),
                                "link" if linking else "login", row["id"] if row else None, None, int(time.time()) + OAUTH_SECONDS))
-                params = {"client_id": settings[0], "redirect_uri": public_origin + "/api/auth/google/callback", "response_type": "code",
+                params = {"client_id": settings[0], "redirect_uri": current_origin() + "/api/auth/google/callback", "response_type": "code",
                           "scope": "openid email profile", "state": state, "prompt": "select_account"}
                 return self.redirect(GOOGLE_AUTH + "?" + urlencode(params), [self.plain_cookie(OAUTH_COOKIE, state, OAUTH_SECONDS)])
             # Callback: the state must match this browser's cookie and an unused stored state.
@@ -679,7 +708,7 @@ def make_handler(database, public_origin, fighter_ids):
                 return self.redirect(back("google-cancelado"), clear)
             database.rate_limit(self.visitor_ip(), "google")
             try:
-                identity = google_identity(query["code"][0], public_origin + "/api/auth/google/callback", settings)
+                identity = google_identity(query["code"][0], current_origin() + "/api/auth/google/callback", settings)
             except (OSError, ValueError) as error:
                 print(f"Google sign-in failed: {error}", flush=True)
                 return self.redirect(back("google-error"), clear)
@@ -774,7 +803,7 @@ def make_handler(database, public_origin, fighter_ids):
                 db.execute("DELETE FROM robot_tokens WHERE user_id=? AND kind=?", (found["user_id"], kind))
                 db.execute("INSERT INTO robot_tokens (token_hash, user_id, created_at, kind) VALUES (?,?,?,?)",
                            (hashlib.sha256(token.encode()).hexdigest(), found["user_id"], int(time.time()), kind))
-            payload = (robot_pc_script(public_origin, token) if kind == "pc" else robot_script(public_origin, token)).encode()
+            payload = (robot_pc_script(current_origin(), token) if kind == "pc" else robot_script(current_origin(), token)).encode()
             self.send_response(200)
             if kind == "pc":
                 self.send_header("Content-Type", "text/x-python; charset=utf-8")
@@ -925,7 +954,7 @@ def make_handler(database, public_origin, fighter_ids):
             owner = self.robot_owner()
             if owner["kind"] != "pc":
                 raise APIError(404, "Solo el robot de PC se actualiza solo.")
-            payload = robot_pc_script(public_origin, owner["token"]).encode()
+            payload = robot_pc_script(current_origin(), owner["token"]).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/x-python; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
@@ -1054,9 +1083,9 @@ def make_handler(database, public_origin, fighter_ids):
             return client_address(self.client_address[0], self.headers.get("CF-Connecting-IP"))
 
         def verify_origin(self):
-            if self.headers.get("Host") not in allowed_hosts:
+            if self.headers.get("Host") not in hosts_now():
                 raise APIError(403, "Origen no permitido.")
-            if self.command != "GET" and self.headers.get("Origin") not in allowed_origins:
+            if self.command != "GET" and self.headers.get("Origin") not in origins_now():
                 raise APIError(403, "Origen no permitido.")
             if self.headers.get("Sec-Fetch-Site") == "cross-site":
                 raise APIError(403, "Origen no permitido.")
@@ -1209,7 +1238,7 @@ def make_handler(database, public_origin, fighter_ids):
                         db.execute("INSERT INTO robot_codes (code_hash, user_id, expires_at, kind) VALUES (?,?,?,?)",
                                    (hashlib.sha256(code.encode()).hexdigest(), row["id"], int(time.time()) + 600, kind))
                     name = "ufcinfo_robot.py" if kind == "pc" else "ufcinfo-robot.user.js"
-                    return self.json_response(200, {"url": f"{public_origin}/api/robot/install/{code}/{name}"})
+                    return self.json_response(200, {"url": f"{current_origin()}/api/robot/install/{code}/{name}"})
                 if self.command == "GET" and path == "/api/pickem/state":
                     row = self.session(False)
                     return self.json_response(200, competition.state(row["id"] if row else None))
@@ -1466,10 +1495,16 @@ def make_handler(database, public_origin, fighter_ids):
             if urlsplit(self.path).path.startswith("/api/"):
                 return self.handle_api()
             path = unquote(urlsplit(self.path).path)
-            soon = re.sub(r":\d+$", "", (self.headers.get("Host") or "").lower()) in coming_soon_hosts()
+            host = re.sub(r":\d+$", "", (self.headers.get("Host") or "").lower())
+            if launched():
+                # Launch: pages of the old address and of www move for good to the new domain, same path and query.
+                new = launch_origin()
+                if host != urlsplit(new).hostname and (host == urlsplit(configured_origin).hostname or host == "www." + urlsplit(new).hostname):
+                    return self.moved(new + self.path)
+            soon = host in coming_soon_hosts() and not launched()
             if soon and not path.startswith("/assets/"):
                 return self.coming_soon()
-            if self.headers.get("Host") not in allowed_hosts and not soon:
+            if self.headers.get("Host") not in hosts_now() and not soon:
                 return self.send_error(403)
             if path == '/ads.txt':
                 client = publisher_id(ROOT)
@@ -1496,7 +1531,7 @@ def make_handler(database, public_origin, fighter_ids):
                 lang = lang if lang in ("en", "ca") and isinstance(entry.get(lang), dict) else "es"
                 if lang != "es":
                     entry = {**entry, **entry[lang]}
-                home = public_origin.rstrip("/") + "/"
+                home = current_origin().rstrip("/") + "/"
                 payload = self.index_page(home, f"{home}{share[1]}/{share[2]}", entry, lang).encode("utf-8")
                 self.send_response(200)
                 self.send_header("Content-Type", "text/html; charset=utf-8")
@@ -1537,7 +1572,7 @@ def make_handler(database, public_origin, fighter_ids):
                 self.wfile.write(payload)
                 return
             if path in {"/", "/index.html", "/robots.txt", "/sitemap.xml"}:
-                home = public_origin.rstrip("/") + "/"
+                home = current_origin().rstrip("/") + "/"
                 if path == "/robots.txt":
                     body = f"User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin\nSitemap: {home}sitemap.xml\n"
                     if os.environ.get("OCTAGON_PREVIEW"):
@@ -1594,6 +1629,13 @@ def make_handler(database, public_origin, fighter_ids):
             if target.suffix.lower() in {".png", ".jpg", ".jpeg"}:
                 self.vary = "Accept"
             return super().do_GET()
+
+        def moved(self, location):
+            self.send_response(301)
+            self.send_header("Location", location)
+            self.send_header("Cache-Control", "max-age=3600")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
 
         def coming_soon(self):
             # The new domain shows a "coming soon" page (with a countdown once LAUNCH_AT is set)
